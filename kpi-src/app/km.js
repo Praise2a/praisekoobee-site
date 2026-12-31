@@ -152,9 +152,31 @@ function runCalc(k){
       var ok=raw!==''&&isFinite(x)&&(lo===null||x>=lo)&&(hi===null||x<=hi); el.setAttribute('aria-invalid',String(!ok));
       if(!ok)bad.push(v.l+(raw===''?' is empty':(!isFinite(x)?' is not a number':' must be '+(lo!==null&&hi!==null?'between '+lo+' and '+hi:(lo!==null?lo+' or more':hi+' or less'))))); else env[v.id]=x});
     if(bad.length){out.innerHTML='<p class="km-warn">'+bad.map(esc).join('. ')+'.</p>';return}
+    // Explicit physical consistency checks for the listed metric definitions.
+    // Other percentages are not blindly clamped: some ratios legitimately exceed 100%.
+    var wrong='';
+    if(k.id==='oee'&&env.stop>env.ppt)wrong='Stop time cannot exceed planned production time.';
+    if((k.id==='oee'||k.id==='quality-rate')&&env.gc>env.tc)wrong='Good units cannot exceed total units.';
+    if(k.id==='teep'&&env.ppt>env.cal)wrong='Planned production time cannot exceed calendar time.';
+    if(k.id==='equipment-availability'&&env.dt>env.req)wrong='Downtime cannot exceed required time.';
+    if(k.id==='first-pass-yield'&&env.ok>env.ent)wrong='Units passing first time cannot exceed units entering.';
+    if(k.id==='defect-rate'&&env.d>env.n)wrong='Defective units cannot exceed units inspected.';
+    if(k.id==='on-time-delivery'&&env.ot>env.n)wrong='Orders delivered on time cannot exceed orders delivered.';
+    if(k.id==='5s-audit-score'&&env.p>env.m)wrong='Points scored cannot exceed the maximum points.';
+    if((k.id==='process-capability-cp'||k.id==='process-capability-cpk'||k.id==='process-performance-pp'||k.id==='process-performance-ppk')&&env.usl<=env.lsl)wrong='The upper specification limit must be greater than the lower specification limit.';
+    if(k.id==='npv'&&!Number.isInteger(env.n))wrong='Enter a whole number of annual cash flows for this even annual cash-flow example.';
+    if(wrong){out.innerHTML='<p class="km-warn">'+esc(wrong)+'</p>';return}
     var steps='';
     try{
-      (k.st||[]).forEach(function(s){var t=Parser(s.x);env[s.id]=ev(t,env);steps+='<li><b>'+esc(s.l)+'</b> = '+esc(show(t,null,labels))+' = '+esc(show(t,env,labels))+' = <b>'+fmt(env[s.id],4)+(s.u?' '+esc(s.u):'')+'</b></li>'});
+      (k.st||[]).forEach(function(s){
+        // At zero discount, the annuity present-value factor is exactly n.
+        // The ordinary nonzero-rate algebra divides by r and is undefined at r=0.
+        if(k.id==='npv'&&s.id==='d'&&env.rt===0){
+          env[s.id]=env.n;
+          steps+='<li><b>'+esc(s.l)+'</b>: at 0% discount, each annual cash flow has weight 1, so the factor equals the number of annual cash flows = <b>'+fmt(env.n,4)+'</b>.</li>';
+          return;
+        }
+        var t=Parser(s.x);env[s.id]=ev(t,env);steps+='<li><b>'+esc(s.l)+'</b> = '+esc(show(t,null,labels))+' = '+esc(show(t,env,labels))+' = <b>'+fmt(env[s.id],4)+(s.u?' '+esc(s.u):'')+'</b></li>'});
       var t=Parser(k.x),r=ev(t,env);
       if(!isFinite(r))throw Error('nf');
       steps+='<li><b>'+esc(k.ab||k.n)+'</b> = '+esc(show(t,null,labels))+' = '+esc(show(t,env,labels))+' = <b>'+fmt(r,dp)+' '+esc(k.unit)+'</b></li>';

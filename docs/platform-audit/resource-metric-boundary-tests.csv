@@ -1,0 +1,16 @@
+id,field,input,observed,status
+oee,stop,500,Stop time cannot exceed planned production time.,PASS
+oee,gc,700,Good units cannot exceed total units.,PASS
+teep,ppt,170,Planned production time cannot exceed calendar time.,PASS
+equipment-availability,dt,800,Downtime cannot exceed required time.,PASS
+quality-rate,gc,700,Good units cannot exceed total units.,PASS
+first-pass-yield,ok,1001,Units passing first time cannot exceed units entering.,PASS
+defect-rate,d,3001,Defective units cannot exceed units inspected.,PASS
+on-time-delivery,ot,1881,Orders delivered on time cannot exceed orders delivered.,PASS
+5s-audit-score,p,101,Points scored cannot exceed the maximum points.,PASS
+process-capability-cp,usl,6.7,The upper specification limit must be greater than the lower specification limit.,PASS
+process-capability-cpk,usl,6.6,The upper specification limit must be greater than the lower specification limit.,PASS
+process-performance-pp,usl,0,The upper specification limit must be greater than the lower specification limit.,PASS
+process-performance-ppk,usl,0,The upper specification limit must be greater than the lower specification limit.,PASS
+npv,n,3.5,Enter a whole number of annual cash flows for this even annual cash-flow example.,PASS
+npv,rt,0,NPV = 420000 × 5 − 800000 = 1300000,PASS

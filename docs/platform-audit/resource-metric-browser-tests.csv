@@ -1,0 +1,639 @@
+id,rendered_heading,displayed_default,warning,status
+readmission-rate,30-Day Readmission Rate,10,,PASS
+5s-audit-score,5S Audit Score,78,,PASS
+absenteeism-rate,Absenteeism Rate,3.24,,PASS
+action-item-closure-rate,Action Item Closure Rate,82.2,,PASS
+active-usage-rate,Active Usage Rate,73.3,,PASS
+actual-cost,Actual Cost (AC),"4,700,000",,PASS
+actual-percent-complete,Actual Percent Complete,36,,PASS
+admissions-yield-rate,Admissions Yield Rate,30.3,,PASS
+adoption-barrier-frequency,Adoption Barrier Frequency,17.1,,PASS
+adoption-consistency,Adoption Consistency,58,,PASS
+adoption-coverage,Adoption Coverage,58.3,,PASS
+adoption-dropoff-rate,Adoption Drop-Off Rate,8.2,,PASS
+adoption-gap,Adoption Gap,45,,PASS
+adoption-target-achievement,Adoption Target Achievement Rate,88.8,,PASS
+adoption-velocity,Adoption Velocity,4.8,,PASS
+air-emissions,Air Emissions Intensity,0.08,,PASS
+alloy-consumption,Alloy Consumption,12,,PASS
+asset-health-index,Asset Health Index (AHI),58,,PASS
+asset-turnover,Asset Turnover,1.09,,PASS
+attendance-rate,Attendance Rate,91.8,,PASS
+adr,Average Daily Rate (ADR),239.1,,PASS
+average-handle-time,Average Handle Time (AHT),380,,PASS
+average-length-of-stay,Average Length of Stay (ALOS),5.53,,PASS
+arpu,Average Revenue per User (ARPU),55.4,,PASS
+average-transaction-value,Average Transaction Value,57.41,,PASS
+backorder-rate,Backorder Rate,3.2,,PASS
+boe-per-day,Barrels of Oil Equivalent per Day (BOE/d),"18,369.6",,PASS
+batch-release-cycle-time,Batch Release Cycle Time,11,,PASS
+batch-right-first-time,Batch Right First Time,87.9,,PASS
+batch-yield,Batch Yield,95.2,,PASS
+bed-occupancy,Bed Occupancy Rate,93,,PASS
+behaviour-change-compliance,Behaviour Change Compliance,81.3,,PASS
+bench-rate,Bench Rate,12,,PASS
+benefit-owner-accountability,Benefit Owner Accountability,77.5,,PASS
+benefit-verification-compliance,Benefit Verification Compliance,76.8,,PASS
+benefits-achievement-variance,Benefits Achievement Variance,"-450,000",,PASS
+benefits-forecast-ratio,Benefits Forecast Ratio,82.7,,PASS
+benefits-realization-rate,Benefits Realization Rate,76.3,,PASS
+benefits-sustainability-rate,Benefits Sustainability Rate,78.5,,PASS
+utilization-rate-professional,Billable Utilization,75,,PASS
+fuel-rate-bf,Blast Furnace Fuel Rate,510,,PASS
+hot-metal-productivity,Blast Furnace Productivity,2.38,,PASS
+blocked-work-percentage,Blocked Work Percentage,27.8,,PASS
+booking-cancellation-rate,Booking Cancellation Rate,20,,PASS
+bottleneck-utilization,Bottleneck Utilization,85.3,,PASS
+breakdown-frequency,Breakdown Frequency,5.61,,PASS
+breakout-frequency,Breakout Frequency,0.35,,PASS
+broke-rate,Broke Rate,6.7,,PASS
+budget-at-completion,Budget at Completion (BAC),"12,000,000",,PASS
+budget-execution-rate,Budget Execution Rate,92.9,,PASS
+budget-utilization,Budget Utilization,39.2,,PASS
+budget-variance,Budget Variance,-2.1,,PASS
+build-to-schedule,Build to Schedule,80.2,,PASS
+sprint-burnup,Burnup Completion,64.6,,PASS
+capa-closure-rate,CAPA Closure Rate,87.1,,PASS
+capacity-factor,Capacity Factor,90,,PASS
+capacity-utilization,Capacity Utilization,82,,PASS
+capex-budget-variance,Capital Budget Variance,11.67,,PASS
+capital-efficiency,Capital Efficiency,12.9,,PASS
+capital-expenditure,Capital Expenditure (CAPEX),121.7,,PASS
+capital-forecast-accuracy,Capital Forecast Accuracy,89.8,,PASS
+capital-project-completion-rate,Capital Project Completion Rate,73.9,,PASS
+capital-spending-rate,Capital Spending Rate,81.3,,PASS
+carrier-on-time,Carrier On-Time Performance,92,,PASS
+case-backlog,Case Backlog,15.5,,PASS
+case-processing-time,Case Processing Time,15,,PASS
+cash-conversion-cycle,Cash Conversion Cycle (CCC),69,,PASS
+casting-speed,Casting Speed,1.5,,PASS
+casting-yield,Casting Yield,97.2,,PASS
+catalyst-life,Catalyst Life,3,,PASS
+cavity-utilization,Cavity Utilization,93.8,,PASS
+change-adoption-rate,Change Adoption Rate,71.3,,PASS
+change-approval-rate,Change Approval Rate,76,,PASS
+change-awareness-rate,Change Awareness Rate,89.1,,PASS
+change-capacity-index,Change Capacity Index,130,,PASS
+change-capacity-utilization,Change Capacity Utilization,84.3,,PASS
+change-concern-indicator-rate,Change Concern Indicator Rate,33.3,,PASS
+change-deployment-success-rate,Change Deployment Success Rate,66.7,,PASS
+change-failure-rate,Change Failure Rate,10.7,,PASS
+change-fatigue-indicators,Change Fatigue Indicator,44.05,,PASS
+impact-assessment-completion,Change Impact Assessment Completion Rate,75,,PASS
+change-implementation-completion,Change Implementation Completion,80.4,,PASS
+information-accessibility-score,Change Information Accessibility Score,77.8,,PASS
+change-initiative-overlap,Change Initiative Overlap,45.4,,PASS
+change-order-rate,Change Order Rate,9,,PASS
+change-performance-improvement,Change Performance Improvement,32.6,,PASS
+change-portfolio-risk,Change Portfolio Risk,23.53,,PASS
+change-portfolio-size,Change Portfolio Size,17,,PASS
+change-preparedness-rate,Change Preparedness Rate,66.7,,PASS
+change-proficiency-rate,Change Proficiency Rate,65.8,,PASS
+change-readiness-index,Change Readiness Index,73.1,,PASS
+change-regression-rate,Change Regression Rate,16.7,,PASS
+reinforcement-completion,Change Reinforcement Completion,73.3,,PASS
+change-request-frequency,Change Request Frequency,4.5,,PASS
+change-resource-demand,Change Resource Demand,9,,PASS
+change-rollback-rate,Change Rollback Rate,7.1,,PASS
+change-saturation-index,Change Saturation Index,21.43,,PASS
+change-sentiment-score,Change Sentiment Score,61.9,,PASS
+support-request-rate,Change Support Request Rate,20,,PASS
+change-sustainability-index,Change Sustainability Index,81.6,,PASS
+change-understanding-rate,Change Understanding Rate,69.5,,PASS
+change-grievance-rate,Change-Related Grievance Rate,1.3,,PASS
+changeover-time,Changeover Time,119,,PASS
+chemical-recovery-efficiency,Chemical Recovery Efficiency,97,,PASS
+chronic-absenteeism-rate,Chronic Absenteeism Rate,14,,PASS
+classroom-utilization,Classroom Utilization,65,,PASS
+cip-time-percentage,Cleaning Time Percentage,13.69,,PASS
+clinker-factor,Clinker Factor,74.4,,PASS
+free-lime,Clinker Free Lime,,,PASS
+co2-per-tonne,CO2 Emissions per Tonne,0.6,,PASS
+cobble-rate,Cobble Rate,0.13,,PASS
+coke-rate,Coke Rate,350,,PASS
+coke-csr,Coke Strength After Reaction (CSR),,,PASS
+coke-yield,Coke Yield,76,,PASS
+collection-rate,Collection Rate,96.1,,PASS
+committed-cost,Committed Cost,"10,600,000",,PASS
+communication-acknowledgment-rate,Communication Acknowledgment Rate,78.3,,PASS
+communication-channel-effectiveness,Communication Channel Effectiveness,78.8,,PASS
+communication-coverage,Communication Coverage,83.3,,PASS
+communication-effectiveness-score,Communication Effectiveness Score,69.4,,PASS
+communication-engagement-rate,Communication Engagement Rate,42.4,,PASS
+communication-feedback-rate,Communication Feedback Rate,24.2,,PASS
+communication-frequency,Communication Frequency,3,,PASS
+communication-plan-completion,Communication Plan Completion,85,,PASS
+communication-reach-rate,Communication Reach Rate,85.4,,PASS
+communication-satisfaction,Communication Satisfaction,61.9,,PASS
+communication-timeliness,Communication Timeliness,77.8,,PASS
+competency-assessment-score,Competency Assessment Score,79.5,,PASS
+competency-compliance,Competency Compliance,91.4,,PASS
+competency-retention-rate,Competency Retention Rate,84.7,,PASS
+compressed-air-leak-rate,Compressed Air Leak Rate,25.33,,PASS
+concentrate-grade,Concentrate Grade,27.8,,PASS
+concern-escalation-rate,Concern Escalation Rate,11.1,,PASS
+concern-resolution-rate,Concern Resolution Rate,77.8,,PASS
+concurrent-change-count,Concurrent Change Count,5,,PASS
+construction-labour-productivity,Construction Labour Productivity,1.5,,PASS
+construction-rework-rate,Construction Rework Cost Rate,4.5,,PASS
+contingency-utilization,Contingency Utilization,65,,PASS
+control-plan-compliance,Control Plan Compliance,88.5,,PASS
+conversion-cost-per-tonne,Conversion Cost per Tonne,187.5,,PASS
+conversion-rate,Conversion Rate,18,,PASS
+corrective-action-closure-rate,Corrective Action Closure Rate,88,,PASS
+corrective-maintenance-ratio,Corrective Maintenance Ratio,40.4,,PASS
+cost-avoidance,Cost Avoidance,"90,000",,PASS
+cost-commitment-ratio,Cost Commitment Ratio,88.3,,PASS
+cost-forecast-accuracy,Cost Forecast Accuracy,96.2,,PASS
+cost-of-poor-quality,Cost of Poor Quality (COPQ),2.25,,PASS
+cost-of-quality,Cost of Quality (COQ),3.65,,PASS
+cost-per-graduate,Cost per Graduate,"45,000",,PASS
+cost-per-occupied-room,Cost per Occupied Room (CPOR),40,,PASS
+cost-per-student,Cost per Student,"14,400",,PASS
+cost-per-transaction,Cost per Transaction,30,,PASS
+cost-performance-index,Cost Performance Index (CPI),0.87,,PASS
+cost-savings-realization,Cost Savings Realization,71,,PASS
+cost-variance,Cost Variance (CV),"-380,000",,PASS
+cost-variance-percent,Cost Variance Percentage (CV%),-8.8,,PASS
+cost-to-income-ratio,Cost-to-Income Ratio,57,,PASS
+course-pass-rate,Course Pass Rate,77.7,,PASS
+credit-completion-ratio,Credit Completion Ratio,84.7,,PASS
+critical-asset-reliability,Critical Asset Reliability,91.9,,PASS
+critical-control-verification,Critical Control Verification Rate,92.2,,PASS
+critical-moc-backlog,Critical MOC Action Backlog,7,,PASS
+critical-path-delay,Critical Path Delay,18,,PASS
+critical-readiness-gaps,Critical Readiness Gap Count,2,,PASS
+crop-yield,Crop Yield,3.6,,PASS
+renewable-curtailment,Curtailment Rate,4.1,,PASS
+customer-complaints,Customer Complaints,5.38,,PASS
+customer-reject-rate,Customer Reject Rate,0,,PASS
+customer-retention-rate,Customer Retention Rate,90.8,,PASS
+customer-satisfaction,Customer Satisfaction Score (CSAT),85.83,,PASS
+cycle-time,Cycle Time,38.47,,PASS
+data-quality-score,Data Quality Score,92.6,,PASS
+dart-rate,"Days Away, Restricted or Transferred Rate (DART)",0.41,,PASS
+days-inventory-outstanding,Days Inventory Outstanding (DIO),52.14,,PASS
+days-sales-outstanding,Days Sales Outstanding (DSO),47.91,,PASS
+days-to-bill,Days to Bill,14,,PASS
+days-to-close,Days to Close,5.5,,PASS
+decision-lead-time,Decision Lead Time,8,,PASS
+defect-density,Defect Density,0.12,,PASS
+defect-escape-rate,Defect Escape Rate,8.8,,PASS
+defect-rate,Defect Rate,1.4,,PASS
+dpmo,Defects Per Million Opportunities (DPMO),"2,375",,PASS
+deliverable-acceptance-rate,Deliverable Acceptance Rate,86.1,,PASS
+delivery-frequency,Delivery Frequency,1.5,,PASS
+predictability,Delivery Predictability (Agile),85.4,,PASS
+dependency-delivery-rate,Dependency Delivery Rate,78.9,,PASS
+deployment-frequency,Deployment Frequency,3,,PASS
+deviation-rate,Deviation Rate,15.83,,PASS
+wafer-yield,Die Yield,91,,PASS
+digital-adoption-rate,Digital Adoption Rate,70,,PASS
+dimensional-compliance,Dimensional Compliance,98.5,,PASS
+direct-booking-share,Direct Booking Share,40,,PASS
+direct-run-rate,Direct Run Rate,84.5,,PASS
+dock-to-stock-time,Dock-to-Stock Time,4.5,,PASS
+documentation-readiness,Documentation Readiness,91.2,,PASS
+dri-metallization,DRI Metallization,93.3,,PASS
+dropped-call-rate,Dropped Call Rate,0.8,,PASS
+electrical-energy-eaf,EAF Electrical Energy per Tonne,400,,PASS
+earned-value,Earned Value (EV),"4,320,000",,PASS
+ebitda,"Earnings Before Interest, Taxes, Depreciation and Amortization (EBITDA)","22,500,000",,PASS
+ebitda-margin,EBITDA Margin,14.8,,PASS
+effective-billing-rate,Effective Billing Rate,162.2,,PASS
+wastewater-compliance,Effluent Compliance Rate,99.2,,PASS
+electricity-consumption,Electricity Consumption,471.6,,PASS
+electrode-consumption,Electrode Consumption,1.6,,PASS
+emergency-change-review-compliance,Emergency Change Review Compliance,83.3,,PASS
+emergency-maintenance-percentage,Emergency Maintenance Percentage,30,,PASS
+employee-confidence-score,Employee Confidence Score,70.35,,PASS
+employee-engagement,Employee Engagement Score,66,,PASS
+feedback-participation,Employee Feedback Participation,70,,PASS
+employee-productivity,Employee Productivity,"249,180.3",,PASS
+employee-readiness-score,Employee Readiness Score,66.67,,PASS
+employee-turnover,Employee Turnover,11.56,,PASS
+end-point-hit-rate,End-Point Hit Rate,85.6,,PASS
+energy-per-tonne,Energy Consumption per Tonne,21.14,,PASS
+energy-cost-per-unit,Energy Cost per Unit,44.32,,PASS
+energy-intensity,Energy Intensity,219,,PASS
+energy-per-ml-water,Energy per Megalitre Treated,450,,PASS
+environmental-compliance-rate,Environmental Compliance Rate,99,,PASS
+environmental-incidents,Environmental Incidents,,,PASS
+equipment-availability,Equipment Availability,93.6,,PASS
+commissioning-completion,Equipment Commissioning Completion,84.1,,PASS
+equipment-utilization,Equipment Utilization,60,,PASS
+escalation-resolution-time,Escalation Resolution Time,8,,PASS
+estimate-at-completion,Estimate at Completion (EAC),"13,055,556",,PASS
+estimate-to-complete,Estimate to Complete (ETC),"8,355,556",,PASS
+epei,Every Part Every Interval (EPEI),2,,PASS
+sponsor-engagement-rate,Executive Sponsor Engagement Rate,75,,PASS
+cycle-time-per-layer,Fab Cycle Time per Mask Layer,1.5,,PASS
+fabric-defect-points,Fabric Defect Points per 100 Square Metres,23.33,,PASS
+service-restore-time,Failed Deployment Recovery Time,54,,PASS
+feed-conversion-ratio,Feed Conversion Ratio (FCR),1.75,,PASS
+first-aid-rate,First Aid Case Rate,19.18,,PASS
+first-article-pass-rate,First Article Inspection Pass Rate (FAI pass rate),84,,PASS
+first-contact-resolution,First Contact Resolution (FCR),71.9,,PASS
+first-pass-yield,First Pass Yield (FPY),92.6,,PASS
+first-time-acceptance-rate,First-Time Acceptance Rate,78.8,,PASS
+fleet-fuel-efficiency,Fleet Fuel Efficiency,35.77,,PASS
+food-cost-percentage,Food Cost Percentage,31.2,,PASS
+food-safety-compliance,Food Safety Audit Score,95.33,,PASS
+forced-outage-rate,Forced Outage Rate (FOR),4.3,,PASS
+forecast-accuracy,Forecast Accuracy,85,,PASS
+freight-cost-per-shipment,Freight Cost per Shipment,213.8,,PASS
+cost-per-tonne-km,Freight Cost per Tonne-Kilometre,0.07,,PASS
+gate-approval-rate,Gate Approval Rate,70.8,,PASS
+gauge-variation,Gauge Variation,8.8,,PASS
+governance-compliance-rate,Governance Compliance Rate,88.3,,PASS
+graduate-employment-rate,Graduate Employment Rate,91.3,,PASS
+graduation-rate,Graduation Rate,71,,PASS
+gross-margin,Gross Margin,17.1,,PASS
+goppar,Gross Operating Profit per Available Room (GOPPAR),78,,PASS
+guest-length-of-stay,Guest Length of Stay,2.21,,PASS
+guest-review-score,Guest Review Score,4.29,,PASS
+ore-grade,Head Grade,0.54,,PASS
+heat-rate,Heat Rate,7.2,,PASS
+heat-size,Heat Size,150,,PASS
+heats-per-day,Heats per Day,23,,PASS
+high-potential-incidents,High-Potential Incidents (HPI),3.67,,PASS
+high-priority-risks,High-Priority Risk Share,19.1,,PASS
+hot-metal-ratio,Hot Metal Ratio,81.8,,PASS
+hotel-occupancy,Hotel Occupancy Rate,76.7,,PASS
+housekeeping-productivity,Housekeeping Productivity,2,,PASS
+idea-implementation-rate,Idea Implementation Rate,70.1,,PASS
+implementation-defect-rate,Implementation Defect Rate,7.9,,PASS
+implementation-delay-rate,Implementation Delay Rate,33.3,,PASS
+implementation-schedule-adherence,Implementation Schedule Adherence,78.2,,PASS
+ideas-per-employee,Improvement Ideas per Employee,2.41,,PASS
+improvement-portfolio-wip,Improvement Portfolio Work in Progress,6.44,,PASS
+improvement-project-completion,Improvement Project Completion Rate,70.5,,PASS
+sustainment-rate,Improvement Sustainment Rate,78.6,,PASS
+inherent-availability,Inherent Availability (Ai),99.2,,PASS
+severity-rate,Injury Severity Rate,30.2,,PASS
+input-cost-per-hectare,Input Cost per Hectare,650,,PASS
+inspection-cost-ratio,Inspection Cost Ratio,4.33,,PASS
+inspection-pass-rate,Inspection Pass Rate,91.6,,PASS
+irr,Internal Rate of Return (IRR),,,PASS
+internal-reject-rate,Internal Reject Rate,2,,PASS
+inventory-accuracy,Inventory Accuracy,95.2,,PASS
+inventory-carrying-cost,Inventory Carrying Cost,"3,960,000",,PASS
+inventory-shrinkage,Inventory Shrinkage,0.44,,PASS
+inventory-turnover,Inventory Turnover,7,,PASS
+jobs-per-hour,Jobs Per Hour (JPH),59.47,,PASS
+kiln-run-factor,Kiln Run Factor,87.9,,PASS
+kiln-thermal-energy,Kiln Specific Thermal Energy,3.6,,PASS
+labour-cost-per-unit,Labour Cost per Unit,2.21,,PASS
+labour-cost-percentage,Labour Cost Percentage,31.5,,PASS
+labour-productivity,Labour Productivity,7.56,,PASS
+labour-utilization,Labour Utilization,82.7,,PASS
+ladle-chemistry-hit-rate,Ladle Chemistry First-Hit Rate,88.4,,PASS
+ladle-turnaround-time,Ladle Turnaround Time,180,,PASS
+lpa-compliance,Layered Process Audit Compliance (LPA),93.8,,PASS
+lead-time,Lead Time,6,,PASS
+lead-time-for-changes,Lead Time for Changes,4.8,,PASS
+leadership-accountability-compliance,Leadership Accountability Compliance,78.9,,PASS
+leadership-alignment-score,Leadership Alignment Score,75,,PASS
+leadership-commitment-score,Leadership Commitment Score,68.4,,PASS
+leadership-communication-frequency,Leadership Communication Frequency,1.7,,PASS
+leadership-participation-rate,Leadership Participation Rate,84.2,,PASS
+leadership-readiness-score,Leadership Readiness Score,73.68,,PASS
+left-without-being-seen,Left Without Being Seen Rate (LWBS),4,,PASS
+lessons-learned-implementation,Lessons Learned Implementation Rate,45,,PASS
+lcoe,Levelized Cost of Energy (LCOE),44.39,,PASS
+leverage-ratio,Leverage Ratio,5.57,,PASS
+lifting-cost,Lifting Cost per Barrel,14.2,,PASS
+line-balance-efficiency,Line Balance Efficiency,87.2,,PASS
+line-clearance-time,Line Clearance Time,60,,PASS
+line-efficiency,Line Efficiency,86.3,,PASS
+lines-picked-per-hour,Lines Picked per Hour,80,,PASS
+mortality-rate-livestock,Livestock Mortality Rate,3,,PASS
+loan-processing-time,Loan Processing Time,6,,PASS
+lock-up-days,Lock-up Days,106,,PASS
+loss-ratio,Loss Ratio,66.5,,PASS
+lost-time-injuries,Lost Time Injuries (LTI),,,PASS
+ltifr,Lost Time Injury Frequency Rate (LTIFR),1.22,,PASS
+maintenance-backlog,Maintenance Backlog,4,,PASS
+maintenance-cost-rav,Maintenance Cost as a Percentage of Replacement Asset Value (RAV),2.5,,PASS
+maintenance-cost-per-operating-hour,Maintenance Cost per Operating Hour,40,,PASS
+maintenance-cost-per-tonne,Maintenance Cost per Tonne,16,,PASS
+maintenance-cost-per-unit,Maintenance Cost per Unit,1.41,,PASS
+maintenance-readiness,Maintenance Readiness,86.1,,PASS
+maintenance-schedule-compliance,Maintenance Schedule Compliance,81.8,,PASS
+manager-coaching-completion,Manager Coaching Completion Rate,75.8,,PASS
+manufacturing-cost-per-tonne,Manufacturing Cost per Tonne,697.7,,PASS
+unit-cost,Manufacturing Cost per Unit,15,,PASS
+market-share,Market Share,12.1,,PASS
+material-efficiency-steel,Material Efficiency (Steel),94.5,,PASS
+mtbf,Mean Time Between Failures (MTBF),410,,PASS
+mtbur,Mean Time Between Unscheduled Removals (MTBUR),"7,000",,PASS
+mttf,Mean Time to Failure (MTTF),"4,000",,PASS
+mttr,Mean Time to Repair (MTTR),3.4,,PASS
+mechanical-test-first-pass,Mechanical Test First-Pass Rate,95,,PASS
+medication-error-rate,Medication Error Rate,0.3,,PASS
+message-recall-rate,Message Recall Rate,58.2,,PASS
+metallic-yield,Metallic Yield,90.9,,PASS
+metallurgical-yield,Metallurgical Yield,90,,PASS
+methane-intensity,Methane Emissions Intensity,0.26,,PASS
+milestone-delay,Milestone Delay,3.83,,PASS
+milestone-forecast-accuracy,Milestone Forecast Accuracy,75,,PASS
+milestone-on-time-rate,Milestone On-Time Rate,71.2,,PASS
+mill-recovery,Mill Recovery,89.2,,PASS
+mill-throughput,Mill Throughput,466.2,,PASS
+mining-cost-per-tonne,Mining Cost per Tonne,3.13,,PASS
+ore-recovery-mining,Mining Recovery,95.2,,PASS
+moc-action-closure-rate,MOC Action Closure Rate,85.7,,PASS
+moc-approval-cycle-time,MOC Approval Cycle Time,18,,PASS
+moc-assessment-completion,MOC Assessment Completion Rate,93.6,,PASS
+moc-authorization-compliance,MOC Authorization Compliance,95.7,,PASS
+moc-closure-cycle-time,MOC Closure Cycle Time,60,,PASS
+moc-documentation-completeness,MOC Documentation Completeness,81.6,,PASS
+moc-effectiveness-rate,MOC Effectiveness Rate,88.5,,PASS
+moc-implementation-completion,MOC Implementation Completion,81.8,,PASS
+moc-initiation-rate,MOC Initiation Rate,9,,PASS
+moc-post-implementation-verification,MOC Post-Implementation Verification,81.3,,PASS
+moc-psv-completion,MOC Pre-Startup Verification Completion,97.1,,PASS
+moc-risk-assessment-compliance,MOC Risk Assessment Compliance,95.7,,PASS
+moc-safety-review-completion,MOC Safety Review Completion,97.6,,PASS
+moc-technical-review-completion,MOC Technical Review Completion,97.4,,PASS
+moc-training-completion,MOC Training Completion,94.3,,PASS
+churn-rate,Monthly Churn Rate,1.32,,PASS
+natural-gas-consumption,Natural Gas Consumption,1.33,,PASS
+near-miss-reporting-rate,Near-Miss Reporting Rate,7,,PASS
+npv,Net Present Value (NPV),"833,653.5",,PASS
+net-promoter-score,Net Promoter Score (NPS),25,,PASS
+network-availability,Network Availability,99.94,,PASS
+new-product-revenue-share,New Product Revenue Share,18,,PASS
+no-fault-found-rate,No Fault Found Rate (NFF),30,,PASS
+no-show-rate,No-Show Rate,3,,PASS
+non-revenue-water,Non-Revenue Water (NRW),20,,PASS
+nonconformance-rate,Nonconformance Rate,5.1,,PASS
+npl-ratio,Nonperforming Loan Ratio (NPL ratio),1.3,,PASS
+market-penetration-index,Occupancy Index (MPI),94.74,,PASS
+on-shelf-availability,On-Shelf Availability (OSA),96,,PASS
+on-time-delivery,On-Time Delivery (OTD),91.6,,PASS
+otif,On-Time In-Full (OTIF),86.1,,PASS
+on-time-task-completion,On-Time Task Completion Rate,86.3,,PASS
+identified-risks,Open Risks,47,,PASS
+operating-expenses,Operating Expenses (OPEX),88.04,,PASS
+operating-margin,Operating Margin,7.2,,PASS
+operating-room-utilization,Operating Room Utilization,81.9,,PASS
+operational-availability,Operational Availability (Ao),96.7,,PASS
+handover-readiness,Operational Handover Readiness,88.4,,PASS
+operational-readiness-index,Operational Readiness Index (ORI),91.6,,PASS
+order-cycle-time,Order Cycle Time,14,,PASS
+order-fill-rate,Order Fill Rate,97.1,,PASS
+order-fulfilment-time,Order Fulfilment Time,4,,PASS
+ore-dilution,Ore Dilution,8,,PASS
+oee,Overall Equipment Effectiveness (OEE),72.9,,PASS
+ole,Overall Labour Effectiveness (OLE),72.8,,PASS
+ooe,Overall Operations Effectiveness (OOE),63.7,,PASS
+overdue-moc-actions,Overdue MOC Action Percentage,33,,PASS
+overdue-risk-actions,Overdue Risk Actions,22.6,,PASS
+overtime-percentage,Overtime Percentage,8.35,,PASS
+oxygen-consumption,Oxygen Consumption,35,,PASS
+paper-machine-efficiency,Paper Machine Efficiency,85.2,,PASS
+ppm-defective,Parts Per Million Defective (PPM),75,,PASS
+patient-waiting-time,Patient Waiting Time,90,,PASS
+payback-period,Payback Period,1.9,,PASS
+pellet-compression-strength,Pellet Cold Compression Strength,,,PASS
+percent-plan-complete,Percent Plan Complete (PPC),72.5,,PASS
+perfect-order-rate,Perfect Order Rate,84.8,,PASS
+performance-rate,Performance Rate,90,,PASS
+permit-readiness,Permit Readiness,91.7,,PASS
+picking-accuracy,Picking Accuracy,99.6,,PASS
+pipeline-coverage-ratio,Pipeline Coverage Ratio,2,,PASS
+planned-downtime,Planned Downtime,6.99,,PASS
+planned-maintenance-percentage,Planned Maintenance Percentage (PMP),70,,PASS
+planned-percent-complete,Planned Percent Complete,40,,PASS
+planned-value,Planned Value (PV),"4,800,000",,PASS
+planned-vs-actual-hours,Planned vs Actual Resource Hours,108,,PASS
+plant-availability,Plant Availability Factor,91.1,,PASS
+pmo-process-adoption,PMO Process Adoption,80,,PASS
+pmo-satisfaction,PMO Service Satisfaction,73.81,,PASS
+portfolio-benefits-realization,Portfolio Benefits Realization,71.6,,PASS
+portfolio-budget-variance,Portfolio Budget Variance,12,,PASS
+portfolio-capacity-utilization,Portfolio Capacity Utilization,120,,PASS
+portfolio-forecast-accuracy,Portfolio Forecast Accuracy,59.1,,PASS
+portfolio-health-index,Portfolio Health Index,66.8,,PASS
+portfolio-investment-distribution,Portfolio Investment Distribution,38,,PASS
+portfolio-npv,Portfolio NPV,"4,700,000",,PASS
+portfolio-resource-utilization,Portfolio Resource Utilization,85,,PASS
+portfolio-risk-exposure,Portfolio Risk Exposure,11.2,,PASS
+portfolio-roi,Portfolio ROI,7.9,,PASS
+portfolio-schedule-performance,Portfolio Schedule Performance Index,0.82,,PASS
+portfolio-value-delivery,Portfolio Value Delivery,77.5,,PASS
+portfolio-visibility,Portfolio Visibility,79.4,,PASS
+post-implementation-audit-compliance,Post-Implementation Audit Compliance,86,,PASS
+post-implementation-benefit-performance,Post-Implementation Benefit Performance,65.7,,PASS
+post-implementation-issue-rate,Post-Implementation Issue Rate,3.5,,PASS
+post-training-performance-improvement,Post-Training Performance Improvement,23,,PASS
+powder-factor,Powder Factor,0.3,,PASS
+power-on-time,Power-On Time,41,,PASS
+press-strokes-per-minute,Press Strokes per Minute (SPM),14,,PASS
+pm-compliance,Preventive Maintenance Compliance (PM compliance),88.4,,PASS
+process-adoption-rate,Process Adoption Rate,82.8,,PASS
+automation-rate,Process Automation Rate,72.6,,PASS
+process-capability-cp,Process Capability Cp (Cp),1.3,,PASS
+process-capability-cpk,Process Capability Cpk (Cpk),0.81,,PASS
+process-cycle-efficiency,Process Cycle Efficiency (PCE),3.3,,PASS
+process-execution-accuracy,Process Execution Accuracy,84.9,,PASS
+process-performance-pp,Process Performance Pp (Pp),0.97,,PASS
+process-performance-ppk,Process Performance Ppk (Ppk),0.61,,PASS
+process-readiness,Process Readiness,85.7,,PASS
+process-safety-events,Process Safety Event Rate,0.33,,PASS
+process-stability,Process Stability,71.4,,PASS
+process-validation-compliance,Process Validation Compliance,94,,PASS
+procurement-savings,Procurement Savings,5,,PASS
+product-giveaway,Product Giveaway,1.8,,PASS
+production-efficiency-oilgas,Production Efficiency,88,,PASS
+plan-attainment,Production Plan Attainment,92,,PASS
+production-rate,Production Rate,750,,PASS
+production-volume,Production Volume,,,PASS
+project-audit-compliance,Project Audit Compliance,77.8,,PASS
+project-audit-findings,Project Audit Findings,3,,PASS
+project-closure-compliance,Project Closure Compliance,63.6,,PASS
+delivery-predictability,Project Delivery Predictability,68.2,,PASS
+documentation-completeness,Project Documentation Completeness,88.5,,PASS
+project-manager-capacity,Project Manager Load,108.3,,PASS
+project-margin,Project Margin,30,,PASS
+prioritization-compliance,Project Prioritization Compliance,76.2,,PASS
+project-prioritization-score,Project Prioritization Score,71,,PASS
+project-quality-index,Project Quality Index,87.1,,PASS
+project-reporting-compliance,Project Reporting Compliance,86.7,,PASS
+resource-utilization,Project Resource Utilization,82.5,,PASS
+project-rework-rate,Project Rework Rate,6.3,,PASS
+project-success-rate,Project Success Rate,63.6,,PASS
+project-on-budget-rate,Projects Delivered on Budget,79.3,,PASS
+proposal-win-rate,Proposal Win Rate,35,,PASS
+pulp-yield,Pulp Yield,47.1,,PASS
+pci-rate,Pulverized Coal Injection Rate (PCI rate),160,,PASS
+purchase-order-cycle-time,Purchase Order Cycle Time,4.5,,PASS
+quality-audit-compliance,Quality Audit Compliance,92.6,,PASS
+quality-cost-variance,Quality Cost Variance,28.6,,PASS
+quality-rate,Quality Rate,95.6,,PASS
+rd-intensity,R&D Intensity,3.03,,PASS
+reactor-conversion,Reactor Conversion,86,,PASS
+readiness-action-closure-rate,Readiness Action Closure Rate,80.4,,PASS
+readiness-assessment-completion,Readiness Assessment Completion,77.8,,PASS
+realization-rate,Realization Rate,88,,PASS
+refinery-utilization,Refinery Utilization,88.4,,PASS
+refractory-consumption,Refractory Consumption,3,,PASS
+refractory-lining-life,Refractory Lining Life,110,,PASS
+regrind-ratio,Regrind Ratio,8,,PASS
+fuel-rate-reheat-furnace,Reheat Furnace Fuel Rate,1.33,,PASS
+renewable-energy-share,Renewable Energy Share,31.3,,PASS
+audit-finding-repeat-rate,Repeat Audit Finding Rate,15,,PASS
+requirements-stability-index,Requirements Stability Index (RSI),86.9,,PASS
+requirements-traceability-coverage,Requirements Traceability Coverage,90,,PASS
+residual-risk-exposure,Residual Risk Exposure,"255,000",,PASS
+resource-availability,Resource Availability,86.7,,PASS
+resource-capacity,Resource Capacity,864,,PASS
+resource-conflict-rate,Resource Conflict Rate,7.5,,PASS
+resource-forecast-accuracy,Resource Forecast Accuracy,94.1,,PASS
+resource-overallocation,Resource Overallocation,16.7,,PASS
+resource-productivity,Resource Productivity Factor,0.9,,PASS
+return-on-assets,Return on Assets (ROA),4.9,,PASS
+roi,Return on Investment (ROI),56.3,,PASS
+return-rate,Return Rate,15,,PASS
+revenue-growth,Revenue Growth Rate,7.8,,PASS
+revpar,Revenue per Available Room (RevPAR),183.3,,PASS
+revpash,Revenue per Available Seat Hour (RevPASH),7,,PASS
+revenue-per-fte,Revenue per Professional FTE,"202,173.9",,PASS
+revenue-generation-index,RevPAR Index (RGI),105.4,,PASS
+rework-rate,Rework Rate,4,,PASS
+right-first-time,Right First Time (RFT),90.3,,PASS
+risk-assessment-compliance,Risk Assessment Compliance,94.2,,PASS
+risk-closure-rate,Risk Closure Rate,20.3,,PASS
+risk-escalation-rate,Risk Escalation Rate,66.7,,PASS
+risk-exposure,Risk Exposure,"690,000",,PASS
+risk-mitigation-completion,Risk Mitigation Completion Rate,80,,PASS
+risk-response-effectiveness,Risk Response Effectiveness,50.8,,PASS
+risk-review-compliance,Risk Review Compliance,83.3,,PASS
+raroc,Risk-Adjusted Return on Capital (RAROC),15,,PASS
+roll-consumption,Roll Consumption,0.25,,PASS
+rolled-throughput-yield,Rolled Throughput Yield (RTY),83.1,,PASS
+rolling-yield,Rolling Yield,95.7,,PASS
+safety-audit-completion,Safety Audit Completion Rate,92,,PASS
+safety-observations,Safety Observations,5,,PASS
+safety-readiness,Safety Readiness,97.9,,PASS
+safety-training-compliance,Safety Training Compliance,95.5,,PASS
+sales-per-square-metre,Sales per Square Metre,"6,000",,PASS
+schedule-adherence,Schedule Adherence,87.5,,PASS
+schedule-compression-effectiveness,Schedule Compression Effectiveness,60,,PASS
+schedule-forecast-accuracy,Schedule Forecast Accuracy,95.5,,PASS
+schedule-performance-index,Schedule Performance Index (SPI),0.9,,PASS
+schedule-slippage,Schedule Slippage,10,,PASS
+schedule-variance,Schedule Variance (SV),"-480,000",,PASS
+schedule-variance-percent,Schedule Variance Percentage (SV%),-10,,PASS
+scope-1-emissions,Scope 1 Emissions,"37,237.8",,PASS
+scope-2-emissions,Scope 2 Emissions,"91,300",,PASS
+scope-3-emissions,Scope 3 Emissions,"44,280",,PASS
+scope-change-rate,Scope Change Rate,8,,PASS
+scope-completion-rate,Scope Completion Rate,68.3,,PASS
+scope-creep-percent,Scope Creep Percentage,3.8,,PASS
+scope-verification-rate,Scope Verification Rate,85.4,,PASS
+scrap-charge-density,Scrap Charge Density,0.65,,PASS
+scrap-cost,Scrap Cost,3.95,,PASS
+scrap-inventory-days,Scrap Inventory Days,13.5,,PASS
+scrap-rate,Scrap Rate,3,,PASS
+section-fill-rate,Section Fill Rate,84.7,,PASS
+selectivity,Selectivity,91.9,,PASS
+sequence-length,Sequence Length,12,,PASS
+service-availability,Service Availability,99.9,,PASS
+service-standard-attainment,Service Standard Attainment,84.1,,PASS
+sewing-efficiency,Sewing Line Efficiency,78.1,,PASS
+sheet-breaks,Sheet Breaks per Day,1.53,,PASS
+shelf-life-compliance,Shelf-Life Compliance,96,,PASS
+sinter-productivity,Sinter Plant Productivity,31.5,,PASS
+sinter-return-fines,Sinter Return Fines Ratio,25,,PASS
+skills-gap-closure-rate,Skills Gap Closure Rate,72.6,,PASS
+skills-matrix-coverage,Skills Matrix Coverage,81,,PASS
+slag-rate,Slag Rate,280,,PASS
+smt-placement-defects,SMT Placement Defects,30,,PASS
+solar-performance-ratio,Solar Performance Ratio (PR),82.2,,PASS
+spare-parts-fill-rate,Spare Parts Fill Rate,94.4,,PASS
+spare-parts-readiness,Spare Parts Readiness,89.4,,PASS
+spend-under-contract,Spend Under Contract,75.5,,PASS
+sponsor-action-completion,Sponsor Action Completion Rate,73.3,,PASS
+sponsor-visibility-score,Sponsor Visibility Score,57.74,,PASS
+sprint-burndown,Sprint Burndown Variance,7.2,,PASS
+sprint-goal-achievement,Sprint Goal Achievement,75,,PASS
+sprint-velocity,Sprint Velocity,42,,PASS
+staffing-readiness,Staffing Readiness,90.7,,PASS
+stage-gate-compliance,Stage Gate Compliance,87.5,,PASS
+stakeholder-alignment-score,Stakeholder Alignment Score,76.9,,PASS
+stakeholder-commitment-score,Stakeholder Commitment Score,65.4,,PASS
+concern-resolution-time,Stakeholder Concern Resolution Time,8,,PASS
+stakeholder-engagement-coverage,Stakeholder Engagement Coverage,83.3,,PASS
+stakeholder-engagement-effectiveness,Stakeholder Engagement Effectiveness,81.3,,PASS
+stakeholder-engagement-rate,Stakeholder Engagement Rate,82.1,,PASS
+stakeholder-feedback-response-rate,Stakeholder Feedback Response Rate,82,,PASS
+stakeholder-influence-assessment,Stakeholder Influence Assessment Coverage,84.6,,PASS
+stakeholder-participation-rate,Stakeholder Participation Rate,75.6,,PASS
+stakeholder-satisfaction-score,Stakeholder Satisfaction Score,73.08,,PASS
+standard-work-adherence,Standard Work Adherence,85.5,,PASS
+startup-readiness,Start-Up Readiness,96.4,,PASS
+strategic-alignment-score,Strategic Alignment Score,75,,PASS
+stripping-ratio,Stripping Ratio,3.6,,PASS
+student-retention-rate,Student Retention Rate,84,,PASS
+student-teacher-ratio,Student-to-Instructor Ratio,20,,PASS
+supplier-lead-time,Supplier Lead Time,21,,PASS
+supplier-otd,Supplier On-Time Delivery,89.7,,PASS
+supplier-ppm,Supplier PPM,66.13,,PASS
+surface-defect-rate,Surface Defect Rate,1.3,,PASS
+sustained-adoption-rate,Sustained Adoption Rate,87.9,,PASS
+saidi,System Average Interruption Duration Index (SAIDI),130,,PASS
+saifi,System Average Interruption Frequency Index (SAIFI),1.4,,PASS
+system-integration-readiness,System Integration Readiness,80.8,,PASS
+table-turnover,Table Turnover Rate,3.3,,PASS
+takt-time,Takt Time,40,,PASS
+tap-to-tap-time,Tap-to-Tap Time,57.5,,PASS
+temporary-change-expiry-compliance,Temporary Change Expiry Compliance,81,,PASS
+throughput,Throughput,120,,PASS
+time-to-adoption,Time to Adoption,20,,PASS
+time-to-degree,Time to Degree,4.76,,PASS
+time-to-market,Time to Market,15.5,,PASS
+time-to-proficiency,Time to Proficiency,15,,PASS
+time-to-value,Time to Value,4,,PASS
+to-complete-performance-index,To-Complete Performance Index (TCPI),1.052,,PASS
+tonnes-per-fte,Tonnes per Full-Time Equivalent,577,,PASS
+teep,Total Effective Equipment Performance (TEEP),52,,PASS
+trir,Total Recordable Incident Rate (TRIR),0.9,,PASS
+trifr,Total Recordable Injury Frequency Rate (TRIFR),4.49,,PASS
+trevpar,Total Revenue per Available Room (TRevPAR),260,,PASS
+training-pass-rate,Training Assessment Pass Rate,83.8,,PASS
+training-attendance-rate,Training Attendance Rate,87,,PASS
+training-completion-rate,Training Completion Rate,95,,PASS
+training-coverage,Training Coverage,81.3,,PASS
+training-effectiveness,Training Effectiveness,76.4,,PASS
+training-hours-per-employee,Training Hours per Employee,52.5,,PASS
+training-readiness,Training Readiness,88.5,,PASS
+training-transfer-rate,Training Transfer Rate,77.9,,PASS
+transmission-losses,Transmission and Distribution Losses,6.9,,PASS
+truck-turnaround-time,Truck Turnaround Time,90,,PASS
+tundish-life,Tundish Life,9.6,,PASS
+unauthorized-change-rate,Unauthorized Change Rate,4.2,,PASS
+unplanned-downtime,Unplanned Downtime,6.33,,PASS
+unplanned-shutdowns,Unplanned Shutdowns,,,PASS
+unresolved-concerns,Unresolved Employee Concerns,14,,PASS
+user-activation-rate,User Activation Rate,92.1,,PASS
+variance-at-completion,Variance at Completion (VAC),"-1,055,556",,PASS
+vehicle-utilization,Vehicle Utilization,76.2,,PASS
+warehouse-space-utilization,Warehouse Space Utilization,85,,PASS
+warranty-claims-rate,Warranty Claims Rate,7.75,,PASS
+warranty-cost-rate,Warranty Cost Rate,0.71,,PASS
+food-waste-percentage,Waste Percentage (Food),4,,PASS
+waste-recycling-rate,Waste Recycling Rate,85.5,,PASS
+water-per-tonne,Water Consumption per Tonne,4.77,,PASS
+water-main-breaks,Water Main Breaks,14.88,,PASS
+water-recycling-rate,Water Recycling Rate,95.6,,PASS
+weld-seam-reject-rate,Weld Seam Reject Rate,0.5,,PASS
+turbine-availability,Wind Turbine Availability,96,,PASS
+wip,Work in Process (WIP),"1,800",,PASS
+work-item-cycle-time,Work Item Cycle Time,5.9,,PASS
+work-package-completion,Work Package Completion Rate,87.9,,PASS
+fatalities,Work-Related Fatalities,,,PASS
+working-capital,Working Capital,"24,500,000",,PASS
+wrench-time,Wrench Time,29,,PASS
+yield,Yield,94.6,,PASS

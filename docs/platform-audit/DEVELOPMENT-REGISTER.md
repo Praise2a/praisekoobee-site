@@ -20,8 +20,8 @@
 | 8 | Lean Sensei integration | ✅ Completed and verified live | PR #296; Pages workflow 52914440520 success; all 15 live production files exact. |
 | 9 | Six Sigma Sensei integration | ✅ Completed and verified live (technical boundaries noted) | PR #297; workflow 52915005106 success, all 22 live production assets exact. |
 | 10 | Engineering Lab enhancement | ✅ Completed and verified live | PR #298; workflow 52915586802 success, five production assets exact. |
-| 11 | Personal learning dashboard | 🔵 Implemented; deployment pending | Read-only native evidence, exact certificate parity, compact backup and missing-only restore, local campaign references; My Learning nav integration. |
-| 12 | Resource library | 🔴 Outstanding | Metrics, templates and contextual cross-links. |
+| 11 | Personal learning dashboard | ✅ Completed and verified live | PR #299; workflow 52916103808 success, 17 exact live assets; native certificate and nav checks integrated. |
+| 12 | Resource library | 🔵 Implemented; deployment pending | Seven templates/eight downloads, 638 metrics, curated 148 metric/135 glossary contexts, Q&A and assessment links. |
 | 13 | Koobee Method and Advisory | 🔴 Outstanding | Preserve IP, achievements and frameworks. |
 | 14 | ReliabilityWorks classroom | ⚠️ Dependency review | Existing local classroom; verify live service and authorized hosting. No paid dependency approved. |
 | 15 | Professional learning portfolios | 🔴 Outstanding | Simulated evidence distinct from real professional work. |
@@ -114,3 +114,9 @@ Release 10 live: https://praisekoobee.com/learning-hub/engineering-lab/?v=platfo
 [Detailed evidence](release-11-dashboard.md). Browser-local data adapters cover all 12 Lean courses/595 lessons, 4 Six Sigma belts/188 lessons, supported simulation/assessment/project/campaign evidence, recents and favorites. Original application stores not initialized/reset/modified. 18 unit and 18 width/theme tests repeated on integrated branch; 16/16 native certificate parity comparisons matched final Release9, actual mark / exact compact backup / missing-only verified restore, blocked storage/invalid input, IDB count and no large campaign copying. Compact backups deliberately exclude private names, full campaigns, classroom and active drafts; original native backups remain authoritative. No cloud sync or fake competency. My Learning direct navigation is now implemented in R6 shared header and nine static entry pages, 100 responsive route checks, 30 valid nav destinations, keyboard/mobile and no-script tested. Awaiting public deployment.
 
 [My Learning navigation evidence](my-learning-navigation-release11.md). All non-nav content of nine core pages preserved, direct /dashboard/ link now exists only with the actual dashboard.
+
+Release 11 live: https://praisekoobee.com/dashboard/?v=platform-r11; 17 production assets exact. Native lesson/certificate parity, 18 responsive dashboard cases and 100 combined nav route cases passed.
+
+## Release 12: resource library and numeric boundaries
+
+[Detailed evidence](release-12-resource-library.md). All 638 metrics and 629 default calculator outputs audited (9 intentionally examples-only), 29 independently reconstructed formula cases; seven existing template pages with worked evidence and linked resources, all eight existing downloadable files verified byte-identical. Curated 148 metric, 135 glossary, nine Q&A and assessment context links; unsubstantiated matches deliberately not invented. Corrected verified zero-discount NPV singularity and explicit impossible cross-field inputs; valid formula results preserved, clarified constant np subgroup requirement. 638 actual routes, 15 boundary, 104 responsive, 120 unique linked destinations tested; not formal independent audit of every organizational convention. Awaiting live verification.
