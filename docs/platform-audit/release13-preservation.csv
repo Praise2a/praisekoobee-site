@@ -1,0 +1,15 @@
+route,original_links,new_links_checked,original_text,original_identity,original_diagrams_scripts,local_action_targets
+frameworks/index.html,32,3,pass,pass,pass,pass
+frameworks/4d-approach/index.html,18,14,pass,pass,pass,pass
+frameworks/dift-index/index.html,18,16,pass,pass,pass,pass
+frameworks/g-framework/index.html,24,18,pass,pass,pass,pass
+frameworks/higher-sid/index.html,26,10,pass,pass,pass,pass
+frameworks/petrol/index.html,19,16,pass,pass,pass,pass
+frameworks/post-at-lab/index.html,18,12,pass,pass,pass,pass
+frameworks/profit/index.html,19,15,pass,pass,pass,pass
+frameworks/scale/index.html,20,16,pass,pass,pass,pass
+advisory/index.html,24,11,pass,pass,pass,pass
+leadership-case-studies/index.html,4,3,pass,pass,pass,pass
+leadership-case-studies/portfolio-management/index.html,9,5,pass,pass,pass,pass
+leadership-case-studies/strategy-deployment/index.html,9,4,pass,pass,pass,pass
+leadership-case-studies/team-development/index.html,8,5,pass,pass,pass,pass
