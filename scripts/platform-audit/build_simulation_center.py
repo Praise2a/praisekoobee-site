@@ -117,7 +117,7 @@ nav=re.search(r"<!-- pk-nav:start -->.*?<!-- pk-nav:end -->",hub,re.S).group()
 foot=re.search(r"<!-- pk-footer:start -->.*?<!-- pk-footer:end -->",hub,re.S).group()
 head=hub.split("</head>")[0].replace('<link rel="stylesheet" href="/search/search.css?v=1">', "")
 head=head.replace("Learning Hub | Courses, Games, Templates and Articles","Industrial Simulation Center | Praise Koobee").replace("Lean courses, 3D games, simulations, templates, a glossary and articles for people who run or improve complex operations.","Launch 35 industrial simulators, laboratories and Lean games. Explore authentic manufacturing environments, engineering experiments and interactive course activities.").replace("https://praisekoobee.com/learning-hub/","https://praisekoobee.com/simulators/").replace("Find it, learn it, practise it.","Industrial Simulation Center")
-head+='\n<link rel="stylesheet" href="/simulators/center.css?v=2">\n<link rel="stylesheet" href="/simulators/discovery.css?v=1">\n</head>'
+head+='\n<link rel="stylesheet" href="/simulators/center.css?v=2">\n<link rel="stylesheet" href="/simulators/discovery.css?v=2">\n</head>'
 rows=[]
 for typ,slug,title,desc,route,overview in groups:
     cards=[x for x in entries if x["type"]==typ]
@@ -142,11 +142,10 @@ for title,desc,items in pathways:
     pathways_html+=f'<details class="sim-sequence"><summary>{e(title)} <span>{len(items)} steps</span></summary><p>{e(desc)}</p><ol>'+''.join(f'<li><a href="#{e(i)}">{e(lookup[i]["title"])}</a></li>' for i in items)+'</ol></details>'
 pathways_html+='</div></section>'
 controls_html='''<section class="sim-discovery" id="sim-discovery" aria-labelledby="sim-find-heading" hidden>
-  <p class="eyebrow">Find your next exercise</p>
-  <h2 id="sim-find-heading">Search and filter simulations</h2>
-  <p class="sim-discovery-intro">Search by title, acronym, technical term or industrial problem. Results also match learning objectives and embedded lesson tools.</p>
+  <h2 id="sim-find-heading">Find a simulation</h2>
+  <p class="sim-discovery-intro">Search by name, acronym or a problem you want to solve.</p>
   <form id="sim-filter-form" role="search" aria-label="Search industrial simulations">
-    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" placeholder="e.g., OEE, gage R&amp;R, machine downtime" autocomplete="off" aria-controls="sim-filter-results"></div>
+    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" enterkeyhint="search" placeholder="OEE, gage R&amp;R, downtime" autocomplete="off" aria-controls="sim-filter-results"><button type="submit" class="sim-tool-button sim-submit">Search</button></div>
     <div class="sim-filter-selects">
       <div><label for="sim-category">Engineering topic</label><select id="sim-category" name="category"><option value="">All topics</option></select></div>
       <div><label for="sim-level">Suggested level</label><select id="sim-level" name="difficulty"><option value="">All levels</option></select></div>
@@ -162,6 +161,7 @@ controls_html='''<section class="sim-discovery" id="sim-discovery" aria-labelled
 results_html='''<section class="sim-filter-results" id="sim-filter-results" aria-labelledby="sim-results-heading" hidden>
   <h2 id="sim-results-heading" tabindex="-1">Filtered simulations</h2>
   <p id="sim-empty-results" hidden></p>
+  <button type="button" id="sim-edit" class="sim-tool-button">Edit search and filters</button>
   <div class="sim-grid" id="sim-results-grid"></div>
 </section>'''
 page=f'''{head}
@@ -171,10 +171,9 @@ page=f'''{head}
 <header class="pk-page pk-dark-hero sim-hero"><div class="wrap">
   <p class="eyebrow">Learning Hub / Industrial Simulation Center</p>
   <h1>Industrial <em>Simulation Center</em></h1>
-  <p class="lede">Learn engineering principles, investigate industrial problems and make operational decisions in interactive manufacturing environments.</p>
-  <p class="sim-intro">Explore 35 existing applications across three collections, with authentic screenshots, direct launch links, learning objectives, help and related resources. The simulations use instructional scenarios and their original progress systems.</p>
+  <p class="lede">Run a production line, investigate a defect or plan a repair. Choose a collection or search all 35 simulations.</p>
   <nav aria-label="Simulation collections" class="sim-jump"><a href="#engineering-labs"><strong>13</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
-  <p class="sim-note">For learners, instructors, engineers and operations leaders. Suggested levels are recommendations, not entry requirements. Each simulator opens independently.</p>
+  <p class="sim-note">Each simulation opens independently. Start at any level.</p>
 </div></header>
 <div class="wrap sim-directory" id="sim-directory">
 {controls_html}
@@ -187,7 +186,7 @@ page=f'''{head}
 {foot}
 <script src="/nav.js"></script>
 <script src="/theme.js"></script>
-<script type="module" src="/simulators/discovery.mjs?v=1"></script>
+<script type="module" src="/simulators/discovery.mjs?v=2"></script>
 </body>
 </html>'''
 (DIR/"index.html").write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")

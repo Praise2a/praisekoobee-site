@@ -55,3 +55,28 @@
 :root:not([data-theme="light"]) .sim-discovery button:hover,:root:not([data-theme="light"]) .sim-favorite:hover,:root:not([data-theme="light"]) .sim-favorite[aria-pressed="true"]{border-color:var(--accent)}
 :root[data-theme="light"] .sim-discovery :is(input,select,button),:root[data-theme="light"] .sim-favorite{border-color:#91836d}
 :root[data-theme="light"] .sim-discovery button:hover,:root[data-theme="light"] .sim-favorite:hover,:root[data-theme="light"] .sim-favorite[aria-pressed="true"]{border-color:#74551f}
+
+/* Keep search and its keyboard destination visible below the sticky header. */
+.sim-filter-query{grid-template-columns:minmax(0,1fr) auto}
+.sim-filter-query label{grid-column:1/-1}
+.sim-filter-query .sim-submit{background:var(--paper);color:var(--ink);text-align:center;padding-inline:1.4em}
+.sim-filter-query .sim-submit:hover{outline:2px solid var(--accent);outline-offset:2px}
+#sim-results-heading,#engineering-labs-heading{scroll-margin-top:112px}
+#sim-edit{margin:6px 0 18px}
+@media(max-width:660px){
+ .pk-page.sim-hero{padding-block:26px 18px}
+ .sim-hero .lede{font-size:1rem;line-height:1.5;margin-top:12px}
+ .sim-hero .sim-jump{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 10px}
+ .sim-hero .sim-jump a{flex-direction:column;align-items:start;gap:5px;padding:10px 7px}
+ .sim-hero .sim-jump span{font-size:.8rem;overflow-wrap:anywhere}
+ .sim-hero .sim-note{font-size:.84rem;margin:0}
+ #sim-discovery{margin-top:16px}
+ .sim-discovery form{margin-top:12px}
+ .sim-filter-query .sim-submit{padding-inline:10px}
+ .sim-discovery input,.sim-discovery select{font-size:16px}
+}
+@media(min-width:661px){
+ .pk-page.sim-hero{padding-block:40px 22px}
+ .sim-hero .sim-jump{margin:18px 0 12px}
+ #sim-discovery{margin-top:20px;padding-block:24px}
+}

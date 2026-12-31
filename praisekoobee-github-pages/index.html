@@ -682,7 +682,7 @@ footer{padding:72px 0 40px}
 
 
 <!-- pk-nav:start -->
-<link rel="stylesheet" href="/nav.css?v=fit20261231"><link rel="stylesheet" href="/sharp.css?v=b2"><link rel="stylesheet" href="/home-integration.css?v=3">
+<link rel="stylesheet" href="/nav.css?v=fit20261231"><link rel="stylesheet" href="/sharp.css?v=b2"><link rel="stylesheet" href="/home-integration.css?v=4">
 <a class="skip-link" href="#view-home">Skip to main content</a>
 <nav class="nav" aria-label="Main" data-pk-nav-enhanced>
   <div class="wrap">
@@ -735,13 +735,13 @@ footer{padding:72px 0 40px}
    <div class="pk-herotext">
     <p class="eyebrow">Operational Excellence &amp; Strategy Execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I help organizations translate strategy into measurable operational results, prioritize the right improvement initiatives and sustain performance across complex operations.</p>
-    <p class="pk-proof">My background is in steel and tubular manufacturing, where I led the business system across eight mills. I work with executives, operations and plant managers, and improvement leaders.</p>
+    <p class="lede">I help manufacturing leaders choose which projects to fund, turn targets into daily work and keep improvements on track across plants.</p>
+    <p class="pk-proof">I led the business system across eight steel and tubular mills. Today I work with executives, plant managers and improvement teams.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenge</a>
       <a class="btn btn-ghost" href="/frameworks/">Explore the Koobee Method</a>
     </div>
-    <div class="pk-hero-learning" aria-label="Learning and simulations"><a href="/learning-hub/">Explore the Learning Hub <span aria-hidden="true">↗</span></a><a href="/simulators/">Launch a Simulator <span aria-hidden="true">↗</span></a></div>
+    <div class="pk-hero-learning" aria-label="Learning and simulations"><a href="/learning-hub/">Explore the Learning Hub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2h11v11"/></svg></a><a href="/simulators/">Launch a Simulator <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div>
    </div>
    <figure class="pk-heroph" style="margin:0;width:100%;max-width:430px;justify-self:end"><img src="/img/praise-koobee-portrait-3.jpg" width="720" height="901" alt="Praise Koobee" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:720/901;object-fit:cover"></figure>
     <div class="pk-metwrap">
@@ -762,12 +762,38 @@ footer{padding:72px 0 40px}
   <div class="wrap">
     <div class="pk-cases">
       <p class="eyebrow">Leadership case studies</p>
-      <h2 id="h-cases" style="font-family:var(--display);font-weight:400;font-size:1.6rem;margin:8px 0 18px">Where this has been done.</h2>
+      <h2 id="h-cases" style="font-family:var(--display);font-weight:400;font-size:1.6rem;margin:8px 0 18px">Inside the mills.</h2>
       <div class="cs-grid"><a class="cs-card" href="/leadership-case-studies/strategy-deployment/"><span class="eyebrow">Performance management</span><b>Standardizing KPI reporting across eight mills</b><small>One reporting format, targets set for each product mix and weekly reviews, so mill leaders could act on recurring gaps.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/portfolio-management/"><span class="eyebrow">Portfolio management</span><b>Leading a portfolio of 1,200+ improvement projects</b><small>A business case before entry, a limit on work in progress, and a clear line between a promising case and a result Finance reports.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/team-development/"><span class="eyebrow">People leadership</span><b>Building and leading an operational excellence team of five</b><small>Changeovers on target went from about one in seven to more than nine in ten with the crews, and held for a year. The same thinking shaped how engineers were developed.</small><span class="go">Read the case study &rarr;</span></a></div>
       <p class="cs-more"><a href="/leadership-case-studies/">All leadership case studies</a></p>
     </div>
   </div>
 </section>
+
+<section id="shift-preview" aria-labelledby="shift-title" hidden>
+ <div class="wrap shift-wrap">
+  <div>
+   <p class="eyebrow">Try a shift · Pipe mill</p>
+   <h2 id="shift-title">What could you make in <em>20 more minutes?</em></h2>
+   <p>A changeover takes an hour of an eight-hour shift. Move the slider to see how a shorter changeover affects output and overall equipment effectiveness (OEE).</p>
+   <a class="shift-link" href="/lean-games/oee-lab/">Open the Production Effectiveness Lab →</a>
+  </div>
+  <div class="shift-console">
+   <div class="shift-line"><label for="change-time">Changeover time</label><b data-minutes></b></div>
+   <input type="range" id="change-time" min="10" max="120" step="10" value="40">
+   <div class="shift-line"><span>10 min</span><button type="button">Reset to 60 min</button><span>120 min</span></div>
+   <div class="shift-track" aria-hidden="true"></div>
+   <div class="shift-line"><span data-runtime></span><span>480 min planned</span></div>
+   <output for="change-time" aria-live="polite" aria-atomic="true">
+    <span><b data-good></b>Good tubes</span><span><b data-oee></b>OEE</span>
+    <strong data-gain></strong>
+   </output>
+   <details><summary>How the numbers work</summary>
+    <p>In this example the mill runs at its ideal speed of 2 tubes per minute with 95% first-pass yield. Changeover is the only stop. Good tubes = (480 − changeover minutes) × 2 × 0.95. OEE = good tubes ÷ 960, expressed as a percentage. The 60-minute baseline produces 798 good tubes.</p>
+   </details>
+  </div>
+ </div>
+</section>
+<script defer src="/shift-preview.js?v=1"></script>
 
 <!-- 01b PATHWAYS -->
 <section class="pk-sec pk-paths-sec" id="pathways" aria-labelledby="h-paths">
@@ -852,7 +878,7 @@ footer{padding:72px 0 40px}
 
     <div class="pk-simulator-showcase" id="simulation-showcase" aria-labelledby="simulator-showcase-title">
       <div class="pk-sim-head">
-        <div><p class="eyebrow">Industrial Simulation Center</p><h3 id="simulator-showcase-title">Experience operational excellence in action.</h3><p>Explore interactive manufacturing environments, investigate engineering problems, conduct experiments and experience the operational and financial consequences of industrial decisions.</p></div>
+        <div><p class="eyebrow">Industrial Simulation Center</p><h3 id="simulator-showcase-title">Experience operational excellence in action.</h3><p>Run a shift, investigate a failure or test a process change. Start with one of these four simulations.</p></div>
         <a class="btn btn-ghost" href="/simulators/">Explore All Industrial Simulations <span aria-hidden="true">→</span></a>
       </div>
       <div class="pk-sim-grid">

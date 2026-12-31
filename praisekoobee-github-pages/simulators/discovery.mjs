@@ -126,7 +126,7 @@ async function start(){
    for(const group of groups)group.hidden=true;
    box.hidden=false;
    const title={favorites:'My favorites',recent:'Recently launched',updated:'Applications with verified update dates',all:'Filtered simulations'}[state.view];
-   heading.textContent=title;
+   heading.textContent=title+' ('+matches.length+')';
    for(const found of matches){placeCard(cards.get(found.entry.id),grid);showMatches(found.entry.id,found.lessons);}
    empty.hidden=!!matches.length;
    empty.textContent=matches.length?'':messageForEmpty();
@@ -136,7 +136,7 @@ async function start(){
    box.hidden=true;empty.hidden=true;
   }
   status.textContent=active?
-   matches.length+' of '+catalog.length+' applications match'+(state.q.trim()?' “'+state.q.trim()+'”':'')+'.'
+   matches.length+' of '+catalog.length+' simulations shown'+(state.q.trim()?' “'+state.q.trim()+'”':'')+'.'
    :catalog.length+' launch destinations across three collections.';
  }
  function change(){
@@ -162,7 +162,17 @@ async function start(){
  addOptions(category,CATEGORIES);addOptions(level,LEVELS);addOptions(type,TYPES);
  for(const [id,info] of cards){info.button=favoriteButton(id);syncFavorite(id);}
  updateStorageNote();
- form.addEventListener('submit',e=>{e.preventDefault();change();});
+ function focusResults(){
+  const target=hasFilters(state)?heading:document.getElementById('engineering-labs-heading');
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();change();focusResults();});
+ document.getElementById('sim-edit').addEventListener('click',()=>{
+  query.focus({preventScroll:true});
+  query.scrollIntoView({block:'center'});
+ });
  query.addEventListener('input',change);
  for(const field of [category,level,type,view])field.addEventListener('change',change);
  document.getElementById('sim-clear').addEventListener('click',()=>{clear();query.focus();});

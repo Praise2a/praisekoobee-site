@@ -53,7 +53,7 @@
 
 
 <link rel="stylesheet" href="/simulators/center.css?v=2">
-<link rel="stylesheet" href="/simulators/discovery.css?v=1">
+<link rel="stylesheet" href="/simulators/discovery.css?v=2">
 </head>
 <body data-route="simulators">
 <!-- pk-nav:start -->
@@ -105,18 +105,16 @@
 <header class="pk-page pk-dark-hero sim-hero"><div class="wrap">
   <p class="eyebrow">Learning Hub / Industrial Simulation Center</p>
   <h1>Industrial <em>Simulation Center</em></h1>
-  <p class="lede">Learn engineering principles, investigate industrial problems and make operational decisions in interactive manufacturing environments.</p>
-  <p class="sim-intro">Explore 35 existing applications across three collections, with authentic screenshots, direct launch links, learning objectives, help and related resources. The simulations use instructional scenarios and their original progress systems.</p>
+  <p class="lede">Run a production line, investigate a defect or plan a repair. Choose a collection or search all 35 simulations.</p>
   <nav aria-label="Simulation collections" class="sim-jump"><a href="#engineering-labs"><strong>13</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
-  <p class="sim-note">For learners, instructors, engineers and operations leaders. Suggested levels are recommendations, not entry requirements. Each simulator opens independently.</p>
+  <p class="sim-note">Each simulation opens independently. Start at any level.</p>
 </div></header>
 <div class="wrap sim-directory" id="sim-directory">
 <section class="sim-discovery" id="sim-discovery" aria-labelledby="sim-find-heading" hidden>
-  <p class="eyebrow">Find your next exercise</p>
-  <h2 id="sim-find-heading">Search and filter simulations</h2>
-  <p class="sim-discovery-intro">Search by title, acronym, technical term or industrial problem. Results also match learning objectives and embedded lesson tools.</p>
+  <h2 id="sim-find-heading">Find a simulation</h2>
+  <p class="sim-discovery-intro">Search by name, acronym or a problem you want to solve.</p>
   <form id="sim-filter-form" role="search" aria-label="Search industrial simulations">
-    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" placeholder="e.g., OEE, gage R&amp;R, machine downtime" autocomplete="off" aria-controls="sim-filter-results"></div>
+    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" enterkeyhint="search" placeholder="OEE, gage R&amp;R, downtime" autocomplete="off" aria-controls="sim-filter-results"><button type="submit" class="sim-tool-button sim-submit">Search</button></div>
     <div class="sim-filter-selects">
       <div><label for="sim-category">Engineering topic</label><select id="sim-category" name="category"><option value="">All topics</option></select></div>
       <div><label for="sim-level">Suggested level</label><select id="sim-level" name="difficulty"><option value="">All levels</option></select></div>
@@ -132,6 +130,7 @@
 <section class="sim-filter-results" id="sim-filter-results" aria-labelledby="sim-results-heading" hidden>
   <h2 id="sim-results-heading" tabindex="-1">Filtered simulations</h2>
   <p id="sim-empty-results" hidden></p>
+  <button type="button" id="sim-edit" class="sim-tool-button">Edit search and filters</button>
   <div class="sim-grid" id="sim-results-grid"></div>
 </section>
 <section class="sim-sequences" aria-labelledby="sim-path-heading"><p class="eyebrow">Recommended learning sequences</p><h2 id="sim-path-heading">Choose a path through the simulations</h2><p>These are optional practice sequences, not course prerequisites. Select any application at any time.</p><div class="sim-sequence-grid"><details class="sim-sequence"><summary>Lean fundamentals <span>6 steps</span></summary><p>Learn how a flow system behaves; practise workplace organization, takt and production flow.</p><ol><li><a href="#embedded-eight-wastes-and-flow">Flow simulator</a></li><li><a href="#5s-workplace">5S Workplace Transformation</a></li><li><a href="#takt-time-challenge">Takt Time Challenge</a></li><li><a href="#one-piece-flow">One-piece flow against batch</a></li><li><a href="#lean-factory-floor">Lean Factory Floor</a></li><li><a href="#value-stream-map">Value stream map builder</a></li></ol></details><details class="sim-sequence"><summary>Quality &amp; statistical engineering <span>6 steps</span></summary><p>Establish trustworthy measurements, monitor stability, analyze effects and confirm an improvement.</p><ol><li><a href="#msa-lab">Measurement System Analysis Lab</a></li><li><a href="#spc-lab">SPC &amp; Process Capability Lab</a></li><li><a href="#statistical-engineering-lab">Applied Statistics &amp; Analytics Lab</a></li><li><a href="#inference-lab">Hypothesis Testing &amp; Regression Lab</a></li><li><a href="#doe-lab">Design of Experiments (DOE) Lab</a></li><li><a href="#precision-launch">Design of Experiments II — Precision Launch Lab</a></li></ol></details><details class="sim-sequence"><summary>Maintenance &amp; reliability <span>4 steps</span></summary><p>Understand equipment losses, investigate failure data, then manage a simulated maintenance program.</p><ol><li><a href="#embedded-total-productive-maintenance">The equipment reliability simulator</a></li><li><a href="#reliability-lab">Reliability Engineering Lab</a></li><li><a href="#monte-carlo-lab">Monte Carlo Simulation &amp; Risk Lab</a></li><li><a href="#reliabilityworks">ReliabilityWorks</a></li></ol></details><details class="sim-sequence"><summary>Flow &amp; supply chain <span>5 steps</span></summary><p>Map a value stream, control releases, reduce changeovers and compare replenishment decisions.</p><ol><li><a href="#embedded-value-stream-mapping">Value stream mapping studio</a></li><li><a href="#embedded-pull-kanban-and-heijunka">Pull and heijunka simulator</a></li><li><a href="#smed-changeover">SMED changeover</a></li><li><a href="#heijunka-production-leveling">Heijunka Production Leveling Challenge</a></li><li><a href="#supply-chain-lab">Supply Chain &amp; Inventory Optimization Lab</a></li></ol></details><details class="sim-sequence"><summary>Operations leadership <span>5 steps</span></summary><p>Measure plant performance, manage operational tradeoffs, then prioritize improvement portfolios.</p><ol><li><a href="#embedded-oee-ooe-and-teep">Week simulator</a></li><li><a href="#oee-lab">Production Effectiveness Lab</a></li><li><a href="#lean-factory-floor">Lean Factory Floor</a></li><li><a href="#plant-manager">Plant Manager Simulator</a></li><li><a href="#run-the-funnel">Run the Funnel</a></li></ol></details></div></section>
@@ -715,6 +714,6 @@
 <!-- pk-footer:end -->
 <script src="/nav.js?v=fit20261231"></script>
 <script src="/theme.js"></script>
-<script type="module" src="/simulators/discovery.mjs?v=1"></script>
+<script type="module" src="/simulators/discovery.mjs?v=2"></script>
 </body>
 </html>
