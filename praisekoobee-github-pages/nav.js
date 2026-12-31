@@ -34,7 +34,7 @@
       ['Learn',[
         ['Lean Sensei','/lean-sensei/','Twelve courses with worked arithmetic'],
         ['Six Sigma Sensei','/six-sigma-sensei/','Belt training and practice exams'],
-        ['Learning pathways','/learning-hub/#pathways','Find a role-based starting point'],
+        ['Learning pathways','/learning-hub/#pathways','Find a professional objective or role-based starting point'],
         ['Training resources','/learning-hub/#learn','Courses and professional development']]],
       ['Apply & develop',[
         ['Industry Toolkits','/consulting/','99 consulting frameworks, explained'],
@@ -45,7 +45,7 @@
         ['Glossary','/library/glossary/','Lean terms and worked definitions'],
         ['Industry Metrics','/library/industry-metrics/','Formulas, calculators and examples'],
         ['Questions and Answers','/library/qa/','Practical Lean questions'],
-        ['Knowledge Library','/learning-hub/#reference','Browse the reference collection']]]
+        ['Knowledge Library','/learning-hub/articles/','Find articles and professional perspectives']]]
     ]},
     simulators:{overview:['All Simulations','/simulators/','Explore all 35 applications'], groups:[
       ['Management',[
@@ -64,14 +64,19 @@
         ['Lean Games guides','/lean-games/help.html','Gameplay and scoring'],
         ['Course simulator guides','/simulators/guides/#course-guides','All twelve course guides']]]
     ]},
-    insights:{overview:['Articles and Publications','/learning-hub/articles/','Browse published perspectives and technical writing'], groups:[
-      ['Evidence & perspectives',[
-        ['Leadership case studies','/leadership-case-studies/','Real professional experience and results'],
+    insights:{overview:['Knowledge Library','/learning-hub/articles/','Search published insights and technical resources'], groups:[
+      ['Leadership & strategy',[
+        ['Executive leadership','/learning-hub/articles/?category=executive-leadership','Leadership essays and perspectives'],
+        ['Strategy execution','/learning-hub/articles/?category=strategy-execution','Strategy and deployment'],
+        ['Performance management','/learning-hub/articles/?category=performance-management','KPIs and measurement'],
+        ['Professional case studies','/learning-hub/articles/?category=professional-case-studies','Leadership evidence and operational results'],
+        ['Leadership case studies','/leadership-case-studies/','Read the three professional evidence portfolios'],
         ['The Operating Brief','/#brief','Operational excellence newsletter']]],
-      ['Selected insights',[
-        ['Strategy execution','/learning-hub/articles/why-strategy-execution-fails/','Why strategy execution fails'],
-        ['Operational excellence','/learning-hub/articles/economics-of-operational-excellence/','Economics of operational excellence'],
-        ['Technical articles','/learning-hub/articles/when-a-good-oee-hides-a-bad-week/','When a good OEE hides a bad week']]]
+      ['Engineering & improvement',[
+        ['Operational excellence','/learning-hub/articles/?category=operational-excellence','Continuous improvement'],
+        ['Lean manufacturing','/learning-hub/articles/?category=lean-manufacturing','Lean principles and applications'],
+        ['Quality engineering','/learning-hub/articles/?category=quality-engineering','Statistical and quality resources'],
+        ['Reliability engineering','/learning-hub/articles/?category=reliability-engineering','Maintenance and reliability']]]
     ]}
   };
   function link(entry,desktop) {
