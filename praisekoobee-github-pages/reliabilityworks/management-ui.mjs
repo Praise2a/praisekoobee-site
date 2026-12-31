@@ -1,4 +1,4 @@
-import {renderHelpGuide} from './help-guide.mjs?v=1'
+import {renderHelpGuide} from './help-guide.mjs?v=transformation-r5'
 import {consolidatedStatements} from './modeled-finance.mjs?v=rw7'
 import {clockPanel,reportArchivePanel,clockControl,configureClock,scheduleMinuteEvent,minutes,pauseOptions} from './clock-controls.mjs?v=rw7'
 import {createOnlineClassroom} from './classroom-online.mjs?v=rw7'

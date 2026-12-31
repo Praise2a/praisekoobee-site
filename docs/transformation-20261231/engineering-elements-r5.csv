@@ -1,0 +1,144 @@
+app_id,native_route,guide_route,element,chapter_anchor,source_grounded_summary
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Business problem,quick,"Select the correct statistical analysis for a mill decision, rather than relying on a single p-value."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Why study this,choice,"A defensible decision needs correct variables, assumptions, uncertainty and a reproducible worksheet."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Learning objectives,learning,"Match a study to a question; calculate, interpret and document the result."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Recommended background,choice,Basic data handling; descriptive statistics and method-specific knowledge for advanced studies.
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Instructions,quick,"Open Browser lab → Guided Training, choose a question and method, check assumptions, then Run analysis."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Data collection,worksheet,"Load an example worksheet, import a supported file or edit observations; retain original data."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Workspace,learning,"Use Analysis, searchable Curriculum, Study brief, Problem Statement, Theory and Data Collection."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Results,interpret,"Review usable N, estimates, tables, graphs, diagnostics and intervals; re-run after edits."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Interpretation,interpret,Compare effect size and uncertainty with the practical engineering requirement.
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Recommended action,advanced,"Choose a follow-up study, confirmation or corrective action only after assumptions and evidence support it."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Help and troubleshooting,trouble,"Choose the chapter matching the issue, especially unsupported methods, input errors and lost worksheet state."
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Export and records,export,Download report; Save results CSV/graph where available; Print report. Export worksheet and evidence separately.
+statistical-engineering-lab,/lean-games/statistical-engineering-lab/,/lean-games/statistical-engineering-lab/help.html,Limits and assumptions,trouble,Browser studies differ from desktop exercises; no claim of exact Minitab Desktop equivalence.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Business problem,purpose,Determine whether variation is measurement-system error or actual part variation.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Why study this,purpose,A gauge that cannot separate parts reliably can lead to misleading capability or release decisions.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Learning objectives,studies,"Assess repeatability, reproducibility, bias, linearity, stability and categorical agreement."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Recommended background,purpose,Basic measurement and variation concepts; know the part tolerance and the reference standard.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Instructions,walkthrough,"Start Crossed R&amp;R + EMP; review setup, collect the measurement study, calculate and run fresh confirmation."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Data collection,worksheet,"Use the simulated readings or suitable entered readings; preserve the run sheet, part/operator/repeat identities and reference values."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Workspace,studies,"Study modes, inspection scene, report panels and quality-tool worksheets."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Results,interpretation,"Review variance components, agreement, reference comparisons and the applicable metrics."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Interpretation,interpretation,Interpret percent study variation and tolerance on their own bases; inspect systematic effects and reference agreement.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Recommended action,interpretation,Correct measurement conditions and repeat a fresh study before approving the gauge for its intended use.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Help and troubleshooting,troubleshooting,"Use the mode-specific guidance, reference checks and troubleshooting chapter."
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Export and records,interpretation,Export CSV before switching/resetting; Download full report and results CSV where shown.
+msa-lab,/lean-games/msa-lab/,/lean-games/msa-lab/help.html,Limits and assumptions,troubleshooting,Synthetic readings and standards are instructional; real gauge acceptance needs a qualified method and requirements.
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Business problem,purpose,Decide whether line thickness variation signals instability or inadequate capability.
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Why study this,purpose,Control limits and customer specifications answer different questions. Acting on every routine fluctuation wastes resources.
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Learning objectives,interpretation,"Review control-chart signals, within-process spread, capability and consequences of intervention."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Recommended background,purpose,"Measurement quality, subgrouping, basic variability and specification-versus-control limits."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Instructions,walkthrough,"Choose Gradual tool wear, X̄–R, subgroup size 5 and a shift length. Review reference subgroups, then Run shift or Next sample."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Data collection,walkthrough,25 baseline subgroups and simulated shift observations; attribute counts are collected separately.
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Workspace,controls,"Mill views, control charts, capability, diagnostics, cost and Chart Studio."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Results,studio,"View baseline limits, signals, sampled data, capability and intervention costs."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Interpretation,interpretation,Interpret spread before location and investigate special-cause signals; capability requires suitable stability and assumptions.
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Recommended action,walkthrough,"Use Hold &amp; inspect and supported guided interventions, then compare comparable future samples."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Help and troubleshooting,troubleshooting,"Use Chart Studio and troubleshooting for chart selection, stages and signals."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Export and records,controls,"Export CSV for baseline and shift data before resetting, changing shift length or closing."
+spc-lab,/lean-games/spc-lab/,/lean-games/spc-lab/help.html,Limits and assumptions,troubleshooting,"The mill and values are simulated; charts are learning evidence, not plant certification."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Business problem,missions,"Decide whether new setups, different shifts or suppliers and process factors make a meaningful difference."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Why study this,start,A test must match the sampling design; a small p-value alone does not show a practically useful effect.
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Learning objectives,choose,"Choose a suitable hypothesis test or model, read estimates/intervals and assess assumptions."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Recommended background,choose,"Descriptive statistics, distributions, variability, paired vs independent samples."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Instructions,start,"Select Yield, Shifts, Suppliers, Energy, Maintenance or Scrap; set seed and sample rows, Run mill, choose Method and Analyze."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Data collection,controls,Collect reproducible simulated observations or provide suitable data; confirm columns and pairing.
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Workspace,controls,"Mill view, Worksheet, method advisor, Method and significance/reference settings."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Results,results,"Review test/model summary, estimate, confidence interval, graphs and diagnostics."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Interpretation,results,"Compare direction, magnitude and uncertainty with the mission’s practical target."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Recommended action,practice,Validate on another independent campaign or investigate further when evidence is insufficient.
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Help and troubleshooting,troubleshooting,Review Method selection and troubleshooting; keep worksheet open if exporting.
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Export and records,troubleshooting,"Data CSV retains observations; Print report retains results. Record seed, sample design and settings."
+inference-lab,/lean-games/inference-lab/,/lean-games/inference-lab/help.html,Limits and assumptions,troubleshooting,Synthetic exercises and browser analyses cannot substitute for real engineering validation.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Business problem,start,Determine which process factors influence response while respecting a planned experiment and constraints.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Why study this,designs,A planned design separates informative comparisons from uncontrolled trial and error.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Learning objectives,mission,"Frame a mission, choose a design, collect runs, fit the model and confirm a decision."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Recommended background,designs,"Basic variation, experimental factors/responses, randomization and regression concepts."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Instructions,mission,Select a mission and coaching mode; follow the nine steps and book approved simulated settings before running.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Data collection,floor,"Run planned measurements in the mill and keep valid, excluded and confirmation records separate."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Workspace,workspaces,"Mission workspace, Advisor, Field guide, Checklist, Run sheet, Free practice, Create design and Advanced DOE."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Results,analysis,"Review effects, ANOVA/model summaries, residuals, interactions and confirmation evidence."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Interpretation,analysis,"Assess effect size, aliasing, model adequacy and whether confirmation supports the conclusion."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Recommended action,confirm,Confirm a candidate setting with new trials; document the handover and unresolved uncertainty.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Help and troubleshooting,troubleshooting,Use Field guide and the troubleshooting chapter; guided scoring distinguishes prepared plans.
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Export and records,confirm,"Export Run sheet/CSV once plan is booked; keep initial, excluded and confirmation data before reset."
+doe-lab,/lean-games/doe-lab/,/lean-games/doe-lab/help.html,Limits and assumptions,troubleshooting,"The mill and settings are fictional; designs are instructional, not authority to run real equipment."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Business problem,start,Compare controlled simulated experiments to understand response variability and experimental evidence.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Why study this,design,A model is useful only when its assumptions and independent confirmation support the inference.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Learning objectives,workflow,"Choose a design, manage the simulation study budget, interpret a fitted model and check independent confirmation."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Recommended background,design,"Basic experimental design, variability and model interpretation."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Instructions,start,Open Field guide and choose study mode; review the displayed exercise constraints before collecting data.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Data collection,workflow,Use the recorded virtual observations or the supported grid; separate model-building and confirmation data.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Workspace,workflow,Four existing workspaces guide the virtual foam-ball statistics exercise from study to evidence.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Results,interpret,"Review fitted model diagnostics, uncertainty and independently collected confirmation evidence."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Interpretation,interpret,"Consider practical effect, model adequacy and limits; training score is not physical validation."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Recommended action,confirm,"Document the statistical conclusion honestly, or recommend another controlled virtual study if evidence is insufficient."
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Help and troubleshooting,save,Use native Field guide or this separate printable guide.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Export and records,save,Export CSV from Experiment grid and Print report from Analysis before replacing work.
+precision-launch,/lean-games/precision-launch/,/lean-games/precision-launch/help.html,Limits and assumptions,start,Virtual educational exercise only; no application to real equipment or other systems.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Business problem,purpose,Compare simulated reliability evidence and maintenance-policy costs for a selected asset.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Why study this,purpose,"Maintenance choices depend on failure and restoration evidence, age/censoring and assumptions, not a fit alone."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Learning objectives,controls,"Fit failure/censoring data, compare maintenance policies and assess test plans, recurring failures and risk."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Recommended background,purpose,"Failure records, censoring, lifetime distributions, basic probability and maintenance concepts."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Instructions,workflow,"Select equipment and seed, New case; inspect Life data then Maintenance; compare policies on a replayed year."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Data collection,workflow,The case provides 48 synthetic fleet observations and replacement-life stream. Enter suitable real observations only for separate analysis.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Workspace,controls,"Mill simulation, Life data, Maintenance, test plans, warranty, repairable systems, FMEA and system risk."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Results,controls,"Review fit diagnostics, cost curves, availability, MTBF, MTTR and work records."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Interpretation,interpret,"Check assumptions, censoring and uncertainty; a modeled cost minimum is not a mandatory replacement age."
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Recommended action,interpret,Compare policies under the same seed; review consequences and seek further evidence before real decisions.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Help and troubleshooting,troubleshoot,Use Troubleshooting including expanded-view return; retain guide for assumptions.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Export and records,controls,Export log for year results; use supported study/FMEA exports and JSON backup where displayed.
+reliability-lab,/lean-games/reliability-lab/,/lean-games/reliability-lab/help.html,Limits and assumptions,limits,Synthetic records and models are instructional; real asset requirements and safety constraints take precedence.
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Business problem,purpose,Balance same-day customer fill with average stock value under demand and supply disruption.
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Why study this,measure,"Ordering and capacity choices change service, stock and cost together."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Learning objectives,workflow,"Compare policies, track material flow and reconcile daily inventory/orders before choosing."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Recommended background,purpose,"Inventory, reorder policy, lead time, stockouts, service and cost trade-offs."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Instructions,workflow,"Start Steady demand, seed 42; review Inventory policy, Advance +1 day or Run mill through the quarter."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Data collection,workflow,"Daily demand, receipts, production and order records share one time base. Repeat seeds for A/B comparisons."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Workspace,controls,"Inventory, Purchasing, Customers, Cost &amp; audit, Forecast and optimizer."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Results,measure,"Review same-day fill, stock ceiling, decision cost, order records and zero stock variance."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Interpretation,measure,Compare service and inventory constraints first; compare cost only for feasible plans.
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Recommended action,optimizer,Adjust the replenishment/supply/capacity policy and test on the same demand/delay seed.
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Help and troubleshooting,troubleshoot,"Review optimizer time, shortage and restart troubleshooting."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Export and records,workflow,"Download daily ledger, purchase and sales orders; print operating summary; export before restarting."
+supply-chain-lab,/lean-games/supply-chain-lab/,/lean-games/supply-chain-lab/help.html,Limits and assumptions,limits,Fictional three-grade mill and 90-day scenarios; modeled assumptions are not operational forecasts.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Business problem,purpose,Compare uncertain plant losses with and without a mitigation under a stated risk limit.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Why study this,purpose,An average cost can conceal tail loss; compare alternatives under identical modeled trial conditions.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Learning objectives,workflow,"Set distributions and dependency assumptions, run paired trials, assess risk, cost and sensitivity."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Recommended background,controls,"Probability distributions, percentiles, uncertainty, cost/risk and dependency."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Instructions,workflow,"Select Decision, loss limit, allowed risk and fee; Edit inputs, choose trials and seed, Run simulation."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Data collection,controls,Enter justified distributions and adverse event probability; use common trials for both alternatives.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Workspace,controls,"Decision, Input Distributions, Distribution, sensitivity, stress and convergence results."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Results,interpret,"Review breach probability, average cost, tail loss, uncertainty and sensitivity."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Interpretation,interpret,Check uncertainty around the allowed risk; an overlapping interval is not a firm decision.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Recommended action,interpret,Compare cost and risk under defensible stress assumptions; investigate or collect more inputs when uncertain.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Help and troubleshooting,troubleshoot,"Review input errors, cancellation and assumption reset guidance."
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Export and records,workflow,Download trials CSV and Print decision report; preserve parameters/seed and limitations.
+monte-carlo-lab,/lean-games/monte-carlo-lab/,/lean-games/monte-carlo-lab/help.html,Limits and assumptions,limits,"Simulated probabilities depend on supplied assumptions, not predictive accuracy or real safety authorization."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Business problem,purpose,Measure production effectiveness on correct time bases and reconcile mixed-product output and delays.
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Why study this,formulas,"A good blended figure can conceal a lost day, a changed ideal rate or a product mix effect."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Learning objectives,formulas,"Compare OEE, OOE and TEEP; trace time waterfall, factors and mixed-product earned hours."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Recommended background,formulas,"Planned, operating and calendar time; ideal production rate and first-pass yield."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Instructions,workflow,"Select Weekly tube plan → Standard week; verify inputs, Save plan as baseline and change one decision at a time."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Data collection,mix,"Use plan and replayed daily records, or enter reconciled mixed-product log quantities, times and defects."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Workspace,controls,"Weekly plan, views and reports, ERW mixed products, four-pipe detailed-delay studies."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Results,controls,"Read time waterfall, availability, performance, quality, loss and daily KPI reports."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Interpretation,mix,Verify denominators and rates; use earned hours for mixes rather than averaging percentages.
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Recommended action,review,Investigate the largest supported loss or discrepancy and compare conformance against a documented baseline.
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Help and troubleshooting,review,Use review troubleshooting when records have not yet been collected or conditions are invalid.
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Export and records,controls,"Export CSV, reconciled logs and available Daily KPI Word/Print reports; retain records before resetting."
+oee-lab,/lean-games/oee-lab/,/lean-games/oee-lab/help.html,Limits and assumptions,limits,Representative 3D process and teaching studies do not operate or certify real equipment.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Business problem,start,Investigate a simulated manufacturing problem from defined gap through verified corrective action.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Why study this,start,Containment protects affected work but does not prove the cause or permanent correction.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Learning objectives,workflow,"Use 8D or A3, collect evidence, verify occurrence/escape causes and confirm a countermeasure."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Recommended background,start,"Problem definition, containment, basic variation and root-cause analysis."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Instructions,workflow,Select an investigation and reporting method; work through the eight stages with Continue or step tabs.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Data collection,weld,"Review baseline findings in 1,000 opportunities, collect trial evidence and retain distinct case records."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Workspace,tools,"Investigation stages, evidence file, Case file, worksheets and 8D/A3 reporting."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Results,weld,"Review baseline versus target, trial observations, estimates, expenditure and outstanding action evidence."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Interpretation,interpret,"Distinguish evidence of cause, containment, corrective actions and independent verification."
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Recommended action,interpret,Close only when evidence and follow-up support effectiveness; document open risks and owners.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Help and troubleshooting,troubleshooting,Use troubleshooting if evidence or stage requirements prevent advancement.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Export and records,tools,Save JSON/Load JSON preserves portable case; Print/PDF or Export worksheet CSV for individual records.
+rca-lab,/lean-games/rca-lab/,/lean-games/rca-lab/help.html,Limits and assumptions,troubleshooting,"Synthetic decision exercise, not a real-time equipment test; actual corrective action requires qualified evidence."

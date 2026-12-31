@@ -1,0 +1,18 @@
+/* Release 5 / Phase 9. Only explicitly opted-in Lean Games; no game,
+   rendering, scoring, storage, inherited panel or frozen Takt logic changes. */
+.lg-guidebar:has(.lg-study-brief){background:var(--pk-editorial-bg,#161513);color:var(--pk-editorial-text,#ece3da);border-color:var(--pk-editorial-line,#514a41);font-family:var(--pk-font,system-ui,sans-serif);gap:6px 12px}
+.lg-guidebar .lg-study-brief{min-width:0;max-width:100%;margin:0;color:var(--pk-editorial-text,#ece3da)}
+.lg-study-brief summary{cursor:pointer;font:650 .83rem/1.35 var(--pk-font,system-ui,sans-serif);color:var(--pk-editorial-gold,#d1b676);min-height:36px;display:list-item;list-style-position:inside;padding:9px 0}
+.lg-study-brief summary:focus-visible{outline:2px solid var(--pk-editorial-focus,#d1b676);outline-offset:3px}
+.lg-study-brief[open]{order:2;flex:1 0 100%}
+.lg-study-brief dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 7px}
+.lg-study-brief dl>div{min-width:0;background:var(--pk-editorial-surface,#1e1c19);border:1px solid var(--pk-editorial-line,#514a41);border-radius:7px;padding:10px 12px;overflow-wrap:anywhere}
+.lg-study-brief dt{font:650 .82rem/1.4 var(--pk-font,system-ui,sans-serif);color:var(--pk-editorial-text,#ece3da);margin:0 0 3px}
+.lg-study-brief dd{margin:0;font:400 .85rem/1.55 var(--pk-font,system-ui,sans-serif);color:var(--pk-editorial-muted,#c4bcb1)}
+.lg-study-brief dl>div:last-child{grid-column:1/-1}
+@media(max-width:600px){
+ .lg-study-brief summary{font-size:.75rem;min-height:40px}
+ .lg-study-brief dl{grid-template-columns:1fr;gap:6px}
+ .lg-guidebar:has(.lg-study-brief)>.lg-study-brief:not([open]){flex:1 1 auto}
+ .lg-study-brief dl>div{padding:8px 10px}
+}

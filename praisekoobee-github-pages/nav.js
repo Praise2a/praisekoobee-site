@@ -45,7 +45,8 @@
         ['Glossary','/library/glossary/','Lean terms and worked definitions'],
         ['Industry Metrics','/library/industry-metrics/','Formulas, calculators and examples'],
         ['Questions and Answers','/library/qa/','Practical Lean questions'],
-        ['Knowledge Library','/learning-hub/articles/','Find articles and professional perspectives']]]
+        ['Knowledge Library','/learning-hub/articles/','Find articles and professional perspectives'],
+        ['Simulator Help Guides','/simulators/guides/','Walkthroughs for all 35 applications']]]
     ]},
     simulators:{overview:['All Simulations','/simulators/','Explore all 35 applications'], groups:[
       ['Management',[

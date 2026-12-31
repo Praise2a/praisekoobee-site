@@ -1,0 +1,200 @@
+[
+  {
+    "theme": "light",
+    "width": 320,
+    "height": 850,
+    "initial_document_height": 5518,
+    "screens": 6.49,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "height": 850,
+    "initial_document_height": 5365,
+    "screens": 6.31,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "height": 850,
+    "initial_document_height": 5160,
+    "screens": 6.07,
+    "category_controls_tested": 4,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 430,
+    "height": 850,
+    "initial_document_height": 5030,
+    "screens": 5.92,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "height": 850,
+    "initial_document_height": 3882,
+    "screens": 4.57,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "height": 850,
+    "initial_document_height": 3543,
+    "screens": 4.17,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "height": 850,
+    "initial_document_height": 2961,
+    "screens": 3.48,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "height": 850,
+    "initial_document_height": 2979,
+    "screens": 3.5,
+    "category_controls_tested": 4,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "height": 850,
+    "initial_document_height": 3215,
+    "screens": 3.78,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "height": 850,
+    "initial_document_height": 5478,
+    "screens": 6.44,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "height": 850,
+    "initial_document_height": 5325,
+    "screens": 6.26,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "height": 850,
+    "initial_document_height": 5120,
+    "screens": 6.02,
+    "category_controls_tested": 4,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 430,
+    "height": 850,
+    "initial_document_height": 4990,
+    "screens": 5.87,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "height": 850,
+    "initial_document_height": 3846,
+    "screens": 4.52,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "height": 850,
+    "initial_document_height": 3507,
+    "screens": 4.13,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "height": 850,
+    "initial_document_height": 2925,
+    "screens": 3.44,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "height": 850,
+    "initial_document_height": 2943,
+    "screens": 3.46,
+    "category_controls_tested": 4,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "height": 850,
+    "initial_document_height": 3179,
+    "screens": 3.74,
+    "category_controls_tested": 1,
+    "explicit_all": 35,
+    "overflow": false,
+    "errors": []
+  }
+]

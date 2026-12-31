@@ -1,0 +1,1802 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 320,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 375,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 390,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 430,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 768,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 320,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 375,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 390,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 430,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 768,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1024,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1366,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1440,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": true,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1920,
+    "launch": true,
+    "entry_brief": false,
+    "guide": true,
+    "overflow": false,
+    "js_errors": 0
+  }
+]

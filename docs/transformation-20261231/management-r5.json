@@ -1,0 +1,362 @@
+{
+  "preservation": {
+    "lean-games/plant-manager": {
+      "original_files": 170,
+      "changed_original_files": [
+        "help.html"
+      ]
+    },
+    "reliabilityworks": {
+      "original_files": 182,
+      "changed_original_files": [
+        "app.mjs",
+        "help-guide.mjs",
+        "help.html",
+        "index.html",
+        "management-ui.mjs"
+      ]
+    }
+  },
+  "guide_cases": [
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 320,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 375,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 390,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 430,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 768,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 1024,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 1366,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 1440,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "dark",
+      "width": 1920,
+      "contrast_samples": 373,
+      "minimum_contrast": 7.37,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 320,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 375,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 390,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 430,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 768,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 1024,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 1366,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 1440,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme": "light",
+      "width": 1920,
+      "contrast_samples": 373,
+      "minimum_contrast": 5.54,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 320,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 375,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 390,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 430,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 768,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 1024,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 1366,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 1440,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 1920,
+      "contrast_samples": 1175,
+      "minimum_contrast": 7.8,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 320,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 375,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 390,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 430,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 768,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1024,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1366,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1440,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1920,
+      "contrast_samples": 1175,
+      "minimum_contrast": 6.7,
+      "status": "PASS"
+    }
+  ],
+  "native_cases": [
+    {
+      "app": "lean-games/plant-manager",
+      "theme_preference": "light",
+      "width": 1440,
+      "guide_preserves_clock_and_state": true,
+      "both_mills_posted_shift": true,
+      "native_export": "meeting CSV",
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1440,
+      "guide_preserves_clock_and_state": true,
+      "native_elapsed_hour": 1,
+      "native_formats": [
+        "PDF",
+        "DOCX",
+        "XLSX",
+        "PPTX",
+        "CSV",
+        "PNG"
+      ],
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme_preference": "dark",
+      "width": 390,
+      "guide_preserves_clock_and_state": true,
+      "both_mills_posted_shift": true,
+      "native_export": "meeting CSV",
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 390,
+      "guide_preserves_clock_and_state": true,
+      "native_elapsed_hour": 1,
+      "native_formats": [
+        "PDF",
+        "DOCX",
+        "XLSX",
+        "PPTX",
+        "CSV",
+        "PNG"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

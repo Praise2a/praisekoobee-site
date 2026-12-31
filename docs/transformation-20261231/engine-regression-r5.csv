@@ -1,0 +1,62 @@
+test,exit,seconds,evidence
+tpm-src/tests/content.test.js,0,0.27,"content tests passed: 1566
+"
+tpm-src/tests/unit.test.js,0,1.83,"unit tests passed: 167
+"
+toc-src/tests/content.test.js,0,0.81,"✔ simulation figures quoted in lessons match the model (three seeds, 22 days) (550.81706ms)
+✔ ten levels, lessons with blocks, 30 and 25 advanced topics, 8 cases of 13 sections (0.840957ms)
+✔ 200 questions, 20 a level, numeric answers agree with the hand working (1.001428ms)
+✔ grading: correct answers pass, wrong fail, near-miss gets half credit, 80% gate and retake (4.239504ms)
+✔ capstone: 17 tasks in five parts of 20%, model answers 100%, blank 0%, partial credit (1.531236ms)
+✔ case studies are internally consistent (0.401325ms)
+✔ product mix example: ranking optimal with one constraint, not with two (0.412882ms)
+✔ activities: 20 defined with titles and scored steps (0.332461ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 571.476343
+"
+toc-src/tests/unit.test.js,0,0.56,"logic checks (2.738253ms)
+✔ capacity plan of the steel cell matches the hand calculation (1.34806ms)
+✔ drum and actions (3.295503ms)
+✔ simulator: same seed gives the same run; material is conserved (97.961744ms)
+✔ simulator: a deterministic line runs at the slowest station (9.302931ms)
+✔ simulator: queues build in front of the constraint when release is uncontrolled (33.815352ms)
+✔ simulator: DBR cuts WIP and lead time for almost the same throughput (36.753852ms)
+✔ simulator: CONWIP caps the work in the line (22.715336ms)
+✔ simulator: improving non-constraints does not raise throughput; exploiting the constraint does (57.323391ms)
+✔ simulator: the constraint migrates after elevation (12.516981ms)
+✔ simulator: downtime events and outages (112.230092ms)
+✔ simulator: DBR buffer status and shortages (9.850736ms)
+✔ simulator: delivery performance and money use the stated prices (7.272493ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.844481
+"
+sim3d-src/tests/oee-record.test.js,0,0.19,"records 48 mismatch 0
+"
+sim3d-src/tests/pk-sig.test.js,0,0.62,"checks 298377 failed 0 []
+kanban    ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 135 peak 144 short periods 1
+triangle  ok fill 99.5 avg 147 peak 202 | broken fill 54.0 avg 72 peak 97 short periods 64
+twobin    ok fill 100.0 avg 172 peak 231 | broken fill 84.2 avg 184 peak 232 short periods 27
+supplier  ok fill 100.0 avg 255 peak 347 | broken fill 59.6 avg 83 peak 120 short periods 58
+ekanban   ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 121 peak 132 short periods 1
+fifo      ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 458 peak 794 short periods 1
+conwip    ok fill 97.3 avg 103 peak 120 | broken fill 98.6 avg 110 peak 133 short periods 10
+"
+sim3d-src/tests/pk-trace.test.js,0,0.37,"combos 5184 mismatch 0
+{ cards: 11, fill: 98.16715221828288, avg: 108.22896286126226 } 97.34399641789754 100
+"
+sim3d-src/tests/vm-trace.test.js,0,3.42,"60 runs, 0 problems
+"
+reliability-src/tests/operator-interview.test.cjs,0,0.11,"Reliability operator interview tests passed
+"

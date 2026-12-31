@@ -85,3 +85,42 @@
 #management-simulators .sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){.sim-hero .sim-jump{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){#management-simulators .sim-grid{grid-template-columns:1fr}}
+
+/* Phase 8: collection-first browse, compact controls and genuine existing cards. */
+.sim-featured,.sim-continue{margin:clamp(22px,4vw,38px) 0 0;scroll-margin-top:105px}
+.sim-featured h2,.sim-continue h2{font:500 clamp(1.6rem,4vw,2.5rem)/1.16 var(--display,Georgia,serif);margin:5px 0;color:var(--paper)}
+.sim-featured>p:not(.eyebrow),.sim-continue>p:not(.eyebrow){color:var(--t3);font-size:.92rem;line-height:1.5;margin:8px 0 14px}
+.sim-featured #sim-browse-all{margin:14px 0 0}
+.sim-continue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sim-continue-card{min-width:0;background:var(--pk-editorial-surface,var(--panel));border:1px solid var(--pk-editorial-line,var(--line));color:var(--pk-editorial-text,var(--paper));border-radius:8px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.sim-continue-card h3{font:600 1.14rem/1.2 var(--pk-editorial-serif,Georgia,serif);margin:0;color:inherit}
+.sim-continue-card p{font-size:.84rem;line-height:1.5;margin:0;color:var(--pk-editorial-muted,var(--t3))}
+.sim-textlink{color:var(--pk-editorial-teal,var(--accent));font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sim-continue-card a{font-size:.88rem;margin-top:auto;min-height:30px}
+.sim-filter-disclosure,.sim-sequence-picker{border:1px solid var(--pk-editorial-line,var(--line));border-radius:7px;padding:0 12px;margin:12px 0}
+.sim-filter-disclosure>summary,.sim-sequence-picker>summary{font-size:.9rem;font-weight:650;cursor:pointer;min-height:44px;padding:10px 0}
+.sim-filter-disclosure[open],.sim-sequence-picker[open]{padding-bottom:12px}
+.sim-filter-note{font-size:.82rem;color:var(--t3);margin:10px 0 0}
+.sim-filter-selects{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sim-directory .sim-card .sim-description{min-height:2.5em}
+.sim-featured .sim-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sim-featured .sim-card .sim-card-body{padding:14px 12px 8px}
+.sim-featured .sim-card .sim-card-body h3{font-size:clamp(1.15rem,1.6vw,1.5rem)}
+.sim-featured .sim-card .sim-actions{gap:6px}
+.sim-featured .sim-card .sim-actions .sim-launch{padding:10px 12px}
+.sim-featured .sim-card .sim-actions .sim-favorite{margin-left:auto}
+.sim-featured :focus-visible,.sim-continue :focus-visible,.sim-sequence-picker :focus-visible{outline:2px solid var(--pk-editorial-focus,var(--accent));outline-offset:3px}
+@media(max-width:1100px){.sim-featured .sim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){
+ .sim-featured .sim-grid,.sim-continue-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sim-featured .sim-card .sim-shot{aspect-ratio:2.6/1}
+ .sim-featured .sim-card .sim-card-body{padding:12px 14px 5px}
+ .sim-featured .sim-card .sim-card-body h3{font-size:1.35rem}
+ .sim-directory .sim-card .sim-description{min-height:0}
+ .sim-filter-selects{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .sim-filter-actions{gap:6px}.sim-filter-actions button{flex:1 1 100px;font-size:.8rem;padding:8px}
+ .sim-sequences{margin:24px 0 0}.sim-directory{padding-bottom:26px}
+}
+@media(max-width:360px){.sim-filter-selects{grid-template-columns:minmax(0,1fr)}}
+/* Featured screenshots show the complete original 840×525 capture, not a crop. */
+.sim-featured .sim-card .sim-shot{aspect-ratio:8/5;object-fit:contain;object-position:center}

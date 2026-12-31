@@ -1,0 +1,1 @@
+Actual clipboard operation passed (Chromium 390px); copied URL query: type=engineering-lab&role=quality-engineers&problem=diagnose-process-variation. No hash or personal saved data appended. Reload restored correct controls and nonempty results; Edit search and filters opened the filter panel.

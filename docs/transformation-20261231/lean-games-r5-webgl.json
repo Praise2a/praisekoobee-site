@@ -1,0 +1,72 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 506,
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 326,
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 247,
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 261,
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 565,
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 166,
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 290,
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 550,
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 2474,
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "width": 1000,
+    "height": 740,
+    "software_webgl_draws": 68,
+    "js_errors": 0
+  }
+]

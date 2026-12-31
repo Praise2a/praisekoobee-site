@@ -1,0 +1,107 @@
+===== lean-factory-floor/tests/engine.cjs
+PASS: 16 setups × 10 seeds, shift limits, conservation, time accounting, WIP area, card capacity, repeatable replay and expected lean improvements
+===== one-piece-flow/tests/quality.test.js
+2400 configurations passed (shipment dates, conservation, product mix, and station-time totals)
+===== smed-changeover/tests/engine.test.js
+PASS all valid SMED combinations in four scenarios: time, safety, external window, economics and optimizers
+===== jidoka-andon/tests/engine.test.js
+23328 combinations checked, problems: 0 []
+===== jidoka-andon/tests/regression.test.js
+PASS containment before restart, restart failure timeline and monotonic buffer loss
+PASS distinct defective bottles and nonduplicated line stops in overlapping incident schedules
+===== value-stream-map/tests/engine.test.js
+2304 design combinations run; all checks passed
+===== 5s-workplace/tests/engine.test.js
+L1 scores 20, 20, 20, 20, 19.8 total 99.8 pass true audit 95.8 % findings 1 items 12
+  before {"searchSec":133,"searches":7.3,"walkM":112.4,"retrieveSec":145.8,"unnecessary":4,"org":0,"visual":0,"audit":22,"found":0,"abn":6,"open":0,"assigned":0,"sustain":null}
+  after  {"searchSec":8,"searches":7.3,"walkM":28.4,"retrieveSec":11.2,"unnecessary":0,"org":100,"visual":100,"audit":98,"found":6,"abn":6,"open":11,"assigned":11,"sustain":100}
+L2 scores 20, 20, 20, 20, 19.8 total 99.8 pass true audit 95.8 % findings 1 items 22
+  before {"searchSec":223,"searches":14.1,"walkM":414.5,"retrieveSec":247.5,"unnecessary":8,"org":0,"visual":0,"audit":18,"found":0,"abn":6,"open":0,"assigned":0,"sustain":null}
+  after  {"searchSec":8,"searches":14.1,"walkM":63.7,"retrieveSec":11.8,"unnecessary":0,"org":100,"visual":100,"audit":98,"found":6,"abn":6,"open":15,"assigned":15,"sustain":100}
+L3 scores 20, 20, 20, 20, 19.8 total 99.8 pass true audit 96 % findings 1 items 30
+  before {"searchSec":295,"searches":16.5,"walkM":650.1,"retrieveSec":327.8,"unnecessary":12,"org":0,"visual":0,"audit":17,"found":0,"abn":8,"open":0,"assigned":0,"sustain":null}
+  after  {"searchSec":8,"searches":16.5,"walkM":79.5,"retrieveSec":12,"unnecessary":0,"org":100,"visual":100,"audit":98,"found":8,"abn":8,"open":21,"assigned":21,"sustain":100}
+all engine checks passed
+===== run-the-funnel/tests/engine.test.js
+nolimit       rate 160 banked 23 fin 2 cycle 10.5 peak 19 stuck 2370 early 0
+limit2        rate 1130 banked 454 fin 9 cycle 2.6 peak 2 stuck 120 early 0
+limit3        rate 1160 banked 441 fin 9 cycle 3.8 peak 3 stuck 185 early 0
+limit4        rate 1000 banked 305 fin 7 cycle 5.9 peak 4 stuck 340 early 0
+limit5        rate 680 banked 233 fin 6 cycle 5.8 peak 5 stuck 620 early 0
+early3        rate 860 banked 420 fin 7 cycle 3.4 peak 3 stuck 305 early 1
+nolimitEarly  rate 0 banked 0 fin 0 cycle 0.0 peak 21 stuck 2600 early 5
+limit3 closeNow rate 755 banked 325 slipped 203
+ok
+ok2
+fail test sent 0 out 1 rate 750
+ok3
+PASS: invalid actions/final state, forecast/actual crew commitment, and rework case reconciliation
+===== heijunka-production-leveling/tests/engine.test.js
+ok  data are consistent: demand, mix, takt, time
+ok  pitch = takt x pack-out
+ok  same inputs give the same result, every field
+ok  inventory never goes negative and nothing ships that does not exist
+ok  units and orders are conserved
+ok  a station never works on two things at once, and processing times are respected
+ok  product routing: every unit goes through the stations in order, with a conveyor move between
+ok  batch production makes few changeovers, in the right order
+ok  changeover loss is modelled and grows as slots get smaller
+ok  long changeovers with small slots are infeasible, and SMED can fix it
+ok  SMED never removes the one minute floor and never touches inspection or packaging
+ok  an unleveled plan is not rewarded: infeasible plans are capped and score no capacity
+ok  safety violations make a plan unacceptable
+ok  heijunka does not win automatically
+ok  volume leveling: same output each day, and Monday is short without a buffer
+ok  batch is lumpy: daily output varies widely and the mix is far from 3:2:1
+ok  release limit is respected
+ok  a breakdown stops the machine: nothing is processed inside the window
+ok  a material shortage blocks release of that product; reprioritising lets the line build other things
+ok  scrap units never reach finished goods
+ok  overtime is bounded and only counted when used
+ok  variable demand: rolling plan responds and stays within capacity
+ok  pull: cards limit stock, FG never negative, containers are whole
+ok  invalid inputs are handled without throwing
+ok  a plan that builds less than demand is flagged
+ok  an empty week gives all demand as back orders and no stock
+ok  heijunka box: one card per pitch releases work at the pitch, which shortens lead time against releasing everything at the start of the day
+ok  a card of C takes longer than the pitch at the weld cell (pitch is a rhythm, not a promise)
+ok  score parts add up to the total and stay inside their limits
+
+29 tests passed
+===== heijunka-production-leveling/tests/quality.test.js
+252 horizon/capacity/scrap/slowdown accounting scenarios passed; original unfinished and material-delay regressions passed
+===== poka-yoke/tests/pcx-engine.test.js
+ok - same seed, same plan gives identical results
+ok - outcomes add up: generated = prevented + detected + escaped
+ok - before and after share the same operator behaviour (same attempts)
+ok - keyed fixture prevents every backward install; label does not
+ok - counting system detects and holds incomplete units, nothing escapes, and it is not counted as prevented
+ok - distractors are not poka-yoke: rack changes nothing, faster belt is worse
+ok - sequence verification prevents skipped steps; batch and speed make it worse
+ok - warning leaves escapes, control blocks release
+ok - every challenge: correct option removes escapes, wrong ones do not
+ok - sequence configuration: only the true order is accepted
+ok - final: best affordable plan scores full marks, within budget
+ok - final: cheap plan scores low, partial plan in between, all inside budget rules
+ok - final: the best plan in every class costs more than the budget in total only if all three top options plus extras are bought
+ok - defective units are not double counted
+ok - scoring: retries lose points but never below 6
+ok - quality cost comes from events
+
+16 passed
+===== takt-time-challenge/tests/hk-engine.test.js
+ok - takt is net time divided by demand
+ok - work content is 10 minutes in nine steps
+ok - level 1 pace check: 3 min fits, 2 min overbuilds 60, 4 min is 30 short
+ok - pass keeps order and never empties an operator
+ok - every split adds to nine steps and 10 minutes
+ok - level 2 start loses every part: operator 2 needs 4.0 min, the weld is never done
+ok - a part is complete exactly when the slowest operator is within takt, at both levels and for every split
+ok - caught plus missed equals hooks, always integers
+ok - level 2 has several winning splits including 2,2,2,3 and 3,1,2,3
+ok - level 3 has exactly one winning split, 2,2,2,3, reachable from the start by three passes
+ok - takt does not change when work is moved
+ok - part timing: enters at k*takt, finish line (k+4)*takt, one part per takt
+ok - each step is fitted inside its operator's zone
+ok - simulation is reproducible
+14 tests passed
