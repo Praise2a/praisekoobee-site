@@ -76,7 +76,8 @@ img{max-width:100%}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Learning Hub","item":"https://praisekoobee.com/learning-hub/"},{"@type":"ListItem","position":3,"name":"Engineering Lab","item":"https://praisekoobee.com/learning-hub/engineering-lab/"}]}</script>
 <link rel="stylesheet" href="/lean-games/lean-games.css">
-<meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"></head>
+<meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/learning-hub/engineering-lab/discovery.css?v=10">
+</head>
 <body data-route="lg-0">
 <style>
 .nav{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.94);backdrop-filter:blur(10px)}
@@ -694,9 +695,11 @@ footer{padding:72px 0 40px}
         .lg-card.stat-card:hover .stat-action{background:#39332c}
         .lg-card.stat-card .stat-action span{font-size:1.1rem;line-height:1}
       </style>
+      <section class="eng-discover" aria-labelledby="eng-start"><p class="eyebrow">Recommended learning routes</p><h2 id="eng-start">Choose your engineering problem</h2><p>Open laboratories in any order, or follow a suggested sequence. These paths are not prerequisites.</p><div class="eng-sequences"><details class="eng-seq"><summary>Quality engineering</summary><p>Measure first; assess process stability and capability, then test hypotheses and regression, design experiments and confirm the gains. Return to SPC for continuing control.</p><ol><li><a href="/lean-games/msa-lab/">Measurement System Analysis Lab</a></li><li><a href="/lean-games/spc-lab/">SPC &amp; Process Capability Lab</a></li><li><a href="/lean-games/inference-lab/">Hypothesis Testing &amp; Regression Lab</a></li><li><a href="/lean-games/doe-lab/">Design of Experiments (DOE) Lab</a></li><li><a href="/lean-games/precision-launch/">Design of Experiments II — Precision Launch Lab</a></li></ol></details><details class="eng-seq"><summary>Reliability engineering</summary><p>Collect failure data and analyze distributions, compare maintenance policies and optimize them, then evaluate operational and financial outcomes.</p><ol><li><a href="/lean-games/reliability-lab/">Reliability Engineering Lab</a></li><li><a href="/lean-games/monte-carlo-lab/">Monte Carlo Simulation &amp; Risk Lab</a></li><li><a href="/reliabilityworks/">ReliabilityWorks</a></li></ol></details><details class="eng-seq"><summary>Manufacturing operations</summary><p>Start with <a href="/lean-sensei/">Lean manufacturing fundamentals</a> and <a href="/lean-games/">Lean Games</a>, then measure production effectiveness, evaluate supply chain and risk, and manage the plant.</p><ol><li><a href="/lean-games/oee-lab/">Production Effectiveness Lab</a></li><li><a href="/lean-games/supply-chain-lab/">Supply Chain &amp; Inventory Optimization Lab</a></li><li><a href="/lean-games/monte-carlo-lab/">Monte Carlo Simulation &amp; Risk Lab</a></li><li><a href="/lean-games/plant-manager/">Plant Manager Simulator</a></li></ol></details></div><p><a href="/simulators/">Explore all Industrial Simulations →</a></p>
+<div class="eng-tools" id="eng-tools" hidden><h3>Find a laboratory</h3><div class="eng-controls"><label>Technical category<select id="eng-category"><option value="">All categories</option></select></label><label>Suggested level<select id="eng-level"><option value="">All levels</option></select></label><label>Show<select id="eng-view"><option value="all">All labs</option><option value="recent">Recently opened</option></select></label><button type="button" id="eng-clear">Clear filters</button></div><p id="eng-count" role="status" aria-live="polite"></p><p id="eng-recent-note">Recent launches are recorded in this browser only. Original application saves remain independent.</p><div id="eng-resume" hidden><h3>Continue an existing study or campaign</h3><ul id="eng-resume-list"></ul></div></div></section>
       <div class="lg-grid">
-        <a class="lg-card stat-card" href="/lean-games/statistical-engineering-lab/">
-          <img class="lg-thumb stat-cover" src="/lean-games/statistical-engineering-lab/card-cover.svg" width="800" height="450" alt="Illustrative statistical workbench with control chart and distribution">
+        <article class="eng-entry" data-eng-id="statistical-engineering-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card stat-card" href="/lean-games/statistical-engineering-lab/">
+          <img class="lg-thumb stat-cover" src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" alt="Applied Statistics &amp; Analytics Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="stat-kicker"><span class="stat-dot"></span> Statistical analysis · Interactive workbook</div>
             <h3>Applied Statistics &amp; Analytics Lab</h3>
@@ -707,115 +710,115 @@ footer{padding:72px 0 40px}
             </div>
             <span class="lg-go stat-action">Explore the lab <span aria-hidden="true">&rarr;</span></span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/msa-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/lab.jpg" width="1280" height="720" alt="Quality laboratory at the tube mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/statistical-engineering-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Basic data handling; knowledge varies by study</p><h4>Learning outcomes</h4><ul><li>Choose a study suited to the engineering question</li><li>Import or assemble a worksheet and run a statistical analysis</li><li>Interpret estimates, variation, graphs and uncertainty</li><li>Compare results on industrial example datasets</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="msa-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/msa-lab/">
+          <img class="lg-thumb" src="/img/simulators/msa-lab.webp" width="840" height="525" alt="Measurement System Analysis Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Gage R&amp;R</span><span class="lg-chip">Quality</span></div>
             <h3>Measurement System Analysis Lab</h3>
             <p>Can you trust the readings? Compare appraisers, check bias and stability, and test a corrective action with fresh measurements.</p>
             <span class="lg-go">Run a gage study &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/spc-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/inspection.jpg" width="1280" height="720" alt="Wall thickness inspection station at the tube mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/msa-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Basic variation and measurement concepts</p><h4>Learning outcomes</h4><ul><li>Distinguish operator and equipment measurement variation</li><li>Evaluate Gage R&amp;R, bias, linearity and stability</li><li>Use fresh measurements to check a corrective action</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="spc-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/lean-games/spc-lab/">
+          <img class="lg-thumb" src="/img/simulators/spc-lab.webp" width="840" height="525" alt="SPC &amp; Process Capability Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Process control</span><span class="lg-chip">Quality</span></div>
             <h3>SPC &amp; Process Capability Lab</h3>
             <p>Should you stop the line? Monitor wall thickness, investigate control chart signals and check whether the mill can meet customer specifications. Track the cost of each decision.</p>
             <span class="lg-go">Run a shift &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/inference-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/annealer.jpg" width="1280" height="720" alt="Heat treatment station in the tube mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/spc-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Measurement variation and basic descriptive statistics</p><h4>Learning outcomes</h4><ul><li>Monitor process stability with control charts</li><li>Investigate abnormal process signals</li><li>Evaluate capability against specifications and consider the cost of decisions</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="inference-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/inference-lab/">
+          <img class="lg-thumb" src="/img/simulators/inference-lab.webp" width="840" height="525" alt="Hypothesis Testing &amp; Regression Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">6 missions</span><span class="lg-chip">ANOVA</span><span class="lg-chip">Regression</span></div>
             <h3>Hypothesis Testing &amp; Regression Lab</h3>
             <p>Did the new setup improve yield? Collect mill data, compare shifts and test which operating conditions affect energy use.</p>
             <span class="lg-go">Investigate the data &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/doe-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/thumb.jpg" width="1280" height="720" alt="The steel tube mill where players run designed experiments in DOE Lab" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/inference-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Descriptive statistics, distributions and variation</p><h4>Learning outcomes</h4><ul><li>Choose a hypothesis test for a mill question</li><li>Compare operating conditions and shifts with data</li><li>Interpret ANOVA and regression with practical uncertainty</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="doe-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/doe-lab/">
+          <img class="lg-thumb" src="/img/simulators/doe-lab.webp" width="840" height="525" alt="Design of Experiments (DOE) Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Design of experiments</span><span class="lg-chip">Quality</span></div>
             <h3>Design of Experiments (DOE) Lab</h3>
             <p>Which settings will cut weld defects? Choose an experimental design, run trials on the mill and analyse the measurements. Confirm your recommendation before the material or budget runs out.</p>
             <span class="lg-go">Plan an experiment &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/precision-launch/">
-          <img class="lg-thumb" src="/lean-games/precision-launch/thumb.jpg" width="960" height="540" alt="Pneumatic foam ball launcher on the practice range" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/doe-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Measurement system analysis, variation and hypothesis testing</p><h4>Learning outcomes</h4><ul><li>Select a suitable experimental design</li><li>Run randomized trials and analyze measured effects</li><li>Confirm a recommendation within material and budget limits</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li><li><a href="/library/templates/fmea-template/">FMEA Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="precision-launch"><div class="eng-level">Suggested level: Advanced</div><a class="lg-card" href="/lean-games/precision-launch/">
+          <img class="lg-thumb" src="/img/simulators/precision-launch.webp" width="840" height="525" alt="Design of Experiments II — Precision Launch Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D experiment</span><span class="lg-chip">DOE</span><span class="lg-chip">Response surfaces</span></div>
             <h3>Design of Experiments II — Precision Launch Lab</h3>
             <p>Can you hit a target seven metres away five times in a row? Test six launcher settings, model the flight and confirm your prediction on a $1,500 budget.</p>
             <span class="lg-go">Enter the launch range &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/reliabilityworks/">
-          <img class="lg-thumb" src="/reliabilityworks/mill.jpg" width="960" height="540" alt="ReliabilityWorks pipe mill and machine condition lights" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/precision-launch/">Open Field Guide in application</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Advanced</p><p><strong>Recommended background:</strong> Experimental design and regression fundamentals</p><h4>Learning outcomes</h4><ul><li>Test six launcher settings with simulated experimental runs</li><li>Model the response surface, predict the target setting and confirm</li><li>Consider repeatability and experimental budget</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="reliabilityworks"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/reliabilityworks/">
+          <img class="lg-thumb" src="/img/simulators/reliabilityworks.webp" width="840" height="525" alt="ReliabilityWorks application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D mill</span><span class="lg-chip">Preventive maintenance</span><span class="lg-chip">Simulator</span></div>
             <h3>ReliabilityWorks</h3>
             <p>Manage maintenance across 100 assets. Inspect a vibration warning, assign a technician and see how your decisions affect downtime, production and cost.</p>
             <span class="lg-go">Open ReliabilityWorks &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/reliability-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/forming.jpg" width="1280" height="720" alt="Roll forming equipment on the tube mill line" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/reliabilityworks/">Help Guide in application: START → Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Basic plant operations; guided learning is available</p><h4>Learning outcomes</h4><ul><li>Inspect equipment and plan maintenance interventions</li><li>Monitor condition, diagnose failures and compare policies</li><li>Manage personnel, spares and maintenance finance</li><li>Develop a maintenance career across simulated facilities</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/total-productive-maintenance/">Total Productive Maintenance, equipment that runs when it is needed.</a></li><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/fmea-template/">FMEA Template</a></li><li><a href="/library/templates/root-cause-analysis-workbook/">Root Cause Analysis Workbook: Fishbone and 5 Whys</a></li><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="reliability-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/reliability-lab/">
+          <img class="lg-thumb" src="/img/simulators/reliability-lab.webp" width="840" height="525" alt="Reliability Engineering Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Weibull</span><span class="lg-chip">FMEA</span></div>
             <h3>Reliability Engineering Lab</h3>
             <p>When should you replace a bearing? Run a year of production, investigate failures and compare the cost and downtime of three maintenance policies.</p>
             <span class="lg-go">Run the mill &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/supply-chain-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/coil.jpg" width="1280" height="720" alt="Steel coils awaiting production at the mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/reliability-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Reliability terminology, distributions and basic maintenance concepts</p><h4>Learning outcomes</h4><ul><li>Investigate failures and estimate reliability from life data</li><li>Compare maintenance policies by downtime and cost</li><li>Evaluate FMEA, test plans and system risk</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/total-productive-maintenance/">Total Productive Maintenance, equipment that runs when it is needed.</a></li><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/fmea-template/">FMEA Template</a></li><li><a href="/library/templates/root-cause-analysis-workbook/">Root Cause Analysis Workbook: Fishbone and 5 Whys</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="supply-chain-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/supply-chain-lab/">
+          <img class="lg-thumb" src="/img/simulators/supply-chain-lab.webp" width="840" height="525" alt="Supply Chain &amp; Inventory Optimization Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">Forecasting</span><span class="lg-chip">EOQ</span><span class="lg-chip">Service levels</span></div>
             <h3>Supply Chain &amp; Inventory Optimization Lab</h3>
             <p>Can you keep customer orders on time through a rail closure? Plan 90 days of supply, manage stock and compare purchasing policies.</p>
             <span class="lg-go">Plan the quarter &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/monte-carlo-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/welder.jpg" width="1280" height="720" alt="Tube mill welding station used in the risk simulation" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/supply-chain-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Basic demand, inventory and procurement concepts</p><h4>Learning outcomes</h4><ul><li>Evaluate demand, stock and customer service</li><li>Choose supply and replenishment policies</li><li>Compare forecasting and inventory costs under disruption</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/pull-kanban-and-heijunka/">Pull, kanban and heijunka, sized, levelled and simulated.</a></li><li><a href="/lean-sensei/theory-of-constraints/">Theory of Constraints, managing the system by its constraint.</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/economics-of-operational-excellence/">The Economics of Operational Excellence</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="monte-carlo-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/monte-carlo-lab/">
+          <img class="lg-thumb" src="/img/simulators/monte-carlo-lab.webp" width="840" height="525" alt="Monte Carlo Simulation &amp; Risk Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">Monte Carlo</span><span class="lg-chip">Sensitivity</span><span class="lg-chip">Risk</span></div>
             <h3>Monte Carlo Simulation &amp; Risk Lab</h3>
             <p>Is a spare drive worth the investment? Simulate thousands of outages, compare losses and test whether the proposed plan meets your risk limit.</p>
             <span class="lg-go">Simulate risk &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/plant-manager/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/forming.jpg" width="1280" height="720" alt="Forming rolls at the pipe mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/monte-carlo-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Basic probability and uncertainty interpretation</p><h4>Learning outcomes</h4><ul><li>Choose uncertain input distributions for a risk model</li><li>Estimate losses and compare alternatives across simulated outcomes</li><li>Interpret sensitivity and risk limits before making an investment</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/pugh-matrix/">Pugh Matrix Template</a></li><li><a href="/library/templates/fmea-template/">FMEA Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove before a project starts</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="plant-manager"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/lean-games/plant-manager/">
+          <img class="lg-thumb" src="/img/simulators/plant-manager.webp" width="840" height="525" alt="Plant Manager Simulator application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">TPM</span><span class="lg-chip">Scheduling</span><span class="lg-chip">Safety</span></div>
             <h3>Plant Manager Simulator</h3>
             <p>Lead the pipe mill for 30 days. Clear hazards, maintain the line and ship 18 orders within your maintenance budget.</p>
             <span class="lg-go">Manage the mill &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/oee-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/plant.jpg" width="1280" height="720" alt="Steel tube production line" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/plant-manager/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Basic plant workflow and performance metrics; guided start is available</p><h4>Learning outcomes</h4><ul><li>Plan production, dispatch and maintenance across shifts</li><li>Review safety, quality, workforce and equipment constraints</li><li>Evaluate operational and financial performance</li><li>Develop management authority and career progression</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/lean-sensei/total-productive-maintenance/">Total Productive Maintenance, equipment that runs when it is needed.</a></li><li><a href="/lean-sensei/theory-of-constraints/">Theory of Constraints, managing the system by its constraint.</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/fmea-template/">FMEA Template</a></li><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li><li><a href="/library/templates/root-cause-analysis-workbook/">Root Cause Analysis Workbook: Fishbone and 5 Whys</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li><li><a href="/learning-hub/articles/why-strategy-execution-fails/">Why Strategy Execution Fails Despite Good Planning</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="oee-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/lean-games/oee-lab/">
+          <img class="lg-thumb" src="/img/simulators/oee-lab.webp" width="840" height="525" alt="Production Effectiveness Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">OEE</span><span class="lg-chip">OOE</span><span class="lg-chip">TEEP</span></div>
             <h3>Production Effectiveness Lab</h3>
             <p>Can OEE rise without producing another good tube? Run a mill week and trace the hours lost to stops, speed and quality.</p>
             <span class="lg-go">Run the week &rarr;</span>
           </div>
-        </a>
-        <a class="lg-card" href="/lean-games/rca-lab/">
-          <img class="lg-thumb" src="/lean-games/doe-lab/views/bench.jpg" width="1280" height="720" alt="Inspection bench at the steel tube mill" loading="lazy">
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/oee-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Production time, output, cycle time and quality concepts</p><h4>Learning outcomes</h4><ul><li>Separate availability, performance and quality losses</li><li>Interpret OEE, OOE and TEEP using the correct time bases</li><li>Compare production schedules and quantity-based performance</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/lean-sensei/eight-wastes-and-flow/">Muda, Mura, Muri and systemic flow.</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li></ul></details></div></article>
+        <article class="eng-entry" data-eng-id="rca-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/rca-lab/">
+          <img class="lg-thumb" src="/img/simulators/rca-lab.webp" width="840" height="525" alt="Root Cause Analysis &amp; Structured Problem Solving Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">8D</span><span class="lg-chip">A3</span></div>
             <h3>Root Cause Analysis &amp; Structured Problem Solving Lab</h3>
             <p>Why did a weld defect reach the customer? Examine the records, test competing explanations and verify the corrective action.</p>
             <span class="lg-go">Start an investigation &rarr;</span>
           </div>
-        </a>
+        </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/rca-lab/help.html">Open Help Guide</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Basic problem definition and process measurement</p><h4>Learning outcomes</h4><ul><li>Understand the defect and define the investigation</li><li>Test competing root cause explanations using evidence</li><li>Select, verify and document corrective action with 8D or A3</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/jishuken/">Jishuken, learning to see, test and teach.</a></li><li><a href="/lean-sensei/kaizen-and-sustainment/">Kaizen events and sustainment, designed, counted and kept.</a></li><li><a href="/lean-sensei/jidoka/">Jidoka: training and simulator.</a></li><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/root-cause-analysis-workbook/">Root Cause Analysis Workbook: Fishbone and 5 Whys</a></li><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li><li><a href="/library/templates/fmea-template/">FMEA Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/why-improvements-slip-back/">Why improvements slip back after the project team leaves</a></li></ul></details></div></article>
       </div>
       <p class="lf-p" style="margin-top:28px"><a href="/lean-games/">Explore Lean Games &rarr;</a></p>
     </div>
@@ -927,5 +930,6 @@ footer{padding:72px 0 40px}
 })();
 </script>
 <script src="/nav.js"></script>
-<script src="/theme.js"></script><script src="/library-nav.js"></script></body>
+<script src="/theme.js"></script><script src="/library-nav.js"></script><script type="module" src="/learning-hub/engineering-lab/discovery.mjs?v=10"></script>
+</body>
 </html>

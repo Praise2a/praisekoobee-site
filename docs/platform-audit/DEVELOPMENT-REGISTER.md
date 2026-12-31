@@ -18,8 +18,8 @@
 | 6 | Navigation | ✅ Completed and verified live (My Learning deferred) | PR #294; Pages workflow 52913337926 success, ten live production files exact. Dashboard link follows actual Release 11. |
 | 7 | Learning Hub/role pathways | ✅ Completed and verified live | PR #295; Pages workflow 52913878095 success, all three live assets exact. |
 | 8 | Lean Sensei integration | ✅ Completed and verified live | PR #296; Pages workflow 52914440520 success; all 15 live production files exact. |
-| 9 | Six Sigma Sensei integration | 🔵 Implemented; deployment pending | 188 actual lessons, 164 contextual links, nine verified data imports, 98 numerical checks, certificate reconciliation and preserved exam records. |
-| 10 | Engineering Lab enhancement | 🔴 Outstanding | Filters, sequence, screenshots, metadata, recency and guides. |
+| 9 | Six Sigma Sensei integration | ✅ Completed and verified live (technical boundaries noted) | PR #297; workflow 52915005106 success, all 22 live production assets exact. |
+| 10 | Engineering Lab enhancement | 🔵 Implemented; deployment pending | 13 original launches, actual screenshots, levels/background, resource links, pathways, recent/continue and narrow Reliability Lab fix. |
 | 11 | Personal learning dashboard | 🔴 Outstanding | Read-only adapters, local progress disclosure, validated backup/restore. |
 | 12 | Resource library | 🔴 Outstanding | Metrics, templates and contextual cross-links. |
 | 13 | Koobee Method and Advisory | 🔴 Outstanding | Preserve IP, achievements and frameworks. |
@@ -100,3 +100,9 @@ Release 8 live: https://praisekoobee.com/lean-sensei/?v=platform-r8; 15 producti
 ## Release 9: Six Sigma integration and certificate reconciliation
 
 [Full instructional and browser evidence](six-sigma-release9.md). 188 released lessons and all original four belt/domain/assessment/certificate paths preserved; 124 lessons linked to actual 164 lab destinations, 127 tailored sections incl supporting workbooks, nine optional verified native dataset imports and 15 downloads. Each lesson reviewed, 63 actual retrieval-label count discrepancies corrected without question/feedback changes, 98 independent numerical checks, applicable source markers reviewed, two narrow verified clarity corrections. Existing certificate completion had disagreed with current course marks; now respects current completion, positive legacy reconciliation, explicit zero and unknown date; actual PNG and print and old exam/answer records verified. No automatic import, altered score or external accreditation. 72 width/theme checks and 188 lesson renders; formal desktop Minitab equivalence is not asserted. Awaiting live verification.
+
+Release 9 live: https://praisekoobee.com/six-sigma-sensei/?v=platform-r9; all 22 production assets verified; actual integrated numeric/certificate/188 lesson/72 responsive rerun passed.
+
+## Release 10: Engineering Lab discovery and narrow selector correction
+
+[Detailed evidence](release-10-engineering-directory.md). All 13 original descriptions, guide and launch paths preserved; actual screenshots, suggested difficulty, practical outcomes, related resources, three optional sequences, category/level filters, shared recently launched history and existing native save-key detection without copying campaign data. Reproduced baseline Reliability Engineering Lab 320/375 overflow to intrinsic selector width, confined mobile style and kept expanded Return control. Isolated and integrated 18 width/theme checks, 13 decoded screenshots and linked details, real MSA launch/back/recent and source progress preservation; 320/375/390 × both themes no overflow and actual expand/return passed. Awaiting live verification.

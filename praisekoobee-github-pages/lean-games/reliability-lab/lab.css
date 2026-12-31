@@ -61,3 +61,5 @@ body:has(.stage.full){overflow:hidden}
 .crew-meta strong{font-size:13px;font-weight:700;color:#b8eadb}
 #crewLine{margin:4px 0 0;color:white;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:480px){#crewPlay{font-size:12px;padding:6px 8px}.crew-caption{padding:8px;gap:7px}#crewLine{font-size:13px}.crew-meta{font-size:11px}.crew-mark{display:none}}
+/* Constrain the asset selector's intrinsic width on narrow phones. */
+@media(max-width:860px){.top label:first-child{min-width:0;max-width:100%}#asset{min-width:0;width:100%;max-width:100%}}
