@@ -4,7 +4,7 @@ import json, pathlib, threading, http.server, functools
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory='praisekoobee-github-pages'))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
-path='/learning-hub/ask-lean-sensei/'
+path='/learning-hub/ask-praise/'
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=str(pathlib.Path('../browser-bin/chromium').resolve()),args=['--no-sandbox','--disable-dev-shm-usage'])
  for width in (320,390,768,1440):
@@ -15,6 +15,8 @@ with sync_playwright() as p:
    page.goto(base+path);page.locator('.pk-coach-notice').wait_for()
    assert page.locator('#pk-coach-input').is_disabled()
    assert page.locator('.pk-coach-panel').is_visible()
+   assert page.locator('h1').inner_text()=='Ask Praise'
+   assert page.locator('.pk-coach-title').inner_text()=='Ask Praise'
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,theme,'inactive overflow')
    ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'active','url':'https://coach.example.workers.dev'}))
    asks=[]
@@ -42,13 +44,14 @@ with sync_playwright() as p:
    ctx.close()
  # Real site pages and exclusions.
  ctx=browser.new_context(viewport={'width':1365,'height':850});page=ctx.new_page()
+ page.goto(base+'/learning-hub/ask-lean-sensei/?v=legacy#help');page.wait_for_url('**/learning-hub/ask-praise/?v=legacy#help');assert page.locator('h1').inner_text()=='Ask Praise'
  page.goto(base+'/learning-hub/');page.wait_for_timeout(500);assert page.locator('.pk-coach-launch').count()==0
  ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'active','url':'https://coach.example.workers.dev'}))
  for url in ('/','/learning-hub/','/lean-sensei/standard-work/','/lean-games/plant-manager/','/library/templates/standardized-work-toolkit/'):
-  page.goto(base+url);page.locator('.pk-coach-launch').wait_for();page.locator('.pk-coach-launch').click();assert page.locator('.pk-coach-panel').is_visible()
+  page.goto(base+url);page.locator('.pk-coach-launch').wait_for();assert 'Ask Praise' in page.locator('.pk-coach-launch').inner_text();page.locator('.pk-coach-launch').click();assert page.locator('.pk-coach-panel').is_visible()
   page.locator('.pk-coach-close').click();assert page.locator('.pk-coach-panel').is_hidden()
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),url
-  if url=='/learning-hub/':assert page.locator('[data-lean-coach-feature]').is_visible();assert page.locator('#dd-hub a[href="/learning-hub/ask-lean-sensei/"]').count()==1
+  if url=='/learning-hub/':assert page.locator('[data-lean-coach-feature]').is_visible();assert page.locator('#dd-hub a[href="/learning-hub/ask-praise/"]').count()==1
  page.goto(base+'/lean-games/takt-time-challenge/');page.wait_for_timeout(500);assert page.locator('script[data-pk-coach-loader]').count()==0;assert page.locator('.pk-coach-launch').count()==0
  page.goto(base+'/lean-sensei/standard-work/#/sim');page.locator('[data-lean-coach-root]').wait_for(state='attached');assert page.locator('.pk-coach-launch').is_hidden()
  browser.close()
