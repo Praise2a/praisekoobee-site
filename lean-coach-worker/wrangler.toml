@@ -1,0 +1,26 @@
+name = "praisekoobee-lean-coach"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[ai]
+binding = "AI"
+
+[vars]
+# Stay off until the owner confirms the host, model, quotas and privacy notice.
+ENABLED = "false"
+DAILY_LIMIT = "80"
+HOURLY_LIMIT = "12"
+MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+[[durable_objects.bindings]]
+name = "QUOTA"
+class_name = "Quota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Quota"]
+
+[observability]
+enabled = false

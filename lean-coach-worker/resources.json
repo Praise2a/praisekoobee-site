@@ -1,0 +1,391 @@
+[
+  {
+    "url": "/lean-sensei/eight-wastes-and-flow/",
+    "title": "The eight wastes and flow, trained and simulated",
+    "description": "The 3Ms and the causal chain between them, a full engineering breakdown of all eight wastes, and the arithmetic that proves a work-in-process cap shortens",
+    "terms": [
+      "waste",
+      "muda",
+      "mura",
+      "muri",
+      "flow",
+      "bottleneck",
+      "waiting",
+      "overproduction",
+      "transport",
+      "inventory",
+      "motion",
+      "defects",
+      "overprocessing"
+    ]
+  },
+  {
+    "url": "/lean-sensei/5s-visual-management/",
+    "title": "5S and visual management, assessed, redesigned and sustained",
+    "description": "5S and visual management from the five pillars and visual controls to an interactive workplace simulator, a 25-question audit tool, a design studio.",
+    "terms": [
+      "5s",
+      "sort",
+      "set",
+      "in",
+      "order",
+      "shine",
+      "standardize",
+      "sustain",
+      "visual",
+      "management"
+    ]
+  },
+  {
+    "url": "/lean-sensei/standard-work/",
+    "title": "Standard work, measured, documented and improved",
+    "description": "Standardized work from takt time, work measurement and time studies to the combination table, the work chart and the capacity sheet.",
+    "terms": [
+      "standard",
+      "work",
+      "standardized",
+      "standardised",
+      "work",
+      "takt",
+      "standard",
+      "wip",
+      "work",
+      "measurement",
+      "time",
+      "study",
+      "job",
+      "instruction",
+      "twi"
+    ]
+  },
+  {
+    "url": "/library/templates/standardized-work-toolkit/",
+    "title": "Standardized Work Toolkit",
+    "description": "Four interactive standardized work forms: process capacity, combination table, work chart and TWI work instruction. Shared data, editable examples, guide and Excel/PDF exports.",
+    "terms": [
+      "standard",
+      "work",
+      "standardized",
+      "work",
+      "combination",
+      "table",
+      "process",
+      "capacity",
+      "sheet",
+      "work",
+      "chart",
+      "work",
+      "instruction",
+      "twi"
+    ]
+  },
+  {
+    "url": "/lean-sensei/line-balancing/",
+    "title": "Line balancing, trained and simulated",
+    "description": "Six levels of line balancing training with calculators, a working simulator, five case studies and a capstone. Takt, efficiency, RPW and more, on fictional data.",
+    "terms": [
+      "line",
+      "balancing",
+      "cycle",
+      "time",
+      "takt",
+      "time",
+      "yamazumi",
+      "balance",
+      "efficiency",
+      "operators"
+    ]
+  },
+  {
+    "url": "/lean-sensei/oee-ooe-and-teep/",
+    "title": "OEE, OOE and TEEP, trained and simulated",
+    "description": "Three metrics that differ only in their denominator, and the reason that difference decides whether a plant buys a second caster strand or discovers it",
+    "terms": [
+      "oee",
+      "ooe",
+      "teep",
+      "equipment",
+      "effectiveness",
+      "availability",
+      "performance",
+      "quality",
+      "utilization"
+    ]
+  },
+  {
+    "url": "/lean-sensei/value-stream-mapping/",
+    "title": "Value stream mapping, drawn, calculated and simulated",
+    "description": "Value stream mapping from symbols and data to a current-state map, an interactive mapping studio, a discrete-event simulation.",
+    "terms": [
+      "value",
+      "stream",
+      "mapping",
+      "vsm",
+      "lead",
+      "time",
+      "process",
+      "time",
+      "inventory",
+      "current",
+      "future",
+      "state"
+    ]
+  },
+  {
+    "url": "/lean-sensei/pull-kanban-and-heijunka/",
+    "title": "Pull, kanban and heijunka, sized, levelled and simulated",
+    "description": "Pull systems from what triggers production to kanban sizing, pitch and levelled sequences, with a push against pull simulator, a changeover planner.",
+    "terms": [
+      "pull",
+      "kanban",
+      "heijunka",
+      "supermarket",
+      "production",
+      "leveling",
+      "levelling",
+      "replenishment"
+    ]
+  },
+  {
+    "url": "/lean-sensei/kaizen-and-sustainment/",
+    "title": "Kaizen events and sustainment, designed, counted and kept",
+    "description": "Kaizen events from design and SMED changeover analysis to honest economics, with an event and sustainment studio, five manufacturing cases.",
+    "terms": [
+      "kaizen",
+      "smed",
+      "changeover",
+      "setup",
+      "reduction",
+      "sustain",
+      "pdca"
+    ]
+  },
+  {
+    "url": "/lean-sensei/jidoka/",
+    "title": "Jidoka, trained and simulated",
+    "description": "Six levels of Jidoka training: abnormality detection, Andon, stop-the-line decisions, a working line simulator, five case studies and a capstone.",
+    "terms": [
+      "jidoka",
+      "andon",
+      "stop",
+      "the",
+      "line",
+      "error",
+      "proofing",
+      "abnormality"
+    ]
+  },
+  {
+    "url": "/lean-sensei/jishuken/",
+    "title": "Jishuken, learning to see, test and teach",
+    "description": "Jishuken training in ten levels: self-directed study, gemba observation, scientific thinking, study design, an interactive Gemba Learning Studio, coaching.",
+    "terms": [
+      "jishuken",
+      "gemba",
+      "scientific",
+      "thinking",
+      "coaching",
+      "observation"
+    ]
+  },
+  {
+    "url": "/lean-sensei/theory-of-constraints/",
+    "title": "Theory of Constraints, managing the system by its constraint",
+    "description": "Theory of Constraints training in ten levels: constraints and systems thinking, the Five Focusing Steps, Drum-Buffer-Rope, throughput accounting.",
+    "terms": [
+      "theory",
+      "of",
+      "constraints",
+      "toc",
+      "drum",
+      "buffer",
+      "rope",
+      "bottleneck",
+      "throughput",
+      "constraint"
+    ]
+  },
+  {
+    "url": "/lean-sensei/total-productive-maintenance/",
+    "title": "Total Productive Maintenance, equipment that runs when it is needed",
+    "description": "Total Productive Maintenance training in ten levels: TPM philosophy, equipment losses, OEE and reliability metrics, autonomous maintenance.",
+    "terms": [
+      "tpm",
+      "reliability",
+      "autonomous",
+      "maintenance",
+      "preventive",
+      "maintenance",
+      "mtbf",
+      "mttr"
+    ]
+  },
+  {
+    "url": "/six-sigma-sensei/",
+    "title": "Six Sigma Training Online | Six Sigma Sensei",
+    "description": "Independent Six Sigma training with worked lessons, practice exams and a project for each belt. All four belts, Yellow to Master Black, are open now.",
+    "terms": [
+      "six",
+      "sigma",
+      "dmaic",
+      "design",
+      "of",
+      "experiments",
+      "doe",
+      "spc",
+      "gage",
+      "r&r",
+      "statistics",
+      "capability",
+      "variance",
+      "hypothesis",
+      "regression"
+    ]
+  },
+  {
+    "url": "/lean-games/statistical-engineering-lab/",
+    "title": "Applied Statistics & Analytics Lab",
+    "description": "Analyze real-world mill scenarios, explore statistical methods and interpret results. Use example worksheets or bring your own data.",
+    "terms": [
+      "statistical",
+      "engineering",
+      "analytics",
+      "minitab",
+      "statistical",
+      "control",
+      "charts",
+      "regression",
+      "anova",
+      "inference",
+      "capability"
+    ]
+  },
+  {
+    "url": "/lean-games/poka-yoke/",
+    "title": "Poka-Yoke: Prevent the Mistake",
+    "description": "Make the mistake on purpose in a five-station plant, then install the device that stops it: keyed fixture (contact), fastener counter (fixed value) and sequence verification (motion-step). Compare a warning with a control, then spend a budget on a line with three errors. A plant board counts what happened. Illustrative data.",
+    "terms": [
+      "poka",
+      "yoke",
+      "mistake",
+      "proofing",
+      "error",
+      "proofing",
+      "interlock"
+    ]
+  },
+  {
+    "url": "/lean-games/plant-manager/",
+    "title": "Plant Manager Simulator",
+    "description": "Lead the pipe mill for 30 days. Clear hazards, maintain the line and ship 18 orders within your maintenance budget.",
+    "terms": [
+      "plant",
+      "manager",
+      "operations",
+      "management",
+      "simulation",
+      "mill",
+      "factory",
+      "safety",
+      "rift",
+      "financial",
+      "budget"
+    ]
+  },
+  {
+    "url": "/reliabilityworks/",
+    "title": "ReliabilityWorks",
+    "description": "Manage maintenance across 100 assets. Inspect a vibration warning, assign a technician and see how your decisions affect downtime, production and cost.",
+    "terms": [
+      "reliabilityworks",
+      "maintenance",
+      "work",
+      "orders",
+      "cmms",
+      "reliability",
+      "engineering",
+      "reliability",
+      "simulation"
+    ]
+  },
+  {
+    "url": "/learning-hub/engineering-lab/",
+    "title": "Engineering Lab",
+    "description": "Run experiments in a virtual steel mill. Explore measurement systems, process capability, hypothesis testing, regression, design of experiments, reliability, supply chain planning, risk and root cause analysis.",
+    "terms": [
+      "engineering",
+      "lab",
+      "statistical",
+      "quality",
+      "process",
+      "reliability",
+      "engineering"
+    ]
+  },
+  {
+    "url": "/simulators/",
+    "title": "Industrial Simulation Center",
+    "description": "Launch 35 industrial simulators, laboratories and Lean games. Explore authentic manufacturing environments, engineering experiments and interactive course activities.",
+    "terms": [
+      "simulation",
+      "simulator",
+      "interactive",
+      "factory",
+      "industrial",
+      "practice"
+    ]
+  },
+  {
+    "url": "/simulators/guides/",
+    "title": "Simulator Help Guides",
+    "description": "Complete player and engineering handbooks for all 35 industrial simulations, Lean Games, laboratories and course studios.",
+    "terms": [
+      "simulator",
+      "help",
+      "guide",
+      "controls",
+      "instructions",
+      "manual"
+    ]
+  },
+  {
+    "url": "/library/templates/",
+    "title": "Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",
+    "description": "Free downloadable templates for audits, A3 problem solving, root cause analysis, Pugh matrix and SWOT, built for use on the shop floor and in the project office.",
+    "terms": [
+      "templates",
+      "a3",
+      "root",
+      "cause",
+      "analysis",
+      "audit",
+      "pugh",
+      "matrix",
+      "swot"
+    ]
+  },
+  {
+    "url": "/library/glossary/",
+    "title": "Lean Glossary",
+    "description": "A Lean and operational excellence glossary with a picture and a worked definition for each term.",
+    "terms": [
+      "lean",
+      "glossary",
+      "terminology",
+      "definition"
+    ]
+  },
+  {
+    "url": "/library/industry-metrics/",
+    "title": "Industry Metrics",
+    "description": "A KPI and metrics dictionary across 30 industries: definitions, formulas, worked examples, calculators, comparisons and how each metric connects to the others.",
+    "terms": [
+      "industry",
+      "metrics",
+      "formula",
+      "calculation",
+      "kpi",
+      "metric"
+    ]
+  }
+]

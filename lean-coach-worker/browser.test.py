@@ -1,0 +1,55 @@
+"""Test actual site entry points with mocked HTTP transport, never imply real model verified."""
+from playwright.sync_api import sync_playwright
+import json, pathlib, threading, http.server, functools
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory='praisekoobee-github-pages'))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}'
+path='/learning-hub/ask-lean-sensei/'
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=str(pathlib.Path('../browser-bin/chromium').resolve()),args=['--no-sandbox','--disable-dev-shm-usage'])
+ for width in (320,390,768,1440):
+  for theme in ('light','dark'):
+   ctx=browser.new_context(viewport={'width':width,'height':800})
+   ctx.add_init_script(f"localStorage.setItem('pk-theme','{theme}');localStorage.setItem('pk-unchanged-probe','keep')")
+   page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+   page.goto(base+path);page.locator('.pk-coach-notice').wait_for()
+   assert page.locator('#pk-coach-input').is_disabled()
+   assert page.locator('.pk-coach-panel').is_visible()
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,theme,'inactive overflow')
+   ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'active','url':'https://coach.example.workers.dev'}))
+   asks=[]
+   def chat(r):
+    asks.append(r.request.post_data_json)
+    if 'limit' in asks[-1]['messages'][-1]['content']:r.fulfill(status=429,json={'error':'rate_limit'},headers={'Access-Control-Allow-Origin':'*'})
+    else:r.fulfill(json={'answer':'Worked answer.\n\n<img src=x onerror=alert(1)>','resources':[{'title':'OEE','url':'/lean-sensei/oee-ooe-and-teep/'},{'title':'bad','url':'//evil.test'}]},headers={'Access-Control-Allow-Origin':'*'})
+   ctx.route('https://coach.example.workers.dev/chat',chat)
+   page.reload();page.locator('#pk-coach-input').wait_for()
+   page.locator('#pk-coach-input').fill('Why is the sky blue?');page.locator('#pk-coach-input').press('Enter')
+   page.locator('.pk-coach-assistant').wait_for();assert asks[-1]['messages']==[{'role':'user','content':'Why is the sky blue?'}]
+   assert page.locator('.pk-coach-assistant img').count()==0 and page.locator('.pk-coach-links a').count()==1
+   page.locator('#pk-coach-input').fill('Why red at sunset?');page.locator('.pk-coach-send').click()
+   page.wait_for_function("document.querySelectorAll('.pk-coach-assistant').length===2")
+   assert len(asks[-1]['messages'])==3
+   page.reload();page.wait_for_function("document.querySelectorAll('.pk-coach-assistant').length===2")
+   page.locator('#pk-coach-input').fill('limit');page.locator('.pk-coach-send').click();page.locator('.pk-coach-status',has_text='usage limit').wait_for()
+   assert page.locator('#pk-coach-input').input_value()=='limit';assert page.locator('.pk-coach-assistant').count()==2
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(width,theme,'active overflow')
+   assert page.evaluate("localStorage.getItem('pk-unchanged-probe')")=='keep'
+   page.on('dialog',lambda d:d.accept())
+   page.locator('.pk-coach-quiet').click();page.locator('.pk-coach-intro').wait_for();assert page.locator('.pk-coach-assistant').count()==0
+   if width==1440 and theme=='light':page.screenshot(path='/tmp/lean-coach-preview.png',full_page=True)
+   assert not errors,errors
+   ctx.close()
+ # Real site pages and exclusions.
+ ctx=browser.new_context(viewport={'width':1365,'height':850});page=ctx.new_page()
+ page.goto(base+'/learning-hub/');page.wait_for_timeout(500);assert page.locator('.pk-coach-launch').count()==0
+ ctx.route('**/host.json*',lambda r:r.fulfill(json={'status':'active','url':'https://coach.example.workers.dev'}))
+ for url in ('/','/learning-hub/','/lean-sensei/standard-work/','/lean-games/plant-manager/','/library/templates/standardized-work-toolkit/'):
+  page.goto(base+url);page.locator('.pk-coach-launch').wait_for();page.locator('.pk-coach-launch').click();assert page.locator('.pk-coach-panel').is_visible()
+  page.locator('.pk-coach-close').click();assert page.locator('.pk-coach-panel').is_hidden()
+  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),url
+  if url=='/learning-hub/':assert page.locator('[data-lean-coach-feature]').is_visible();assert page.locator('#dd-hub a[href="/learning-hub/ask-lean-sensei/"]').count()==1
+ page.goto(base+'/lean-games/takt-time-challenge/');page.wait_for_timeout(500);assert page.locator('script[data-pk-coach-loader]').count()==0;assert page.locator('.pk-coach-launch').count()==0
+ page.goto(base+'/lean-sensei/standard-work/#/sim');page.locator('[data-lean-coach-root]').wait_for(state='attached');assert page.locator('.pk-coach-launch').is_hidden()
+ browser.close()
+ print('PASS 8 theme/viewport chat states; multi-turn, retry, privacy, resource/XSS validation, new chat; 5 entry pages, inactive gate, Takt and simulator exclusion')
