@@ -1,0 +1,18 @@
+Six Sigma: actual lesson completion survives reload
+Six Sigma: hub preserves progress and certificate entrance
+Catalog links ['/lean-games/statistical-engineering-lab/', '/lean-games/msa-lab/', '/lean-games/spc-lab/', '/lean-games/inference-lab/', '/lean-games/doe-lab/', '/lean-games/precision-launch/', '/reliabilityworks/', '/lean-games/reliability-lab/', '/lean-games/supply-chain-lab/', '/lean-games/monte-carlo-lab/', '/lean-games/plant-manager/', '/lean-games/oee-lab/', '/lean-games/rca-lab/']
+Launch checked /lean-games/statistical-engineering-lab/
+Launch checked /lean-games/msa-lab/
+Launch checked /lean-games/spc-lab/
+Launch checked /lean-games/inference-lab/
+Launch checked /lean-games/doe-lab/
+Launch checked /lean-games/precision-launch/
+Launch checked /lean-games/reliability-lab/
+Launch checked /lean-games/supply-chain-lab/
+Launch checked /lean-games/monte-carlo-lab/
+Launch checked /lean-games/plant-manager/
+Launch checked /lean-games/oee-lab/
+Launch checked /lean-games/rca-lab/
+Launch checked /reliabilityworks/
+ReliabilityWorks: active campaign survives reload; Help Guide preserves clock
+Preservation smoke passed; no page errors

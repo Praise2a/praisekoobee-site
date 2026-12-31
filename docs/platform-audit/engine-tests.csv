@@ -1,0 +1,331 @@
+test,exit,seconds,evidence
+praisekoobee-github-pages/reliabilityworks/tests/academy-checkpoint-acceptance.mjs,0,0.24,"PASS 1,540 unique checkpoint review records; 70 rendered modules; independent regression cases for service-age origin, censored exposure, distinct-hour readings and documents
+"
+praisekoobee-github-pages/reliabilityworks/tests/academy.mjs,0,0.22,"PASS: 70 modules, 1540 checkpoint headings, 70 original arithmetic and 70 decision assessments, captured campaign evidence and 18 catalogue mappings
+"
+praisekoobee-github-pages/reliabilityworks/tests/academy_acceptance.mjs,0,0.24,"PASS: all 70 live rubric definitions, unavailable/evidence gate, frozen grading, instructor acceptance/safety veto and local standards verification with SHA-256
+"
+praisekoobee-github-pages/reliabilityworks/tests/academy_review.mjs,0,0.07,"roup is mismanaged.
+68. Performance auditing | 80 / 95 % | Evidence compliance uses passed records over sampled records with fixed criteria; representativeness matters if inferring to the population. | Sample job closures and inspections using predefined criteria; record selection basis, missing evidence and independent follow-up. | 95% from 60 records is not directly comparable if sample mix or criteria changed.
+69. Corporate strategy | 135000 / 100000 $ | Portfolio net benefit sums site-level incremental benefits on equal basis minus shared and local rollout costs once. | Compare site campaign baselines, interventions, costs and risk. Record which benefits transfer and what evidence supports scaling. | $100k net is single-period illustration; test plant differences and uncertainty before investment.
+70. Annual simulation | 9500 / 12000 tonnes/month | Required remaining production rate divides target minus cumulative actual by remaining periods; remaining time must be positive. | Run year campaign with monthly snapshots, compare actual vs targets, maintenance safety cost and service, record decisions and forecasts. | At 9500 t/month projected year ends 112500 t, short 7500. Recovery needs feasible capacity and safe maintenance, not output alone.
+PASS: 70 worked comparisons independently recalculated (140 plotted values); 70 original exercise answers; three supplemental checks
+"
+praisekoobee-github-pages/reliabilityworks/tests/annual-budget-review.mjs,0,0.1,"Annual renewals, late approval, year-boundary attribution, historical month shares, overrun, transfer amendments, financial balancing and legacy migration PASS
+Accounting period income, opening/closing cash continuity, no double counting, balance/trial reconciliation and coverage PASS
+"
+praisekoobee-github-pages/reliabilityworks/tests/challenge-acceptance.mjs,0,0.48,"PASS: all 45 challenge x difficulty configurations deterministic, advance actual engine 12 hours, valid scoring and budget-failure terminal adjudication.
+"
+praisekoobee-github-pages/reliabilityworks/tests/challenge-playthrough.mjs,0,7.15,""": 4,
+    ""total"": 4,
+    ""verifiedJobs"": 5,
+    ""unmet"": []
+  },
+  {
+    ""challenge"": ""predictive"",
+    ""h"": 6,
+    ""status"": ""Passed"",
+    ""met"": 5,
+    ""total"": 5,
+    ""verifiedJobs"": 1,
+    ""unmet"": []
+  },
+  {
+    ""challenge"": ""understaffed"",
+    ""h"": 0,
+    ""status"": ""Passed"",
+    ""met"": 4,
+    ""total"": 4,
+    ""verifiedJobs"": 0,
+    ""unmet"": []
+  },
+  {
+    ""challenge"": ""bottleneck"",
+    ""h"": 104,
+    ""status"": ""Passed"",
+    ""met"": 4,
+    ""total"": 4,
+    ""verifiedJobs"": 1,
+    ""unmet"": []
+  },
+  {
+    ""challenge"": ""safety"",
+    ""h"": 54,
+    ""status"": ""Passed"",
+    ""met"": 5,
+    ""total"": 5,
+    ""verifiedJobs"": 4,
+    ""unmet"": []
+  },
+  {
+    ""challenge"": ""turnaround"",
+    ""h"": 248,
+    ""status"": ""Active"",
+    ""met"": 3,
+    ""total"": 5,
+    ""verifiedJobs"": 9,
+    ""unmet"": [
+      ""Operational availability"",
+      ""Stopped assets cleared""
+    ]
+  },
+  {
+    ""challenge"": ""annual"",
+    ""h"": 8760,
+    ""status"": ""Not met"",
+    ""met"": 7,
+    ""total"": 15,
+    ""verifiedJobs"": 90,
+    ""unmet"": [
+      ""Operational availability"",
+      ""Overall equipment effectiveness"",
+      ""PM compliance"",
+      ""Schedule compliance"",
+      ""Backlog (weeks)"",
+      ""Breakdown hours reduction"",
+      ""Good production to date"",
+      ""Overdue critical maintenance""
+    ]
+  }
+]
+PASS actual 15 challenge interventions and all 15 role authority/interview boundaries; outcomes are measured, not all passed.
+"
+praisekoobee-github-pages/reliabilityworks/tests/checks.mjs,0,0.54,
+praisekoobee-github-pages/reliabilityworks/tests/clock.mjs,0,0.12,"PASS: minute deadlines, actual load/fault decisions, exactly-once execution, independent pauses, daily snapshot
+"
+praisekoobee-github-pages/reliabilityworks/tests/core-acceptance.mjs,0,0.2,"Core acceptance: independently verified optimal schedule, emergency replan, OEM/calibration, serialized repairable lifecycle PASS
+Custom SKU purchasing: budget approval, quarantine, partial receipt, serial IDs and insurance-spare economics PASS
+"
+praisekoobee-github-pages/reliabilityworks/tests/core.mjs,0,0.13,"ReliabilityWorks core asset, strategy, CMMS and scheduling checks PASS
+"
+praisekoobee-github-pages/reliabilityworks/tests/crew.mjs,0,0.11,
+praisekoobee-github-pages/reliabilityworks/tests/detection.mjs,0,0.09,
+praisekoobee-github-pages/reliabilityworks/tests/deterioration-review.mjs,0,0.24,"894343,
+      ""hi"": 0.06181426286309488,
+      ""unit"": ""wear pt/h""
+    },
+    {
+      ""key"": ""Calendar environmental aging without production"",
+      ""lo"": 0.0008062537218407329,
+      ""hi"": 0.0017898832624894112,
+      ""unit"": ""wear pt/calendar h""
+    },
+    {
+      ""key"": ""Minor repair remaining wear vs prior"",
+      ""lo"": 55.61174448488578,
+      ""hi"": 70.00145125900943,
+      ""unit"": ""wear points""
+    },
+    {
+      ""key"": ""Overhaul vs minor remaining wear"",
+      ""lo"": 18.517925769738937,
+      ""hi"": 55.61174448488578,
+      ""unit"": ""wear points""
+    },
+    {
+      ""key"": ""Complete equipment replacement"",
+      ""lo"": 0,
+      ""hi"": 18.517925769738937,
+      ""unit"": ""wear points""
+    },
+    {
+      ""key"": ""Technician competency restoration"",
+      ""lo"": 55.61174448488578,
+      ""hi"": 56.23341783595553,
+      ""unit"": ""remaining wear""
+    },
+    {
+      ""key"": ""Maintenance workmanship restoration"",
+      ""lo"": 55.61174448488578,
+      ""hi"": 57.12737214347068,
+      ""unit"": ""remaining wear""
+    },
+    {
+      ""key"": ""Installed replacement component quality"",
+      ""lo"": 0.03248924572943546,
+      ""hi"": 0.04331899430591395,
+      ""unit"": ""matched wear pt/h""
+    },
+    {
+      ""key"": ""Maintenance-induced failure"",
+      ""lo"": 0,
+      ""hi"": 1,
+      ""unit"": ""events""
+    },
+    {
+      ""key"": ""Redundancy"",
+      ""lo"": 0,
+      ""hi"": 1,
+      ""unit"": ""lost line-hours""
+    }
+  ]
+}
+"
+praisekoobee-github-pages/reliabilityworks/tests/diagnostics.mjs,0,0.13,
+praisekoobee-github-pages/reliabilityworks/tests/engine.mjs,0,3.45,
+praisekoobee-github-pages/reliabilityworks/tests/enterprise-acceptance.mjs,0,0.15,"Finite schedule, product routing, setup, reservation/dispatch cap, balanced accounts, departmental review, specialist duty, supplier decision, utility kit recovery all passed.
+"
+praisekoobee-github-pages/reliabilityworks/tests/enterprise.mjs,0,0.17,"Enterprise calendar, ledgers, order fulfillment/penalty, finance, procurement, workforce, event and restore checks passed.
+"
+praisekoobee-github-pages/reliabilityworks/tests/experiment-records.mjs,0,0.12,"paired recommendation {
+  eligible: true,
+  setting: 1200,
+  index: 1,
+  reason: 'Matched and confirmation runs agree; paired cost intervals exclude zero and availability guard passes.'
+}
+Campaign linking all twenty protocols, paired confirmation integrity, explicit adoption, measured difference, repeat/stale guards and fitted lifetime CSV passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/facility-logistics.mjs,0,0.07,"Facility projections, non-overlap ring/gate, calibration and read-only practical passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/facility-state.mjs,0,0.07,"PASS facility condition, scheduled hold, warehouse stock and synthetic sound projection
+"
+praisekoobee-github-pages/reliabilityworks/tests/finance-acceptance.mjs,0,1.03,"Actual month: 12186.87 good t, 113.43 non-prime t, $40194.80 maintenance spending, 24 shipments; accounting and restore pass
+Actual quarter: 17025.64 good t, 249.20 non-prime t, $40594.80 maintenance spending, 24 shipments; accounting and restore pass
+15 financial factor families: actual allocation, inventory, contractor, losses, transfers, capitalization, depreciation, NPV, IRR, ROI, payback, LCC/TCO, replacement economics and statement reconciliation PASS
+"
+praisekoobee-github-pages/reliabilityworks/tests/hazard-scenario.mjs,0,0.08,"PASS: conditional Weibull stochastic scenario hazard and default restoration
+"
+praisekoobee-github-pages/reliabilityworks/tests/help-guide.mjs,0,0.1,"38 exact navigation screens, 5 workflows, 24 checkpoints, 15 challenges, 15 roles, 15 glossary terms and 10 troubleshooting topics passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/history.mjs,0,0.1,"Full reading round trip, event archive, exact opening benchmark and noncumulative annual appraisals passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/inventory.mjs,0,0.14,
+praisekoobee-github-pages/reliabilityworks/tests/live_shutdown.mjs,0,0.44,"Live turnaround complete: real WOs, review, reservations, resources, permits, predecessors, seeded disruptions, actual campaign clock, verified release {
+  elapsed: 179,
+  completed: 85,
+  linked: 85,
+  approved: 85,
+  planned: 85,
+  ev: 262600,
+  pv: 262600,
+  ac: 325106.99999999994,
+  spi: 1,
+  cpi: 0.8077340690910993,
+  forecast: 179,
+  late: 107,
+  predictedLate: 107,
+  cashDelta: 320227.00000000006,
+  accepted: true
+}
+"
+praisekoobee-github-pages/reliabilityworks/tests/maintenance-period.mjs,0,0.09,"PM/inspection obligation cohorts, legacy evidence, missed/late work and actual boundary crew-hours PASS
+"
+praisekoobee-github-pages/reliabilityworks/tests/management.mjs,0,0.23,"Management: 15 challenges, 15 roles, 12 objectives, approval, 24 reports, portfolio and native exports passed
+Matched whole-campaign replay and all 24 guided checkpoints passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/next-instrument-boundaries.mjs,0,0.08,"PASS: equipment-specific threshold, invalid probe suppression, uncertainty overlap, sample geometry bounds, pulse/thermal and motor signature settings, no degrading and already-crossed RUL boundaries.
+"
+praisekoobee-github-pages/reliabilityworks/tests/next-protocol-acceptance.mjs,0,0.15,"n-overwritten confirmation | interpretation scoring
+PASS 13 Maintenance backlog randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 14 Equipment replacement randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 15 Shutdown optimization randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 16 Maintenance budget randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 17 Failure distribution randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 18 Maintenance-induced failures randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 19 Autonomous maintenance randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 20 Reliability improvement randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+"
+praisekoobee-github-pages/reliabilityworks/tests/planning.mjs,0,0.1,
+praisekoobee-github-pages/reliabilityworks/tests/pm.mjs,0,0.13,
+praisekoobee-github-pages/reliabilityworks/tests/protocols.mjs,0,0.17,"20 paired experimental protocols, digital signal calibration, geometry, thermal radiance and oil code regressions passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/purchasing.mjs,0,0.28,
+praisekoobee-github-pages/reliabilityworks/tests/reference-calibration.mjs,0,0.11,"Reference comparison precision, incomplete/unit/data/metadata/confirmation guards, live-evidence calibration, independent calibrated study and asset binding passed.
+"
+praisekoobee-github-pages/reliabilityworks/tests/review-boundaries.mjs,0,0.07,"PASS: undefined inference, extreme growth, invalid accelerated life, no failures, far-tail hazards, fractional factor guard, shutdown overreservation and binding budget.
+"
+praisekoobee-github-pages/reliabilityworks/tests/review-multiyear.mjs,0,5.28,"Year 1: exact period appraisal and allocation $1500000, actual $0.00, ledger balances, save 2.52 MB
+Year 2: exact period appraisal and allocation $900000, actual $0.00, ledger balances, save 4.11 MB
+Year 3: exact period appraisal and allocation $800000, actual $0.00, ledger balances, save 5.65 MB
+PASS 3 management years, actual simulation engine, annual vs cumulative reconciliation and campaign saves.
+"
+praisekoobee-github-pages/reliabilityworks/tests/review-reconciliation.mjs,0,0.1,"Codex correction fixtures: live dashboard, current-year scorecard, annual appraisal, prior-year carry, annual budget and selected period reports agree: PM 50%, planned 80%, emergency 20%, overrun $100,000 / 11.11%; no duplicate appraisal, no fallback from explicit null.
+"
+praisekoobee-github-pages/reliabilityworks/tests/risk-review.mjs,0,0.1,"PASS independent risk review: latest/changed permit, strict-mode transition, missing/cancelled work, work-window end, failed-test handback, CPM order/cycle/unknown dependency and FMEA malformed ratings
+"
+praisekoobee-github-pages/reliabilityworks/tests/risk.mjs,0,0.11,"Risk, FMEA, RCM, permit gate, fault tree, CPM/resource scheduling, EVM and PERT passed {
+  cpm: 36,
+  leveled: 60,
+  cost: 262600,
+  actual: 65,
+  risk: { n: 30, p50: 67, p90: 69, onTime: 1 }
+}
+"
+praisekoobee-github-pages/reliabilityworks/tests/safety-acceptance.mjs,0,0.14,"PASS nine permit categories, all 16 safety checklist topics, real engine blocked attempts 157, emergency hold/pause/line accounting, closure, score cap, promotion and challenge restrictions
+"
+praisekoobee-github-pages/reliabilityworks/tests/shift-meeting-dialogue.mjs,0,0.57,"216 ten-department handovers, exact reports, all 52 turns, local voice clips and no mutations passed
+"
+praisekoobee-github-pages/reliabilityworks/tests/utilities.mjs,0,0.1,"9 utility systems, selective line stops, standby, PM/corrective authorization, costs, time, metrics and save passed.
+"
+glossary-src/tests/glossary.test.js,0,43.22,"
+passed 120 failed 0
+"
+sim3d-src/tests/oee-record.test.js,0,0.12,"records 48 mismatch 0
+"
+sim3d-src/tests/pk-sig.test.js,0,0.31,"checks 298377 failed 0 []
+kanban    ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 135 peak 144 short periods 1
+triangle  ok fill 99.5 avg 147 peak 202 | broken fill 54.0 avg 72 peak 97 short periods 64
+twobin    ok fill 100.0 avg 172 peak 231 | broken fill 84.2 avg 184 peak 232 short periods 27
+supplier  ok fill 100.0 avg 255 peak 347 | broken fill 59.6 avg 83 peak 120 short periods 58
+ekanban   ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 121 peak 132 short periods 1
+fifo      ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 458 peak 794 short periods 1
+conwip    ok fill 97.3 avg 103 peak 120 | broken fill 98.6 avg 110 peak 133 short periods 10
+"
+sim3d-src/tests/pk-trace.test.js,0,0.21,"combos 5184 mismatch 0
+{ cards: 11, fill: 98.16715221828288, avg: 108.22896286126226 } 97.34399641789754 100
+"
+sim3d-src/tests/vm-trace.test.js,0,2.88,"60 runs, 0 problems
+"
+toc-src/tests/content.test.js,0,0.35,"✔ simulation figures quoted in lessons match the model (three seeds, 22 days) (235.47834ms)
+✔ ten levels, lessons with blocks, 30 and 25 advanced topics, 8 cases of 13 sections (0.468947ms)
+✔ 200 questions, 20 a level, numeric answers agree with the hand working (0.579543ms)
+✔ grading: correct answers pass, wrong fail, near-miss gets half credit, 80% gate and retake (2.174499ms)
+✔ capstone: 17 tasks in five parts of 20%, model answers 100%, blank 0%, partial credit (0.921179ms)
+✔ case studies are internally consistent (0.244228ms)
+✔ product mix example: ranking optimal with one constraint, not with two (0.267724ms)
+✔ activities: 20 defined with titles and scored steps (0.20571ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 246.102618
+"
+toc-src/tests/unit.test.js,0,0.25,"aints; the LP finds the better mix (0.68302ms)
+✔ setups are handled: a product may be dropped when its setup costs more than it earns (0.273652ms)
+✔ LP handles bounds and infeasibility (0.11957ms)
+✔ buffers and percentiles (0.195725ms)
+✔ critical chain: resource-feasible schedule, chain, buffers (1.166308ms)
+✔ critical chain follows a resource conflict, not only logic (0.286732ms)
+✔ thinking-process logic checks (1.023112ms)
+✔ capacity plan of the steel cell matches the hand calculation (0.479403ms)
+✔ drum and actions (1.45249ms)
+✔ simulator: same seed gives the same run; material is conserved (36.310435ms)
+✔ simulator: a deterministic line runs at the slowest station (5.67118ms)
+✔ simulator: queues build in front of the constraint when release is uncontrolled (10.495114ms)
+✔ simulator: DBR cuts WIP and lead time for almost the same throughput (16.445885ms)
+✔ simulator: CONWIP caps the work in the line (10.013798ms)
+✔ simulator: improving non-constraints does not raise throughput; exploiting the constraint does (22.634996ms)
+✔ simulator: the constraint migrates after elevation (8.393214ms)
+✔ simulator: downtime events and outages (48.234874ms)
+✔ simulator: DBR buffer status and shortages (6.982287ms)
+✔ simulator: delivery performance and money use the stated prices (6.045795ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.407485
+"
+tpm-src/tests/content.test.js,0,0.11,"content tests passed: 1566
+"
+tpm-src/tests/unit.test.js,0,1.04,"unit tests passed: 167
+"
+reliability-src/tests/operator-interview.test.cjs,0,0.09,"Reliability operator interview tests passed
+"
+reliabilityworks-server/test.mjs,0,0.41,"PASS: authentication, enrollment, instructor invitations, class isolation, assignment/scenario, event targeting, score, concurrency protection, one submission, review, report, CSRF, invitation rotation, durable database.
+"

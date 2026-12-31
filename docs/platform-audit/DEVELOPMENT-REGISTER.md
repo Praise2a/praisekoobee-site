@@ -1,0 +1,51 @@
+# PraiseKoobee.com integrated platform development register
+
+**Authoritative baseline:** GitHub main `58e9d8a06b3e3310a1088f0efaf11c60b1c4dc17` verified 2026-12-31 against production. Includes the latest ReliabilityWorks light-default change, full meeting dialogue and navigation guide. No simulation engine, learner storage, certificate, course, or existing route was changed by this baseline release.
+
+## Requirement-level register
+
+[requirements.csv](requirements.csv) records every substantive line of the 30-section master scope with IDs, owning release, status, verification evidence and outstanding work. Status is conservative: ✅ completed and verified; 🟡 partial; 🔴 outstanding; 🔵 implemented and awaiting independent verification; ⚠️ blocked by identified dependency. A requirement is not complete merely because a screen or control exists.
+
+## Roadmap status
+
+| Release | Scope | Status | Evidence / next work |
+|---|---|---|---|
+| 1 | Current inventory and regression baseline | ✅ Completed and verified | 345 live byte matches, 665 render checks, 55 engine tests, curriculum, catalog and storage audits. Findings assigned to subsequent releases. |
+| 2 | Homepage and mobile presentation | 🔴 Outstanding | Preserve headline, portrait, claims, content; improve mobile priority and four visitor journeys. |
+| 3 | Featured simulator showcase | 🔴 Outstanding | Authentic current-app screenshots, outcomes, audience, level, guides and links. |
+| 4 | Industrial Simulation Center | 🔴 Outstanding | New route; complete verified catalog and Learning Hub anchor. |
+| 5 | Unified catalog/search | 🔴 Outstanding | Unified data; relevance, filters, favorites, recency, URLs. |
+| 6 | Navigation | 🔴 Outstanding | Preserve links; add unobtrusive access to search, simulators and dashboard. |
+| 7 | Learning Hub/role pathways | 🔴 Outstanding | Contextual sequences; preserve existing sections. |
+| 8 | Lean Sensei integration | 🔴 Outstanding | Link actual lessons and applicable resources. |
+| 9 | Six Sigma Sensei integration | 🔴 Outstanding | Per-lesson audit, relevant labs; preserve learning and certificate logic. |
+| 10 | Engineering Lab enhancement | 🔴 Outstanding | Filters, sequence, screenshots, metadata, recency and guides. |
+| 11 | Personal learning dashboard | 🔴 Outstanding | Read-only adapters, local progress disclosure, validated backup/restore. |
+| 12 | Resource library | 🔴 Outstanding | Metrics, templates and contextual cross-links. |
+| 13 | Koobee Method and Advisory | 🔴 Outstanding | Preserve IP, achievements and frameworks. |
+| 14 | ReliabilityWorks classroom | ⚠️ Dependency review | Existing local classroom; verify live service and authorized hosting. No paid dependency approved. |
+| 15 | Professional learning portfolios | 🔴 Outstanding | Simulated evidence distinct from real professional work. |
+| 16 | SEO, accessibility, performance | 🔴 Outstanding | Test during each release; final comprehensive audit. |
+| 17 | Comprehensive regression and acceptance | 🔴 Outstanding | Validate production, all release tests and remaining limitations. |
+| 18 | Competitions and virtual industrial campus | 🔴 Future phase | Architecture only in current project; no misleading unavailable UI. |
+
+## Release 1: evidence collected
+
+- [Page/route inventory](inventory.csv): 345 HTML files checked against the exact live HTTPS bytes. All 345 returned 200 and matched source. Explicit inventory covers 18 requested destinations and discovered pages from repository; links/assets, title/description/canonical, type/category, page purpose, static capabilities, storage references, dependencies, related links, and regression needs are recorded. Source-link scan reported zero missing local HTML/asset destinations (does not assert every dynamically constructed URL or external link works).
+- [Browser render matrix](browser-baseline.csv): 665 local guest render checks over all 345 HTML pages and representative widths 320, 375, 390, 430, 768, 1024, 1366, 1440, 1920. All HTTP 200; known /library/ redirect interrupted one measurement; Reliability Engineering Lab has overflow of 62 px at 320 and 8 px at 375. Initial render smoke uses WebGL-disabled fallback and is not a walkthrough of every interactive state.
+- [Engine tests](engine-tests.csv): 55/55 existing Node tests, including ReliabilityWorks maintenance-period / renewal finance checks, Academy, safety, dialogue and help guide, TOC, TPM, glossary, Kanban simulation invariants, classroom backend. Tests exercise an isolated environment, not a real learner's data.
+- [Preservation smoke](preservation-smoke.txt): actual Six Sigma lesson completion survives reload and navigation; certificate entrance preserved; all 13 named Engineering Lab launch destinations rendered; ReliabilityWorks clock advance survives reload and help guide does not advance it. No page errors in this smoke.
+- [Static link findings](source-link-findings.csv): no missing local link/asset destinations from static HTML. 32 missing canonical, 27 missing meta descriptions, 9 no static H1; inspect dynamic rendering and intentional redirects before fixing.
+- [Storage and classroom audit](storage-and-classroom.md): exact key/shape boundaries, guest-safe adapters, existing classroom service 404 and host unconfigured. Actual guest test found Six Sigma completion/certificate legacy-store mismatch; track for Release 9; do not silently grant credentials or lose old evidence. All backend tests pass locally, external hosting requires authorization.
+- [Catalog](catalog-audit.json): 35 launch entries (13 labs, 10 Lean Games and 12 embedded simulators), 316 lesson routes and 487 interactive references, 168 widget definitions; 35 actual screenshot checksums; full embedded launch checks.
+- [Lean Sensei course audit](lean-sensei-course-audit.csv), [curriculum](lean-sensei-curriculum.csv), [route smoke](lean-sensei-route-smoke.json): 12 active curricula and 3 redirects, 595 lesson records, 72/72 browser route checks. Existing gates preserved.
+- [Six Sigma released lesson audit](six-sigma-lesson-audit.csv): all 188 current lessons, 26 domains, 117 proposed laboratory links, flagged retrieval copy and technical coverage review items; no educational content altered.
+- Homepage screenshots: [mobile before](screenshots/home-before-390.webp) and [desktop before](screenshots/home-before-1440.webp).
+- Regression runners: `scripts/platform-audit/`. Browser harness uses isolated guest environment and may use fallback graphics. Later releases must run relevant actual interactions and test saved progress without touching real users' storage.
+- Rollback: baseline commit is retained on remote backup branch `backup/platform-baseline-20261231` and in repository history; deployment uses existing GitHub Pages workflow only. Changes will be proposed as independently reviewable commits, no hosting configuration changes.
+
+## Release evidence format
+
+For each release record actual diffs; tests and screenshots; saved data/URL preservation; known limitations; deployment workflow, exact production link and verification. Update individual requirement records only upon concrete evidence. Do not add fake screenshots, learning results, company claims, accreditation, payment, registration or unavailable features. Keep Takt Time Challenge unchanged (catalog links are allowed).
+
+Release 1: baseline and documentation only, no public application assets changed. The baseline stage is verified, but technical curriculum deep audits, full user interaction and external classroom hosting remain downstream requirements.
