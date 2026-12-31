@@ -32,9 +32,18 @@
 <li><strong>Identify the error.</strong> The camera moves to the station. In the first challenge you rotate the bracket and insert it backward yourself. In the others, press Watch the line and see what happens with no device.</li>
 <li><strong>Select a device.</strong> Each option says what it does. Some of them do not check anything at all. Choosing one of those is allowed, and the result will show you why it fails.</li>
 <li><strong>Install</strong> the device. It appears at the station, and the label shows its name.</li>
-<li><strong>Test the process.</strong> Forty units run down the belt. Each error is flagged where it happens: prevented, detected and held, or not stopped.</li>
+<li><strong>Hands-on challenge test.</strong> When a counter, sequence verifier or label device is installed, try a known-bad sample and a known-good sample in the separate Hands-on challenge test panel. Compare the release response before running production. Challenge 4 reveals these controls after testing an option.</li>
+<li><strong>Test the process.</strong> Forty units run down the belt. Each error is flagged where it happens: prevented, detected and held, or not stopped. The separate hands-on demonstrations show device response; they do not replace the scored production trials.</li>
 <li><strong>Read the result</strong> on the plant board and in the message under the buttons, then the short explanation of why it works and where it stops working. If the device was the wrong one, you can choose another device and test again, and the points for that challenge drop a little for each wrong choice.</li></ol>
-<p class="note">Everything shown on the board comes from the simulated line itself. If a number on the board changes, something happened on the belt.</p></section>
+<p class="note">The plant board counts simulated production events. Hands-on sample challenges show feedback and the physical device response without adding production units to the trial totals.</p>
+<h3>Test an actual device response, not just the chart</h3>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Installed device</th><th scope="col">Challenge test controls</th><th scope="col">Expected response</th></tr></thead><tbody>
+<tr><td>Fastener counting system</td><td>Try 3 of 4 fasteners / Try all 4 fasteners</td><td>Three completions keep the release interlock closed; four meet the count criterion. Count alone cannot verify torque, screw type or thread condition.</td></tr>
+<tr><td>Sequence verification system</td><td>Skip verification / Perform all three steps</td><td>Skipped verification blocks release. The correct sequence is position → secure → verify; a wrong configuration can block even the approved sample.</td></tr>
+<tr><td>Label warning light</td><td>Try wrong label (warning) / Try correct label (order A)</td><td>A warning illuminates but there is no physical stopping gate.</td></tr>
+<tr><td>Label verification gate</td><td>Try wrong label (order B) / Try correct label (order A)</td><td>The mismatched label keeps the gate lowered. A matching label permits release.</td></tr>
+</tbody></table></div>
+<p>Open <strong>Real-life application</strong> in a challenge or the <strong>Concepts</strong> dialog for examples from an asymmetric industrial bracket fixture, powered nutrunner, guarded assembly cell and order-verification station. Real safeguarding must be independently validated by qualified professionals.</p></section>
 
 <section class="chapter" id="journey"><h2>3. The path through the game</h2>
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Station</th><th scope="col">The error</th><th scope="col">The idea you are testing</th></tr></thead><tbody>
@@ -85,11 +94,11 @@
 <div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">How the 20 points are earned</th></tr></thead><tbody>
 <tr><td>Contact, fixed-value, motion-step, warning vs control</td><td>20 for the right device on the first try, 13 after one wrong choice, 6 after two or more. The motion-step challenge also needs the sequence set in the right order.</td></tr>
 <tr><td>Final line</td><td>Share of the no-device escapes that your plan prevents or catches: 20 × (1 − escapes with your plan ÷ escapes with no device), rounded. You can run it again after changing the choices; the budget limit applies each time.</td></tr></tbody></table></div>
-<p>You can replay any challenge from the numbers at the top. A retry replaces its earlier points; it does not add to them. The score by challenge is on the completion screen with a plain statement of whether you reached 80.</p></section>
+<p>You can replay any challenge from the numbers at the top. The game retains your best points for each challenge; repeat attempts do not add another set of points. Wrong-choice penalties remain within the current playthrough. The final line may be rerun to improve the result, and Play again starts a fresh playthrough. Read the displayed production result separately from the best score. The score by challenge is on the completion screen with a plain statement of whether you reached 80.</p></section>
 
 <section class="chapter" id="tips"><h2>8. Controls, tips and troubleshooting</h2>
 <ul><li><strong>Camera.</strong> Drag to rotate, scroll or pinch to zoom, and use the buttons above the scene to jump to a station or back to the whole plant. Click a machine, bench or device to read its description.</li>
-<li><strong>Full screen.</strong> The button in the top corner of the scene fills the screen with the plant; press it again to come back to the page.</li>
+<li><strong>Full screen.</strong> The Full screen button fills the screen with the plant. Press Exit full screen or Escape to return to the choices; the expanded-view fallback has the same exit control.</li>
 <li><strong>Keyboard.</strong> Tab moves through the progress buttons, the camera buttons and the choices in order. Enter or Space activates the focused button.</li>
 <li><strong>Phone.</strong> The scene stays at the top while the choices and the plant board scroll below it. Turn the phone sideways for a wider view.</li>
 <li><strong>Skip to result.</strong> While a run is playing, the button in the corner jumps to the finished numbers.</li>
@@ -103,4 +112,4 @@
 <li>Ask whether a warning is enough. If someone can ignore it and the product still ships, it is a warning, not a control.</li>
 <li>Check what the device does not cover. A counter cannot see a wrong fastener; a keyed fixture protects one error at one station.</li>
 <li>Count what the held units cost. A device that stops the line has a price, and the right choice depends on what an escape costs you.</li></ul>
-<p><a class="button" href="./">Return to game</a> <a href="../help.html">All Lean Games Helper Guides</a></p></section></article></main></body></html>
+<p><a class="button" href="./">Return to game</a> <a href="../help.html">All Lean Games Helper Guides</a></p></section></article></main><footer><a href="/simulators/guides/">All Simulator Help Guides</a></footer></body></html>

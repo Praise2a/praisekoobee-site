@@ -62,3 +62,5 @@
 .sim-card .sim-detail-content{padding-bottom:12px}
 .sim-grid:not(:has(details[open])){align-items:stretch}
 .sim-grid .sim-card:has(.sim-lessons) .sim-details{margin-bottom:0}
+
+.sim-guide-entry{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0}.sim-guide-entry .btn{min-height:44px;padding:10px 16px;font-size:.77rem;letter-spacing:.035em;text-transform:none}.sim-guide-entry .btn:after{display:none}.sim-guide-entry span{font-size:.86rem;color:var(--muted)}

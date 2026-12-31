@@ -14,6 +14,27 @@
   var menuInner = menuRoot && menuRoot.querySelector('.inner');
   var topList = nav.querySelector('.wrap > ul');
   var enhanced = !frozenApp && !!(topList && menuInner && topList.querySelector('a[data-sec="hub"]'));
+  // Shared guide destinations are available even on earlier editorial pages
+  // that have not yet regenerated the canonical header markup.
+  function guideLink(id, after, href, title, detail, desktop) {
+    var container = document.getElementById(id);
+    if (!container || container.querySelector('a[href="' + href + '"]')) return;
+    var origin = container.querySelector('a[href="' + after + '"]');
+    if (!origin) return;
+    var link = document.createElement('a'); link.href = href;
+    if (desktop) { var b = document.createElement('b'); b.textContent = title; link.appendChild(b); }
+    else link.appendChild(document.createTextNode(title));
+    var small = document.createElement('small'); small.textContent = detail; link.appendChild(small);
+    origin.insertAdjacentElement('afterend', link);
+  }
+  if (enhanced) {
+    ['dd','m'].forEach(function(prefix) {
+      var desktop = prefix === 'dd';
+      guideLink(prefix+'-simulators','/simulators/','/simulators/guides/','All Simulator Help Guides','35 guides, controls and worked examples',desktop);
+      guideLink(prefix+'-simulators','/simulators/#course-simulators','/simulators/guides/#course-guides','Course simulator guides','Walkthroughs for all 12 Lean Sensei studios',desktop);
+      guideLink(prefix+'-hub','/learning-hub/#pathways','/simulators/guides/','Simulator Help Guides','Find guides for every game and lab',desktop);
+    });
+  }
   /* Skip link target: give the page's main landmark the id the link points to. */
   var mn = document.querySelector('main');
   if (mn && !mn.id && !document.getElementById('main')) mn.id = 'main';

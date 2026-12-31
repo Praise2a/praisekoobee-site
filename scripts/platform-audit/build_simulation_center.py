@@ -23,6 +23,11 @@ if release_dates.exists():
     dates = json.loads(release_dates.read_text())
     for entry in entries:
         if entry["id"] in dates: entry.update(dates[entry["id"]])
+guide_routes = Path(__file__).resolve().parent / "helper-guide-routes.json"
+if guide_routes.exists():
+    guide_map = json.loads(guide_routes.read_text())
+    for entry in entries:
+        if entry["id"] in guide_map: entry["guide"] = guide_map[entry["id"]]
 e = lambda v: html.escape(str(v), quote=True)
 lookup = {x["id"]: x for x in entries}
 assert len(lookup) == 35

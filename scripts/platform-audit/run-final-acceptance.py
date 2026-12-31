@@ -44,6 +44,7 @@ def make_jobs(snapshot,base,browser,through,profile):
  add('R2-homepage',2,'Homepage brand, evidence, mobile primary actions, original contact target',a('homepage_browser.py'))
  add('R3-showcase',3,'Homepage showcased simulations and valid routes',a('showcase_browser.py'))
  add('R4-center',4,'Catalog thumbnails, 35 launches, guides, application links',a('simulation_center_browser.py'),timeout=300)
+ if (snapshot/a('helper-guides-acceptance.py')).is_file():add('R4-all-helper-guides',4,'All simulation guide renders and native discovery links',a('helper-guides-acceptance.py'),timeout=900)
  add('R5-discovery-model',5,'Simulation Center filters, preferences, history model',a('simulation_discovery_model_test.mjs'),group='unit')
  add('R5-discovery-browser',5,'Search/filter/favorites/recents/share round-trip',a('simulation_discovery_browser.py'),timeout=300)
  add('R5-discovery-final',5,'Theme-width contrast, accessible favorites, clipboard fallback',a('simulation_discovery_final_smoke.py'))
