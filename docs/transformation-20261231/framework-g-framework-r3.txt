@@ -1,0 +1,20 @@
+Original Canvas2D perspective projection unchanged. Eighteen responsive interaction checks: 9 widths × 2 themes; zero overflow, source-preservation assertions, keyboard Home/ArrowLeft, pointer drag pixel change, native disclosure keyboard opening, no JS page errors.
+g-framework light 320 PASS
+g-framework light 375 PASS
+g-framework light 390 PASS
+g-framework light 430 PASS
+g-framework light 768 PASS
+g-framework light 1024 PASS
+g-framework light 1366 PASS
+g-framework light 1440 PASS
+g-framework light 1920 PASS
+g-framework dark 320 PASS
+g-framework dark 375 PASS
+g-framework dark 390 PASS
+g-framework dark 430 PASS
+g-framework dark 768 PASS
+g-framework dark 1024 PASS
+g-framework dark 1366 PASS
+g-framework dark 1440 PASS
+g-framework dark 1920 PASS
+18/18 passed.
