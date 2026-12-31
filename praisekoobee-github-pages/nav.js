@@ -30,7 +30,7 @@
   if (enhanced) {
     ['dd','m'].forEach(function(prefix) {
       var desktop = prefix === 'dd';
-      guideLink(prefix+'-simulators','/simulators/','/simulators/guides/','All Simulator Help Guides','37 guides, controls and worked examples',desktop);
+      guideLink(prefix+'-simulators','/simulators/','/simulators/guides/','All Simulator Help Guides','35 guides, controls and worked examples',desktop);
       guideLink(prefix+'-simulators','/simulators/#course-simulators','/simulators/guides/#course-guides','Course simulator guides','Walkthroughs for all 12 Lean Sensei studios',desktop);
       guideLink(prefix+'-hub','/learning-hub/#pathways','/simulators/guides/','Simulator Help Guides','Find guides for every game and lab',desktop);
     });
