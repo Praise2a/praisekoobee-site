@@ -54,3 +54,22 @@
   window.addEventListener('pageshow',refresh);
   window.addEventListener('storage',event=> {if(event.key===null || leanKeys.has(event.key) || event.key==='pk-ssl-v1')refresh()});
 })();
+
+/* Expose historical deep links and native objective disclosures even when their
+   parent resource directory is initially folded. No progress writes. */
+(() => {
+ const reveal=()=>{
+   let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+   const target=document.getElementById(id);
+   if(!target||!target.closest('main'))return;
+   let opened=false;
+   if(target instanceof HTMLDetailsElement&&!target.open){target.open=true;opened=true}
+   for(let el=target.parentElement;el;el=el.parentElement){
+     if(el instanceof HTMLDetailsElement&&!el.open){el.open=true;opened=true}
+   }
+   if(opened)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+ };
+ window.addEventListener('hashchange',reveal);
+ window.addEventListener('pageshow',reveal);
+ reveal();
+})();

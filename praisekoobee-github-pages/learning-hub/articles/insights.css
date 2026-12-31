@@ -1,0 +1,52 @@
+/* R4 — editorial knowledge directory and article navigation, opt-in. */
+.pk-insights-index,.pk-insight-article{background:var(--pk-editorial-bg);color:var(--pk-editorial-text);font-family:var(--pk-font)}
+.pk-insights-index .pk-page{padding-block:clamp(25px,4vw,54px) 14px}
+.pk-insights-index .pk-page h1,.pk-insight-article .ar-head h1{font:400 var(--pk-editorial-page-size)/1.15 var(--pk-editorial-serif);color:var(--pk-editorial-text);max-width:28ch;text-wrap:balance}
+.pk-insights-index .pk-page .lede{font-size:1.04rem;line-height:1.6;color:var(--pk-editorial-muted)}
+.pk-insights-index .pk-page .eyebrow{color:var(--pk-editorial-gold)}
+.pk-insights-index .pk-sec.first{padding-block:16px 40px}
+.pk-insights-directory{max-width:1180px;margin-inline:auto;font-size:1rem;line-height:1.6}
+.pk-insights-directory h2{font:400 var(--pk-editorial-section-size)/1.15 var(--pk-editorial-serif);margin:0 0 10px;color:var(--pk-editorial-text)}
+.pk-insights-directory p{font-size:.93rem;line-height:1.55;color:var(--pk-editorial-muted);margin:0 0 12px;max-width:78ch}
+.pk-insight-controls{padding:14px;border:1px solid var(--pk-editorial-line);border-top:3px solid var(--pk-editorial-teal);background:var(--pk-editorial-surface);border-radius:10px;margin:18px 0 28px}
+.pk-insight-controls label{display:block;font-size:.85rem;color:var(--pk-editorial-text);font-weight:600;margin:0 0 5px}
+.pk-insight-searchline{display:flex;gap:8px;margin:0 0 12px}
+.pk-insight-searchline input{min-width:0;flex:1;font:inherit;font-size:.94rem;min-height:44px;color:var(--pk-editorial-text);background:var(--pk-editorial-bg);padding:9px 12px;border:1px solid var(--pk-editorial-line);border-radius:7px}
+.pk-insight-searchline input::placeholder{color:var(--pk-editorial-muted);opacity:1}
+.pk-insight-searchline button{font:650 .88rem/1.4 var(--pk-font);color:var(--pk-editorial-teal-ink);background:var(--pk-editorial-teal-fill);border:1px solid var(--pk-editorial-line);padding:8px 14px;border-radius:7px;cursor:pointer;min-height:44px}
+.pk-insight-categories,.pk-insight-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pk-insight-categories a,.pk-insight-tags a{display:inline-flex;align-items:center;min-height:36px;padding:6px 10px;border:1px solid var(--pk-editorial-line);border-radius:6px;color:var(--pk-editorial-teal);font-size:.82rem;line-height:1.4;text-decoration:none;font-weight:600;background:var(--pk-editorial-bg)}
+.pk-insight-categories a[aria-current="true"]{background:var(--pk-editorial-action);color:var(--pk-editorial-action-ink);border-color:var(--pk-editorial-action)}
+.pk-insight-categories a:hover,.pk-insight-tags a:hover{border-color:var(--pk-editorial-teal)}
+.pk-insight-controls #insight-status{margin:8px 0 0;font-weight:600;color:var(--pk-editorial-text)}
+.pk-insight-controls #insight-empty{margin:8px 0 0;color:var(--pk-editorial-muted)}
+.pk-insights-index [hidden]{display:none!important}
+.pk-insight-count{font:650 .82rem/1.4 var(--pk-font);color:var(--pk-editorial-gold);display:inline-block;vertical-align:middle}
+.pk-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.pk-insight-card{display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid var(--pk-editorial-line);border-radius:10px;background:var(--pk-editorial-surface);min-width:0;box-shadow:var(--pk-editorial-shadow)}
+.pk-insight-card .pk-insight-kind{font:650 .76rem/1.4 var(--pk-font);color:var(--pk-editorial-gold);margin:0}
+.pk-insight-card h3{font:650 clamp(1.03rem,1.5vw,1.2rem)/1.38 var(--pk-font);margin:0;min-width:0;overflow-wrap:anywhere;color:var(--pk-editorial-text)}
+.pk-insight-card h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--pk-editorial-line)}
+.pk-insight-card h3 a:hover{color:var(--pk-editorial-teal);text-decoration-color:var(--pk-editorial-teal)}
+.pk-insight-card p{margin:0;font-size:.91rem}
+.pk-insight-card .pk-insight-meta{font-size:.8rem;color:var(--pk-editorial-muted);margin-top:auto;padding-top:6px}
+.pk-insight-cardtags{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.pk-insight-cardtags span{font-size:.72rem;color:var(--pk-editorial-muted);padding:2px 5px;border-radius:4px;background:var(--pk-editorial-soft);border:1px solid var(--pk-editorial-line);line-height:1.4}
+.pk-insight-article .ar-head{padding-block:clamp(26px,4vw,52px) 8px}
+.pk-insight-article .ar-head h1{max-width:24ch}
+.pk-insight-article .ar-meta{color:var(--pk-editorial-muted);border-color:var(--pk-editorial-line)}
+.pk-insight-article .ar-meta b{color:var(--pk-editorial-text)}
+.pk-insight-article .ar-crumb,.pk-insight-article .ar-dek{color:var(--pk-editorial-muted)}
+.pk-insight-article .ar-crumb a{color:var(--pk-editorial-teal)}
+.pk-insight-article .pk-insight-estimate{font-size:.82rem;color:var(--pk-editorial-muted);margin:6px 0 0}
+.pk-insight-article .ar-body{font-size:clamp(1rem,1.01vw,1.06rem);line-height:1.76}
+.pk-insight-article .ar-body a{color:var(--pk-editorial-teal)}
+.pk-insight-article .ar-body h2[id]{scroll-margin-top:108px}
+.pk-insight-toc,.pk-insight-next{padding:14px 18px;border:1px solid var(--pk-editorial-line);border-inline-start:3px solid var(--pk-editorial-gold);border-radius:8px;background:var(--pk-editorial-surface);margin:0 0 24px;min-width:0}
+.pk-insight-article .pk-insight-next{margin:28px 0 0}
+.pk-insight-article .ar-body :is(.pk-insight-toc,.pk-insight-next) h2{font:650 1.1rem/1.4 var(--pk-font);margin:0 0 10px;color:var(--pk-editorial-text)}
+.pk-insight-article .ar-body :is(.pk-insight-toc,.pk-insight-next) :is(p,li){font-size:.9rem;color:var(--pk-editorial-muted);margin:0 0 5px}
+.pk-insight-article .ar-body :is(.pk-insight-toc,.pk-insight-next) :is(ul,ol){margin:0;padding-inline-start:1.35em}
+.pk-insights-index :focus-visible,.pk-insight-article :is(.pk-insight-toc,.pk-insight-next,.pk-insight-tags) :focus-visible{outline:2px solid var(--pk-editorial-focus);outline-offset:3px}
+@media(max-width:900px){.pk-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pk-insight-grid{grid-template-columns:1fr;gap:9px}.pk-insight-card{padding:13px;gap:5px}.pk-insight-controls{padding:11px}.pk-insight-categories a,.pk-insight-tags a{min-height:36px;padding:6px 8px}.pk-insight-article .ar-col{padding-inline:16px}}

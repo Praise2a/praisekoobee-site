@@ -11,7 +11,7 @@
   }
 })(typeof window==='undefined'?globalThis:window,function(){
   'use strict';
-  const INDEX='/search/search-index.json?v=swtoolkit1', PACKED='/search/search-index.json.gz?v=swtoolkit1';
+  const INDEX='/search/search-index.json?v=transformation-r4', PACKED='/search/search-index.json.gz?v=transformation-r4';
   const GROUPS=['All','Courses','Lessons','Simulations','Reference','Templates','Frameworks','Articles & case studies','Assessments','Help guides','Site pages'];
   const PAGE_SIZE=24;
   const norm=v=>String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim().replace(/ +/g,' ');

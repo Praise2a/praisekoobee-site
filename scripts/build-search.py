@@ -79,6 +79,28 @@ for f in sorted(P.rglob('*.html')):
  elif url.startswith('/lean-games/') or url.startswith('/reliabilityworks/') or url=='/simulators/':kind='Simulation';group='Simulations'
  else:kind='Site page';group='Site pages'
  add(url,title,desc,kind,group)
+# Searchable knowledge-library classifications link directly to the filtered directory.
+# They are category navigation records, not invented standalone articles.
+knowledge_categories={
+ 'executive-leadership':'Executive leadership', 'strategy-execution':'Strategy execution',
+ 'operational-excellence':'Operational excellence', 'lean-manufacturing':'Lean manufacturing',
+ 'quality-engineering':'Quality engineering', 'reliability-engineering':'Reliability engineering',
+ 'performance-management':'Performance management', 'professional-case-studies':'Professional case studies',
+}
+for slug,name in knowledge_categories.items():
+ add('/learning-hub/articles/?category='+slug,name+' — Knowledge Library',
+     'Browse existing published insights and related professional resources in '+name.lower()+'.',
+     'Knowledge category','Articles & case studies',keywords=[name,'Knowledge Library','Insights'])
+# Professional objective paths have stable, distinct anchors and open their native disclosures.
+objective_names=['Operational Excellence Foundations','Lean Practitioner','Six Sigma Practitioner',
+ 'Quality Engineering','Statistical Engineering','Maintenance and Reliability','Manufacturing Leadership',
+ 'Supply Chain Management','Strategy Execution']
+for i,name in enumerate(objective_names,1):
+ anchor='objective-'+str(i)
+ assert hx.xpath('//*[@id=$anchor]',anchor=anchor), 'Missing professional pathway: '+anchor
+ add('/learning-hub/#'+anchor,name+' — Learning pathway',
+     'Follow the professional objective pathway using existing training, simulations and reference material.',
+     'Learning pathway','Courses',keywords=[name,'Learning Hub','Professional development'])
 # Current application names/learning objectives take priority over older Hub labels.
 toolmap={}
 for a in catalog:
