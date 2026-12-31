@@ -5,6 +5,74 @@
   if (!nav) return;
   var path = location.pathname.replace(/index\.html$/, '');
 
+  /* Shared editorial navigation only. Local application shells (including the
+     frozen Takt Time Challenge) keep their existing header and layout. */
+  var normalizedPath = path.replace(/\/index\.html$/, '/');
+  var frozenApp = /^\/reliabilityworks(?:\/|$)/.test(normalizedPath) ||
+    /^\/lean-games\/[^/.]+(?:\/|$)/.test(normalizedPath);
+  var menuRoot = document.getElementById('menu');
+  var menuInner = menuRoot && menuRoot.querySelector('.inner');
+  var topList = nav.querySelector('.wrap > ul');
+  var enhanced = !frozenApp && !!(topList && menuInner && topList.querySelector('a[data-sec="hub"]'));
+  function makeLink(href, label, cls, section) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    a.className = cls;
+    if (section) a.setAttribute('data-sec', section);
+    return a;
+  }
+  function ensureTop(href, label, section, before) {
+    if (topList.querySelector(':scope > li > a[href="' + href + '"]')) return;
+    var li = document.createElement('li');
+    li.appendChild(makeLink(href, label, 'link', section));
+    topList.insertBefore(li, before || null);
+  }
+  function ensureMobile(href, label, section, before) {
+    if (menuInner.querySelector('a.m[href="' + href + '"]')) return;
+    menuInner.insertBefore(makeLink(href, label, 'm', section), before || null);
+  }
+  function ensureHubExtra(container, desktop) {
+    if (!container || container.querySelector('a[href="/simulators/"]')) return;
+    var old = container.querySelector('a[href="/learning-hub/#simulations"]');
+    if (!old || !old.parentNode) return;
+    var a = document.createElement('a');
+    a.href = '/simulators/';
+    var label = desktop ? document.createElement('b') : document.createTextNode('Industrial Simulation Center');
+    if (desktop) label.textContent = 'Industrial Simulation Center';
+    a.appendChild(label);
+    var small = document.createElement('small');
+    small.textContent = 'Explore 35 laboratories, games and course simulators';
+    a.appendChild(small);
+    old.parentNode.insertBefore(a, old.nextSibling);
+  }
+  if (enhanced) {
+    nav.setAttribute('data-pk-nav-enhanced', '');
+    menuRoot.setAttribute('data-pk-nav-enhanced', '');
+    var insights = topList.querySelector('a[data-sec="insights"]');
+    ensureTop('/simulators/', 'Simulators', 'simulators', insights && insights.closest('li'));
+    ensureTop('/search/', 'Search', 'search', null);
+    var mobileInsights = menuInner.querySelector('a.m[href="/learning-hub/articles/"]');
+    var mobileContact = menuInner.querySelector('a[data-contact]');
+    ensureMobile('/simulators/', 'Simulators', 'simulators', mobileInsights && mobileInsights.closest('.mrow'));
+    ensureMobile('/search/', 'Search', 'search', mobileContact);
+    ensureHubExtra(document.getElementById('dd-hub'), true);
+    ensureHubExtra(document.getElementById('m-hub'), false);
+    /* Correct the old eight-lab directory count without removing its link. */
+    var desktopLab = document.querySelector('#dd-hub a[href="/learning-hub/engineering-lab/"] b');
+    if (desktopLab && desktopLab.textContent.trim() === 'Explore all eight labs') desktopLab.textContent = 'Explore all 13 applications';
+    var mobileLab = document.querySelector('#m-hub a[href="/learning-hub/engineering-lab/"]');
+    if (mobileLab && mobileLab.firstChild && mobileLab.firstChild.nodeType === 3 && mobileLab.firstChild.textContent.trim() === 'Explore all eight labs') mobileLab.firstChild.textContent = 'Explore all 13 applications';
+    /* My Learning is intentionally added only after its route is deployed. */
+    var toggleButton = document.getElementById('navtoggle');
+    if (toggleButton && !nav.querySelector('.pk-search-shortcut')) {
+      var search = makeLink('/search/', '', 'pk-search-shortcut', 'search');
+      search.setAttribute('aria-label', 'Search the website');
+      search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
+      toggleButton.parentNode.insertBefore(search, toggleButton);
+    }
+  }
+
   /* Skip link target: give the page's main landmark the id the link points to. */
   var mn = document.querySelector('main');
   if (mn && !document.getElementById('main')) mn.id = 'main';
@@ -16,13 +84,31 @@
     ['hub', /^\/(learning-hub|lean-sensei|lean-games|consulting|library|assessment)\//],
     ['insights', /^\/(?:learning-hub\/articles|leadership-case-studies)\//],
     ['advisory', /^\/advisory\//],
-    ['about', /^\/about\//]
+    ['about', /^\/about\//],
+    ['simulators', /^\/simulators(?:\/|$)/],
+    ['search', /^\/search(?:\/|$)/]
   ];
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
+  if (enhanced && /^\/six-sigma-sensei(?:\/|$)/.test(path)) cur = 'hub';
   nav.querySelectorAll('a.link[data-sec]').forEach(function (a) {
     a.classList.toggle('on', a.getAttribute('data-sec') === cur);
   });
+  if (enhanced) {
+    var navDestinations = nav.querySelectorAll('a.link[data-sec], a.pk-search-shortcut');
+    var phoneDestinations = menuInner.querySelectorAll('a.m');
+    function markCurrent(a) {
+      var href = a.getAttribute('href');
+      var exact = href === path;
+      var section = a.getAttribute('data-sec');
+      if (exact) a.setAttribute('aria-current', 'page');
+      else if (section && section === cur) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+      if (a.classList.contains('m')) a.classList.toggle('on', exact || !!(section && section === cur));
+    }
+    Array.prototype.forEach.call(navDestinations, markCurrent);
+    Array.prototype.forEach.call(phoneDestinations, markCurrent);
+  }
 
   /* Pages that carry their own contact form keep the visitor there. */
   var local = document.getElementById('contact') && document.getElementById('enquireform') ? '#contact'
@@ -93,7 +179,7 @@
     if (t) b.addEventListener('click', function () { var o = t.hidden; t.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); toggle.focus(); } });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1099 && !menu.hidden) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > (enhanced ? 1239 : 1099) && !menu.hidden) setMenu(false); });
 })();
 
 /* Phone width: stack simple content tables (no merged cells) so no column is cut off.

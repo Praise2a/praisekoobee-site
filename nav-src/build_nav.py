@@ -143,6 +143,46 @@ def nav_html():
 <!-- pk-nav:end -->'''
 
 
+# Only editorial pages and public directories adopt the expanded header. App
+# screens retain their independent navigation sizing and controls. The reserved
+# personal learning dashboard is deliberately not linked before Release 11.
+def editorial_nav(path):
+    rel = str(path).replace(os.sep, '/').lstrip('/')
+    return not (rel.startswith('reliabilityworks/') or
+                re.match(r'lean-games/[^/]+/', rel))
+
+
+def enhance_nav_markup(markup):
+    """Add the Release 6 direct links idempotently to existing shared markup.
+
+    Used both for newly generated public editorial pages and narrow static
+    fallbacks on the main entry pages; do not rewrite existing page footers.
+    """
+    if 'data-pk-nav-enhanced' in markup:
+        return markup
+    markup = markup.replace('Explore all eight labs', 'Explore all 13 applications')
+    markup = markup.replace('<nav class="nav" aria-label="Main">', '<nav class="nav" aria-label="Main" data-pk-nav-enhanced>', 1)
+    markup = markup.replace('<div class="menu" id="menu" hidden>', '<div class="menu" id="menu" data-pk-nav-enhanced hidden>', 1)
+    sim = '      <li><a class="link" data-sec="simulators" href="/simulators/">Simulators</a></li>\n'
+    search = '      <li><a class="link" data-sec="search" href="/search/">Search</a></li>\n'
+    markup = markup.replace('      <li class="has-drop"><a class="link" data-sec="insights"', sim + '      <li class="has-drop"><a class="link" data-sec="insights"', 1)
+    markup = markup.replace('    </ul>\n    <a class="btn btn-solid navcta"', search + '    </ul>\n    <a class="btn btn-solid navcta"', 1)
+    markup = markup.replace('    <div class="mrow"><a class="m" href="/learning-hub/articles/">Insights', '    <a class="m" data-sec="simulators" href="/simulators/">Simulators</a>\n    <div class="mrow"><a class="m" href="/learning-hub/articles/">Insights', 1)
+    markup = markup.replace('    <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>', '    <a class="m" data-sec="search" href="/search/">Search</a>\n    <a class="btn btn-solid" data-contact href="/#contact">Get in Touch</a>', 1)
+    # Preserve the previous Learning Hub #simulations anchor. Provide the new
+    # Center as its own item in both desktop and mobile practice groups.
+    desktop = '<a href="/simulators/"><b>Industrial Simulation Center</b><small>Explore 35 laboratories, games and course simulators</small></a>'
+    mobile = '<a href="/simulators/">Industrial Simulation Center<small>Explore 35 laboratories, games and course simulators</small></a>'
+    old = re.compile(r'<a href="/learning-hub/#simulations">.*?</a>')
+    matches = list(old.finditer(markup))
+    if len(matches) >= 2:
+        pos = matches[1].end(); markup = markup[:pos] + mobile + markup[pos:]
+        pos = matches[0].end(); markup = markup[:pos] + desktop + markup[pos:]
+    markup = markup.replace('    <button class="navtoggle"', '    <a class="pk-search-shortcut" data-sec="search" href="/search/" aria-label="Search the website"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></a>\n    <button class="navtoggle"', 1)
+    markup = markup.replace('<!-- pk-nav:end -->','<noscript><nav class="pk-nav-fallback" aria-label="Quick links without JavaScript"><a href="/learning-hub/">Learning Hub</a><a href="/simulators/">Simulators</a><a href="/search/">Search</a><a href="/#contact">Get in Touch</a></nav></noscript>\n<!-- pk-nav:end -->',1)
+    return markup
+
+
 def footer_html():
     cols = ''
     for h, ls in FOOTER:
@@ -206,9 +246,13 @@ def process(path):
     o = s
     if '<nav' not in s:
         return False
+    rel = os.path.relpath(path, ROOT)
+    if rel.replace(os.sep, '/').startswith('lean-games/takt-time-challenge/'):
+        return False  # frozen by owner; leave file byte-for-byte untouched
+    shared_nav = enhance_nav_markup(nav_html()) if editorial_nav(rel) else nav_html()
     # navigation + phone menu
     if '<!-- pk-nav:start -->' in s:
-        s = re.sub(r'<!-- pk-nav:start -->.*?<!-- pk-nav:end -->', lambda m: nav_html(), s, count=1, flags=re.S)
+        s = re.sub(r'<!-- pk-nav:start -->.*?<!-- pk-nav:end -->', lambda m: shared_nav, s, count=1, flags=re.S)
     else:
         # Only a page's own site menu (<nav class="nav">) may be replaced. A page's own <nav> (tabs, steps, chapters) is never touched:
         # the 2026-12-27 run took those for the site menu and wrecked the Engineering Lab pages. Pages without a menu go through apply_lab_shell.py.
@@ -218,7 +262,7 @@ def process(path):
         j = s.find('</nav>', i) + len('</nav>')
         k = s.find('<div class="menu"', j)
         end = balanced_div_end(s, k) if k >= 0 else j
-        s = s[:i] + nav_html() + s[end:]
+        s = s[:i] + shared_nav + s[end:]
     # main landmark for pages that have none
     if '<main' not in s and '<!-- pk-nav:end -->' in s and '<!-- pk-footer:start -->' in s:
         a = s.index('<!-- pk-nav:end -->') + len('<!-- pk-nav:end -->'); b = s.index('<!-- pk-footer:start -->')

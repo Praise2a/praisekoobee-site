@@ -134,3 +134,43 @@ html ol.jd-steps{padding:.7rem .9rem .7rem 2.4rem}
 footer .ft-band a.ft-btn{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:15px 26px;font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(135deg,#937D59,#EFE3C6 55%,#D6C5A4);box-shadow:0 8px 22px rgba(0,0,0,.35)}
 footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:currentColor;opacity:.8}
 @media(max-width:700px){footer .ft-band a.ft-btn{display:flex;justify-content:center}}
+
+/* Shared editorial navigation only: app-specific navigation retains its proven
+   breakpoint, layout and controls. Added links have a comfortable touch target. */
+.nav[data-pk-nav-enhanced] .wrap{gap:18px}
+.nav[data-pk-nav-enhanced] .wrap>ul{gap:clamp(12px,1.4vw,22px);min-width:0}
+.nav[data-pk-nav-enhanced] a.link{font-size:.78rem;letter-spacing:.095em;line-height:1.4;min-height:44px;display:flex;align-items:center}
+.nav[data-pk-nav-enhanced] .navcta{margin-left:3px;padding:12px 18px}
+.nav[data-pk-nav-enhanced] .caret{min-height:44px}
+.nav[data-pk-nav-enhanced] .pk-search-shortcut{display:none;width:44px;height:44px;flex:none;align-items:center;justify-content:center;color:var(--paper);border:1px solid var(--line);border-radius:50%;text-decoration:none}
+.nav[data-pk-nav-enhanced] .pk-search-shortcut svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round}
+.nav[data-pk-nav-enhanced] .pk-search-shortcut[aria-current]{border-color:var(--accent);color:var(--accent)}
+.nav[data-pk-nav-enhanced] .pk-search-shortcut:focus-visible,.nav[data-pk-nav-enhanced] a.link:focus-visible,.nav[data-pk-nav-enhanced] .caret:focus-visible,.menu[data-pk-nav-enhanced] a.m:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.menu[data-pk-nav-enhanced] a.m[aria-current],.menu[data-pk-nav-enhanced] a.m.on{color:var(--accent);font-weight:500}
+.pk-nav-fallback{padding:8px 24px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;color:var(--paper);font-size:.9rem}
+.pk-nav-fallback a{color:var(--accent);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1239px){
+ .nav[data-pk-nav-enhanced] .wrap{height:68px;gap:8px}
+ .nav[data-pk-nav-enhanced] .wrap>ul{display:none}
+ .nav[data-pk-nav-enhanced] .navcta.btn{display:none}
+ .nav[data-pk-nav-enhanced] .navtoggle,.nav[data-pk-nav-enhanced] .pk-search-shortcut{display:inline-flex}
+ .nav[data-pk-nav-enhanced] .pk-search-shortcut{margin-left:auto}
+ .nav[data-pk-nav-enhanced] .themetoggle{margin:0;flex:none}
+ .nav[data-pk-nav-enhanced] .navtoggle{margin:0}
+ .menu[data-pk-nav-enhanced]:not([hidden]){display:block}
+}
+@media(min-width:1240px) and (max-width:1365px){
+ .nav[data-pk-nav-enhanced] .wrap{gap:12px}
+ .nav[data-pk-nav-enhanced] .wrap>ul{gap:12px}
+ .nav[data-pk-nav-enhanced] a.link{font-size:.73rem;letter-spacing:.075em}
+ .nav[data-pk-nav-enhanced] .navcta{padding-inline:14px}
+}
+@media(min-width:1240px){.menu[data-pk-nav-enhanced]{display:none}}
+@media(max-width:360px){
+ .nav[data-pk-nav-enhanced] .wrap{gap:6px}
+ .nav[data-pk-nav-enhanced] .brand{gap:8px}
+ .nav[data-pk-nav-enhanced] .pk-search-shortcut{width:44px;height:44px}
+}
+/* Existing page-specific menu animations start rows at opacity zero. The
+   enhanced navigation renders controls immediately for keyboard and touch use. */
+.menu[data-pk-nav-enhanced] .mrow,.menu[data-pk-nav-enhanced] a.m,.menu[data-pk-nav-enhanced] .btn{opacity:1;animation:none}

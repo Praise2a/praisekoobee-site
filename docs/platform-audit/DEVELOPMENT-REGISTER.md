@@ -14,8 +14,8 @@
 | 2 | Homepage and mobile presentation | ✅ Completed and verified live | PR #290; Pages workflow 52910753290 success; exact production HTML/CSS verified. |
 | 3 | Featured simulator showcase | ✅ Completed and verified live | PR #291; Pages workflow 52911229555 success; all six production assets byte-matched. |
 | 4 | Industrial Simulation Center | ✅ Completed and verified live | PR #292; Pages workflow 52911879550 success; 37 production files verified exactly. |
-| 5 | Unified catalog/search | 🔵 Implemented; deployment pending | 35 simulator search entries and 1,925 unified resource routes; 36 responsive search tests, local favorites/history, verified dates, URL filters. |
-| 6 | Navigation | 🔴 Outstanding | Preserve links; add unobtrusive access to search, simulators and dashboard. |
+| 5 | Unified catalog/search | ✅ Completed and verified live (unknown dates remain noted) | PR #293; Pages workflow 52912845151 success; all 12 live assets exact. |
+| 6 | Navigation | 🔵 Implemented; deployment pending | Simulators and Search, 20 width/theme matrices; dashboard navigation deferred until real Release 11. |
 | 7 | Learning Hub/role pathways | 🔴 Outstanding | Contextual sequences; preserve existing sections. |
 | 8 | Lean Sensei integration | 🔴 Outstanding | Link actual lessons and applicable resources. |
 | 9 | Six Sigma Sensei integration | 🔴 Outstanding | Per-lesson audit, relevant labs; preserve learning and certificate logic. |
@@ -76,3 +76,9 @@ Release 4 live: https://praisekoobee.com/simulators/?v=platform-r4; production e
 ## Release 5: discovery and unified search
 
 [Simulation filters, sequence, favorites and recents](release-05-simulation-discovery.md) and [global searchable index](search-release-5.md), covering 1,925 unique source routes and 35 simulator entries. Searches include OEE, formula, lab, lesson, article and related template; category, keyboard, pagination, safe highlighting, local-only favorites/history and copyable URLs. Both share source-generated catalog metadata, and Learning Hub finder uses the same global index. Two verified feature dates from merged PRs; remaining dates unknown and not fabricated. All 18 width/theme checks for each surface, plus integrated simulator rerun and existing learner storage exact preservation; no registration, external search or analytics. Dedicated public /search/ awaits deployment; nav shortcut follows in Release 6.
+
+Release 5 live: https://praisekoobee.com/search/?q=OEE and https://praisekoobee.com/simulators/?q=OEE; all 12 changed production assets verified.
+
+## Release 6: shared editorial navigation
+
+[Detailed evidence](release-06-navigation.md). Direct Simulators and Search in editorial header with responsive menu, preserved original 29 unique nav destination URLs, keyboard/Escape, touch and no-script fallbacks on eight core pages, shared builder and idempotent runtime for existing editorial pages. App-specific nav and Takt Time frozen, no dead dashboard link before Release 11. 20/20 matrices across 4 main routes, 8 dynamic editorial/course checks, 8 protected app checks, 4 no-JS fallback cases. Integrated post-Release5 rerun passed. Awaiting public deployment.
