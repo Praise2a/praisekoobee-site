@@ -16,6 +16,11 @@ DIR = SITE / "simulators"
 DIR.mkdir(parents=True, exist_ok=True)
 source = json.loads(SOURCE.read_text())
 entries = source["entries"]
+release_dates = ROOT / "docs/platform-audit/catalog-release-dates.json"
+if release_dates.exists():
+    dates = json.loads(release_dates.read_text())
+    for entry in entries:
+        if entry["id"] in dates: entry.update(dates[entry["id"]])
 e = lambda v: html.escape(str(v), quote=True)
 lookup = {x["id"]: x for x in entries}
 assert len(lookup) == 35
@@ -70,6 +75,8 @@ def card(x):
     if x.get("relatedSimulations"):
         details+="<h4>Related simulations</h4><ul>"+"".join(f'<li><a href="#{e(j)}">{e(lookup[j]["title"])}</a></li>' for j in x["relatedSimulations"] if j in lookup)+"</ul>"
     img=x["screenshot"]
+    date=x.get("lastMeaningfulUpdate")
+    update=f'<p class="sim-verified-update">Verified feature release: <time datetime="{e(date)}">{e(date)}</time></p>' if date else ""
     return f'''
 <article class="sim-card" id="{e(i)}" data-sim-id="{e(i)}" data-type="{e(x["type"])}">
   <img class="sim-shot" src="{e(img["url"])}" width="840" height="525" alt="{e(img["alt"])}" loading="lazy" decoding="async">
@@ -77,6 +84,7 @@ def card(x):
     <div class="sim-label">{e(level)}</div>
     <h3>{e(x["title"])}</h3>
     <p class="sim-description">{e(x["description"])}</p>
+    {update}
     <ul class="sim-category" aria-label="Topics">{"".join(f"<li>{e(t)}</li>" for t in x["categories"])}</ul>
     <h4>Practice objectives</h4>
     {list_html(x["learningObjectives"])}
@@ -107,13 +115,55 @@ for x in entries:
 hub=(SITE/"learning-hub/index.html").read_text()
 nav=re.search(r"<!-- pk-nav:start -->.*?<!-- pk-nav:end -->",hub,re.S).group()
 foot=re.search(r"<!-- pk-footer:start -->.*?<!-- pk-footer:end -->",hub,re.S).group()
-head=hub.split("</head>")[0]
+head=hub.split("</head>")[0].replace('<link rel="stylesheet" href="/search/search.css?v=1">', "")
 head=head.replace("Learning Hub | Courses, Games, Templates and Articles","Industrial Simulation Center | Praise Koobee").replace("Lean courses, 3D games, simulations, templates, a glossary and articles for people who run or improve complex operations.","Launch 35 industrial simulators, laboratories and Lean games. Explore authentic manufacturing environments, engineering experiments and interactive course activities.").replace("https://praisekoobee.com/learning-hub/","https://praisekoobee.com/simulators/").replace("Find it, learn it, practise it.","Industrial Simulation Center")
-head+='\n<link rel="stylesheet" href="/simulators/center.css?v=1">\n</head>'
+head+='\n<link rel="stylesheet" href="/simulators/center.css?v=2">\n<link rel="stylesheet" href="/simulators/discovery.css?v=1">\n</head>'
 rows=[]
 for typ,slug,title,desc,route,overview in groups:
     cards=[x for x in entries if x["type"]==typ]
     rows.append(f'<section class="sim-group" id="{slug}" aria-labelledby="{slug}-heading"><div class="sim-group-heading"><div><p class="eyebrow">{len(cards)} launch destinations</p><h2 id="{slug}-heading">{title}</h2><p>{desc}</p></div>{link(route,overview,**{"class":"sim-overview"})}</div><div class="sim-grid">{"".join(card(x) for x in cards)}</div></section>')
+# Optional learning sequences from the existing published simulations. Each
+# sequence is suggested editorial guidance rather than an enrollment constraint.
+pathways=[
+    ("Lean fundamentals", "Learn how a flow system behaves; practise workplace organization, takt and production flow.",
+      ["embedded-eight-wastes-and-flow","5s-workplace","takt-time-challenge","one-piece-flow","lean-factory-floor","value-stream-map"]),
+    ("Quality & statistical engineering", "Establish trustworthy measurements, monitor stability, analyze effects and confirm an improvement.",
+      ["msa-lab","spc-lab","statistical-engineering-lab","inference-lab","doe-lab","precision-launch"]),
+    ("Maintenance & reliability", "Understand equipment losses, investigate failure data, then manage a simulated maintenance program.",
+      ["embedded-total-productive-maintenance","reliability-lab","monte-carlo-lab","reliabilityworks"]),
+    ("Flow & supply chain", "Map a value stream, control releases, reduce changeovers and compare replenishment decisions.",
+      ["embedded-value-stream-mapping","embedded-pull-kanban-and-heijunka","smed-changeover","heijunka-production-leveling","supply-chain-lab"]),
+    ("Operations leadership", "Measure plant performance, manage operational tradeoffs, then prioritize improvement portfolios.",
+      ["embedded-oee-ooe-and-teep","oee-lab","lean-factory-floor","plant-manager","run-the-funnel"])
+]
+pathways_html='<section class="sim-sequences" aria-labelledby="sim-path-heading"><p class="eyebrow">Recommended learning sequences</p><h2 id="sim-path-heading">Choose a path through the simulations</h2><p>These are optional practice sequences, not course prerequisites. Select any application at any time.</p><div class="sim-sequence-grid">'
+for title,desc,items in pathways:
+    assert all(i in lookup for i in items)
+    pathways_html+=f'<details class="sim-sequence"><summary>{e(title)} <span>{len(items)} steps</span></summary><p>{e(desc)}</p><ol>'+''.join(f'<li><a href="#{e(i)}">{e(lookup[i]["title"])}</a></li>' for i in items)+'</ol></details>'
+pathways_html+='</div></section>'
+controls_html='''<section class="sim-discovery" id="sim-discovery" aria-labelledby="sim-find-heading" hidden>
+  <p class="eyebrow">Find your next exercise</p>
+  <h2 id="sim-find-heading">Search and filter simulations</h2>
+  <p class="sim-discovery-intro">Search by title, acronym, technical term or industrial problem. Results also match learning objectives and embedded lesson tools.</p>
+  <form id="sim-filter-form" role="search" aria-label="Search industrial simulations">
+    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" placeholder="e.g., OEE, gage R&amp;R, machine downtime" autocomplete="off" aria-controls="sim-filter-results"></div>
+    <div class="sim-filter-selects">
+      <div><label for="sim-category">Engineering topic</label><select id="sim-category" name="category"><option value="">All topics</option></select></div>
+      <div><label for="sim-level">Suggested level</label><select id="sim-level" name="difficulty"><option value="">All levels</option></select></div>
+      <div><label for="sim-type">Application type</label><select id="sim-type" name="type"><option value="">All types</option></select></div>
+      <div><label for="sim-view">Show</label><select id="sim-view" name="view"><option value="all">All applications</option><option value="favorites">My favorites</option><option value="recent">Recently launched</option><option value="updated">Verified recent updates</option></select></div>
+    </div>
+    <div class="sim-filter-actions"><button type="button" id="sim-clear" class="sim-tool-button">Clear filters</button><button type="button" id="sim-share" class="sim-tool-button">Copy filter link</button><span id="sim-share-status" role="status"></span></div>
+    <div class="sim-share-fallback" id="sim-share-fallback" hidden><label for="sim-share-url">Copy this link manually</label><input id="sim-share-url" type="url" readonly></div>
+  </form>
+  <p class="sim-storage-note" id="sim-storage-note">Favorites and recently launched items are saved only in this browser. A copied filter link never includes your personal saved items or course progress.</p>
+  <p class="sim-results-status" id="sim-results-status" role="status" aria-live="polite" aria-atomic="true">35 launch destinations</p>
+</section>'''
+results_html='''<section class="sim-filter-results" id="sim-filter-results" aria-labelledby="sim-results-heading" hidden>
+  <h2 id="sim-results-heading" tabindex="-1">Filtered simulations</h2>
+  <p id="sim-empty-results" hidden></p>
+  <div class="sim-grid" id="sim-results-grid"></div>
+</section>'''
 page=f'''{head}
 <body data-route="simulators">
 {nav}
@@ -127,6 +177,9 @@ page=f'''{head}
   <p class="sim-note">For learners, instructors, engineers and operations leaders. Suggested levels are recommendations, not entry requirements. Each simulator opens independently.</p>
 </div></header>
 <div class="wrap sim-directory" id="sim-directory">
+{controls_html}
+{results_html}
+{pathways_html}
 {"".join(rows)}
 <p class="sim-return"><a href="/learning-hub/">← Back to Learning Hub</a></p>
 </div>
@@ -134,6 +187,7 @@ page=f'''{head}
 {foot}
 <script src="/nav.js"></script>
 <script src="/theme.js"></script>
+<script type="module" src="/simulators/discovery.mjs?v=1"></script>
 </body>
 </html>'''
 (DIR/"index.html").write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")

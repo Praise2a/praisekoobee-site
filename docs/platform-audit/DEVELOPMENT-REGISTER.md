@@ -13,8 +13,8 @@
 | 1 | Current inventory and regression baseline | ✅ Completed and verified | 345 live byte matches, 665 render checks, 55 engine tests, curriculum, catalog and storage audits. Findings assigned to subsequent releases. |
 | 2 | Homepage and mobile presentation | ✅ Completed and verified live | PR #290; Pages workflow 52910753290 success; exact production HTML/CSS verified. |
 | 3 | Featured simulator showcase | ✅ Completed and verified live | PR #291; Pages workflow 52911229555 success; all six production assets byte-matched. |
-| 4 | Industrial Simulation Center | 🔵 Implemented; deployment pending | 35 applications, 316 interactive lesson links, actual screenshots, 18/18 responsive and 35/35 launch tests. |
-| 5 | Unified catalog/search | 🔴 Outstanding | Unified data; relevance, filters, favorites, recency, URLs. |
+| 4 | Industrial Simulation Center | ✅ Completed and verified live | PR #292; Pages workflow 52911879550 success; 37 production files verified exactly. |
+| 5 | Unified catalog/search | 🔵 Implemented; deployment pending | 35 simulator search entries and 1,925 unified resource routes; 36 responsive search tests, local favorites/history, verified dates, URL filters. |
 | 6 | Navigation | 🔴 Outstanding | Preserve links; add unobtrusive access to search, simulators and dashboard. |
 | 7 | Learning Hub/role pathways | 🔴 Outstanding | Contextual sequences; preserve existing sections. |
 | 8 | Lean Sensei integration | 🔴 Outstanding | Link actual lessons and applicable resources. |
@@ -70,3 +70,9 @@ Release 3 live: https://praisekoobee.com/?v=platform-r3#simulation-showcase; all
 ## Release 4: central catalog
 
 [Full release evidence](release-04-simulation-center.md). 35 audited applications and 316 linked interactive lessons, 168 widget definitions in the reusable catalog. 18 responsive checks and 35 actual launches passed in isolated browser. Original routes, guides, lesson gates and storage untouched. Public URL /simulators/ awaits deployment. Release 5 adds filters, recency, favorites and shared site search.
+
+Release 4 live: https://praisekoobee.com/simulators/?v=platform-r4; production entry HTTP 200, all 37 changed production assets match tested bytes.
+
+## Release 5: discovery and unified search
+
+[Simulation filters, sequence, favorites and recents](release-05-simulation-discovery.md) and [global searchable index](search-release-5.md), covering 1,925 unique source routes and 35 simulator entries. Searches include OEE, formula, lab, lesson, article and related template; category, keyboard, pagination, safe highlighting, local-only favorites/history and copyable URLs. Both share source-generated catalog metadata, and Learning Hub finder uses the same global index. Two verified feature dates from merged PRs; remaining dates unknown and not fabricated. All 18 width/theme checks for each surface, plus integrated simulator rerun and existing learner storage exact preservation; no registration, external search or analytics. Dedicated public /search/ awaits deployment; nav shortcut follows in Release 6.

@@ -51,7 +51,9 @@
 }
 </script>
 
-<link rel="stylesheet" href="/simulators/center.css?v=1">
+
+<link rel="stylesheet" href="/simulators/center.css?v=2">
+<link rel="stylesheet" href="/simulators/discovery.css?v=1">
 </head>
 <body data-route="simulators">
 <!-- pk-nav:start -->
@@ -101,6 +103,30 @@
   <p class="sim-note">For learners, instructors, engineers and operations leaders. Suggested levels are recommendations, not entry requirements. Each simulator opens independently.</p>
 </div></header>
 <div class="wrap sim-directory" id="sim-directory">
+<section class="sim-discovery" id="sim-discovery" aria-labelledby="sim-find-heading" hidden>
+  <p class="eyebrow">Find your next exercise</p>
+  <h2 id="sim-find-heading">Search and filter simulations</h2>
+  <p class="sim-discovery-intro">Search by title, acronym, technical term or industrial problem. Results also match learning objectives and embedded lesson tools.</p>
+  <form id="sim-filter-form" role="search" aria-label="Search industrial simulations">
+    <div class="sim-filter-query"><label for="sim-query">Search simulations</label><input type="search" id="sim-query" name="q" maxlength="160" placeholder="e.g., OEE, gage R&amp;R, machine downtime" autocomplete="off" aria-controls="sim-filter-results"></div>
+    <div class="sim-filter-selects">
+      <div><label for="sim-category">Engineering topic</label><select id="sim-category" name="category"><option value="">All topics</option></select></div>
+      <div><label for="sim-level">Suggested level</label><select id="sim-level" name="difficulty"><option value="">All levels</option></select></div>
+      <div><label for="sim-type">Application type</label><select id="sim-type" name="type"><option value="">All types</option></select></div>
+      <div><label for="sim-view">Show</label><select id="sim-view" name="view"><option value="all">All applications</option><option value="favorites">My favorites</option><option value="recent">Recently launched</option><option value="updated">Verified recent updates</option></select></div>
+    </div>
+    <div class="sim-filter-actions"><button type="button" id="sim-clear" class="sim-tool-button">Clear filters</button><button type="button" id="sim-share" class="sim-tool-button">Copy filter link</button><span id="sim-share-status" role="status"></span></div>
+    <div class="sim-share-fallback" id="sim-share-fallback" hidden><label for="sim-share-url">Copy this link manually</label><input id="sim-share-url" type="url" readonly></div>
+  </form>
+  <p class="sim-storage-note" id="sim-storage-note">Favorites and recently launched items are saved only in this browser. A copied filter link never includes your personal saved items or course progress.</p>
+  <p class="sim-results-status" id="sim-results-status" role="status" aria-live="polite" aria-atomic="true">35 launch destinations</p>
+</section>
+<section class="sim-filter-results" id="sim-filter-results" aria-labelledby="sim-results-heading" hidden>
+  <h2 id="sim-results-heading" tabindex="-1">Filtered simulations</h2>
+  <p id="sim-empty-results" hidden></p>
+  <div class="sim-grid" id="sim-results-grid"></div>
+</section>
+<section class="sim-sequences" aria-labelledby="sim-path-heading"><p class="eyebrow">Recommended learning sequences</p><h2 id="sim-path-heading">Choose a path through the simulations</h2><p>These are optional practice sequences, not course prerequisites. Select any application at any time.</p><div class="sim-sequence-grid"><details class="sim-sequence"><summary>Lean fundamentals <span>6 steps</span></summary><p>Learn how a flow system behaves; practise workplace organization, takt and production flow.</p><ol><li><a href="#embedded-eight-wastes-and-flow">Flow simulator</a></li><li><a href="#5s-workplace">5S Workplace Transformation</a></li><li><a href="#takt-time-challenge">Takt Time Challenge</a></li><li><a href="#one-piece-flow">One-piece flow against batch</a></li><li><a href="#lean-factory-floor">Lean Factory Floor</a></li><li><a href="#value-stream-map">Value stream map builder</a></li></ol></details><details class="sim-sequence"><summary>Quality &amp; statistical engineering <span>6 steps</span></summary><p>Establish trustworthy measurements, monitor stability, analyze effects and confirm an improvement.</p><ol><li><a href="#msa-lab">Measurement System Analysis Lab</a></li><li><a href="#spc-lab">SPC &amp; Process Capability Lab</a></li><li><a href="#statistical-engineering-lab">Applied Statistics &amp; Analytics Lab</a></li><li><a href="#inference-lab">Hypothesis Testing &amp; Regression Lab</a></li><li><a href="#doe-lab">Design of Experiments (DOE) Lab</a></li><li><a href="#precision-launch">Design of Experiments II — Precision Launch Lab</a></li></ol></details><details class="sim-sequence"><summary>Maintenance &amp; reliability <span>4 steps</span></summary><p>Understand equipment losses, investigate failure data, then manage a simulated maintenance program.</p><ol><li><a href="#embedded-total-productive-maintenance">The equipment reliability simulator</a></li><li><a href="#reliability-lab">Reliability Engineering Lab</a></li><li><a href="#monte-carlo-lab">Monte Carlo Simulation &amp; Risk Lab</a></li><li><a href="#reliabilityworks">ReliabilityWorks</a></li></ol></details><details class="sim-sequence"><summary>Flow &amp; supply chain <span>5 steps</span></summary><p>Map a value stream, control releases, reduce changeovers and compare replenishment decisions.</p><ol><li><a href="#embedded-value-stream-mapping">Value stream mapping studio</a></li><li><a href="#embedded-pull-kanban-and-heijunka">Pull and heijunka simulator</a></li><li><a href="#smed-changeover">SMED changeover</a></li><li><a href="#heijunka-production-leveling">Heijunka Production Leveling Challenge</a></li><li><a href="#supply-chain-lab">Supply Chain &amp; Inventory Optimization Lab</a></li></ol></details><details class="sim-sequence"><summary>Operations leadership <span>5 steps</span></summary><p>Measure plant performance, manage operational tradeoffs, then prioritize improvement portfolios.</p><ol><li><a href="#embedded-oee-ooe-and-teep">Week simulator</a></li><li><a href="#oee-lab">Production Effectiveness Lab</a></li><li><a href="#lean-factory-floor">Lean Factory Floor</a></li><li><a href="#plant-manager">Plant Manager Simulator</a></li><li><a href="#run-the-funnel">Run the Funnel</a></li></ol></details></div></section>
 <section class="sim-group" id="engineering-labs" aria-labelledby="engineering-labs-heading"><div class="sim-group-heading"><div><p class="eyebrow">13 launch destinations</p><h2 id="engineering-labs-heading">Engineering laboratories</h2><p>Conduct realistic industrial analyses, experiments and management exercises.</p></div><a href="/learning-hub/engineering-lab/" class="sim-overview">Engineering Lab overview</a></div><div class="sim-grid">
 <article class="sim-card" id="statistical-engineering-lab" data-sim-id="statistical-engineering-lab" data-type="Engineering Lab">
   <img class="sim-shot" src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" alt="Applied Statistics &amp; Analytics Lab application in actual baseline UI" loading="lazy" decoding="async">
@@ -108,6 +134,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>Applied Statistics &amp; Analytics Lab</h3>
     <p class="sim-description">Analyze real-world mill scenarios, explore statistical methods and interpret results. Use example worksheets or bring your own data.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Statistical engineering</li><li>Six Sigma</li><li>Quality engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Choose a study suited to the engineering question</li><li>Import or assemble a worksheet and run a statistical analysis</li><li>Interpret estimates, variation, graphs and uncertainty</li><li>Compare results on industrial example datasets</li></ul>
@@ -123,6 +150,7 @@
     <div class="sim-label">Suggested level: Intermediate</div>
     <h3>Measurement System Analysis Lab</h3>
     <p class="sim-description">Can you trust the readings? Compare appraisers, check bias and stability, and test a corrective action with fresh measurements.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Measurement systems</li><li>Statistical engineering</li><li>Quality engineering</li><li>Six Sigma</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Distinguish operator and equipment measurement variation</li><li>Evaluate Gage R&amp;R, bias, linearity and stability</li><li>Use fresh measurements to check a corrective action</li></ul>
@@ -138,6 +166,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>SPC &amp; Process Capability Lab</h3>
     <p class="sim-description">Should you stop the line? Monitor wall thickness, investigate control chart signals and check whether the mill can meet customer specifications. Track the cost of each decision.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Statistical Process Control</li><li>Statistical engineering</li><li>Quality engineering</li><li>Six Sigma</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Monitor process stability with control charts</li><li>Investigate abnormal process signals</li><li>Evaluate capability against specifications and consider the cost of decisions</li></ul>
@@ -153,6 +182,7 @@
     <div class="sim-label">Suggested level: Intermediate</div>
     <h3>Hypothesis Testing &amp; Regression Lab</h3>
     <p class="sim-description">Did the new setup improve yield? Collect mill data, compare shifts and test which operating conditions affect energy use.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Statistical engineering</li><li>Six Sigma</li><li>Quality engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Choose a hypothesis test for a mill question</li><li>Compare operating conditions and shifts with data</li><li>Interpret ANOVA and regression with practical uncertainty</li></ul>
@@ -168,6 +198,7 @@
     <div class="sim-label">Suggested level: Intermediate to Advanced</div>
     <h3>Design of Experiments (DOE) Lab</h3>
     <p class="sim-description">Which settings will cut weld defects? Choose an experimental design, run trials on the mill and analyse the measurements. Confirm your recommendation before the material or budget runs out.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Design of Experiments</li><li>Statistical engineering</li><li>Six Sigma</li><li>Quality engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Select a suitable experimental design</li><li>Run randomized trials and analyze measured effects</li><li>Confirm a recommendation within material and budget limits</li></ul>
@@ -183,6 +214,7 @@
     <div class="sim-label">Suggested level: Advanced</div>
     <h3>Design of Experiments II — Precision Launch Lab</h3>
     <p class="sim-description">Can you hit a target seven metres away five times in a row? Test six launcher settings, model the flight and confirm your prediction on a $1,500 budget.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Design of Experiments</li><li>Statistical engineering</li><li>Six Sigma</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Test six launcher settings with simulated experimental runs</li><li>Model the response surface, predict the target setting and confirm</li><li>Consider repeatability and experimental budget</li></ul>
@@ -198,6 +230,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>ReliabilityWorks</h3>
     <p class="sim-description">Manage maintenance across 100 assets. Inspect a vibration warning, assign a technician and see how your decisions affect downtime, production and cost.</p>
+    <p class="sim-verified-update">Verified feature release: <time datetime="2026-12-30">2026-12-30</time></p>
     <ul class="sim-category" aria-label="Topics"><li>Maintenance and reliability</li><li>Manufacturing operations</li><li>Management and leadership</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Inspect equipment and plan maintenance interventions</li><li>Monitor condition, diagnose failures and compare policies</li><li>Manage personnel, spares and maintenance finance</li><li>Develop a maintenance career across simulated facilities</li></ul>
@@ -213,6 +246,7 @@
     <div class="sim-label">Suggested level: Intermediate to Advanced</div>
     <h3>Reliability Engineering Lab</h3>
     <p class="sim-description">When should you replace a bearing? Run a year of production, investigate failures and compare the cost and downtime of three maintenance policies.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Maintenance and reliability</li><li>Statistical engineering</li><li>Risk and decision analysis</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Investigate failures and estimate reliability from life data</li><li>Compare maintenance policies by downtime and cost</li><li>Evaluate FMEA, test plans and system risk</li></ul>
@@ -228,6 +262,7 @@
     <div class="sim-label">Suggested level: Intermediate</div>
     <h3>Supply Chain &amp; Inventory Optimization Lab</h3>
     <p class="sim-description">Can you keep customer orders on time through a rail closure? Plan 90 days of supply, manage stock and compare purchasing policies.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Supply chain and inventory</li><li>Industrial engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Evaluate demand, stock and customer service</li><li>Choose supply and replenishment policies</li><li>Compare forecasting and inventory costs under disruption</li></ul>
@@ -243,6 +278,7 @@
     <div class="sim-label">Suggested level: Intermediate to Advanced</div>
     <h3>Monte Carlo Simulation &amp; Risk Lab</h3>
     <p class="sim-description">Is a spare drive worth the investment? Simulate thousands of outages, compare losses and test whether the proposed plan meets your risk limit.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Risk and decision analysis</li><li>Statistical engineering</li><li>Maintenance and reliability</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Choose uncertain input distributions for a risk model</li><li>Estimate losses and compare alternatives across simulated outcomes</li><li>Interpret sensitivity and risk limits before making an investment</li></ul>
@@ -258,6 +294,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>Plant Manager Simulator</h3>
     <p class="sim-description">Lead the pipe mill for 30 days. Clear hazards, maintain the line and ship 18 orders within your maintenance budget.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Manufacturing operations</li><li>Management and leadership</li><li>Operational performance</li><li>Maintenance and reliability</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Plan production, dispatch and maintenance across shifts</li><li>Review safety, quality, workforce and equipment constraints</li><li>Evaluate operational and financial performance</li><li>Develop management authority and career progression</li></ul>
@@ -273,6 +310,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>Production Effectiveness Lab</h3>
     <p class="sim-description">Can OEE rise without producing another good tube? Run a mill week and trace the hours lost to stops, speed and quality.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Operational performance</li><li>Manufacturing operations</li><li>Industrial engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Separate availability, performance and quality losses</li><li>Interpret OEE, OOE and TEEP using the correct time bases</li><li>Compare production schedules and quantity-based performance</li></ul>
@@ -288,6 +326,7 @@
     <div class="sim-label">Suggested level: Intermediate</div>
     <h3>Root Cause Analysis &amp; Structured Problem Solving Lab</h3>
     <p class="sim-description">Why did a weld defect reach the customer? Examine the records, test competing explanations and verify the corrective action.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Structured problem-solving</li><li>Quality engineering</li><li>Six Sigma</li><li>Maintenance and reliability</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Understand the defect and define the investigation</li><li>Test competing root cause explanations using evidence</li><li>Select, verify and document corrective action with 8D or A3</li></ul>
@@ -303,6 +342,7 @@
     <div class="sim-label">Level: Introductory</div>
     <h3>Lean Factory Floor</h3>
     <p class="sim-description">A full 3D pump-set plant: weld, paint, motor mounting, pump fitting, test and pack, with a parts store, finished goods and two docks. Four switches change how it runs: balance the line, pull, parts at the point of use, and stop-and-fix. Run a shift, then compare ten-shift averages.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Observe material flow and takt in a 3D plant</li><li>Test line balancing, pull, point-of-use parts and stop-and-fix</li><li>Compare shift output, lead time and WIP using controlled trials</li></ul>
@@ -318,6 +358,7 @@
     <div class="sim-label">Level: Introductory</div>
     <h3>One-piece flow against batch</h3>
     <p class="sim-description">Two lines make the same order of 24 parts, side by side in a 3D hall. Set the batch size and move lot for each line, add a changeover, a slow weld cell or a defect only the last station can see, and call the winner before you run it. Tables show when batching pays.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Compare one-piece flow to transfer batches</li><li>Test how bottlenecks, changeover and defects affect flow</li><li>Read lead time, inventory and throughput and explain tradeoffs</li></ul>
@@ -333,6 +374,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>SMED changeover</h3>
     <p class="sim-description">A die change on a press takes 119 minutes with the press stopped. Move work outside the stop, shorten what is left, spend a budget on clamps, rails and presets, write down two-person standard work, then watch two operators run it in 3D. You sort each activity into internal or external first, and finish with a before and after comparison. Four situations change what a saved minute is worth.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Identify internal and external changeover activities</li><li>Design an improved changeover with standard work and resource constraints</li><li>Compare stop time, payback and production benefit</li></ul>
@@ -348,6 +390,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Jidoka at the Andon</h3>
     <p class="sim-description">A juice plant runs one shift by itself, with Jidoka and without. Faults appear, the station stops, the Andon lights, the team corrects and prevents, and every one of the four steps is named in the scene as it happens. Switch station checks, the stop rule, response time and the cause search, and watch bad bottles, downtime and output change side by side. A Challenge mode lets you make the choices yourself.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Quality engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Detect an abnormality, stop, correct and prevent</li><li>Compare controlled shifts with and without Jidoka</li><li>Evaluate quality defects, containment, output and downtime</li></ul>
@@ -363,6 +406,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Value stream map builder</h3>
     <p class="sim-description">Walk a chair plant in 3D and collect the cycle times, changeovers, uptime and stock counts. Draw the current-state map one symbol at a time, read takt time and the bottleneck, then design the future state with lanes, supermarkets, a pacemaker and quicker changeovers. Run both plants for 40 days, with breakdowns if you like, and see lead time, stock and deliveries change.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Collect timings, changeovers, uptime and inventory from a plant</li><li>Create a current-state map and calculate takt and lead time</li><li>Design and compare a future state with pull and capacity changes</li></ul>
@@ -378,6 +422,7 @@
     <div class="sim-label">Level: Introductory</div>
     <h3>5S Workplace Transformation</h3>
     <p class="sim-description">Start in a cluttered maintenance bay and work through Sort, Set in Order, Shine, Standardize and Sustain. Decide what stays, where it lives, what the dirt is hiding and how the standard is kept, then compare the bay before and after with a slider and a stage-by-stage view, and see what the changes did to search time and walking.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Operational performance</li><li>Industrial engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Apply Sort, Set in Order, Shine, Standardize and Sustain</li><li>Choose visual controls and establish a workplace standard</li><li>Compare search and walking performance before and after</li></ul>
@@ -393,6 +438,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Run the Funnel</h3>
     <p class="sim-description">Run a plant&#x27;s improvement portfolio for a year. Decide what enters G1, what is pulled into G3, which activities carry a finished project through G4 and G5, and what happens when one fails. Then compare your year with and without a G3 limit, and estimated against verified ROI. Illustrative model.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Management and leadership</li><li>Operational performance</li><li>Risk and decision analysis</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Prioritize improvement projects through portfolio gates</li><li>Evaluate limits on work in progress, available crew and retention</li><li>Compare estimated and verified ROI and year-end delivery</li></ul>
@@ -408,6 +454,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Heijunka Production Leveling Challenge</h3>
     <p class="sim-description">Plan a week for a mixed-model steel components plant. Run it in large batches, then level volume and mix, build a Heijunka box, handle changing demand and disruptions, cut changeover time with SMED and add kanban. Compare strategies on identical demand. Illustrative data.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Supply chain and inventory</li><li>Industrial engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Level product mix and volume in a production week</li><li>Build a Heijunka box and size pitch against demand</li><li>Evaluate changeover, kanban, disruption and service outcomes</li></ul>
@@ -423,6 +470,7 @@
     <div class="sim-label">Suggested level: Introductory to Advanced</div>
     <h3>Poka-Yoke: Prevent the Mistake</h3>
     <p class="sim-description">Make the mistake on purpose in a five-station plant, then install the device that stops it: keyed fixture (contact), fastener counter (fixed value) and sequence verification (motion-step). Compare a warning with a control, then spend a budget on a line with three errors. A plant board counts what happened. Illustrative data.</p>
+    <p class="sim-verified-update">Verified feature release: <time datetime="2026-12-29">2026-12-29</time></p>
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Quality engineering</li><li>Structured problem-solving</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Observe common manufacturing error modes</li><li>Test contact, fixed-value and sequence-verification devices</li><li>Compare warning, control and detection strategies under a budget</li></ul>
@@ -438,6 +486,7 @@
     <div class="sim-label">Suggested level: Introductory</div>
     <h3>Takt Time Challenge</h3>
     <p class="sim-description">Every hook on the overhead rail is one customer order, and the gap between hooks is takt time. Share the work between four operators so every hook leaves with a part on it, then watch the orders get caught or missed when demand goes up. Three short levels. Illustrative data.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Observe customer demand as a takt time</li><li>Share work between operators to meet each order interval</li><li>Compare balance when demand increases</li></ul>
@@ -453,6 +502,7 @@
     <div class="sim-label">Level: Introductory</div>
     <h3>Flow simulator</h3>
     <p class="sim-description">Release joints into a bay, inspect them at a fixed rate, and see what a WIP cap, batching, rework and breakdowns do to lead time and throughput. All data is simulated. Nothing leaves your browser.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Test release and inspection rates under a WIP cap</li><li>Observe the effect of batch, rework and breakdowns</li><li>Compare lead time and throughput</li></ul>
@@ -468,6 +518,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Value stream mapping studio</h3>
     <p class="sim-description">Draw a map, edit its data, check it, compare current and future states, export it and test it in a discrete-event simulation. Maps you save stay in this browser.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Draw and validate a current or future state map</li><li>Edit process and inventory data and compare outcomes</li><li>Test maps using discrete-event simulation</li></ul>
@@ -483,6 +534,7 @@
     <div class="sim-label">Level: Introductory</div>
     <h3>5S workplace transformation simulator</h3>
     <p class="sim-description">Pick a workplace, inspect it, sort, set in order, shine, standardise and sustain, then compare before and after. Everything on screen is illustrative and the assumptions are listed.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Inspect and organize a simulated workplace</li><li>Design a standard with all five 5S pillars</li><li>Compare before-and-after conditions</li></ul>
@@ -498,6 +550,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Standard work design studio</h3>
     <p class="sim-description">Build a work process, record a time study, calculate takt time, lay the work out on a combination table and a work chart, balance the operators, and export the documents. Everything on screen is illustrative and the assumptions are listed.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Build a work process and complete a time study</li><li>Calculate takt and create a combination table and work chart</li><li>Balance operator tasks and export documents</li></ul>
@@ -513,6 +566,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Pull and heijunka simulator</h3>
     <p class="sim-description">Size a kanban loop, run the same variable demand through a push system and a pull loop, tighten the loop one card at a time, build a levelled sequence and check its changeover budget. Everything on screen is illustrative and the assumptions are listed.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Supply chain and inventory</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Size kanban loops and compare push and pull under the same demand</li><li>Tighten inventory protection and compare fill rate</li><li>Design a leveled sequence and assess changeovers</li></ul>
@@ -528,6 +582,7 @@
     <div class="sim-label">Level: Intermediate</div>
     <h3>Event and sustainment studio</h3>
     <p class="sim-description">Classify the elements of a changeover, apply the four SMED moves, check the economics for a constrained and an unconstrained line, plan an event week against the 85% rule, and test what the sustainment controls do over 26 weeks. Everything on screen is illustrative and the assumptions are listed.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Operational performance</li><li>Management and leadership</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Separate internal and external changeover activities</li><li>Evaluate SMED benefits in constrained and unconstrained settings</li><li>Plan and sustain a Kaizen event</li></ul>
@@ -543,6 +598,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>Week simulator</h3>
     <p class="sim-description">Run one week of an asset minute by minute, change the losses and the schedule, and watch OEE, OOE and TEEP respond. All data is simulated. Nothing leaves your browser.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Operational performance</li><li>Manufacturing operations</li><li>Industrial engineering</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Run a week and change losses, demand or schedule</li><li>Track and separate availability, speed and quality losses</li><li>Compare OEE, OOE and TEEP denominators</li></ul>
@@ -558,6 +614,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>Line balancing simulator</h3>
     <p class="sim-description">Build or load a line, assign tasks to stations and compare layouts. All data is fictional example data. Nothing leaves your browser.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Allocate tasks across stations for a target takt</li><li>Calculate line efficiency and cycle time</li><li>Compare line balancing methods and process constraints</li></ul>
@@ -573,6 +630,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>Jidoka line simulator</h3>
     <p class="sim-description">Run a six-station line with and without simulated Jidoka controls. All data is simulated. Nothing leaves your browser.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Quality engineering</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Detect abnormal conditions and choose a stop rule</li><li>Evaluate Andon, response and defect prevention</li><li>Observe quality, downtime and output outcomes</li></ul>
@@ -588,6 +646,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>Gemba learning studio</h3>
     <p class="sim-description">Observe a process before you touch it, collect data, form hypotheses that cite evidence, predict, test, evaluate against the baseline and the target, reflect, and go round again. Eight illustrative environments. The model is a simplified calculation, not a plant, and its assumptions are listed on screen.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Structured problem-solving</li><li>Management and leadership</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Observe process conditions and record evidence before an intervention</li><li>Form hypotheses, predict and test effects</li><li>Evaluate baseline versus target and reflect on findings</li></ul>
@@ -603,6 +662,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>The TOC factory simulator</h3>
     <p class="sim-description">A six-station steel fabrication line drawn in real-time 3D. Every number comes from a discrete-event simulation: each part, queue, breakdown, changeover and scrapped piece is an event in the model, and the same model runs whether you watch it or not. Eight modes take you from uncontrolled production to identifying, exploiting, subordinating and elevating the constraint, Drum-Buffer-Rope and a side-by-side comparison. The data is fictional and the assumptions are listed under the simulator.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Lean manufacturing</li><li>Industrial engineering</li><li>Operational performance</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Identify bottleneck constraints on a six-station fabrication line</li><li>Test system changes, buffers and breakdowns</li><li>Evaluate throughput, WIP and operating performance</li></ul>
@@ -618,6 +678,7 @@
     <div class="sim-label">Level: Advanced</div>
     <h3>The equipment reliability simulator</h3>
     <p class="sim-description">A welded steel tube mill finishing line drawn in real-time 3D: main drive motor, reduction gearbox, forming stand bearings, flying cut-off saw, runout conveyor, hydraulic power unit, coolant system and central lubrication system. Every number comes from a reliability model that runs hour by hour: wear, contamination, missed lubrication, hidden defects, inspections, breakdowns, repairs, speed losses and scrap are events in the model, and the same model runs whether you watch it or not. Seven modes take you from the baseline condition through inspection, autonomous maintenance, planned maintenance, failure analysis and strategy choice to a before-and-after comparison. The data is fictional and the assumptions are listed under the simulator.</p>
+
     <ul class="sim-category" aria-label="Topics"><li>Maintenance and reliability</li><li>Operational performance</li><li>Manufacturing operations</li></ul>
     <h4>Practice objectives</h4>
     <ul><li>Observe equipment condition in a simulated tube mill</li><li>Compare preventive and reactive maintenance choices</li><li>Interpret reliability, equipment losses and production consequences</li></ul>
@@ -646,5 +707,6 @@
 <!-- pk-footer:end -->
 <script src="/nav.js"></script>
 <script src="/theme.js"></script>
+<script type="module" src="/simulators/discovery.mjs?v=1"></script>
 </body>
 </html>
