@@ -1,0 +1,16 @@
+lesson,resource,result,evidence
+yellow.i-a.variation-customer,practice-data/tube-length-before-after.csv,PASS,Actual downloaded bytes equal source
+yellow.ii-b.the-project-charter,practice-data/yellow-charter-baseline.xlsx,PASS,Actual downloaded bytes equal source
+yellow.iii-a.centre-and-spread,practice-data/mill-speed-by-product.csv,PASS,Actual downloaded bytes equal source
+yellow.iv-f.correlation-and-regression,practice-data/yellow-speed-rejects.csv,PASS,Actual downloaded bytes equal source
+green.iii-e.can-the-gauge-be-trusted,practice-data/green-gage-crossed.csv,PASS,Actual downloaded bytes equal source
+green.iv-a.correlation-and-regression,practice-data/green-speed-rejects.csv,PASS,Actual downloaded bytes equal source
+green.vi-a.build-and-read-a-control-chart,practice-data/green-carton-subgroups.csv,PASS,Actual downloaded bytes equal source
+green.vi-a.charts-for-counts-and-proportions,practice-data/green-carton-p-chart.csv,PASS,Actual downloaded bytes equal source
+black.vi-a.relationships-between-variables,practice-data/black-speed-thickness.csv,PASS,Actual downloaded bytes equal source
+black.vii.interaction,practice-data/black-entry-method-shift.csv,PASS,Actual downloaded bytes equal source
+master.iii.pb3-portfolio,practice-data/master-portfolio-inputs.xlsx,PASS,Actual downloaded bytes equal source
+yellow.i-c.who-does-what,practice-data/yellow-team-cost-evidence.xlsx,PASS,Actual downloaded bytes equal source
+yellow.i-d.teams-and-how-they-develop,practice-data/yellow-team-observations.xlsx,PASS,Actual downloaded bytes equal source
+yellow.i-d.deciding-together,practice-data/yellow-voting-evidence.xlsx,PASS,Actual downloaded bytes equal source
+green.iii-a.map-release,Existing observation log CSV,PASS,Original button downloads published observation rows

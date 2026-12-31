@@ -633,3 +633,13 @@ html:not([data-theme="light"]) .ssc-tile[data-cert="black"]{border-top-color:#05
 .ss-data-again{margin:6px 0 12px;border-left:3px solid var(--bc);padding-left:14px}
 .ss-data-again>summary{cursor:pointer;font-weight:600;margin-bottom:6px}
 :root:not([data-theme="light"]) [style*="--bc:#15130F"] :is(.ssl-kpi b,.ssl-st){color:#E9E2D6}
+
+/* Contextual practice links, scoped to released lesson resources. */
+.ss-practical h2{font-size:1.35rem;margin:0 0 8px}
+.ss-practical h3{font-size:1.05rem;margin:1.2rem 0 .35rem}
+.ss-practical-list{list-style:none;padding:0;margin:.9rem 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.ss-practical-list li{min-width:0;border-top:1px solid var(--line);padding-top:.75rem;overflow-wrap:anywhere}
+.ss-practical-list a{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-underline-offset:3px;white-space:normal;color:var(--paper)}
+.ss-practical-list a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ss-practical-list li p{font-size:.9rem;line-height:1.55;margin:0 0 .15rem;color:var(--t2)}
+.ss-practical-caution{margin-top:.9rem;padding-top:.75rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--t3)}
