@@ -15,7 +15,7 @@ with sync_playwright() as w:
   for width in [320,375,390,430,768,1024,1366,1440,1920]:
    c=b.new_context(viewport={'width':width,'height':844 if width<1024 else 900});p=c.new_page();errors=[];p.on('pageerror',lambda ex:errors.append(str(ex)))
    p.add_init_script("""localStorage.setItem('pk-ssl-v1','{"v":1,"lessons":{}}');localStorage.setItem('sel.workspace.v1','{"first":false,"digits":3,"history":[]}');""")
-   p.goto(base+'/learning-hub/engineering-lab/?theme='+theme);p.wait_for_selector('#eng-tools',state='visible');assert p.locator('.eng-entry:visible').count()==13
+   p.goto(base+'/learning-hub/engineering-lab/?theme='+theme);p.wait_for_selector('#eng-tools',state='visible');assert p.locator('.eng-entry:visible').count()==11
    assert p.locator('#eng-resume-list li').count()==1
    assert p.locator('#eng-resume-list a').get_attribute('href')=='/lean-games/statistical-engineering-lab/'
    assert p.locator('h1').inner_text()=='Engineering Lab'
@@ -29,7 +29,7 @@ with sync_playwright() as w:
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(theme,width)
    p.locator('#eng-category').select_option('Measurement systems');assert p.locator('.eng-entry:visible').count()>=1;assert p.locator('[data-eng-id="msa-lab"]').is_visible()
    p.locator('#eng-level').select_option('Intermediate');assert p.locator('[data-eng-id="msa-lab"]').is_visible()
-   p.locator('#eng-clear').click();assert p.locator('.eng-entry:visible').count()==13
+   p.locator('#eng-clear').click();assert p.locator('.eng-entry:visible').count()==11
    if width in (390,1440):
     p.locator('#eng-start').evaluate('(e)=>e.scrollIntoView({block:"start",behavior:"instant"})');p.screenshot(path=f'/tmp/pk-eng-{theme}-{width}.png')
     p.locator('[data-eng-id="msa-lab"] .lg-card').click();p.wait_for_url('**/lean-games/msa-lab/');p.go_back();p.wait_for_selector('#eng-tools',state='visible')
@@ -37,7 +37,7 @@ with sync_playwright() as w:
    assert p.evaluate("localStorage.getItem('pk-ssl-v1')")== '{"v":1,"lessons":{}}'
    assert p.evaluate("localStorage.getItem('sel.workspace.v1')")=='{"first":false,"digits":3,"history":[]}'
    assert not errors,errors
-   rows.append([theme,width,'13 labs, actual screenshots, details, resource links, filters, storage preserved','PASS']);print(theme,width,'PASS',flush=True);c.close()
+   rows.append([theme,width,'11 labs, actual screenshots, details, resource links, filters, storage preserved','PASS']);print(theme,width,'PASS',flush=True);c.close()
  # Verify narrow control and real expand/return plus both themes.
  for theme in ['light','dark']:
   for width in [320,375,390]:

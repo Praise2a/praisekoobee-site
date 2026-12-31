@@ -7,7 +7,7 @@ export const CATEGORIES = Object.freeze([
  'Structured problem-solving','Management and leadership'
 ]);
 export const LEVELS = Object.freeze(['Introductory','Intermediate','Advanced']);
-export const TYPES = Object.freeze(['Engineering Lab','Lean Game','Embedded simulator']);
+export const TYPES = Object.freeze(['Management simulator','Engineering Lab','Lean Game','Embedded simulator']);
 export const VIEWS = Object.freeze(['all','favorites','recent','updated']);
 export const FAVORITES_KEY = 'pk.simCenter.favorites.v1';
 export const RECENTS_KEY = 'pk.simCenter.recent.v1';

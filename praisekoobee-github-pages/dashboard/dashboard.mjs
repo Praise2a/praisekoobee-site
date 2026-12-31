@@ -182,7 +182,7 @@ function previewRestore(){
 }
 async function boot(){
   try{
-    const [m,c]=await Promise.all([fetch('/dashboard/curriculum.json?v=1'),fetch('/simulators/catalog.json')]);
+    const [m,c]=await Promise.all([fetch('/dashboard/curriculum.json?v=1'),fetch('/simulators/catalog.json?v=2')]);
     if(!m.ok||!c.ok)throw Error('Could not load verified curriculum or catalog.');
     meta=await m.json();catalog=await c.json();
     if(meta.schemaVersion!==1||!Array.isArray(meta.lean)||!Array.isArray(meta.sixSigma)||!Array.isArray(catalog.entries))throw Error('Unexpected metadata format.');

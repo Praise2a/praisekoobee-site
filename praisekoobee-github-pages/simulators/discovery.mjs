@@ -1,5 +1,5 @@
 /* Enhance the existing static directory only after the shared catalog loads. */
-import {CATEGORIES,LEVELS,TYPES,FAVORITES_KEY,RECENTS_KEY,buildIndex,select,readFilters,filterURL,defaultFilters,hasFilters,cleanFavorites,cleanRecents} from './discovery-model.mjs?v=1';
+import {CATEGORIES,LEVELS,TYPES,FAVORITES_KEY,RECENTS_KEY,buildIndex,select,readFilters,filterURL,defaultFilters,hasFilters,cleanFavorites,cleanRecents} from './discovery-model.mjs?v=2';
 
 const controls=document.getElementById('sim-discovery');
 const form=document.getElementById('sim-filter-form');
@@ -29,7 +29,7 @@ let state=readFilters(location.href);
 
 async function start(){
  if(!controls||!form||!box||!grid||!groups.length)return;
- const res=await fetch(new URL('./catalog.json?v=1',import.meta.url),{credentials:'same-origin'});
+ const res=await fetch(new URL('./catalog.json?v=2',import.meta.url),{credentials:'same-origin'});
  if(!res.ok)throw new Error('Catalog unavailable');
  const data=await res.json(); if(!data||data.schemaVersion!==1||!Array.isArray(data.entries))throw new Error('Catalog format unsupported');
  const cards=new Map();
@@ -137,7 +137,7 @@ async function start(){
   }
   status.textContent=active?
    matches.length+' of '+catalog.length+' simulations shown'+(state.q.trim()?' “'+state.q.trim()+'”':'')+'.'
-   :catalog.length+' launch destinations across three collections.';
+   :catalog.length+' launch destinations across four collections.';
  }
  function change(){
   state=readForm();syncURL();render();
@@ -211,6 +211,7 @@ start().catch(()=>{
  if(controls)controls.hidden=true;
  if(box)box.hidden=true;
  const staticHosts=new Map([
+  ['Management simulator',document.querySelector('#management-simulators .sim-grid')],
   ['Engineering Lab',document.querySelector('#engineering-labs .sim-grid')],
   ['Lean Game',document.querySelector('#lean-games .sim-grid')],
   ['Embedded simulator',document.querySelector('#course-simulators .sim-grid')]

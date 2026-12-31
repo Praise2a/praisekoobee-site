@@ -16,6 +16,8 @@ DIR = SITE / "simulators"
 DIR.mkdir(parents=True, exist_ok=True)
 source = json.loads(SOURCE.read_text())
 entries = source["entries"]
+for entry in entries:
+    if entry["id"] in ("plant-manager","reliabilityworks"): entry["type"]="Management simulator"
 release_dates = ROOT / "docs/platform-audit/catalog-release-dates.json"
 if release_dates.exists():
     dates = json.loads(release_dates.read_text())
@@ -24,7 +26,7 @@ if release_dates.exists():
 e = lambda v: html.escape(str(v), quote=True)
 lookup = {x["id"]: x for x in entries}
 assert len(lookup) == 35
-groups = [("Engineering Lab", "engineering-labs", "Engineering laboratories", "Conduct realistic industrial analyses, experiments and management exercises.", "/learning-hub/engineering-lab/", "Engineering Lab overview"), ("Lean Game", "lean-games", "Lean manufacturing games", "Practise practical Lean concepts through interactive manufacturing challenges.", "/lean-games/", "Lean Games overview"), ("Embedded simulator", "course-simulators", "Simulators inside Lean Sensei", "Launch each course simulator directly, or find individual activities and calculators within its lessons.", "/lean-sensei/", "Lean Sensei courses")]
+groups = [("Management simulator","management-simulators","Management simulators","Manage production and staffing in Plant Manager or plan maintenance and weigh downtime costs in ReliabilityWorks.",None,None), ("Engineering Lab", "engineering-labs", "Engineering laboratories", "Run experiments and analyse simulated industrial data.", "/learning-hub/engineering-lab/", "Engineering Lab overview"), ("Lean Game", "lean-games", "Lean manufacturing games", "Practise practical Lean concepts through interactive manufacturing challenges.", "/lean-games/", "Lean Games overview"), ("Embedded simulator", "course-simulators", "Simulators inside Lean Sensei", "Launch each course simulator directly, or find individual activities and calculators within its lessons.", "/lean-sensei/", "Lean Sensei courses")]
 def valid(url):
     p = urlparse(url)
     assert not p.scheme and not p.netloc and p.path.startswith("/"), url
@@ -157,11 +159,11 @@ nav=re.search(r"<!-- pk-nav:start -->.*?<!-- pk-nav:end -->",hub,re.S).group()
 foot=re.search(r"<!-- pk-footer:start -->.*?<!-- pk-footer:end -->",hub,re.S).group()
 head=hub.split("</head>")[0].replace('<link rel="stylesheet" href="/search/search.css?v=1">', "")
 head=head.replace("Learning Hub | Courses, Games, Templates and Articles","Industrial Simulation Center | Praise Koobee").replace("Lean courses, 3D games, simulations, templates, a glossary and articles for people who run or improve complex operations.","Launch 35 industrial simulators, laboratories and Lean games. Explore authentic manufacturing environments, engineering experiments and interactive course activities.").replace("https://praisekoobee.com/learning-hub/","https://praisekoobee.com/simulators/").replace("Find it, learn it, practise it.","Industrial Simulation Center")
-head+='\n<link rel="stylesheet" href="/simulators/center.css?v=3">\n<link rel="stylesheet" href="/simulators/discovery.css?v=2">\n</head>'
+head+='\n<link rel="stylesheet" href="/simulators/center.css?v=3">\n<link rel="stylesheet" href="/simulators/discovery.css?v=3">\n</head>'
 rows=[]
 for typ,slug,title,desc,route,overview in groups:
     cards=[x for x in entries if x["type"]==typ]
-    rows.append(f'<section class="sim-group" id="{slug}" aria-labelledby="{slug}-heading"><div class="sim-group-heading"><div><p class="eyebrow">{len(cards)} launch destinations</p><h2 id="{slug}-heading">{title}</h2><p>{desc}</p></div>{link(route,overview,**{"class":"sim-overview"})}</div><div class="sim-grid">{"".join(card(x) for x in cards)}</div></section>')
+    rows.append(f'<section class="sim-group" id="{slug}" aria-labelledby="{slug}-heading"><div class="sim-group-heading"><div><p class="eyebrow">{len(cards)} launch destinations</p><h2 id="{slug}-heading">{title}</h2><p>{desc}</p></div>{link(route,overview,**{"class":"sim-overview"}) if route else ""}</div><div class="sim-grid">{"".join(card(x) for x in cards)}</div></section>')
 # Optional learning sequences from the existing published simulations. Each
 # sequence is suggested editorial guidance rather than an enrollment constraint.
 pathways=[
@@ -212,7 +214,7 @@ page=f'''{head}
   <p class="eyebrow">Learning Hub / Industrial Simulation Center</p>
   <h1>Industrial <em>Simulation Center</em></h1>
   <p class="lede">Run a production line, investigate a defect or plan a repair. Choose a collection or search all 35 simulations.</p>
-  <nav aria-label="Simulation collections" class="sim-jump"><a href="#engineering-labs"><strong>13</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
+  <nav aria-label="Simulation collections" class="sim-jump"><a href="#management-simulators"><strong>2</strong><span>Management simulators</span></a><a href="#engineering-labs"><strong>11</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
   <p class="sim-note">Each simulation opens independently. Start at any level.</p>
 </div></header>
 <div class="wrap sim-directory" id="sim-directory">
@@ -226,7 +228,7 @@ page=f'''{head}
 {foot}
 <script src="/nav.js"></script>
 <script src="/theme.js"></script>
-<script type="module" src="/simulators/discovery.mjs?v=2"></script>
+<script type="module" src="/simulators/discovery.mjs?v=3"></script>
 </body>
 </html>'''
 (DIR/"index.html").write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")

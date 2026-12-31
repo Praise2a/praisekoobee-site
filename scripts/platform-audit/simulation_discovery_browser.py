@@ -34,8 +34,8 @@ with sync_playwright() as w:
    assert p.evaluate("document.documentElement.dataset.theme==='light'")== (theme=='light')
    assert p.locator('#sim-category option').count()==16
    assert p.locator('#sim-level option').count()==4
-   assert p.locator('#sim-type option').count()==4
-   assert p.locator('.sim-group:visible').count()==3
+   assert p.locator('#sim-type option').count()==5
+   assert p.locator('.sim-group:visible').count()==4
    assert p.locator('.sim-sequence').count()==5
    assert p.locator('.sim-lesson-level').count()==316
    assert p.locator('.sim-directory iframe,.sim-directory canvas').count()==0
@@ -62,7 +62,7 @@ with sync_playwright() as w:
    check_fit(p,theme,width,'filtered/reloaded')
    p.locator('#oee-lab .sim-favorite').click();assert not visible_ids(p)
    assert 'No favorites yet' in p.locator('#sim-empty-results').inner_text()
-   p.locator('#sim-clear').click();assert p.locator('.sim-group:visible').count()==3
+   p.locator('#sim-clear').click();assert p.locator('.sim-group:visible').count()==4
    assert p.locator('#sim-query').input_value()=='' and p.locator('#sim-view').input_value()=='all'
    assert 'theme='+theme in p.url and 'q=' not in p.url
    p.locator('#sim-query').fill('zzzzunmatchxyz');assert not visible_ids(p)
@@ -79,7 +79,7 @@ with sync_playwright() as w:
     p.locator('#sim-clear').click();p.locator('.sim-sequence summary').first.focus();p.keyboard.press('Enter')
     assert p.locator('.sim-sequence').first.get_attribute('open') is not None
     p.locator('.sim-sequence a').first.click();assert p.url.endswith('#embedded-eight-wastes-and-flow')
-    assert p.locator('.sim-group:visible').count()==3
+    assert p.locator('.sim-group:visible').count()==4
    assert not errors,errors
    results.append([theme,width,'pass','pass','pass','pass','pass','pass','pass','none'])
    print(theme,width,'PASS',flush=True);c.close()
@@ -96,7 +96,7 @@ with sync_playwright() as w:
  assert 'sentinel' not in copied
  p.locator('#msa-lab .sim-favorite').click();p.locator('#msa-lab .sim-details summary').click()
  p.locator('#msa-lab .sim-details a[href="#spc-lab"]').click();assert p.url.endswith('#spc-lab')
- assert p.locator('.sim-group:visible').count()==3
+ assert p.locator('.sim-group:visible').count()==4
  p.locator('#statistical-engineering-lab .sim-launch').click()
  p.wait_for_url('**/lean-games/statistical-engineering-lab/')
  # Return to the center and verify actual recorded launch. Course progress seed
@@ -117,7 +117,7 @@ with sync_playwright() as w:
  for mode in ['noscript','fetch-failure']:
   c=b.new_context(java_script_enabled=mode!='noscript');p=c.new_page()
   if mode=='fetch-failure':p.route('**/simulators/catalog.json*',lambda route:route.abort())
-  p.goto(base+'/simulators/',wait_until='domcontentloaded');assert p.locator('.sim-group:visible').count()==3
+  p.goto(base+'/simulators/',wait_until='domcontentloaded');assert p.locator('.sim-group:visible').count()==4
   assert p.locator('.sim-launch:visible').count()==35
   assert not p.locator('#sim-discovery').is_visible()
   assert p.locator('.sim-sequence').count()==5
