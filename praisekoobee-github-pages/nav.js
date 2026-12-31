@@ -211,18 +211,18 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 
-/* Lean Sensei AI launcher. Site configuration gates the floating coach; the
+/* Ask Praise AI launcher. Site configuration gates the floating coach; the
    frozen Takt Time app and assessment paths never load it. */
 (function(){
   var p=location.pathname;
-  if(/^\/lean-games\/takt-time-challenge(?:\/|$)/.test(p)||p.indexOf('/learning-hub/ask-lean-sensei/')===0||
+  if(/^\/lean-games\/takt-time-challenge(?:\/|$)/.test(p)||(p.indexOf('/learning-hub/ask-praise/')===0||p.indexOf('/learning-hub/ask-lean-sensei/')===0)||
      /(?:\/assessment\/|\/practice-exam\/|\/certificate\/)/.test(p))return;
   function loadCoach(){
     if(!document.body||document.querySelector('script[data-pk-coach-loader]'))return;
-    fetch('/learning-hub/ask-lean-sensei/host.json?v=1',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
+    fetch('/learning-hub/ask-praise/host.json?v=1',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
       if(!c||c.status!=='active'||typeof c.url!=='string')return;
       window.__pkLeanCoachConfig=c;
-      var s=document.createElement('script');s.src='/learning-hub/ask-lean-sensei/widget.js?v=1';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
+      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=1';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
     }).catch(function(){});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadCoach,{once:true});else loadCoach();

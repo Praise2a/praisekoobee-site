@@ -1,6 +1,6 @@
 (function(){
  'use strict';
- const base='/learning-hub/ask-lean-sensei/';
+ const base='/learning-hub/ask-praise/';
  const hostEl=document.querySelector('[data-lean-coach]');
  const standalone=!!hostEl;
  const path=location.pathname;
@@ -10,7 +10,7 @@
  const el=(tag,cl,text)=>{const x=document.createElement(tag);if(cl)x.className=cl;if(text!==undefined)x.textContent=text;return x;};
  const createButton=(cl,text)=>{const x=el('button',cl,text);x.type='button';return x;};
  const route=base;
- const options=['Explain OEE with an example','How can I reduce changeover time?','Help me solve a workplace problem','Teach me something new'];
+ const options=['Explain a difficult concept','Help me write a professional email','Help me solve a workplace problem','Explain OEE with an example'];
  const key='pk.leanCoach.session.v1';
  let messages=[],busy=false,api=null,ready=false,lastRequest=null,controller=null;
  function load(){try{const x=JSON.parse(sessionStorage.getItem(key)||'[]');if(Array.isArray(x)&&x.length<=12&&x.every((m,i)=>m&&m.role===(i%2?'assistant':'user')&&typeof m.content==='string'&&m.content.length<=6500))messages=x.slice(0,12);}catch{}}
@@ -28,7 +28,7 @@
       const menu=document.getElementById(id),anchor=menu?.querySelector('a[href="/lean-sensei/"]');
       if(anchor&&!menu.querySelector('a[href="'+route+'"]')){
         const a=el('a');a.href=route;
-        if(id==='dd-hub')a.append(el('b',null,'Ask Lean Sensei AI'));else a.append('Ask Lean Sensei AI');
+        if(id==='dd-hub')a.append(el('b',null,'Ask Praise'));else a.append('Ask Praise');
         a.append(el('small',null,'Open-ended conversational learning coach'));anchor.after(a);
       }
     }
@@ -38,14 +38,14 @@
    const style=el('link');style.rel='stylesheet';style.href=route+'coach.css?v=1';style.dataset.leanCoachStyle='1';document.head.append(style);
   }
   const wrap=el('div','pk-coach'+(standalone?' pk-coach-standalone':''));wrap.dataset.leanCoachRoot='1';
-  const panel=el('section','pk-coach-panel');panel.id='pk-coach-panel';panel.setAttribute('aria-label','Lean Sensei AI chat');panel.hidden=!standalone;
-  const launcher=createButton('pk-coach-launch','✦  Ask Lean Sensei');launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls',panel.id);
-  const top=el('div','pk-coach-top');const titleBlock=el('div');titleBlock.append(el('div','pk-coach-eyebrow','PRAISE KOOBEE · AI COACH'),el('strong','pk-coach-title','Ask Lean Sensei'));
-  const state=el('span','pk-coach-state',ready?'AI conversation':'Activation pending');titleBlock.append(state);top.append(titleBlock);
+  const panel=el('section','pk-coach-panel');panel.id='pk-coach-panel';panel.setAttribute('aria-label','Ask Praise AI chat');panel.hidden=!standalone;
+  const launcher=createButton('pk-coach-launch','✦  Ask Praise');launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls',panel.id);
+  const top=el('div','pk-coach-top');const titleBlock=el('div');titleBlock.append(el('div','pk-coach-eyebrow','PRAISE KOOBEE · AI ASSISTANT'),el('strong','pk-coach-title','Ask Praise'));
+  const state=el('span','pk-coach-state',ready?'AI assistant · not Praise personally':'Activation pending');titleBlock.append(state);top.append(titleBlock);
   const controls=el('div','pk-coach-controls');const clear=createButton('pk-coach-quiet','New chat');clear.title='Clear this conversation';controls.append(clear);
   const close=createButton('pk-coach-close','×');close.setAttribute('aria-label','Close chat');if(!standalone)controls.append(close);top.append(controls);
   const log=el('div','pk-coach-log');log.setAttribute('role','log');log.setAttribute('aria-live','polite');log.setAttribute('aria-relevant','additions text');
-  const intro=el('div','pk-coach-intro');intro.append(el('div','pk-coach-mark','✦'),el('strong',null,'What would you like to explore?'),el('p',null,'Ask anything. Get practical help with Lean, Six Sigma, engineering, leadership or other topics, and follow up naturally.'));
+  const intro=el('div','pk-coach-intro');intro.append(el('div','pk-coach-mark','✦'),el('strong',null,'What would you like to explore?'),el('p',null,'Ask anything — everyday questions, ideas, writing, learning, problem-solving, engineering or Lean. Follow up naturally.'));
   const chips=el('div','pk-coach-chips');for(const q of options){const c=createButton('pk-coach-chip',q);c.disabled=!ready;c.addEventListener('click',()=>{input.value=q;input.focus();});chips.append(c)}intro.append(chips);
   const status=el('div','pk-coach-status');status.setAttribute('role','status');
   const footer=el('form','pk-coach-form');const field=el('label','pk-coach-sr','Your message');field.htmlFor='pk-coach-input';
@@ -67,7 +67,7 @@
    try{return new URL(r.url,location.origin).origin===location.origin;}catch{return false;}
   }
   function addMessage(m){
-   const bubble=el('article','pk-coach-msg pk-coach-'+m.role);bubble.append(el('span','pk-coach-speaker',m.role==='user'?'You':'Lean Sensei AI'));
+   const bubble=el('article','pk-coach-msg pk-coach-'+m.role);bubble.append(el('span','pk-coach-speaker',m.role==='user'?'You':'Ask Praise AI'));
    const body=el('div','pk-coach-body');formatText(m.content,body);bubble.append(body);
    if(m.role==='assistant'&&Array.isArray(m.resources)){
     const refs=m.resources.filter(validResource).slice(0,4);if(refs.length){const links=el('div','pk-coach-links');links.append(el('strong',null,'Related resources on this site'));for(const r of refs){const a=el('a',null,r.title);a.href=r.url;a.target='_blank';a.rel='noopener';links.append(a)}bubble.append(links)}
@@ -90,7 +90,7 @@
   }
   async function submit(q){
    if(busy||!ready||!api||!q.trim()||q.length>2500)return;
-   const sent=context(q);lastRequest=q;messages.push({role:'user',content:q});input.value='';busy=true;render();update();status.textContent='Lean Sensei is preparing your answer…';
+   const sent=context(q);lastRequest=q;messages.push({role:'user',content:q});input.value='';busy=true;render();update();status.textContent='Ask Praise is preparing your answer…';
    controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),55000);
    try{
     const r=await fetch(api+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:sent}),signal:controller.signal,credentials:'omit',cache:'no-store'});
