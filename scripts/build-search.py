@@ -60,7 +60,7 @@ for f in sorted(P.rglob('*.html')):
  if not title:continue
  desc=d.xpath('string(//meta[@name="description"]/@content)')
  # Help guide titles are generally clear; derive from app if help uses generic title.
- if f.name=='help.html':
+ if f.name=='help.html' or url.startswith('/simulators/guides/'):
   app=records.get(url.removesuffix('help.html'))
   if app and 'help' not in title.lower():title=app['n']+' — Help Guide'
   kind='Help guide';group='Help guides'
@@ -91,13 +91,14 @@ for a in catalog:
  guide=a.get('guide') or {}
  level='Suggested level: '+a['difficultyRecommended'] if a.get('difficultyRecommended') else ''
  help_meta=''
- if guide.get('kind') in ('in-app','dialog'):
-  help_meta='In-app help: '+guide['control']
-  terms+=['Help Guide','Helper Guide','Field guide',guide['control']]
+ native=guide.get('native') or guide
+ if native.get('kind') in ('in-app','dialog'):
+  help_meta='In-app help: '+native['control']
+  terms+=['Help Guide','Helper Guide','Field guide',native['control']]
  add(url,title,desc,a['type'],'Simulations',meta=' · '.join(filter(None,[level,help_meta])),keywords=terms,extra=['Help guides'] if help_meta else [],replace=True)
  if guide.get('kind')=='page' and guide.get('url') in records:
   g=records[guide['url']]
-  g['k']=unique(g.get('k',[])+[title]+a.get('tags',[]))
+  g['k']=unique(g.get('k',[])+[title,'Helper Guide','Simulator instructions']+a.get('tags',[])+a.get('categories',[]))
  # Reverse link terms are related, not primary title/subject.
  relterms=unique([title]+a.get('tags',[]))
  for k in ('relatedCourses','relatedTemplates','relatedArticles','relatedSimulations'):

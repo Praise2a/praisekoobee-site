@@ -1,0 +1,9 @@
+/* Independent guide links remain visible on both course overview and native
+   simulator/lesson routes, outside the course router and activity store. */
+.pk-course-guide{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;margin:12px 0 18px;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--paper);font:500 .85rem/1.4 var(--body,system-ui,sans-serif)}
+.pk-course-guide span{color:var(--muted)}
+.pk-course-guide-link{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:44px;border:1px solid var(--line);padding:8px 12px;text-decoration:none;border-radius:6px;color:var(--paper);font:650 .87rem/1.3 var(--body,system-ui,sans-serif);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.pk-course-guide-link:hover,.pk-course-guide-link:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.lsx-card .pk-course-guide-link{margin-top:8px;align-self:flex-start}
+@media(max-width:480px){.pk-course-guide{padding:8px;margin:8px 0 12px}.pk-course-guide span{font-size:.8rem}}
+@media print{.pk-course-guide,.pk-course-guide-link{display:none!important}}

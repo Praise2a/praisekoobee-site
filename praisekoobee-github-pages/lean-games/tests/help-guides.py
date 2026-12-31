@@ -19,7 +19,8 @@ with sync_playwright() as pw:
         p.goto(base,wait_until='domcontentloaded')
         p.locator('.lg-guide-hub a').click()
         assert p.url==base+'help.html',p.url
-        assert p.locator('.guide-card').count()==9
+        assert p.locator('.guide-card').count()==10
+        assert p.locator('.guide-card a[href="/simulators/guides/takt-time-challenge/"]').count()==1
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         hrefs=p.locator('.guide-links a').evaluate_all('(els)=>els.map(x=>x.getAttribute("href"))')
         for game in games:

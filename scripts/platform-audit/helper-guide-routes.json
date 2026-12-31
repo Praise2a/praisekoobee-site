@@ -1,0 +1,227 @@
+{
+  "statistical-engineering-lab": {
+    "kind": "page",
+    "url": "/lean-games/statistical-engineering-lab/help.html"
+  },
+  "msa-lab": {
+    "kind": "page",
+    "url": "/lean-games/msa-lab/help.html"
+  },
+  "spc-lab": {
+    "kind": "page",
+    "url": "/lean-games/spc-lab/help.html"
+  },
+  "inference-lab": {
+    "kind": "page",
+    "url": "/lean-games/inference-lab/help.html"
+  },
+  "doe-lab": {
+    "kind": "page",
+    "url": "/lean-games/doe-lab/help.html"
+  },
+  "precision-launch": {
+    "kind": "page",
+    "url": "/lean-games/precision-launch/help.html",
+    "native": {
+      "kind": "dialog",
+      "url": "/lean-games/precision-launch/",
+      "control": "Field guide",
+      "elementId": "guide",
+      "deepLink": null
+    }
+  },
+  "reliabilityworks": {
+    "kind": "page",
+    "url": "/reliabilityworks/help.html",
+    "native": {
+      "kind": "in-app",
+      "url": "/reliabilityworks/",
+      "control": "START › Help Guide",
+      "deepLink": null
+    }
+  },
+  "reliability-lab": {
+    "kind": "page",
+    "url": "/lean-games/reliability-lab/help.html"
+  },
+  "supply-chain-lab": {
+    "kind": "page",
+    "url": "/lean-games/supply-chain-lab/help.html"
+  },
+  "monte-carlo-lab": {
+    "kind": "page",
+    "url": "/lean-games/monte-carlo-lab/help.html"
+  },
+  "plant-manager": {
+    "kind": "page",
+    "url": "/lean-games/plant-manager/help.html"
+  },
+  "oee-lab": {
+    "kind": "page",
+    "url": "/lean-games/oee-lab/help.html"
+  },
+  "rca-lab": {
+    "kind": "page",
+    "url": "/lean-games/rca-lab/help.html"
+  },
+  "lean-factory-floor": {
+    "kind": "page",
+    "url": "/lean-games/lean-factory-floor/help.html"
+  },
+  "one-piece-flow": {
+    "kind": "page",
+    "url": "/lean-games/one-piece-flow/help.html"
+  },
+  "smed-changeover": {
+    "kind": "page",
+    "url": "/lean-games/smed-changeover/help.html"
+  },
+  "jidoka-andon": {
+    "kind": "page",
+    "url": "/lean-games/jidoka-andon/help.html"
+  },
+  "value-stream-map": {
+    "kind": "page",
+    "url": "/lean-games/value-stream-map/help.html"
+  },
+  "5s-workplace": {
+    "kind": "page",
+    "url": "/lean-games/5s-workplace/help.html"
+  },
+  "run-the-funnel": {
+    "kind": "page",
+    "url": "/lean-games/run-the-funnel/help.html"
+  },
+  "heijunka-production-leveling": {
+    "kind": "page",
+    "url": "/lean-games/heijunka-production-leveling/help.html"
+  },
+  "poka-yoke": {
+    "kind": "page",
+    "url": "/lean-games/poka-yoke/help.html"
+  },
+  "takt-time-challenge": {
+    "kind": "page",
+    "url": "/simulators/guides/takt-time-challenge/"
+  },
+  "embedded-eight-wastes-and-flow": {
+    "kind": "page",
+    "url": "/simulators/guides/eight-wastes-and-flow/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/eight-wastes-and-flow/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-value-stream-mapping": {
+    "kind": "page",
+    "url": "/simulators/guides/value-stream-mapping/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/value-stream-mapping/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-5s-visual-management": {
+    "kind": "page",
+    "url": "/simulators/guides/5s-visual-management/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/5s-visual-management/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-standard-work": {
+    "kind": "page",
+    "url": "/simulators/guides/standard-work/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/standard-work/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-pull-kanban-and-heijunka": {
+    "kind": "page",
+    "url": "/simulators/guides/pull-kanban-and-heijunka/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/pull-kanban-and-heijunka/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-kaizen-and-sustainment": {
+    "kind": "page",
+    "url": "/simulators/guides/kaizen-and-sustainment/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/kaizen-and-sustainment/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-oee-ooe-and-teep": {
+    "kind": "page",
+    "url": "/simulators/guides/oee-ooe-and-teep/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/oee-ooe-and-teep/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-line-balancing": {
+    "kind": "page",
+    "url": "/simulators/guides/line-balancing/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/line-balancing/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-jidoka": {
+    "kind": "page",
+    "url": "/simulators/guides/jidoka/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/jidoka/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-jishuken": {
+    "kind": "page",
+    "url": "/simulators/guides/jishuken/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/jishuken/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-theory-of-constraints": {
+    "kind": "page",
+    "url": "/simulators/guides/theory-of-constraints/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/theory-of-constraints/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  },
+  "embedded-total-productive-maintenance": {
+    "kind": "page",
+    "url": "/simulators/guides/total-productive-maintenance/",
+    "native": {
+      "kind": "course",
+      "url": "/lean-sensei/total-productive-maintenance/",
+      "control": "Course dashboard and training lessons",
+      "deepLink": null
+    }
+  }
+}

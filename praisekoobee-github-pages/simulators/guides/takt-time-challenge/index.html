@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takt Time Challenge: Catch the Hook | Helper Guide</title>
+<meta name="description" content="Learn the Takt Time Challenge through all three levels: calculate takt, rebalance four operators and meet rising customer demand. Worked examples and practical guidance.">
+<link rel="canonical" href="https://praisekoobee.com/simulators/guides/takt-time-challenge/">
+<meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="Praise Koobee"><meta property="og:url" content="https://praisekoobee.com/simulators/guides/takt-time-challenge/"><meta property="og:title" content="Takt Time Challenge: Catch the Hook | Helper Guide"><meta property="og:description" content="Calculate takt from demand, balance the operators and meet more orders using the actual game model."><meta property="og:image" content="https://praisekoobee.com/img/simulators/takt-time-challenge.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/lean-games/help-gold.css?v=g4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<header class="topbar"><a href="/lean-games/takt-time-challenge/">← Open game</a><span>LEAN GAMES / HELPER GUIDE</span><a href="/simulators/guides/">All Simulator Guides</a></header>
+<section class="hero">
+<p class="eyebrow">Line balance · Customer pace · Three levels</p>
+<h1>Takt Time Challenge: Catch the Hook</h1>
+<p>Manage four operators on the same overhead conveyor. Learn why customer demand sets takt, why work content sets cycle time, and why making more parts than the customer ordered is not a win.</p>
+<div class="header-actions"><a class="button primary" href="/lean-games/takt-time-challenge/">Open game</a><button type="button" onclick="window.print()">Print / Save PDF</button></div>
+<div class="tag-row"><span class="tag">Three levels</span><span class="tag">Nine ordered tasks</span><span class="tag">Four operators</span><span class="tag">Deterministic model</span></div>
+</section>
+<main id="main" class="shell">
+<nav class="sidebar" aria-label="Guide contents"><h2>Contents</h2><ul>
+<li><a href="#mission">1. Mission and success</a></li>
+<li><a href="#controls">2. Controls</a></li>
+<li><a href="#pace">3. Level 1: Set the pace</a></li>
+<li><a href="#balance">4. Level 2: Catch every hook</a></li>
+<li><a href="#demand">5. Level 3: Orders rise</a></li>
+<li><a href="#metrics">6. Read the operating measures</a></li>
+<li><a href="#practice">7. Practice, troubleshoot and transfer</a></li>
+</ul></nav>
+<article class="content">
+<section class="chapter" id="mission"><p class="chapter-no"><span>01</span> Objective</p><h2>One hook, one customer order</h2>
+<p>Each hook represents one order for a steel bracket. It carries that part past four operators in sequence. Hooks move on together every takt. A part missing any required work step is set aside at the finish line and counts as a missed order. A complete part goes to a pallet and a truck.</p>
+<div class="flow"><b>Customer demand</b><span>→</span><b>Hook interval (takt)</b><span>→</span><b>Four operators</b><span>→</span><b>Complete bracket</b></div>
+<p>Your goal is to choose the correct customer pace, then allocate all nine tasks so that each operator has enough time to complete their assigned work before the hook moves. In the two balancing levels success means <strong>all orders caught, zero missed</strong>; there is no separate point score.</p>
+<p class="note">Training boundary: the suspended workpiece in the animated cutting and press operations is a conceptual representation, not a plant handling or safety procedure. Actual machine setup and guarding require qualified local processes.</p>
+</section>
+<section class="chapter" id="controls"><p class="chapter-no"><span>02</span> Get oriented</p><h2>Find your way around the factory</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Control</th><th scope="col">How to use it</th></tr></thead><tbody>
+<tr><td>Levels: Set the pace / Catch every hook / Orders go up</td><td>Choose a level directly. A check mark shows a completed level. Changing the level restores its initial allocation; it does not carry your previous balanced split into the next level.</td></tr>
+<tr><td>How to play / Got it</td><td>Open the original in-game instructions and close them to return to the factory.</td></tr>
+<tr><td>Takt time / Orders caught / Orders missed</td><td>The top display shows the required interval and the count of complete or incomplete orders that have crossed the finish. In Level 1 the latter two counts are not applicable.</td></tr>
+<tr><td>Operator cards: Pass left / Pass right</td><td>Pass the first or last task to the neighbouring operator. Work steps stay in order, and each operator must retain at least one task. The buttons become unavailable during a run.</td></tr>
+<tr><td>Run the shift / Faster / Normal speed</td><td>Start the planned shift. Adjust replay speed, not the simulated takt or work durations. Wait until the last part reaches the finish line and the results appear.</td></tr>
+<tr><td>Run again / What I learned</td><td>Replay your existing allocation or review the final learning summary. Move a task after the run to return to planning with the changed allocation.</td></tr>
+<tr><td>Camera / Reset view</td><td>Drag the 3D view to turn it and scroll to zoom. Reset view restores the default camera.</td></tr>
+<tr><td>Start over / Play again (final dialog)</td><td>Clear completion marks and return to Level 1. Avoid these if you want to retain your completed-level marks.</td></tr>
+</tbody></table></div>
+<p>On narrow screens, use the text prompts and operator cards below the 3D stage. If the 3D renderer is unavailable, the game explicitly provides a text fallback: the title bar, prompts and operator cards show the same model information. Completion marks are stored locally in the browser, but the game opens again in Level 1.</p>
+</section>
+<section class="chapter" id="pace"><p class="chapter-no"><span>03</span> Customer pace</p><h2>Level 1: Set the pace</h2>
+<p>The customer needs 120 brackets while the line has 360 net production minutes. Breaks have already been removed.</p>
+<p class="note"><strong>Takt = net available production time ÷ customer demand</strong><br>360 min ÷ 120 parts = 3.0 min/part</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Option</th><th scope="col">Hooks in 360 min</th><th scope="col">Interpret the feedback</th></tr></thead><tbody>
+<tr><td>2 minutes</td><td>180</td><td>Too fast: 60 unrequested hooks (potential overproduction).</td></tr>
+<tr><td>3 minutes</td><td>120</td><td>Right: exactly one hook for each customer order.</td></tr>
+<tr><td>4 minutes</td><td>90</td><td>Too slow: 30 orders would not be filled.</td></tr>
+</tbody></table></div>
+<p>Try a wrong option to observe the consequence, then select <strong>3 minutes</strong>. Choose <strong>Next level: catch every hook</strong>. Takt is not the fastest possible speed; it represents the pace needed by the customer.</p>
+</section>
+<section class="chapter" id="balance"><p class="chapter-no"><span>04</span> Work balance</p><h2>Level 2: Catch every hook</h2>
+<p>The nine tasks total 10.0 minutes of work on each part, and all four operators work on successive hooks. The starting allocation is deliberately overloaded.</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Operator</th><th scope="col">Initial work (minutes)</th><th scope="col">Initial cycle time</th></tr></thead><tbody>
+<tr><td>1</td><td>Load plate 1.0; Cut 1.5</td><td>2.5 min</td></tr>
+<tr><td>2</td><td>Deburr 0.5; Bend 2.0; Weld 1.5</td><td>4.0 min (over takt)</td></tr>
+<tr><td>3</td><td>Grind 1.0; Inspect 1.0</td><td>2.0 min</td></tr>
+<tr><td>4</td><td>Label 0.5; Hang and pack 1.0</td><td>1.5 min</td></tr>
+</tbody></table></div>
+<ol class="steps">
+<li><strong>Run a baseline.</strong> Without moving a step, press Run the shift. Operator 2 has 4.0 minutes of work but only 3.0 minutes available. Welding is never completed; the model catches 0 and misses 30 orders.</li>
+<li><strong>Move low-risk work at the boundary.</strong> Press Operator 2's Pass right (Weld shifts to Operator 3). Then press Operator 3's Pass right (Inspect shifts to Operator 4). Task order is preserved.</li>
+<li><strong>Check all four cycle times.</strong> The new grouping is 2 / 2 / 2 / 3 tasks and 2.5 / 2.5 / 2.5 / 2.5 minutes. Every operator is now under the 3.0-minute takt line.</li>
+<li><strong>Run the improved shift.</strong> Expect 30 caught, zero missed. The selected number of game hooks is a sample of the shift, not all 120 customer orders.</li>
+</ol>
+<p>Try an alternative winning split: three tasks, one task, two tasks and three tasks (3 / 1 / 2 / 3). It has a slowest cycle of 3.0 minutes and also meets demand, but with less slack at Operator 1. Compare the balance, not just the caught count.</p>
+</section>
+<section class="chapter" id="demand"><p class="chapter-no"><span>05</span> Rising demand</p><h2>Level 3: Orders go up</h2>
+<p>Customer demand rises from 120 to 144 parts with the same 360 minutes. Takt falls to 2.5 minutes per part. The game starts with a different overloaded layout (3 / 2 / 2 / 2).</p>
+<p>Plan before reading the solution. Ask: which operator has work over the new takt line? Can work be passed to another operator without violating precedence?</p>
+<details><summary>Reveal the verified three-pass solution</summary>
+<ol><li>Operator 1: Pass right, moving Deburr.</li><li>Operator 2: Pass right, moving Weld.</li><li>Operator 3: Pass right, moving Inspect.</li></ol>
+<p>The allocation 2 / 2 / 2 / 3 is the only one that meets the 2.5-minute takt under the required task order:</p>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Operator</th><th scope="col">Tasks</th><th scope="col">Minutes</th></tr></thead><tbody>
+<tr><td>1</td><td>Load plate + Cut</td><td>2.5</td></tr><tr><td>2</td><td>Deburr + Bend</td><td>2.5</td></tr><tr><td>3</td><td>Weld + Grind</td><td>2.5</td></tr><tr><td>4</td><td>Inspect + Label + Hang and pack</td><td>2.5</td></tr>
+</tbody></table></div>
+<p>Press Run the shift. With this layout, the game catches 36 orders and misses none. Open What I learned when the result is complete.</p></details>
+<p class="warning">At Level 3 all four operators are exactly at takt: there is no allowance for ordinary variation, stoppages or walking. A further demand increase requires changing the process, work content or staffing, not simply moving the same nine tasks again.</p>
+</section>
+<section class="chapter" id="metrics"><p class="chapter-no"><span>06</span> Interpretation</p><h2>Read the operating measures</h2>
+<div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Measure</th><th scope="col">Definition and example</th></tr></thead><tbody>
+<tr><td>Takt</td><td>Net available time ÷ demand: 3.0 min/part in Level 2 and 2.5 in Level 3. Reallocating work does not change takt.</td></tr>
+<tr><td>Operator cycle time</td><td>The sum of the tasks assigned to that operator per part. The slowest operator's cycle time is the maximum of the four sums.</td></tr>
+<tr><td>Feasibility</td><td>Every operator must complete all assigned steps within the takt time. One overloaded station creates the same missing work on each part in this deterministic model.</td></tr>
+<tr><td>Minimum staffing estimate</td><td>Ceiling(total work ÷ takt), before precedence or practical constraints. 10.0 ÷ 3.0 rounds up to four and 10.0 ÷ 2.5 is exactly four.</td></tr>
+<tr><td>Utilization of available takt windows (planned)</td><td>10.0 ÷ (4 × 3.0) = 83.3% in Level 2; 10.0 ÷ (4 × 2.5) = 100% in Level 3. This is a planned work-content ratio, not actual labor efficiency or OEE.</td></tr>
+<tr><td>Orders caught and missed</td><td>Counts of sample hooks reaching the finish completed/incomplete. Each started run has 30 or 36 sample hooks, and after the run caught + missed equals that sample size.</td></tr>
+</tbody></table></div>
+<p>The first hook reaches the finish after four takt intervals: 12.0 minutes at the Level 2 pace, 10.0 at Level 3. Subsequent hooks reach the finish one takt apart. Do not confuse this first-part travel time with the 10.0 minutes of total labor content.</p>
+<p>Shipping animations illustrate completed orders; use the caught/missed display and final result to judge the engine's results. The game does not model equipment failures, scrap, changing product mix, walking, absence or random variation; all quantities are illustrative training values.</p>
+</section>
+<section class="chapter" id="practice"><p class="chapter-no"><span>07</span> Apply the learning</p><h2>Practice, troubleshoot and transfer</h2>
+<ul><li><strong>Compare two allocations at the same demand.</strong> Keep the level fixed, run the initial layout, then rebalance and run again. Record each operator's time, the maximum cycle time, caught and missed. Explain why the result changed even though takt did not.</li>
+<li><strong>Greyed-out Pass button?</strong> You cannot pass a step to a non-existent neighbour, leave an operator with no tasks or move work while the shift runs. Wait for the result, then adjust the allocation.</li>
+<li><strong>Missed every order despite working hard?</strong> Find a card over the teal takt line. Every identical part misses at least one required step in this model, so one overloaded station can make all hooks fail. Move an eligible boundary task and recheck the whole line.</li>
+<li><strong>Run seems slow?</strong> Select Faster. It speeds up the visualization, not the simulated process. Level 3 may take time for the shipping sequence to complete.</li>
+<li><strong>Blank factory?</strong> Read the prompts, score and operator cards; the game has a text fallback. Use Reset view if you have simply moved the camera away from the production line.</li></ul>
+<p>At work, calculate takt from a realistic net available time and confirmed demand. Observe actual cycle elements, precedence, walking, changeovers, safety and ergonomic restrictions. Use a Yamazumi-style balance chart to compare operator loads. Establish standard work and check sustainable capacity with operators before changing staffing or pace. At a real plant, stop and contain abnormalities rather than letting incomplete product flow to customers.</p>
+<p>Related learning: <a href="/lean-sensei/line-balancing/">Line balancing</a>, <a href="/lean-sensei/theory-of-constraints/">Theory of Constraints</a>, <a href="/lean-sensei/standard-work/">Standard work</a>.</p>
+<a class="button" href="/lean-games/takt-time-challenge/">Return to the game</a> <a class="back" href="#main">Back to contents ↑</a>
+</section></article></main>
+<footer>Praise Koobee · Takt Time Challenge Helper Guide · Illustrative training model · <a href="/lean-games/help.html">All Lean Games guides</a></footer>
+</body></html>

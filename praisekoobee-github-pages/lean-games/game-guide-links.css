@@ -21,3 +21,11 @@
 :root:not([data-theme="light"]) .lg-guide-hub p{color:#b5ada3}
 :root[data-theme="light"] .lg-quickpaths small{color:#5a4d3a}
 :root[data-theme="light"] .lg-quickpaths p{color:#5a4d3a}
+
+/* The launch card remains a single original link; its guide is a separate
+   reachable link, never a nested anchor. */
+.lg-grid .lg-card-wrap{display:flex;flex-direction:column;min-width:0;gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.lg-grid .lg-card-wrap>.lg-card{flex:1;border:0}
+.lg-grid .lg-card-wrap>.lg-card:hover{transform:none}
+.lg-guide-card-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-top:1px solid var(--line);padding:9px 12px;font-weight:650;font-size:.87rem;color:var(--paper);text-decoration:none;text-align:center}
+.lg-guide-card-link:hover,.lg-guide-card-link:focus-visible{color:var(--accent);outline:2px solid var(--accent);outline-offset:-3px}
