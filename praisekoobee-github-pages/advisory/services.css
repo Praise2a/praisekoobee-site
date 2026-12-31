@@ -1,0 +1,56 @@
+/* Advisory page */
+.adv{--sheet:#211e1b;--rule:color-mix(in srgb,var(--accent) 36%,transparent)}
+:root[data-theme=light] .adv{--sheet:#fffcf7}
+.adv :is(#services,#where-to-start,#evidence,#how-i-work,#engagement){scroll-margin-top:78px;padding-block:clamp(44px,5vw,78px)}
+.adv .adv-cols,#evidence .cs-grid,.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0}
+.adv .adv-cols{align-items:start}
+#services .adv-col,#evidence .cs-card,.routes a{display:flex;flex-direction:column;padding:clamp(18px,2vw,30px);border:1px solid var(--rule);border-top:2px solid var(--accent);background:var(--sheet);color:var(--paper);text-decoration:none;min-width:0}
+#services .k{display:flex;align-items:center;gap:12px;font:600 .8rem var(--body);letter-spacing:.12em}
+#services .k:after{content:"";height:1px;width:38px;background:currentColor}
+#services h3{font-size:clamp(1.55rem,2.2vw,2.1rem);margin:14px 0 10px}
+#services .adv-col>p{line-height:1.55;margin:0}
+#services details{margin:18px 0 0;border-block:1px solid var(--rule)}
+#services summary{justify-content:space-between;text-transform:none;letter-spacing:0;font-weight:600;font-size:.96rem}
+#services .adv-det{padding-bottom:16px}
+#services .method-advisory-actions{border:0;margin:6px 0 0}
+#services .method-resource-links{gap:0;margin:4px 0 12px}
+#services .method-resource-links a{font-size:.92rem;line-height:1.35;min-height:40px}
+#services .method-advisory-actions>a,#engagement .method-context-actions a{justify-content:center;text-align:center;font-size:.92rem;min-height:46px;text-decoration:none}
+#services .method-advisory-actions>a,#engagement .method-context-actions a:first-child{background:#c9a961;color:#21190d!important;border:1px solid #ac8c47}
+#services .method-advisory-actions>a:hover,#engagement .method-context-actions a:hover{ text-decoration:underline}
+.routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.routes a{border-top:1px solid var(--rule);position:relative;gap:6px;padding:20px 46px 20px 22px}
+.routes a:after{content:"↗";position:absolute;top:16px;right:18px;color:var(--accent);font-size:1.2rem}
+.routes b{font-size:1.08rem;line-height:1.3}
+.routes span,#evidence small{color:var(--t1);font-size:.95rem;line-height:1.5}
+.routes strong,#evidence .go{font-size:.89rem;color:var(--accent);font-weight:600;margin-top:auto;padding-top:8px}
+.routes a:hover,#evidence .cs-card:hover{border-color:var(--accent)}
+.routes a:hover strong,#evidence a:hover .go{text-decoration:underline}
+#where-to-start .adv-more,#how-i-work .adv-facts{padding:20px 24px;background:color-mix(in srgb,var(--accent) 9%,transparent);border-left:3px solid var(--accent);margin-top:20px}
+#evidence .cs-card{gap:12px}
+#evidence .figure{font:500 clamp(2.6rem,4vw,4rem)/1 var(--display);color:var(--accent)}
+#evidence .cs-card b{font:500 1.55rem/1.15 var(--display);margin:0}
+#evidence .go{border-top:1px solid var(--rule);padding-top:14px}
+#how-i-work .adv-work{gap:0 36px;border:0}
+#how-i-work .adv-work>div{border:0;border-top:1px solid var(--rule);grid-template-columns:40px 1fr;gap:14px;padding:22px 0}
+#how-i-work .n{background:var(--sheet);border:1px solid var(--rule);display:grid;place-items:center;height:40px;font:600 .84rem var(--body)}
+#how-i-work .adv-facts{grid-template-columns:1fr 2fr;gap:18px}
+#engagement h2{font:500 clamp(2rem,3.6vw,3.5rem)/1.1 var(--display);margin:12px 0}
+#engagement .method-engagement-grid{margin:30px 0;gap:20px}
+#engagement .method-engagement-grid li{background:transparent;border:0;border-top:2px solid var(--accent);padding:16px 0 0;border-radius:0}
+#engagement .method-engagement-grid li:before{font-size:.88rem}
+#engagement .method-engagement-grid b{font:500 1.55rem/1.2 var(--display)}
+#engagement .method-engagement-grid p{font-size:.95rem;line-height:1.5;margin-top:9px}
+#engagement .method-context-actions a{padding:12px 20px}
+@media(min-width:961px){
+ #services .adv-cols:not(:has(details[open])) .adv-col,#evidence .cs-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
+ #evidence .cs-card{gap:14px}
+}
+@media(max-width:960px){
+ .adv .adv-cols,#evidence .cs-grid{grid-template-columns:1fr}
+ #engagement .method-engagement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .routes,#how-i-work .adv-work,#how-i-work .adv-facts,#engagement .method-engagement-grid{grid-template-columns:1fr}
+ #engagement .method-context-actions a{width:100%}
+}
