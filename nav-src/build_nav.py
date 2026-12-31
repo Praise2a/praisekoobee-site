@@ -289,6 +289,9 @@ def process(path):
     # stylesheet and script
     if not re.search(r'src="/nav\.js(?:\?[^"]*)?"', s):
         s = s.replace('<script src="/theme.js"></script>', '<script src="/nav.js"></script>\n<script src="/theme.js"></script>', 1)
+    if editorial_nav(rel):
+        from sync_header import sync
+        s = sync(s)
     if s != o:
         open(path, 'w', encoding='utf-8').write(s)
         return True

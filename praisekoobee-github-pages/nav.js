@@ -14,89 +14,9 @@
   var menuInner = menuRoot && menuRoot.querySelector('.inner');
   var topList = nav.querySelector('.wrap > ul');
   var enhanced = !frozenApp && !!(topList && menuInner && topList.querySelector('a[data-sec="hub"]'));
-  function makeLink(href, label, cls, section) {
-    var a = document.createElement('a');
-    a.href = href;
-    a.textContent = label;
-    a.className = cls;
-    if (section) a.setAttribute('data-sec', section);
-    return a;
-  }
-  function ensureTop(href, label, section, before) {
-    if (topList.querySelector(':scope > li > a[href="' + href + '"]')) return;
-    var li = document.createElement('li');
-    li.appendChild(makeLink(href, label, 'link', section));
-    topList.insertBefore(li, before || null);
-  }
-  function ensureMobile(href, label, section, before) {
-    if (menuInner.querySelector('a.m[href="' + href + '"]')) return;
-    menuInner.insertBefore(makeLink(href, label, 'm', section), before || null);
-  }
-  function ensureHubExtra(container, desktop) {
-    if (!container || container.querySelector('a[href="/simulators/"]')) return;
-    var old = container.querySelector('a[href="/learning-hub/#simulations"]');
-    if (!old || !old.parentNode) return;
-    var a = document.createElement('a');
-    a.href = '/simulators/';
-    var label = desktop ? document.createElement('b') : document.createTextNode('Industrial Simulation Center');
-    if (desktop) label.textContent = 'Industrial Simulation Center';
-    a.appendChild(label);
-    var small = document.createElement('small');
-    small.textContent = 'Explore 35 laboratories, games and course simulators';
-    a.appendChild(small);
-    old.parentNode.insertBefore(a, old.nextSibling);
-  }
-  if (enhanced) {
-    nav.setAttribute('data-pk-nav-enhanced', '');
-    menuRoot.setAttribute('data-pk-nav-enhanced', '');
-    var insights = topList.querySelector('a[data-sec="insights"]');
-    ensureTop('/simulators/', 'Simulators', 'simulators', insights && insights.closest('li'));
-    ensureTop('/search/', 'Search', 'search', null);
-    var searchTop = topList.querySelector('a[data-sec="search"]');
-    ensureTop('/dashboard/', 'My Learning', 'dashboard', searchTop && searchTop.closest('li'));
-    var mobileInsights = menuInner.querySelector('a.m[href="/learning-hub/articles/"]');
-    var mobileContact = menuInner.querySelector('a[data-contact]');
-    ensureMobile('/simulators/', 'Simulators', 'simulators', mobileInsights && mobileInsights.closest('.mrow'));
-    ensureMobile('/search/', 'Search', 'search', mobileContact);
-    ensureMobile('/dashboard/', 'My Learning', 'dashboard', menuInner.querySelector('a.m[data-sec="search"]'));
-    ensureHubExtra(document.getElementById('dd-hub'), true);
-    ensureHubExtra(document.getElementById('m-hub'), false);
-    // One catalog entry per menu. The old in-page anchor still works via direct links.
-    ['dd-hub','m-hub'].forEach(function(id){
-      var menu = document.getElementById(id);
-      if (!menu || !menu.querySelector('a[href="/simulators/"]')) return;
-      var legacy = menu.querySelector('a[href="/learning-hub/#simulations"]');
-      if (legacy) legacy.remove();
-    });
-    function utility(el, name, drawing) {
-      if (!el) return;
-      el.title=name;
-      el.setAttribute('aria-label',name);
-      el.classList.add('pk-utility');
-      el.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
-    }
-    utility(searchTop,'Search','<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
-    utility(topList.querySelector('a[data-sec="dashboard"]'),'My Learning','<path d="M3 3h18v18H3zM3 10h18M10 10v11"/>');
-    // The mobile header already has its own visible search control.
-    var mobileSearch=menuInner.querySelector('a.m[data-sec="search"]');
-    if(mobileSearch && nav.querySelector('.pk-search-shortcut')) mobileSearch.remove();
-    /* Correct the old eight-lab directory count without removing its link. */
-    var desktopLab = document.querySelector('#dd-hub a[href="/learning-hub/engineering-lab/"] b');
-    if (desktopLab && desktopLab.textContent.trim() === 'Explore all eight labs') desktopLab.textContent = 'Explore all 13 applications';
-    var mobileLab = document.querySelector('#m-hub a[href="/learning-hub/engineering-lab/"]');
-    if (mobileLab && mobileLab.firstChild && mobileLab.firstChild.nodeType === 3 && mobileLab.firstChild.textContent.trim() === 'Explore all eight labs') mobileLab.firstChild.textContent = 'Explore all 13 applications';
-    var toggleButton = document.getElementById('navtoggle');
-    if (toggleButton && !nav.querySelector('.pk-search-shortcut')) {
-      var search = makeLink('/search/', '', 'pk-search-shortcut', 'search');
-      search.setAttribute('aria-label', 'Search the website');
-      search.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>';
-      toggleButton.parentNode.insertBefore(search, toggleButton);
-    }
-  }
-
   /* Skip link target: give the page's main landmark the id the link points to. */
   var mn = document.querySelector('main');
-  if (mn && !document.getElementById('main')) mn.id = 'main';
+  if (mn && !mn.id && !document.getElementById('main')) mn.id = 'main';
 
   /* Mark the section the visitor is in. */
   var SECTIONS = [
@@ -113,6 +33,7 @@
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
   if (enhanced && /^\/six-sigma-sensei(?:\/|$)/.test(path)) cur = 'hub';
+  if (enhanced && /^\/(lean-games|learning-hub\/engineering-lab)\//.test(path)) cur = 'simulators';
   nav.querySelectorAll('a.link[data-sec]').forEach(function (a) {
     a.classList.toggle('on', a.getAttribute('data-sec') === cur);
   });
