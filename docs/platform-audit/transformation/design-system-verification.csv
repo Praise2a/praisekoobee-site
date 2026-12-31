@@ -1,0 +1,51 @@
+test,route,theme,width,before h1 size,after h1 size,minimum or body contrast,horizontal overflow px,result
+component matrix,fixture,dark,320,,36px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,375,,36.85px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,390,,37.3px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,430,,38.5px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,768,,48.64px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,1024,,56.32px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,1366,,66.58px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,1440,,68.8px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,dark,1920,,72px,7.8,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,320,,36px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,375,,36.85px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,390,,37.3px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,430,,38.5px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,768,,48.64px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,1024,,56.32px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,1366,,66.58px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,1440,,68.8px,6.07,0,"5 card variants, actions, status text and focus passed"
+component matrix,fixture,light,1920,,72px,6.07,0,"5 card variants, actions, status text and focus passed"
+editorial before/after,/about/,dark,390,35.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/about/,dark,1440,58.32px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/about/,light,390,35.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/about/,light,1440,58.32px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/advisory/,dark,390,43.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/advisory/,dark,1440,60.48px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/advisory/,light,390,43.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/advisory/,light,1440,60.48px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/frameworks/,dark,390,43.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/frameworks/,dark,1440,76.14px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/frameworks/,light,390,43.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/frameworks/,light,1440,76.14px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/,dark,390,43.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/,dark,1440,76.14px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/,light,390,43.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/,light,1440,76.14px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/articles/,dark,390,43.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/articles/,dark,1440,76.14px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/articles/,light,390,43.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/learning-hub/articles/,light,1440,76.14px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/leadership-case-studies/,dark,390,35.2px,32px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/leadership-case-studies/,dark,1440,58.32px,59.76px,14.4,0,"previous body contrast=14.40; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/leadership-case-studies/,light,390,35.2px,32px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+editorial before/after,/leadership-case-studies/,light,1440,58.32px,59.76px,13.65,0,"previous body contrast=13.65; after body/color unchanged or improved; heading=""Cormorant Garamond"", Georgia, ""Times New Roman"", serif"
+protected application,/lean-games/takt-time-challenge/,dark,390,,,,0,operational main typography and body palette unchanged
+protected application,/lean-games/takt-time-challenge/,light,390,,,,0,operational main typography and body palette unchanged
+protected application,/lean-games/spc-lab/,dark,390,29px,29px,,0,operational main typography and body palette unchanged
+protected application,/lean-games/spc-lab/,light,390,29px,29px,,0,operational main typography and body palette unchanged
+protected application,/lean-games/plant-manager/,dark,390,23px,23px,,0,operational main typography and body palette unchanged
+protected application,/lean-games/plant-manager/,light,390,23px,23px,,0,operational main typography and body palette unchanged
+protected application,/six-sigma-sensei/yellow-belt/,dark,390,43.2px,43.2px,,0,operational main typography and body palette unchanged
+protected application,/six-sigma-sensei/yellow-belt/,light,390,43.2px,43.2px,,0,operational main typography and body palette unchanged

@@ -1,3 +1,4 @@
+@import url('/design-system.css?v=transform1');
 /* Shared navigation, mobile menu and footer for every page.
    Source of the markup: nav-src/build_nav.py (it rewrites <nav>, the phone menu and <footer> on each page).
    Colours come from the page variables (--ink, --panel, --line, --paper, --muted, --accent), so the light look needs no extra rules. */
@@ -230,3 +231,51 @@ footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:curr
 #dd-hub hr{margin:4px 0 0}
 #dd-hub a.all{border:0;padding:12px 4px 4px;border-radius:0}
 #dd-hub a.all::before,#dd-hub a.all::after{display:none}
+
+/* Transformation R1: compact, purpose-grouped dropdowns; editorial only. */
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped{width:min(920px,calc(100vw - 32px));min-width:0;left:-100px}
+.nav[data-pk-nav-enhanced] #dd-insights.pk-nav-grouped{width:min(660px,calc(100vw - 32px))}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dp{display:block;max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .pk-nav-columns{display:grid;grid-template-columns:repeat(var(--pk-nav-columns,3),minmax(0,1fr));gap:12px;padding:12px 0 0}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dcol{min-width:0;border:none;padding:0}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dh{margin:2px 3px 8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:none}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a{display:block;min-height:0;grid-column:auto;padding:10px 12px 10px 38px;margin:0 0 6px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a b{font-size:13px;line-height:1.35;font-weight:650}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a small{font-size:12px;line-height:1.35}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a::before{left:10px;top:10px;width:19px;height:19px;font-size:10px;content:"→"}
+.nav[data-pk-nav-enhanced] #dd-method.pk-nav-grouped a[data-pk-framework-number]::before{content:attr(data-pk-framework-number)}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a.pk-nav-overview{border-left:3px solid var(--accent);padding-left:38px}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a:hover::after,.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a:focus-visible::after{display:none}
+.menu[data-pk-nav-enhanced] .msub.pk-nav-grouped .mh{font-size:12px;letter-spacing:.05em;text-transform:none;margin-top:16px}
+.menu[data-pk-nav-enhanced] .msub.pk-nav-grouped a{font-size:15px;line-height:1.45;padding:10px 12px;min-height:44px}
+.menu[data-pk-nav-enhanced] .msub.pk-nav-grouped a small{font-size:13px;line-height:1.45}
+.menu[data-pk-nav-enhanced] .msub.pk-nav-grouped a.pk-nav-overview{border-left:2px solid var(--accent);font-weight:650}
+.menu[data-pk-nav-enhanced] .msub.pk-nav-grouped a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+/* One editorial masthead palette, independent of legacy page-local styles.
+   Do not alter application shells without data-pk-nav-enhanced. */
+html:root body nav.nav[data-pk-nav-enhanced],html:root body .menu[data-pk-nav-enhanced]{
+ --ink:var(--pk-editorial-bg);--panel:var(--pk-editorial-surface);--panel-2:var(--pk-editorial-soft);
+ --paper:var(--pk-editorial-text);--muted:var(--pk-editorial-muted);--t1:var(--pk-editorial-text);--t2:var(--pk-editorial-text);--t3:var(--pk-editorial-muted);--t4:var(--pk-editorial-muted);
+ --line:var(--pk-editorial-line);--accent:var(--pk-editorial-gold);--accent-2:var(--pk-editorial-gold);--atext:var(--pk-editorial-gold);
+ color:var(--paper);background:var(--ink)!important;border-bottom-color:var(--line);
+ font-family:var(--pk-font,system-ui,sans-serif)!important
+}
+html:root body nav.nav[data-pk-nav-enhanced] :is(a.link,.caret,.pk-search-shortcut,.themetoggle),
+html:root body .menu[data-pk-nav-enhanced] :is(a.m,.msub a,.msubt,.themetoggle){color:var(--paper)!important}
+html:root body nav.nav[data-pk-nav-enhanced] a.link{font-size:13px;letter-spacing:.025em;text-transform:none;font-weight:650}
+html:root body nav.nav[data-pk-nav-enhanced] a.link:is(:hover,:focus-visible,.on),html:root body nav.nav[data-pk-nav-enhanced] .pk-search-shortcut[aria-current],html:root body .menu[data-pk-nav-enhanced] a.m[aria-current]{color:var(--accent)!important}
+html:root body nav.nav[data-pk-nav-enhanced] .brand{font-family:var(--pk-editorial-serif,Georgia,serif)!important;color:var(--paper)!important}
+html:root body nav.nav[data-pk-nav-enhanced] .brand .mono{border-color:var(--accent);color:var(--accent)}
+html:root body nav.nav[data-pk-nav-enhanced] .brand .bname,html:root body nav.nav[data-pk-nav-enhanced] .brand small{color:var(--paper)}
+html:root body nav.nav[data-pk-nav-enhanced] .navcta.btn,html:root body .menu[data-pk-nav-enhanced] .btn-solid{
+ color:var(--pk-editorial-action-ink,#241d11)!important;background:var(--pk-editorial-action,#d1b676)!important;border:1px solid var(--pk-editorial-action,#d1b676);border-radius:8px;text-transform:none;font-size:13px!important;letter-spacing:0;box-shadow:none
+}
+html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dp{background:var(--panel);border-color:var(--line);border-top-color:var(--accent)}
+html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a,html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a b{color:var(--paper)}
+html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a:is(:hover,:focus-visible){background:var(--panel-2);color:var(--accent)}
+html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a small,html:root body .menu[data-pk-nav-enhanced] .msub.pk-nav-grouped small{color:var(--muted)!important}
+html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dh,html:root body .menu[data-pk-nav-enhanced] .msub.pk-nav-grouped .mh{color:var(--accent)!important}
+html:root body .menu[data-pk-nav-enhanced] a.m{font-size:16px;letter-spacing:.01em;text-transform:none}
+/* Navigation has priority over a floating chat while the compact menu is open. */
+body:has(.menu[data-pk-nav-enhanced]:not([hidden])) .pk-coach:not(.pk-coach-standalone){display:none!important}

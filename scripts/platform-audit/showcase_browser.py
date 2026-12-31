@@ -14,15 +14,17 @@ with sync_playwright() as w:
    assert p.locator('#h-hero').inner_text()=='Strategy that reaches the shift that runs it.'
    assert p.locator('.pk-metrics b').all_inner_texts()==['8','1,200+','$20M+','8']
    assert p.locator('.pk-metnote').inner_text()=='These achievements reflect my leadership experience at a Canadian steel and tubular manufacturer. Financial savings were reported by Finance.'
-   assert p.locator('.pk-paths .pk-path').count()==4
-   assert p.locator('.pk-sim-card').count()==4
-   for card in p.locator('.pk-sim-card').all():
+   modern=p.locator('.pk-home-destinations').count()>0
+   assert p.locator('.pk-paths .pk-path').count()==(3 if modern else 4)
+   cards=p.locator('#simulation-showcase > .wrap > .pk-sim-grid > .pk-sim-card' if modern else '.pk-sim-card')
+   assert cards.count()==4
+   for card in cards.all():
     card.scroll_into_view_if_needed();assert card.locator('img').evaluate('(img)=>img.decode().then(()=>img.naturalWidth>0&&img.loading===\'lazy\')')
-    assert card.locator('h4').count()==1
+    assert card.locator('h3' if modern else 'h4').count()==1
     for a in card.locator('a').all():assert p.request.get(base+a.get_attribute('href')).ok
-   assert p.locator('.pk-simulator-showcase iframe, .pk-simulator-showcase canvas, .pk-simulator-showcase script').count()==0
+   assert p.locator('#simulation-showcase > .wrap > .pk-sim-grid :is(iframe,canvas,script)' if modern else '.pk-simulator-showcase iframe, .pk-simulator-showcase canvas, .pk-simulator-showcase script').count()==0
    if width in (390,1440):
-    p.locator('.pk-simulator-showcase').evaluate('(e)=>e.scrollIntoView({block:"start"})');p.wait_for_timeout(120);p.screenshot(path=f'/tmp/pk-showcase-{theme}-{width}.png')
+    p.locator('#simulation-showcase' if modern else '.pk-simulator-showcase').evaluate('(e)=>e.scrollIntoView({block:"start"})');p.wait_for_timeout(120);p.screenshot(path=f'/tmp/pk-showcase-{theme}-{width}.png')
    p.evaluate('window.scrollTo(0,0)')
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    primary=p.locator('.pk-hero .cta .btn-solid').bounding_box();portrait=p.locator('.pk-heroph').bounding_box()

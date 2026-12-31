@@ -14,7 +14,7 @@ with sync_playwright() as w:
    assert p.locator('#h-hero').inner_text()=='Strategy that reaches the shift that runs it.'
    assert p.locator('.pk-metrics b').all_inner_texts()==['8','1,200+','$20M+','8']
    assert p.locator('.pk-metnote').inner_text()=='These achievements reflect my leadership experience at a Canadian steel and tubular manufacturer. Financial savings were reported by Finance.'
-   assert p.locator('.pk-paths .pk-path').count()==4
+   assert p.locator('.pk-paths .pk-path').count()==(3 if p.locator('.pk-home-destinations').count() else 4)
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    primary=p.locator('.pk-hero .cta .btn-solid').bounding_box();portrait=p.locator('.pk-heroph').bounding_box()
    if width<=820:

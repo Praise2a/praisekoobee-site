@@ -1,0 +1,2 @@
+390 {'x': 16, 'y': -0.28125, 'width': 358, 'height': 216.171875} actual WebGL2, focus, arrow and drag, no JS errors
+1440 {'x': 331, 'y': 61.46875, 'width': 778, 'height': 232} actual WebGL2, focus, arrow and drag, no JS errors
