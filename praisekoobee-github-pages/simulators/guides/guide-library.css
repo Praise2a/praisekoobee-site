@@ -43,3 +43,45 @@
 @media(max-width:1000px){.sg-counts,.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-guide-layout{grid-template-columns:minmax(0,185px) minmax(0,1fr);gap:14px}}
 @media(max-width:720px){.sg-guide-layout,.sg-grid{grid-template-columns:1fr}.sg-toc{position:static}.sg-toc ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:4px}.sg-hero{padding-top:25px}.sg-counts a{padding:10px;gap:7px}.sg-counts strong{font-size:1.5rem}.sg-counts span{font-size:.82rem}}
 @media print{.nav,.menu,.sg-toc,.sg-footer,.sg-actions,.sg-filter,.sg-counts,.skip-link{display:none!important}.sg-main,.sg-hero,.sg-chapter,.sg-card{color:#171411!important;background:#fff!important;border-color:#bbb!important;--sg-text:#171411;--sg-muted:#333;--sg-accent:#493b26;--sg-line:#bbb}.sg-hero{padding:0 0 8mm}.sg-hero h1{font-size:27pt}.sg-guide-layout,.sg-directory{display:block;padding:0}.sg-chapter{border:0;border-radius:0;padding:6mm 0;margin:0}.sg-chapter h2,.sg-chapter h3{break-after:avoid}.sg-chapter p,.sg-chapter li{font-size:11pt}.sg-chapter table{display:table;overflow:visible;font-size:9pt}.sg-chapter tr,.sg-card{break-inside:avoid}.sg-card .sg-actions{display:none}.sg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@page{size:letter;margin:14mm}}
+/* Guide index pages: one site header, responsive compact hero and fully
+   readable light/dark cards. Keep the individual detailed handbooks unchanged. */
+.sg-subdirectory .wrap{max-width:1320px;width:100%;padding-inline:clamp(16px,3vw,32px);margin-inline:auto}
+.sg-subdirectory .sg-subhero{padding:clamp(24px,3vw,42px) 0 22px}
+.sg-subdirectory .sg-subhero h1{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.15;margin-bottom:10px}
+.sg-subdirectory .sg-lede{max-width:85ch;color:var(--sg-muted);font-size:1.02rem;line-height:1.6;margin:8px 0 12px}
+.sg-submeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;color:var(--sg-muted);margin:12px 0;font-size:.87rem}
+.sg-submeta strong{color:var(--sg-accent);font-size:1.05rem}.sg-submeta span+span::before{content:"•";display:inline-block;margin-right:12px;color:var(--sg-accent)}
+.sg-subdirectory .sg-directory{padding-top:18px}
+.sg-subdirectory .sg-group{padding-top:22px}
+.sg-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin:0 0 14px}
+.sg-section-head h2{margin:0}.sg-section-head>a{font-size:.88rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center;color:var(--sg-text)}
+.sg-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sg-directory-card.sg-card{padding:0;overflow:hidden;border:1px solid var(--sg-line);border-radius:9px;background:var(--sg-panel)}
+.sg-directory-shot{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center;background:var(--sg-panel);border-bottom:1px solid var(--sg-line)}
+.sg-card-info{padding:17px;display:flex;flex-direction:column;align-items:flex-start;flex:1;width:100%;min-width:0}
+.sg-directory-card .sg-card-label{font-size:.74rem;font-weight:700;letter-spacing:.035em;color:var(--sg-accent);line-height:1.35;margin:0 0 7px}
+.sg-directory-card .sg-new-label{border:1px solid var(--sg-accent);border-radius:5px;padding:4px 7px;margin-bottom:8px}
+.sg-new-card{border-color:var(--sg-accent)!important}
+.sg-directory-card h3{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:500;line-height:1.22;color:var(--sg-text);margin-bottom:8px}
+.sg-directory-card .sg-card-description{color:var(--sg-muted);font-size:.94rem;line-height:1.55;margin-bottom:15px;overflow-wrap:anywhere}
+.sg-directory-card .sg-actions{margin-top:auto;width:100%;gap:8px}
+.sg-directory-card .sg-action{font-size:.86rem}
+.sg-dir-note{padding:18px 20px;border:1px solid var(--sg-line);background:var(--sg-panel);border-radius:9px;color:var(--sg-text);margin:20px 0 8px}
+.sg-dir-note h2{font-size:1.35rem;margin:0 0 7px}.sg-dir-note p{color:var(--sg-muted);font-size:.94rem;line-height:1.6}
+@media(max-width:1024px){.sg-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.sg-directory-grid{grid-template-columns:1fr}.sg-card-info{padding:15px}.sg-subdirectory .sg-subhero{padding:22px 0 16px}.sg-submeta{gap:5px 10px;font-size:.8rem}.sg-submeta span+span::before{margin-right:7px}}
+@media print{.sg-directory-shot,.sg-section-head>a,.sg-submeta,.sg-dir-note .sg-action{display:none!important}.sg-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-directory-card{break-inside:avoid!important}.sg-card-info{padding:8px}.sg-directory-card .sg-card-description{color:#29231c!important}.sg-subdirectory .wrap{padding:0}.sg-subdirectory .sg-subhero{padding:0 0 7mm}}
+
+/* Keep the first guide row in view on a normal desktop instead of consuming
+   half the screen with a second masthead, large buttons and a tall filter. */
+.sg-subdirectory .sg-subhero{padding:clamp(20px,2.4vw,30px) 0 16px}
+.sg-subdirectory .sg-subhero h1{font-size:clamp(2rem,3.7vw,3rem);margin:8px 0}
+.sg-subdirectory .sg-lede{margin:6px 0 8px}
+.sg-subdirectory .sg-submeta{margin:6px 0}
+.sg-subdirectory .sg-subhero .sg-actions{margin:8px 0}
+.sg-subdirectory .sg-filter{padding:12px 14px}
+.sg-subdirectory .sg-group{padding-top:16px}
+.sg-subdirectory .sg-directory-shot{aspect-ratio:2.35/1}
+.sg-subdirectory .sg-card-info{padding:14px}
+@media(min-width:1025px){.sg-subdirectory .sg-filter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.sg-subdirectory .sg-filter label,.sg-subdirectory .sg-filter p{margin:0;white-space:nowrap}.sg-subdirectory .sg-filter div{min-width:0}}
+@media print{.sg-subdirectory .sg-subhero{padding:0 0 7mm}.sg-subdirectory .sg-card-info{padding:8px}}
