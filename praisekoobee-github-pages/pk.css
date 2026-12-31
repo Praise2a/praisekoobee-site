@@ -480,7 +480,12 @@ a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 :root[data-theme="light"] .pk-f3d-lab span{color:#201a10}
 :root[data-theme="light"] .pk-f3d-lab.lit span{text-decoration-color:#8f6a1c}
 .pk-fstat{margin:4px 0 0;font-size:.84rem;color:var(--t4)}
-@media (max-width:980px){.pk-fwrap{aspect-ratio:1/.9}.pk-f3d-lab{height:42px;font-size:.8rem}}
 
-/* smaller figure: the panel is capped and centred, same look as before */
-@media (min-width:981px){.pk-map .pk-fwrap{max-width:880px;aspect-ratio:2.15/1;margin-left:auto;margin-right:auto}}
+.pk-map .pk-fwrap{width:100%;max-width:780px;margin-inline:auto;aspect-ratio:2.12;min-height:246px}
+.pk-map .pk-f3d-lab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;line-height:1.15;white-space:nowrap}
+.pk-map .pk-f3d-lab b{font-size:15px;letter-spacing:.05em}
+.pk-map .pk-f3d-lab span{font-size:14px;font-weight:500}
+@media(max-width:600px){
+ .pk-map .pk-fwrap{aspect-ratio:1.55;max-height:305px}
+ .pk-map .pk-f3d-lab span{font-size:12px}
+}

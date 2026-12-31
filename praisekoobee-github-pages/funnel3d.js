@@ -131,7 +131,8 @@
     function size() {
       var b = cv.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height);
       var dpr = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
-      var asp = W / H, needW = W < 560 ? 15.5 : 13.6, needH = W < 560 ? 11 : 7.6, hh = Math.max(needH / 2, needW / (2 * asp));
+      // Leave both label rows and a short leader clear of the widest ring.
+      var asp = W / H, hh = Math.max(7.6 * H / W, (RIN * LR + 0.12) * H / Math.max(1,H - 138));
       cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
     }
     /* turning stops well before end-on, so the labels and their lines never run across the funnel */
@@ -148,7 +149,7 @@
     });
     var v3 = new THREE.Vector3();
     function layoutLabels() {
-      cam.updateMatrixWorld(); var bw = Math.min(124, Math.max(86, W * 0.12)), gap = bw + 8, bh = 46; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      cam.updateMatrixWorld(); var bw = Math.min((W - 28) / 3, 124, Math.max(96, W * 0.15)), gap = bw + 8, bh = 46; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       labs.forEach(function (o) { var rr = r(o.g.x) * LR * (o.g.up ? 1 : -1); v3.set(o.g.x * LX, rr, 0).project(cam); o.px = (v3.x * 0.5 + 0.5) * W; o.py = (-v3.y * 0.5 + 0.5) * H; o.lx = o.px; });
       [true, false].forEach(function (u) { var side = labs.filter(function (o) { return o.g.up === u; }).sort(function (a, b) { return a.px - b.px; }); for (var it = 0; it < 40; it++) { for (var q = 1; q < side.length; q++) { var d = side[q].lx - side[q - 1].lx; if (d < gap) { var s = (gap - d) / 2; side[q].lx += s; side[q - 1].lx -= s; } } side.forEach(function (o) { o.lx = Math.max(bw / 2 + 4, Math.min(W - bw / 2 - 4, o.lx)); }); } });
       labs.forEach(function (o) {
