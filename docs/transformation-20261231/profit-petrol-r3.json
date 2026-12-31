@@ -1,0 +1,290 @@
+[
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 320,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 375,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 390,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 430,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 768,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 1024,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 1366,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 1440,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "light",
+    "width": 1920,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 320,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 375,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 390,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 430,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 768,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 1024,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 1366,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 1440,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "profit",
+    "theme": "dark",
+    "width": 1920,
+    "interactive_states": 6,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 320,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 375,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 390,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 430,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 768,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 1024,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 1366,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 1440,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "light",
+    "width": 1920,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 320,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 375,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 390,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 430,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 768,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 1024,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 1366,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 1440,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  },
+  {
+    "framework": "petrol",
+    "theme": "dark",
+    "width": 1920,
+    "interactive_states": 7,
+    "no_horizontal_overflow": true,
+    "js_errors": 0
+  }
+]

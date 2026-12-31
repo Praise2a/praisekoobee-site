@@ -1,0 +1,183 @@
+{
+  "baseline": "c8d64fa",
+  "source_preservation": {
+    "g-framework": {
+      "source_article_and_practice_panel_and_FAQ_identical": true,
+      "inline_scripts_identical": true,
+      "old_main_links": 29,
+      "all_main_links": 31,
+      "local_path_and_same_page_fragment_targets": true
+    },
+    "post-at-lab": {
+      "source_article_and_practice_panel_and_FAQ_identical": true,
+      "inline_scripts_identical": true,
+      "old_main_links": 25,
+      "all_main_links": 27,
+      "local_path_and_same_page_fragment_targets": true
+    }
+  },
+  "checks": [
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 320,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 375,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 390,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 430,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 768,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 1024,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 1366,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 1440,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "light",
+      "width": 1920,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 320,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 375,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 390,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 430,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 768,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 1024,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 1366,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 1440,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    },
+    {
+      "slug": "post-at-lab",
+      "theme": "dark",
+      "width": 1920,
+      "panels": 12,
+      "interaction": "eight native week selectors; three tabs; keyboard wrap; 2-week trigger",
+      "overflow": false,
+      "pageerrors": []
+    }
+  ]
+}

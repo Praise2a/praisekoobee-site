@@ -1,0 +1,436 @@
+{
+  "preservation": {
+    "4d-approach": {
+      "baseline_sha256": "2f16c9b3d9626e290bbbb67dc8977101c64ed2e745288057a117c93704d227ab",
+      "original_main_exact_normalized_markup": true,
+      "original_ids": 13,
+      "original_links": 24,
+      "original_visuals": 0,
+      "added_guide_links": [
+        "#method-four-phases-four-gates",
+        "#method-where-it-breaks",
+        "/advisory/#c3",
+        "/frameworks/g-framework/",
+        "/frameworks/profit/",
+        "/learning-hub/articles/capex-gate-deliverables/",
+        "/learning-hub/case-studies/operational-readiness/",
+        "/library/templates/pugh-matrix/"
+      ]
+    },
+    "higher-sid": {
+      "baseline_sha256": "39d8fd3ceb064915d08511952bd5723c228254e8a5eaafe9d06572ebec78b278",
+      "original_main_exact_normalized_markup": true,
+      "original_ids": 18,
+      "original_links": 32,
+      "original_visuals": 0,
+      "added_guide_links": [
+        "#method-the-three-phases",
+        "#method-where-it-breaks",
+        "/advisory/#c2",
+        "/leadership-case-studies/team-development/",
+        "/lean-games/lean-factory-floor/",
+        "/lean-sensei/theory-of-constraints/#/sim",
+        "/learning-hub/articles/enterprise-business-system-that-lasts/",
+        "/library/templates/a3-problem-solving-report/"
+      ]
+    }
+  },
+  "records": [
+    {
+      "page": "4d-approach",
+      "width": 320,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 390,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 430,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 768,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1024,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1366,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1920,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 320,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 390,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 430,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 768,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1024,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1366,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "4d-approach",
+      "width": 1920,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 24,
+      "contrast_checks": 146,
+      "minimum_contrast": 5.51,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 320,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 375,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 390,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 430,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 768,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1024,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1366,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1440,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1920,
+      "theme": "dark",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 8.34,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 320,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 375,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 390,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 430,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 768,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1024,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1366,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1440,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    },
+    {
+      "page": "higher-sid",
+      "width": 1920,
+      "theme": "light",
+      "overflow": 0,
+      "guide_overflow": 0,
+      "controls_exercised": 28,
+      "contrast_checks": 156,
+      "minimum_contrast": 5.02,
+      "status": "PASS"
+    }
+  ]
+}

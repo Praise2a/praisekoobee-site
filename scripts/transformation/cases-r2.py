@@ -80,13 +80,17 @@ async def main():
   old=subprocess.check_output(['git','show','80bb5111fe5559818a9c3a10d858a32355f32a3c:'+path],cwd=root,text=True)
   new=(root/path).read_text()
   om=old.split('<main id="main">')[1].split('</main>')[0]
+  # Owner factual correction 31 Dec: engineering hiring/onboarding in both provinces.
+  if r.endswith('/team-development/'):
+   om=om.replace('hired and onboarded engineers for the operational excellence team in Alberta','hired and onboarded engineers for the operational excellence team in Saskatchewan and Alberta')
+   assert 'hired and onboarded engineers in Saskatchewan and Alberta' in new
   for para in re.findall(r'<p(?: [^>]*)?>.*?</p>',om):
    if 'method-context-note' not in para and 'method-eyebrow' not in para: assert para in new,(r,para)
   for href in re.findall('href="([^"]+)"',om): assert 'href="'+href+'"' in new,(r,href)
   for id in re.findall(' id="([^"]+)"',om): assert 'id="'+id+'"' in new,(r,id)
  out=root/'docs/transformation-20261231/cases-r2.csv'
  with out.open('w',newline='') as f:
-  wr=csv.writer(f);wr.writerow(['route','theme','width','result','main_height','min_text_contrast','anchor_keyboard','pageerrors','details']);wr.writerows(sorted(rows))
+  wr=csv.writer(f,lineterminator="\n");wr.writerow(['route','theme','width','result','main_height','min_text_contrast','anchor_keyboard','pageerrors','details']);wr.writerows(sorted(rows))
  print('Checks',len(rows),'failures',len(fail),'distinct main links',len(links),'external links retained',flush=True)
  assert len(rows)==72 and not fail,fail
 asyncio.run(main())
