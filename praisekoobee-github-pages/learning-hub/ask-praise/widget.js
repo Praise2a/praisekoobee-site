@@ -35,7 +35,7 @@
     document.querySelectorAll('[data-lean-coach-feature]').forEach(x=>x.hidden=false);
   }
   if(!document.querySelector('link[data-lean-coach-style]')){
-   const style=el('link');style.rel='stylesheet';style.href=route+'coach.css?v=1';style.dataset.leanCoachStyle='1';document.head.append(style);
+   const style=el('link');style.rel='stylesheet';style.href=route+'coach.css?v=2';style.dataset.leanCoachStyle='1';document.head.append(style);
   }
   const wrap=el('div','pk-coach'+(standalone?' pk-coach-standalone':''));wrap.dataset.leanCoachRoot='1';
   const panel=el('section','pk-coach-panel');panel.id='pk-coach-panel';panel.setAttribute('aria-label','Ask Praise AI chat');panel.hidden=!standalone;
