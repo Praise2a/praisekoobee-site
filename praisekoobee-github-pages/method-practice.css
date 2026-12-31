@@ -47,7 +47,8 @@
 .method-case-summary{max-width:76ch}
 :is(.method-action-panel,.method-case-summary,.method-overview-links,.method-advisory-actions,.method-engagement,.method-case-index) :focus-visible{outline:2px solid var(--accent,#c9a961);outline-offset:3px}
 .prose [id^="method-"],#practice-guide,#method-engagement-heading{scroll-margin-top:108px}
-.prose li[id^="method-element"]:target{outline:2px solid var(--accent,#c9a961);outline-offset:4px}
+.prose li[id^="method-element"]:target{background-color:color-mix(in srgb,var(--accent,#c9a961) 8%,transparent)}
+.prose li[id^="method-element"]:target > div > b:first-child{color:var(--accent,#c9a961)}
 :root[data-theme="light"] .method-element-map li a,:root[data-theme="light"] .method-facts>div,:root[data-theme="light"] .method-case-facts>div{background:#f8f6f1;color:#211b13}
 :root[data-theme="light"] .method-action-panel,:root[data-theme="light"] .method-case-summary,:root[data-theme="light"] .method-context-grid article,:root[data-theme="light"] .method-engagement-grid li{background:#fff;color:#211b13}
 :root[data-theme="light"] :is(.method-action-panel,.method-case-summary,.method-context-grid,.method-engagement) :is(h2,h3){color:#211b13!important}
