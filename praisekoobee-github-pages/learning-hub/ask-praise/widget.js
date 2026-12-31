@@ -80,7 +80,7 @@
   function show(){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');if(ready)input.focus();else close.focus();}
   function hide(){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();}
   if(!standalone){launcher.addEventListener('click',show);close.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&wrap.contains(document.activeElement)){e.stopPropagation();hide();}});}
-  clear.addEventListener('click',()=>{if(messages.length&&!confirm('Start a new chat? This clears the current conversation in this tab.'))return;messages=[];input.value='';lastRequest=null;save();status.replaceChildren();render();if(ready)input.focus();});
+  clear.addEventListener('click',()=>{if(busy)return;messages=[];input.value='';lastRequest=null;save();status.textContent='New chat started.';render();if(ready)input.focus();});
   function error(msg){status.replaceChildren(el('span',null,msg));}
   const errors={rate_limit:'The chat has reached its usage limit. Please try again later.',unavailable:'The AI service is not available right now. Please try later.',model_unavailable:'The AI model could not complete this answer. Please retry.',invalid_messages:'This conversation is too long. Start a new chat and try again.',too_large:'Your message is too large. Please shorten it.'};
   function context(q){
