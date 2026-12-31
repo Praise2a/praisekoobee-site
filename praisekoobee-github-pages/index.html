@@ -116,7 +116,7 @@ img{max-width:100%}
   ]
 }
 </script>
-<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/pk.css?v=herob2">
+<meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/pk.css?v=leanpicker1">
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><!-- pk-f3d-first-paint -->
 <script>(function(){try{var c=document.createElement('canvas');if(!c.getContext||!c.getContext('2d'))return;var d=document.documentElement;d.classList.add('js3d');setTimeout(function(){if(!window.__pkF3d)d.classList.remove('js3d')},4000)}catch(e){}})()</script>
 <!-- /pk-f3d-first-paint -->
@@ -857,11 +857,15 @@ footer{padding:72px 0 40px}
       </div>
       <div>
         <h3>Practice</h3>
-        <div class="pk-games">
-          <div><p>Ten interactive Lean games. Run a plant, change a die, map a value stream and see what each decision does to the numbers.</p>
-          <ol><li><i>01</i>Lean Factory Floor</li><li><i>02</i>One-Piece Flow vs Batch</li><li><i>03</i>SMED Changeover</li><li><i>04</i>Jidoka at the Andon</li><li><i>05</i>Value Stream Map Builder</li><li><i>06</i>5S Workplace Transformation</li><li><i>07</i>Run the Funnel</li><li><i>08</i>Heijunka Production Leveling</li><li><i>09</i>Poka-Yoke: Prevent the Mistake</li><li><i>10</i>Takt Time Challenge</li></ol></div>
-          <a class="btn btn-solid" href="/lean-games/">Play the Lean Games</a>
-        </div>
+        <section class="pk-games lean-picker" aria-label="Lean Games">
+          <h4>Lean Games</h4>
+          <p>Run a factory, compare workflows or cut changeover time.</p>
+          <ol><li><a href="/lean-games/lean-factory-floor/"><i aria-hidden="true">01</i>Lean Factory Floor</a></li><li><a href="/lean-games/one-piece-flow/"><i aria-hidden="true">02</i>One-Piece Flow vs Batch</a></li><li><a href="/lean-games/smed-changeover/"><i aria-hidden="true">03</i>SMED Changeover</a></li></ol>
+          <details><summary>7 more games</summary>
+            <ol start="4"><li><a href="/lean-games/jidoka-andon/"><i aria-hidden="true">04</i>Jidoka at the Andon</a></li><li><a href="/lean-games/value-stream-map/"><i aria-hidden="true">05</i>Value Stream Map Builder</a></li><li><a href="/lean-games/5s-workplace/"><i aria-hidden="true">06</i>5S Workplace Transformation</a></li><li><a href="/lean-games/run-the-funnel/"><i aria-hidden="true">07</i>Run the Funnel</a></li><li><a href="/lean-games/heijunka-production-leveling/"><i aria-hidden="true">08</i>Heijunka Production Leveling</a></li><li><a href="/lean-games/poka-yoke/"><i aria-hidden="true">09</i>Poka-Yoke: Prevent the Mistake</a></li><li><a href="/lean-games/takt-time-challenge/"><i aria-hidden="true">10</i>Takt Time Challenge</a></li></ol>
+          </details>
+          <a class="btn btn-solid" href="/lean-games/">Browse all 10 games</a>
+        </section>
         <ul class="pk-list" style="margin-top:12px">
           <li><a href="/learning-hub/engineering-lab/"><b>Engineering Lab</b><small>Eleven applications in quality, statistics, maintenance, operations, supply chain, risk and problem solving</small></a></li>
           <li><a href="/simulators/"><b>Interactive Simulations</b><small>35 launch destinations across laboratories, games and courses</small></a></li>

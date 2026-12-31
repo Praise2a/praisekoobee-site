@@ -417,3 +417,19 @@ a.pk-fw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .pk-sec h2+p{margin-top:16px}
  .pk-sec{padding:56px 0}
 }
+
+/* Homepage Lean Games quick launch */
+.pk-hubgrid .lean-picker.pk-games{margin:0;justify-content:start;padding:18px!important}
+.lean-picker h4{font:500 1.85rem/1.1 var(--display,serif);color:var(--paper);margin:0 0 7px}
+.lean-picker.pk-games p{line-height:1.5;margin:0 0 14px}
+.lean-picker.pk-games ol{columns:auto;margin:0;font-size:.94rem}
+.lean-picker.pk-games li{padding:0;border-top:1px solid var(--line)}
+.lean-picker li a,.lean-picker summary{display:flex;align-items:center;min-height:44px;padding:7px 2px;gap:10px;line-height:1.35;font-weight:500;color:var(--paper);text-decoration:none;cursor:pointer}
+.lean-picker.pk-games li i{font-size:.77rem;letter-spacing:.06em;margin:0}
+.lean-picker li a::after,.lean-picker summary::after{content:"→";margin-left:auto;color:var(--accent);font-size:1.1rem}
+.lean-picker summary{border-top:1px solid var(--line);font-size:.9rem;color:var(--accent);list-style:none}
+.lean-picker summary::-webkit-details-marker{display:none}
+.lean-picker summary::after{content:"+"}
+.lean-picker details[open] summary::after{content:"−"}
+.lean-picker :is(li a,summary):is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 10%,transparent);text-decoration:underline;text-underline-offset:3px}
+.lean-picker.pk-games .btn{margin-top:10px;width:100%;justify-content:center;white-space:normal;text-align:center;padding-inline:8px}
