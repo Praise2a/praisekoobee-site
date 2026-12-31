@@ -17,16 +17,18 @@
 
   function lessonsOf(b) { return C.allLessons(b); }
   function status(b) {
-    var ls = lessonsOf(b), done = 0, last = '';
+    var ls = lessonsOf(b), done = 0, last = 0;
     ls.forEach(function (l) {
-      var r = C.rec(l.id);
-      if (r && r.status === 'complete') { done++; var t = r.reviewedAt || r.updated || ''; if (t > last) last = t; }
+      // Certificate attests to released lesson completion only. The same current
+      // record drives the lesson button and course dashboard; the existing migration
+      // carries old completed lessons into it and preserves explicit unmarks.
+      if (C.isDone(l.id)) { done++; var old=C.rec(l.id), t = C.completedAt ? C.completedAt(l.id) : (old && Date.parse(old.reviewedAt || old.updated || '')) || 0; if (t > last) last = t; }
     });
-    return { total: ls.length, done: done, open: ls.length > 0 && done === ls.length, when: last };
+    return { total: ls.length, done: done, open: ls.length > 0 && done === ls.length, when: last ? new Date(last).toISOString() : '' };
   }
   function longDate(iso) {
-    var d = iso ? new Date(iso) : new Date();
-    if (isNaN(d)) d = new Date();
+    var d = iso ? new Date(iso) : null;
+    if (!d || isNaN(d)) return 'Date not recorded';
     try { return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return d.toISOString().slice(0, 10); }
   }
   function readName() { try { return localStorage.getItem(NAME_KEY) || ''; } catch (e) { return ''; } }
@@ -158,7 +160,7 @@
     var dl = C.el('button', { type: 'button', class: 'btn btn-solid ss-sm', text: 'Download PNG' });
     var pr = C.el('button', { type: 'button', class: 'btn btn-ghost ss-sm', text: 'Print' });
     var row = C.el('div', { class: 'ssc-actions' }, [dl, pr]);
-    box.appendChild(C.el('p', { class: 'ssc-msg', text: 'All ' + st.total + ' lessons complete, finished ' + longDate(st.when) + '. Type your name, then download or print.' }));
+    box.appendChild(C.el('p', { class: 'ssc-msg', text: 'All ' + st.total + ' lessons complete' + (st.when ? ', finished ' + longDate(st.when) : ', completion date not recorded') + '. Type your name, then download or print.' }));
     box.appendChild(field); box.appendChild(row);
     function render() { var n = inp.value.trim(); img.alt = b.name + ' certificate of completion for ' + (n || 'your name'); img.src = draw(b, n || 'Your name', st, false).toDataURL('image/png'); }
     var t = null;

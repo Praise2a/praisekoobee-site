@@ -29,12 +29,27 @@
   }
   function writeL() { try { localStorage.setItem(LKEY, JSON.stringify(L)); canSave = true; } catch (e) { canSave = false; } }
   L = readL();
-  /* carry over lessons finished under the old tracking, once */
-  if (!L.migrated) {
-    Object.keys(S.lessons || {}).forEach(function (id) { var r = S.lessons[id]; if (r && r.status === 'complete' && !L.lessons[id]) L.lessons[id] = Date.parse(r.reviewedAt || r.updated || '') || Date.now(); });
-    L.migrated = true; writeL();
-  }
+  /* Merge only missing completion records. A legacy restore may arrive after
+     the original migration. An explicit current zero means unmarked and must
+     never be replaced. Value 1 preserves completion without inventing a date. */
+  var migrateChanged = !L.migrated;
+  Object.keys(S.lessons || {}).forEach(function (id) {
+    var r=S.lessons[id];
+    if (r && r.status==='complete' && !Object.prototype.hasOwnProperty.call(L.lessons,id)) {
+      var when=Date.parse(r.reviewedAt || r.updated || '');
+      L.lessons[id]=Number.isFinite(when)&&when>1000?when:1;
+      migrateChanged=true;
+    }
+  });
+  if (migrateChanged) { L.migrated=true; writeL(); }
   function isDone(id) { return !!L.lessons[id]; }
+  function completedAt(id) {
+    if (!isDone(id)) return 0;
+    var n = +L.lessons[id];
+    if (Number.isFinite(n) && n > 0 && n > 1000) return n;
+    var r = rec(id), legacy = r && Date.parse(r.reviewedAt || r.updated || '');
+    return Number.isFinite(legacy) ? legacy : 0;
+  }
   function completeLesson(id) { L.lessons[id] = Date.now(); writeL(); }
   function uncompleteLesson(id) { L.lessons[id] = 0; writeL(); }
   function writeStore() {
@@ -531,7 +546,72 @@
     $$('[data-lesson]').forEach(function (li) { var s = $('[data-status]', li); if (s) s.textContent = statusText(li.getAttribute('data-lesson')); });
   }
 
-  window.SSCore = { initMarks: initMarks, isDone: isDone, completeLesson: completeLesson, rec: rec, patch: patch, statusText: statusText, store: function () { return S; }, writeStore: writeStore, say: say, getOut: getOut, saveBanner: saveBanner, fmt: fmt, el: el, $: $, $$: $$, allLessons: allLessons, beltById: beltById, canSave: function () { return canSave; } };
+  window.SSCore = { initMarks: initMarks, isDone: isDone, completedAt: completedAt, completeLesson: completeLesson, rec: rec, patch: patch, statusText: statusText, store: function () { return S; }, writeStore: writeStore, say: say, getOut: getOut, saveBanner: saveBanner, fmt: fmt, el: el, $: $, $$: $$, allLessons: allLessons, beltById: beltById, canSave: function () { return canSave; } };
+
+  /* ---------- Lesson-specific practical extensions ----------
+     Existing lesson, retrieval and assessment state remain untouched. No new progress key. */
+  function enhancePublishedLesson(lessonId) {
+    var panel = $('#p-check');
+    if (panel) {
+      var qs = panel.querySelectorAll('fieldset[data-q]'), words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+      var intro = panel.querySelector(':scope > p');
+      // Correct verified count-only discrepancies in the shared rendering path.
+      // Exactly the interactive radio retrieval questions are counted, not workplace/review prompts.
+      if (intro && qs.length && qs.length !== 5 && /^Five questions with immediate feedback\./.test(intro.textContent)) {
+        var word = words[qs.length] || String(qs.length);
+        intro.textContent = intro.textContent.replace(/^Five/, word.charAt(0).toUpperCase()+word.slice(1));
+        panel.querySelectorAll(':scope > p').forEach(function(p) {
+          if (/^Which of the five questions would you have gone wrong on before this lesson\?$/.test(p.textContent)) p.textContent = p.textContent.replace('five questions',word+' questions');
+        });
+      }
+    }
+    var root = $('.ss-main');
+    if (!root || root.querySelector('[data-ss-practical-links]')) return;
+    fetch(SSBASE+'ss-lesson-practice.json?v=1',{credentials:'same-origin'}).then(function(res){
+      if (!res.ok) throw Error('Practice list unavailable');
+      return res.json();
+    }).then(function(data){
+      var item = data.lessons && data.lessons[lessonId];
+      if (!item) return;
+      var aside = el('aside',{class:'ss-callout ss-practical', 'aria-labelledby':'ss-practical-title','data-ss-practical-links':lessonId});
+      aside.appendChild(el('h2',{id:'ss-practical-title',text:'Apply this lesson'}));
+      aside.appendChild(el('p',{text:item.task}));
+      if (item.links && item.links.length) {
+        var list=el('ul',{class:'ss-practical-list'});
+        item.links.forEach(function(link){
+          var li=el('li',{},[el('a',{href:link.url,text:link.title}),el('p',{text:link.focus})]);
+          list.appendChild(li);
+        });
+        aside.appendChild(list);
+      }
+      if (item.datasets && item.datasets.length) {
+        aside.appendChild(el('h3',{text:'Carry the worked data into the lab'}));
+        aside.appendChild(el('p',{class:'ss-dim',text:'Optional practice data: exported from the existing fictional worked-example workbook. Nothing is imported or replaced automatically.'}));
+        var files=el('ul',{class:'ss-practical-list'});
+        item.datasets.forEach(function(d){
+          files.appendChild(el('li',{},[
+            el('a',{href:SSBASE+d.file,download:'',text:'Download '+d.title+' CSV'}),
+            el('p',{text:d.instructions})
+          ]));
+        });
+        aside.appendChild(files);
+      }
+      if (item.worksheets && item.worksheets.length) {
+        aside.appendChild(el('h3',{text:'Download this lesson’s evidence'}));
+        var worksheets=el('ul',{class:'ss-practical-list'});
+        item.worksheets.forEach(function(d){
+          worksheets.appendChild(el('li',{},[
+            el('a',{href:SSBASE+d.file,download:'',text:'Download '+d.title+' workbook'}),
+            el('p',{text:d.instructions})
+          ]));
+        });
+        aside.appendChild(worksheets);
+      }
+      if (item.caution) aside.appendChild(el('p',{class:'ss-practical-caution',text:item.caution}));
+      var actions=root.querySelector('.ssl-acts');
+      root.insertBefore(aside,actions || root.querySelector('.ss-foot') || null);
+    }).catch(function(){ /* A failed optional crosslink fetch cannot disable or alter a lesson. */ });
+  }
 
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
@@ -542,6 +622,7 @@
     if (page === 'library') initLibrary();
     else if (page.indexOf('overview:') === 0) initOverview(page.split(':')[1]);
     else if (page.indexOf('lesson:') === 0) { var p = page.split(':'); initLesson(p[1], p[2]); }
+    if (/^(?:lesson|lab):/.test(page)) enhancePublishedLesson(page.split(':')[2]);
   });
 })();
 

@@ -1,0 +1,1654 @@
+{
+ "schemaVersion": 1,
+ "lessons": {
+  "yellow.i-a.variation-customer": {
+   "task": "Explain, with a number, how less spread helps a customer, and tell spread from average.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose Descriptive Statistics and a histogram; compare the before/after tube lengths in separate columns, keeping the tolerance visible. Mean and spread answer different questions."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/tube-length-before-after.csv",
+     "title": "Tube-length before/after",
+     "instructions": "Open Applied Statistics & Analytics Lab → Import CSV / Excel / MWX; confirm the worksheet replacement. Select the Before_mm or After_mm column in Descriptive Statistics / Histogram; preserve the paired row order for paired analyses.",
+     "lab": "/lean-games/statistical-engineering-lab/",
+     "source": "six-sigma-sensei/yellow-belt/downloads/define-and-flow/define-and-flow-workbook.xlsx",
+     "worksheet": "Variation",
+     "rows": 10,
+     "columns": 2,
+     "sourceCellRows": "4:13",
+     "sourceColumnNumbers": [
+      2,
+      3
+     ],
+     "hasHeader": true
+    }
+   ]
+  },
+  "yellow.i-b.waste-and-flow": {
+   "task": "Find where time goes: waiting in an order, and stops, slow running and rejects on a machine. Rank stops, split speed loss by product, and read overtime as a symptom.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare losses during an operating week. Read availability, performance and quality separately before interpreting throughput or yield."
+    },
+    {
+     "url": "/lean-games/value-stream-map/",
+     "title": "Value stream map builder",
+     "focus": "Map an existing simulated plant flow, distinguish value-adding time from waiting, and compare the resulting future-state measures."
+    }
+   ]
+  },
+  "yellow.i-e.the-seven-basic-quality-tools": {
+   "task": "Pick the right tool for the question, then build and read a flowchart, check sheet, Pareto, fishbone, histogram, scatter and run chart.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Use the simulated case evidence and the structured cause-analysis workflow; build a fishbone and rank evidence before selecting a likely cause."
+    }
+   ]
+  },
+  "yellow.i-e.six-sigma-metrics": {
+   "task": "Keep material yield, first pass yield and rolled throughput yield apart, count defects with DPU and DPMO, and turn yield into cost per good tonne and margin.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare OEE, OOE and TEEP using the correct planned-time/calendar denominators. Inspect the loss breakdown and avoid calling reclassification of hours a real improvement."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "yellow.i-e.defects-and-defective-units": {
+   "task": "Keep defects, defective shipments and opportunities apart, and see which measure moves when you change the denominator.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Run a simulated process, inspect the control chart and fixed reference limits, then connect a signal to a process action instead of adjusting for common-cause noise."
+    }
+   ]
+  },
+  "yellow.ii-a.choosing-projects-and-people": {
+   "task": "Score candidate projects against agreed criteria, and map the people the project affects.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "yellow.ii-a.sipoc-and-the-supply-chain": {
+   "task": "Draw a one-page SIPOC to fix a process boundary, use it to find where unplanned delay enters, and put supplier lead times into the plan.",
+   "links": [
+    {
+     "url": "/lean-games/supply-chain-lab/",
+     "title": "Supply Chain & Inventory Optimization Lab",
+     "focus": "Change inventory, demand and replenishment assumptions in a simulated case; trace stock, lead time, service and shortages together instead of optimizing one measure alone."
+    }
+   ]
+  },
+  "yellow.ii-b.the-project-charter": {
+   "task": "Write a charter with a problem statement, scope, baseline, goal and benefit, and a short communication plan.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ],
+   "worksheets": [
+    {
+     "file": "practice-data/yellow-charter-baseline.xlsx",
+     "title": "Project charter baseline evidence",
+     "instructions": "Use as a working sheet to calculate the lesson measures and record your reasoning before consulting the in-lesson feedback."
+    }
+   ]
+  },
+  "yellow.iii-a.centre-and-spread": {
+   "task": "Calculate and interpret mean, median, mode, range, variance and standard deviation.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Summarize Product A and Product B separately, compare mean, median and standard deviation, then inspect what pooling unlike products hides."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/mill-speed-by-product.csv",
+     "title": "Mill speed by product",
+     "instructions": "Open Applied Statistics & Analytics Lab → Import CSV / Excel / MWX; choose the file, confirm worksheet replacement, then summarize each product column separately before considering a pooled result.",
+     "lab": "/lean-games/statistical-engineering-lab/",
+     "source": "six-sigma-sensei/yellow-belt/downloads/measure-and-analyze/measure-and-analyze-workbook.xlsx",
+     "worksheet": "Mill speed",
+     "rows": 14,
+     "columns": 2,
+     "sourceCellRows": "4:17",
+     "sourceColumnNumbers": [
+      2,
+      3
+     ],
+     "hasHeader": true
+    }
+   ]
+  },
+  "yellow.iii-b.collecting-data-you-can-trust": {
+   "task": "Write a data collection plan with an operational definition, and choose a technique.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "yellow.iii-c.can-you-trust-the-gauge": {
+   "task": "Tell precision from accuracy, and read what a gauge R&R result says.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Choose Crossed R&R, inspect repeatability/reproducibility and distinct categories, and use the bias/linearity/stability studies for distinct measurement-system questions."
+    }
+   ]
+  },
+  "yellow.iv-a.finding-waste-and-failure-risk": {
+   "task": "Use 5S and value analysis to find waste, and FMEA to rank what could go wrong.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Investigate a simulated plant problem with 8D or A3. Keep the problem statement separate from hypotheses, test potential causes and record verification before closing an action."
+    }
+   ]
+  },
+  "yellow.iv-b.finding-the-root-cause": {
+   "task": "Use 5 Whys, process mapping, 8D, force-field analysis and matrix charts to move from symptom to cause.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Investigate a simulated plant problem with 8D or A3. Keep the problem statement separate from hypotheses, test potential causes and record verification before closing an action."
+    }
+   ]
+  },
+  "yellow.iv-c.corrective-action": {
+   "task": "Walk a problem through containment, cause, permanent action, verification and validation.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Identify an evidence-supported cause, select a corrective action and verify that the event no longer recurs; do not stop at containment."
+    }
+   ]
+  },
+  "yellow.iv-d.preventive-action": {
+   "task": "Prevent a problem before it happens, with error-proofing and a check that it worked.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Work through an investigation to establish a prevention action, owner and verification criteria; distinguish preventing recurrence from correcting the current symptom."
+    }
+   ]
+  },
+  "yellow.iv-e.distributions-and-kinds-of-variation": {
+   "task": "Recognise normal and binomial data, skew and two humps, and tell common cause from special cause variation.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    }
+   ]
+  },
+  "yellow.iv-e.from-question-to-chart-to-decision": {
+   "task": "Pick the chart that answers the question, read the summary numbers beside it, and say what you would do.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Use the graphical-analysis studies to compare histogram, Pareto, scatter and other plots based on the question. A distribution plot does not establish stability over time."
+    }
+   ]
+  },
+  "yellow.iv-f.correlation-and-regression": {
+   "task": "Read a scatter diagram, a correlation coefficient and a fitted line, and say what they do not prove.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Model a continuous response / Simple regression or the association question. Put the response first and predictor second; compare slope, r/R² and residual evidence without claiming causation."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/yellow-speed-rejects.csv",
+     "title": "Speed and rejects (24 rows)",
+     "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Reject % is first (Y); speed is second (X).",
+     "lab": "/lean-games/inference-lab/",
+     "source": "six-sigma-sensei/yellow-belt/downloads/improve-and-control/improve-and-control-workbook.xlsx",
+     "worksheet": "Speed and rejects",
+     "rows": 24,
+     "columns": 2,
+     "sourceCellRows": "4:27",
+     "sourceColumnNumbers": [
+      3,
+      2
+     ],
+     "hasHeader": true
+    }
+   ]
+  },
+  "yellow.iv-g.hypothesis-testing-words": {
+   "task": "Use the terms null and alternative, type I and II error, p-value and power correctly.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor to specify the question, sample layout and significance level. Run the appropriate simulated test, inspect estimates/intervals and check assumptions before interpreting its p-value."
+    }
+   ]
+  },
+  "yellow.v-b.keeping-the-gain": {
+   "task": "Use a control plan, X-bar and R charts, document control and SOPs to hold an improvement.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Run a simulated process, inspect the control chart and fixed reference limits, then connect a signal to a process action instead of adjusting for common-cause noise."
+    }
+   ]
+  },
+  "green.i-a.six-sigma-and-organizational-goals": {
+   "task": "Read a cost-of-quality table, state a defect rate as DPMO and sigma level, and link a project to a goal.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    }
+   ]
+  },
+  "green.i-b.lean-principles-and-flow": {
+   "task": "Separate value from waste, calculate takt time and process cycle efficiency, and use Little’s law.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare losses during an operating week. Read availability, performance and quality separately before interpreting throughput or yield."
+    },
+    {
+     "url": "/lean-games/value-stream-map/",
+     "title": "Value stream map builder",
+     "focus": "Map an existing simulated plant flow, distinguish value-adding time from waiting, and compare the resulting future-state measures."
+    }
+   ]
+  },
+  "green.i-c.design-for-six-sigma": {
+   "task": "Choose DMAIC or DMADV, compare concept options with a weighted matrix, and see why design-stage fixes are cheaper.",
+   "links": [
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Plan the simulated precision-launch experiment, compare experimental settings and quality responses, and record a confirmation decision. This is applied launch practice, not a substitute for every DFSS tool."
+    }
+   ]
+  },
+  "green.ii-a.select-a-project-and-set-its-boundary": {
+   "task": "Score candidate projects against criteria, decide whether DMAIC is the right method, and draw the process boundary before work starts.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "green.ii-c.charter-metrics-and-risk": {
+   "task": "Write a charter with a baseline, choose primary and consequential metrics, rank project risks and track progress.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    }
+   ]
+  },
+  "green.ii-c.plan-with-a-critical-path": {
+   "task": "Break a project into tasks, find the critical path and slack, and see why shortening a task sometimes does not shorten the project.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    }
+   ]
+  },
+  "green.ii-e.process-performance-numbers": {
+   "task": "Calculate DPU, DPMO, sigma level, rolled throughput yield, cost of poor quality and capability from one inspection.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare OEE, OOE and TEEP using the correct planned-time/calendar denominators. Inspect the loss breakdown and avoid calling reclassification of hours a real improvement."
+    }
+   ]
+  },
+  "green.iii-a.map-release": {
+   "task": "Draw the route an urgent order really took, compare it with the written procedure, and propose a decision point.",
+   "links": [
+    {
+     "url": "/lean-games/value-stream-map/",
+     "title": "Value stream map builder",
+     "focus": "Map an existing simulated plant flow, distinguish value-adding time from waiting, and compare the resulting future-state measures."
+    }
+   ]
+  },
+  "green.iii-b.probability-and-the-central-limit-theorem": {
+   "task": "Use the multiplication and addition rules, count arrangements, and see why averages are steadier than single values.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    }
+   ]
+  },
+  "green.iii-c.choosing-and-using-a-distribution": {
+   "task": "Match binomial, Poisson, normal, t, chi-square and F to the situation, and calculate with the first three.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    }
+   ]
+  },
+  "green.iii-d.collect-and-summarize-data": {
+   "task": "Classify data and scales, choose a sampling method, protect data accuracy, and summarize with centre, spread and a box plot.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "green.iii-e.can-the-gauge-be-trusted": {
+   "task": "Work out gauge R&R, percent of total variation, precision-to-tolerance, bias and attribute agreement, and decide whether to proceed.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Choose Crossed R&R, inspect repeatability/reproducibility and distinct categories, and use the bias/linearity/stability studies for distinct measurement-system questions."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/green-gage-crossed.csv",
+     "title": "Crossed gauge measurements (60 readings)",
+     "instructions": "Open the CSV as text and copy all rows. In Measurement System Analysis Lab select Quality tools & worksheets → Analyze Gage R&R worksheet; Crossed design, paste Sample, Appraiser, Trial, Measurement (no header). Select ANOVA · retain interaction; set the worked-example tolerance width to 4 mm. Check 10 parts, 3 appraisers and 2 repeats before Analyze. The separate Try-it example has different inputs.",
+     "lab": "/lean-games/msa-lab/",
+     "source": "six-sigma-sensei/green-belt/downloads/measure/green-measure-workbook.xlsx",
+     "worksheet": "Gage R&R",
+     "rows": 60,
+     "columns": 4,
+     "sourceCellRows": "4:33",
+     "sourceColumnNumbers": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "hasHeader": false
+    }
+   ]
+  },
+  "green.iii-f.capability-and-performance": {
+   "task": "Calculate Cp, Cpk, Pp and Ppk, see how short-term and long-term differ, and say what a stable and capable process needs.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Evaluate capability only after reviewing stability; compare within and overall spread and check both Cp/Cpk and Pp/Ppk against specifications rather than control limits."
+    }
+   ]
+  },
+  "green.iv-a.correlation-and-regression": {
+   "task": "Calculate a correlation coefficient, fit a straight line, and say what the line can and cannot tell you.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Model a continuous response / Simple regression or the association question. Put the response first and predictor second; compare slope, r/R² and residual evidence without claiming causation."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/green-speed-rejects.csv",
+     "title": "Line speed and rejects (20 runs)",
+     "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Reject % is first (Y); speed is second (X).",
+     "lab": "/lean-games/inference-lab/",
+     "source": "six-sigma-sensei/green-belt/downloads/analyze/green-analyze-workbook.xlsx",
+     "worksheet": "Regression",
+     "rows": 20,
+     "columns": 2,
+     "sourceCellRows": "4:23",
+     "sourceColumnNumbers": [
+      2,
+      1
+     ],
+     "hasHeader": true
+    }
+   ]
+  },
+  "green.iv-b.hypothesis-testing-basics": {
+   "task": "State hypotheses, explain the two errors, size a sample, and separate statistical from practical significance.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor to specify the question, sample layout and significance level. Run the appropriate simulated test, inspect estimates/intervals and check assumptions before interpreting its p-value."
+    }
+   ]
+  },
+  "green.iv-b.tests-for-means-variances-and-proportions": {
+   "task": "Pick the right test for the question, run it, and say what it shows in plain words.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Compare averages, Compare variability and Compare defect rates in separate studies; use the question and independent/matched layout to choose a valid test."
+    }
+   ]
+  },
+  "green.iv-b.choose-the-test-and-read-the-output": {
+   "task": "Match the question to the test, then read each line of the output in order: method, estimate with its interval, test, decision.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor to specify the question, sample layout and significance level. Run the appropriate simulated test, inspect estimates/intervals and check assumptions before interpreting its p-value."
+    }
+   ]
+  },
+  "green.iv-c.gap-analysis-and-root-cause": {
+   "task": "Size the gap between where you are and where you need to be, and trace the biggest contributor to a root cause with evidence.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Investigate a simulated plant problem with 8D or A3. Keep the problem statement separate from hypotheses, test potential causes and record verification before closing an action."
+    }
+   ]
+  },
+  "green.v-a.main-effects-and-interactions": {
+   "task": "Run the arithmetic of a two-factor, two-level experiment, read an interaction, and choose settings.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run designed-factor experiments and inspect main effects, interactions, replicates and residuals. A factor average can hide an interaction; verify with a planned confirmation."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Plan the simulated precision-launch experiment, compare experimental settings and quality responses, and record a confirmation decision. This is applied launch practice, not a substitute for every DFSS tool."
+    }
+   ]
+  },
+  "green.v-c.cut-the-changeover": {
+   "task": "Separate internal from external setup work, move what you can outside, and calculate the capacity you gain.",
+   "links": [
+    {
+     "url": "/lean-games/smed-changeover/",
+     "title": "SMED changeover",
+     "focus": "Separate internal and external changeover tasks, test a change under the investment constraint and compare verified stopped time before and after."
+    }
+   ]
+  },
+  "green.v-c.pull-systems-and-mistake-proofing": {
+   "task": "Size a kanban loop, and choose a mistake-proofing method that stops errors, not just finds them.",
+   "links": [
+    {
+     "url": "/lean-games/supply-chain-lab/",
+     "title": "Supply Chain & Inventory Optimization Lab",
+     "focus": "Change inventory, demand and replenishment assumptions in a simulated case; trace stock, lead time, service and shortages together instead of optimizing one measure alone."
+    },
+    {
+     "url": "/lean-games/poka-yoke/",
+     "title": "Poka-Yoke: Prevent the Mistake",
+     "focus": "Test a realistic error-proofing device and compare attempted, prevented and escaped errors; distinguish detection after a mistake from preventing it."
+    },
+    {
+     "url": "/lean-games/heijunka-production-leveling/",
+     "title": "Heijunka Production Leveling Challenge",
+     "focus": "Level product volume and mix under demand and inventory constraints. Test a different schedule and compare shortages, WIP and flow."
+    }
+   ]
+  },
+  "green.vi-a.build-and-read-a-control-chart": {
+   "task": "Calculate centre lines and limits from subgroup data, read the chart, and decide when to react.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use X̄–R in Chart studio with one rational subgroup per row. Establish limits from a baseline and judge signals in time order; distinguish control limits from specs."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/green-carton-subgroups.csv",
+     "title": "Carton fill weights, 25 subgroups",
+     "instructions": "Open SPC & Process Capability Lab → Chart studio. Select X̄–R; Import CSV (no header, five measurements per row). To reproduce the lesson baseline, select Hold first-stage parameters and enter last baseline row 20. Choose Original readings; clear Nelson tests and enable test 1 only for the three-sigma beyond-limit comparison. Analyze the later subgroups against that baseline.",
+     "lab": "/lean-games/spc-lab/",
+     "source": "six-sigma-sensei/green-belt/downloads/control/green-control-workbook.xlsx",
+     "worksheet": "X-bar and R",
+     "rows": 25,
+     "columns": 5,
+     "sourceCellRows": "4:28",
+     "sourceColumnNumbers": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "hasHeader": false
+    }
+   ]
+  },
+  "green.vi-a.charts-for-counts-and-proportions": {
+   "task": "Pick between p, np, c and u charts, and calculate limits for the first three.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use Attributes or the Chart studio’s P/NP/C/U choices. Compare the event type (defective unit versus defect count) and denominator, and examine stepped limits when subgroup size varies."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/green-carton-p-chart.csv",
+     "title": "Carton reject counts, 20 days",
+     "instructions": "Open SPC & Process Capability Lab → Chart studio → P chart. The headerless rows are Rejects, Cartons inspected. Choose one set of limits, clear the Nelson tests and enable test 1 for the beyond-limit comparison; import and analyze those denominator-dependent limits.",
+     "lab": "/lean-games/spc-lab/",
+     "source": "six-sigma-sensei/green-belt/downloads/control/green-control-workbook.xlsx",
+     "worksheet": "p and c charts",
+     "rows": 20,
+     "columns": 2,
+     "sourceCellRows": "4:23",
+     "sourceColumnNumbers": [
+      3,
+      2
+     ],
+     "hasHeader": false
+    }
+   ]
+  },
+  "green.vi-c.total-productive-maintenance-and-oee": {
+   "task": "Calculate availability, performance and quality, multiply them to OEE, and decide where to look first.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Run a standard and frequent-breakdown week; separate availability, performance and quality losses and relate the result to maintenance decisions."
+    }
+   ]
+  },
+  "black.i-a.screen-and-select-projects": {
+   "task": "Screen projects against agreed criteria, check the choice against a different set of weights, and place an organization on a maturity scale.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "black.i-a.business-systems-swot-screening-and-continuity": {
+   "task": "Map the systems a project touches, turn a SWOT into strategies, screen projects with weighted criteria, and size a continuity plan by expected loss.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    },
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "black.ii-c.measures-and-financial-justification": {
+   "task": "Link measures to strategy with a balanced scorecard, separate leading from lagging indicators, and justify a project with margin, ROI, payback and NPV.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    }
+   ]
+  },
+  "black.ii-c.cost-of-poor-quality-the-balanced-scorecard-and-earned-value": {
+   "task": "Split and rank the cost of quality, build and score a four-perspective scorecard, and track a project with PV, EV, AC, CPI, SPI and the forecasts.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    }
+   ]
+  },
+  "black.v-a.process-flow-and-yield": {
+   "task": "Compute takt, lead time, process cycle efficiency and rolled yield, and size the hidden factory.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare losses during an operating week. Read availability, performance and quality separately before interpreting throughput or yield."
+    },
+    {
+     "url": "/lean-games/value-stream-map/",
+     "title": "Value stream map builder",
+     "focus": "Map an existing simulated plant flow, distinguish value-adding time from waiting, and compare the resulting future-state measures."
+    }
+   ]
+  },
+  "black.v-a.process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory": {
+   "task": "Read a value stream map with takt and lead time, measure movement with a spaghetti diagram, run a gemba walk, and expose rework with rolled throughput yield.",
+   "links": [
+    {
+     "url": "/lean-games/value-stream-map/",
+     "title": "Value stream map builder",
+     "focus": "Map an existing simulated plant flow, distinguish value-adding time from waiting, and compare the resulting future-state measures."
+    }
+   ]
+  },
+  "black.v-b.data-collection-and-sampling": {
+   "task": "Pick the data type and scale, choose a sampling method, and size a sample for a mean or a proportion.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.v-b.data-types-scales-probability-plots-and-more-distributions": {
+   "task": "Classify data and scales, tell descriptive from inferential studies, read a normal probability plot and a cumulative plot, and use the hypergeometric, exponential, lognormal, Weibull, t and F distributions.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    }
+   ]
+  },
+  "black.v-b.check-sheets-and-the-data-collection-plan": {
+   "task": "Design and read a defect location check sheet, turn it into a Pareto chart, and write a data collection plan that says why, what, where, who, when and how the data will be checked.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.v-c.measurement-system-analysis": {
+   "task": "Judge a gauge from variance components, check bias and linearity, and compute kappa for attribute agreement.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Choose Crossed R&R, inspect repeatability/reproducibility and distinct categories, and use the bias/linearity/stability studies for distinct measurement-system questions."
+    }
+   ]
+  },
+  "black.v-c.metrology-measurement-systems-capability-design-and-attribute-capability": {
+   "task": "Set calibration intervals from drift, extend measurement system thinking beyond the plant, design a capability study with a sample size that means something, and compute capability and agreement for attribute data.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Compare Attribute agreement and Nested R&R using the separate Quality tools worksheets. Preserve ordered rating categories and use parts nested in appraiser for destructive coupons where required."
+    },
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Evaluate capability only after reviewing stability; compare within and overall spread and check both Cp/Cpk and Pp/Ppk against specifications rather than control limits."
+    }
+   ]
+  },
+  "black.v-d.basic-statistics": {
+   "task": "Summarize a sample, build a confidence interval, use the central limit theorem, and separate enumerative from analytic studies.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.v-e.probability-and-distributions": {
+   "task": "Use Bayes’ rule on an inspection result, and pick and compute the right distribution.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    }
+   ]
+  },
+  "black.v-f.process-capability-and-performance": {
+   "task": "Compute and compare capability and performance indices, adjust for non-normal data, and convert attribute data to DPMO.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Evaluate capability only after reviewing stability; compare within and overall spread and check both Cp/Cpk and Pp/Ppk against specifications rather than control limits."
+    }
+   ]
+  },
+  "black.v-f.non-normal-data-box-cox-transformations-and-capability": {
+   "task": "Recognise non-normal data, choose a Box-Cox power with its interval, transform the limit too, and compare the capability with the raw and percentile methods.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "In Chart studio, inspect Normality and transformation and compare an original-distribution analysis with Box–Cox where values are strictly positive. Do not transform specification limits inconsistently."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.vi-a.relationships-between-variables": {
+   "task": "Fit a line, test the slope, check residuals, and tell a confidence interval from a prediction interval.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Model a continuous response / Simple regression or the association question. Put the response first and predictor second; compare slope, r/R² and residual evidence without claiming causation."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/black-speed-thickness.csv",
+     "title": "Speed and thickness (30 runs)",
+     "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Thickness is first (Y); speed is second (X).",
+     "lab": "/lean-games/inference-lab/",
+     "source": "six-sigma-sensei/black-belt/downloads/analyze/black-analyze-workbook.xlsx",
+     "worksheet": "Regression",
+     "rows": 30,
+     "columns": 2,
+     "sourceCellRows": "4:33",
+     "sourceColumnNumbers": [
+      3,
+      2
+     ],
+     "hasHeader": true
+    }
+   ]
+  },
+  "black.vi-a.correlation-intervals-estimators-and-practical-significance": {
+   "task": "Put an interval on a correlation, separate correlation from cause with a partial correlation, tell bias from efficiency, and judge a result against a practical threshold.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Model a continuous response / Simple regression or the association question. Put the response first and predictor second; compare slope, r/R² and residual evidence without claiming causation."
+    }
+   ]
+  },
+  "black.vi-a.multivariate-tools-and-types-of-risk": {
+   "task": "Read principal components and factor loadings, a discriminant function and a MANOVA, and rank enterprise, operational, supplier, security, product and cyber risks in a register.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Open Multivariate > Principal components; inspect the loadings and explain which joint measurements drive the component before interpreting the score."
+    },
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Vary correlation in the risk model and compare dependent vs independent outcomes; correlation is an input assumption, not automatically an identified causal mechanism."
+    }
+   ]
+  },
+  "black.vi-a.multiple-and-logistic-regression": {
+   "task": "Model a response from several inputs at once, find redundant terms with VIF and adjusted R squared, check leverage and influence, and model pass or fail with odds ratios.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Multiple regression; compare predictors and residuals, and inspect multicollinearity rather than ranking a model by R² alone."
+    }
+   ]
+  },
+  "black.vi-b.tests-for-means-and-proportions": {
+   "task": "Run a two-sample t test, an F test and a two-proportion test, and size a study for a given power.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Compare averages, Compare variability and Compare defect rates in separate studies; use the question and independent/matched layout to choose a valid test."
+    }
+   ]
+  },
+  "black.vi-b.anova-and-chi-square": {
+   "task": "Compare several means with one-way ANOVA, and test goodness of fit and association with chi-square.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Run one-way ANOVA for continuous responses and an association/contingency analysis for counts; compare the questions and assumptions rather than interchanging F and χ²."
+    }
+   ]
+  },
+  "black.vi-b.nonparametric-tests-when-the-data-are-not-normal": {
+   "task": "Compare groups with ranks when the data are skewed, ordinal or few: Mann-Whitney, Wilcoxon, sign, Kruskal-Wallis, Mood and Friedman.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Compare the Mann–Whitney, Wilcoxon signed-rank or Kruskal–Wallis study using the correct independent or matched layout; interpret ranks rather than automatically calling them differences in arithmetic means."
+    }
+   ]
+  },
+  "black.vi-b.power-sample-size-and-intervals-for-individual-values": {
+   "task": "Size a study from the effect worth finding, tell confidence, prediction and tolerance intervals apart, and show that two things are equivalent with a margin.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor and the sample-size/power design panel to compare the chosen test at alternative sample sizes, differences and α; relate power to a practically important effect."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.vi-b.after-the-anova-multiple-comparisons-and-unequal-variances": {
+   "task": "Find which means differ with Tukey, Bonferroni and Dunnett, check equal variances with Levene, and use Welch's ANOVA when the spread differs.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Compare groups with One-way ANOVA + Tukey, then examine variability with Levene. The Tukey example assumes comparable variance; unequal-group Welch ANOVA is not provided here."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "black.vi-b.choose-the-analysis-eight-scenarios-from-question-to-decision": {
+   "task": "Go from a question and the data to the right test, read the output the way a statistics package prints it, and turn the result into a decision, on eight worked cases.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor to specify the question, sample layout and significance level. Run the appropriate simulated test, inspect estimates/intervals and check assumptions before interpreting its p-value."
+    }
+   ]
+  },
+  "black.vi-c.risk-analysis-and-fmea": {
+   "task": "Rate risks on a matrix, compute and compare RPNs, and decide when high severity overrides a lower total.",
+   "links": [
+    {
+     "url": "/lean-games/reliability-lab/",
+     "title": "Reliability Engineering Lab",
+     "focus": "Investigate simulated failure modes and risk controls using FMEA; connect a likely failure mechanism to a testable action, rather than lowering a risk score without evidence."
+    },
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    }
+   ]
+  },
+  "black.vi-d.gap-root-cause-and-waste": {
+   "task": "Size gaps against targets, rank causes with a Pareto, and measure value-added time to find the waste.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Investigate a simulated plant problem with 8D or A3. Keep the problem statement separate from hypotheses, test potential causes and record verification before closing an action."
+    }
+   ]
+  },
+  "black.vi-d.fault-trees-a3-five-whys-and-waste-analysis": {
+   "task": "Compute a fault tree, run a five whys with evidence, write an A3, and measure the seven wastes and under-used skills in minutes and dollars.",
+   "links": [
+    {
+     "url": "/lean-games/reliability-lab/",
+     "title": "Reliability Engineering Lab",
+     "focus": "Investigate simulated failure modes and risk controls using FMEA; connect a likely failure mechanism to a testable action, rather than lowering a risk score without evidence."
+    },
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Use the existing 8D or A3 investigation workflow, test cause hypotheses, then document verification and recurrence prevention."
+    }
+   ]
+  },
+  "black.vi-d.reliability-the-bathtub-curve-mtbf-availability-and-systems": {
+   "task": "Read the shape of failure over a life, estimate MTBF with a lower confidence bound, compute availability and system reliability, and fit a Weibull plot by median ranks.",
+   "links": [
+    {
+     "url": "/lean-games/reliability-lab/",
+     "title": "Reliability Engineering Lab",
+     "focus": "Use simulated lifetime/failure records and the reliability analyses to distinguish failure rate, availability and maintenance strategy; compare conclusions with the assumed population and censoring."
+    }
+   ]
+  },
+  "black.vii.interaction": {
+   "task": "Read an interaction plot, test a rollout claim against replicated data, and write a defensible recommendation.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run designed-factor experiments and inspect main effects, interactions, replicates and residuals. A factor average can hide an interaction; verify with a planned confirmation."
+    },
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Reproduce the balanced two-way ANOVA from the exact lesson runs; compare interaction and main-effect F tests."
+    }
+   ],
+   "datasets": [
+    {
+     "file": "practice-data/black-entry-method-shift.csv",
+     "title": "Replicated entry-method × shift pilot",
+     "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question, header checked; choose this CSV, then Study two experimental factors / Two-way ANOVA · 2 × 2. Response Time_min first; Entry_method −1 manual / +1 automated; Shift −1 day / +1 night.",
+     "lab": "/lean-games/inference-lab/",
+     "source": "/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/",
+     "worksheet": "Try it, Replicated pilot table",
+     "rows": 24,
+     "columns": 3,
+     "hasHeader": true
+    }
+   ]
+  },
+  "black.vii-a.factorial-effects": {
+   "task": "Plan a replicated eight-run design, compute main and interaction effects, and judge them against pure error.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run designed-factor experiments and inspect main effects, interactions, replicates and residuals. A factor average can hide an interaction; verify with a planned confirmation."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Plan the simulated precision-launch experiment, compare experimental settings and quality responses, and record a confirmation decision. This is applied launch practice, not a substitute for every DFSS tool."
+    }
+   ]
+  },
+  "black.vii-a.fractional-factorials": {
+   "task": "Cut a four-factor study from 16 runs to 8, and work out what has been traded away.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Use fractional-factorial lessons to compare generators, alias chains and resolution; record which effects are aliased before recommending a confirmation design."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Choose the half-factorial launch design, compare its runs and model terms with a full factorial, and confirm promising settings with independent runs."
+    }
+   ]
+  },
+  "black.vii-a.planning-experiments-and-one-factor-designs": {
+   "task": "Plan an experiment, then run and read a completely randomized, a randomized block and a Latin square design with their ANOVA tables.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Compare experiment designs and randomization. Use the design lesson that matches the factor/blocks in the question, rather than analysing observational shifts as treatments."
+    }
+   ]
+  },
+  "black.vii-a.response-surface-methods-curvature-and-optimum-settings": {
+   "task": "Test for curvature with centre points, climb the path of steepest ascent, fit a central composite design, locate the optimum and trade off several responses with desirability.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run a response-surface study, inspect curvature and model predictions, then plan independent confirmation at the proposed settings."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Compare the quadratic response-surface design with a simpler factorial, inspect competing response targets and independently validate selected settings."
+    }
+   ]
+  },
+  "black.vii-a.nested-designs-fixed-and-random-factors-and-the-doe-vocabulary": {
+   "task": "Define the terms of experimental design, tell crossed from nested factors, run a nested analysis of variance and read the variance components.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Study factor structure and randomized experiment planning; use the Applied Statistics Nested ANOVA study for nested variance-component estimation where needed."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Select Nested ANOVA and trace the part-within-supplier or lot structure; identify the appropriate variance component rather than treating nested units as crossed."
+    }
+   ]
+  },
+  "black.vii-b.lean-flow-and-oee": {
+   "task": "Size takt time, a kanban loop and a changeover target, and read OEE as availability, performance and quality.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Compare losses during an operating week. Read availability, performance and quality separately before interpreting throughput or yield."
+    },
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    },
+    {
+     "url": "/lean-games/smed-changeover/",
+     "title": "SMED changeover",
+     "focus": "Separate internal and external changeover tasks, test a change under the investment constraint and compare verified stopped time before and after."
+    },
+    {
+     "url": "/lean-games/heijunka-production-leveling/",
+     "title": "Heijunka Production Leveling Challenge",
+     "focus": "Level product volume and mix under demand and inventory constraints. Test a different schedule and compare shortages, WIP and flow."
+    }
+   ]
+  },
+  "black.vii-b.kaizen-blitz-and-smed": {
+   "task": "Tell kaizen from a kaizen blitz, run a SMED analysis separating internal and external work, and plan a five-day event so the gain holds.",
+   "links": [
+    {
+     "url": "/lean-games/smed-changeover/",
+     "title": "SMED changeover",
+     "focus": "Separate internal and external changeover tasks, test a change under the investment constraint and compare verified stopped time before and after."
+    }
+   ]
+  },
+  "black.vii-b.pull-kanban-levelling-and-cells-sized-and-balanced": {
+   "task": "Compute takt and pitch, size a kanban loop, limit work in process with Little's law, level a mix and balance a line, using the formulas of the Lean Sensei courses.",
+   "links": [
+    {
+     "url": "/lean-games/supply-chain-lab/",
+     "title": "Supply Chain & Inventory Optimization Lab",
+     "focus": "Change inventory, demand and replenishment assumptions in a simulated case; trace stock, lead time, service and shortages together instead of optimizing one measure alone."
+    },
+    {
+     "url": "/lean-games/heijunka-production-leveling/",
+     "title": "Heijunka Production Leveling Challenge",
+     "focus": "Level product volume and mix under demand and inventory constraints. Test a different schedule and compare shortages, WIP and flow."
+    }
+   ]
+  },
+  "black.vii-b.mistake-proofing-5s-and-managing-the-constraint-with-numbers": {
+   "task": "Judge a poka-yoke by its effect on the RPN and the payback, score 5S as a measurement, find the constraint, size a buffer and rank products by throughput per constraint minute.",
+   "links": [
+    {
+     "url": "/lean-games/poka-yoke/",
+     "title": "Poka-Yoke: Prevent the Mistake",
+     "focus": "Test a realistic error-proofing device and compare attempted, prevented and escaped errors; distinguish detection after a mistake from preventing it."
+    },
+    {
+     "url": "/lean-games/5s-workplace/",
+     "title": "5S Workplace Transformation",
+     "focus": "Run the 5S workplace task, compare search and walking measures, and check that the new arrangement is sustained rather than merely cleaned once."
+    }
+   ]
+  },
+  "black.viii-a.xbar-r-chart-and-signals": {
+   "task": "Build an X-bar and R chart from subgroup data, read the signal, and recompute limits properly.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use the Chart studio’s Nelson-rule controls, inspect which observations trigger and compare with the process history. More rules also increase false alarms."
+    }
+   ]
+  },
+  "black.viii-a.attribute-charts-and-chart-choice": {
+   "task": "Pick the right chart for the data, compute p and c limits, and handle varying sample sizes.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use Attributes or the Chart studio’s P/NP/C/U choices. Compare the event type (defective unit versus defect count) and denominator, and examine stepped limits when subgroup size varies."
+    }
+   ]
+  },
+  "black.viii-a.xbar-s-and-individuals-charts": {
+   "task": "Choose and build X-bar and S charts for large or unequal subgroups, and individuals and moving range charts for single readings.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Compare X̄–S and I–MR in the Chart studio using data with the appropriate subgroup structure; the two methods use different estimates of within variation."
+    }
+   ]
+  },
+  "black.viii-a.p-np-c-and-u-charts-with-changing-sample-size": {
+   "task": "Build all four attribute charts, work limits point by point when the sample size or area changes, and tell c from u.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use Attributes or the Chart studio’s P/NP/C/U choices. Compare the event type (defective unit versus defect count) and denominator, and examine stepped limits when subgroup size varies."
+    }
+   ]
+  },
+  "black.viii-a.ewma-cusum-and-short-run-charts": {
+   "task": "Detect small sustained shifts with EWMA and CUSUM, and chart several products on one short-run chart.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Open CUSUM & EWMA or the Chart studio’s time-weighted charts, hold a baseline constant, and observe how a persistent shift accumulates evidence sooner than a single 3σ reading."
+    }
+   ]
+  },
+  "black.viii-a.choose-the-chart-select-variables-and-read-rules": {
+   "task": "Choose the chart, the subgroup and the variable; apply the run rules; know how fast each chart reacts; and write the reaction plan.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use the Chart studio’s Nelson-rule controls, inspect which observations trigger and compare with the process history. More rules also increase false alarms."
+    }
+   ]
+  },
+  "black.viii-a.the-eight-tests-for-special-causes": {
+   "task": "Read all eight Nelson tests, know what usually causes each, count their false alarms, and follow one process through eight events, one for each test.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Use the Chart studio’s Nelson-rule controls, inspect which observations trigger and compare with the process history. More rules also increase false alarms."
+    }
+   ]
+  },
+  "black.viii-b.tpm-and-visual-controls": {
+   "task": "Compute availability from MTBF and MTTR, size the value of better maintenance, and design visual controls.",
+   "links": [
+    {
+     "url": "/lean-games/oee-lab/",
+     "title": "Production Effectiveness Lab",
+     "focus": "Run a standard and frequent-breakdown week; separate availability, performance and quality losses and relate the result to maintenance decisions."
+    },
+    {
+     "url": "/lean-games/5s-workplace/",
+     "title": "5S Workplace Transformation",
+     "focus": "Run the 5S workplace task, compare search and walking measures, and check that the new arrangement is sustained rather than merely cleaned once."
+    }
+   ]
+  },
+  "black.viii-c.measurement-reanalysis-and-control-plan": {
+   "task": "See why a better process can make the gauge look worse, and put monitoring, diagnosis and reaction in one plan.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Compare a crossed gauge study before and after a change and check whether the measurement system supports the control plan; use the same parts and conditions where the design requires it."
+    }
+   ]
+  },
+  "black.ix-a.design-selection-tools-pugh-triz-and-tolerance-by-simulation": {
+   "task": "Choose between concepts with a Pugh matrix, widen the options with TRIZ, and predict assembly variation by worst case, root sum of squares and Monte Carlo.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Compare simulated variation and risk under different assumptions; evaluate tail risk rather than relying only on mean performance."
+    }
+   ]
+  },
+  "black.ix-c.robust-design-and-tolerancing": {
+   "task": "Compare worst-case and statistical tolerancing, compute a quadratic loss, and read a signal-to-noise ratio.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run designed-factor experiments and inspect main effects, interactions, replicates and residuals. A factor average can hide an interaction; verify with a planned confirmation."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Compare the quadratic response-surface design with a simpler factorial, inspect competing response targets and independently validate selected settings."
+    },
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    }
+   ]
+  },
+  "master.i-a.strategic-planning-and-the-x-matrix": {
+   "task": "Use SWOT, PEST and Hoshin Kanri as inputs, build an X-matrix style link table, and find the objectives with no project and the projects with no objective.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.i-d.pdca-theory-of-constraints-8d-and-process-management": {
+   "task": "Choose among PDCA, theory of constraints, 8D and process management, and show the gain from working the constraint.",
+   "links": [
+    {
+     "url": "/lean-games/rca-lab/",
+     "title": "Root Cause Analysis & Structured Problem Solving Lab",
+     "focus": "Use the existing 8D or A3 investigation workflow, test cause hypotheses, then document verification and recurrence prevention."
+    }
+   ]
+  },
+  "master.i-d.dmadv-phase-gates-for-a-new-product": {
+   "task": "Run the five DMADV phases, test predicted Cpk for each CTQ against a gate, and compute the expected rolled yield and sigma level of a design.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Evaluate capability only after reviewing stability; compare within and overall spread and check both Cp/Cpk and Pp/Ppk against specifications rather than control limits."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Plan the simulated precision-launch experiment, compare experimental settings and quality responses, and record a confirmation decision. This is applied launch practice, not a substitute for every DFSS tool."
+    }
+   ]
+  },
+  "master.i-e.identify-and-qualify-projects": {
+   "task": "Score candidates against a weighted qualification checklist, follow ideas through a funnel, and value the late failures that qualification prevents.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.i-f.build-and-manage-the-pipeline": {
+   "task": "Count a pipeline by stage, compute the time in the active stage with Little’s law, value expected completions, and set a rule for stale projects.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.i-f.risk-and-regulation-in-the-pipeline": {
+   "task": "Fund mandatory regulatory work first, compute expected net value with a chance of success, and find the best set of projects under a budget.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    },
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.ii-a.systems-thinking-queues-and-unintended-consequences": {
+   "task": "Use a simple queue model and causal loops to predict the effect of loading a team near its capacity.",
+   "links": [
+    {
+     "url": "/lean-games/supply-chain-lab/",
+     "title": "Supply Chain & Inventory Optimization Lab",
+     "focus": "Change inventory, demand and replenishment assumptions in a simulated case; trace stock, lead time, service and shortages together instead of optimizing one measure alone."
+    }
+   ]
+  },
+  "master.ii-f.financial-measures-and-cost-of-quality": {
+   "task": "Compute NPV, IRR, payback and ROI on one cash flow, read cost of quality in four categories, and say what each measure hides.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    }
+   ]
+  },
+  "master.ii-f.scorecards-kpis-and-customer-loyalty": {
+   "task": "Compute weighted attainment for a four-view scorecard, find the weakest view, and put a dollar figure on a retention gain.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    }
+   ]
+  },
+  "master.iii-a.plan-with-three-point-estimates": {
+   "task": "Compute expected durations and variances, find the critical path and slack, and state a finish date with a probability.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a probability/distribution study and compare simulated results with its theoretical distribution. Check the event definition and relevant assumptions before interpreting tails."
+    },
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a project-risk simulation and compare probability of finishing by a target with a single-point plan; vary assumptions and examine percentiles."
+    }
+   ]
+  },
+  "master.iii-a.project-management-principles-life-cycle-and-risk-reserve": {
+   "task": "Use the seven management areas and the project life cycle, compute a risk-based contingency reserve and count communication channels.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a project-risk simulation and compare probability of finishing by a target with a single-point plan; vary assumptions and examine percentiles."
+    }
+   ]
+  },
+  "master.iii.pb3-portfolio": {
+   "task": "Performance lab PB-3: choose a portfolio, defend it to a steering committee and revise the plan.",
+   "links": [
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ],
+   "worksheets": [
+    {
+     "file": "practice-data/master-portfolio-inputs.xlsx",
+     "title": "Portfolio capacity and candidate evidence",
+     "instructions": "Reproduce the portfolio choices under the annual capacity and mandatory-project constraint; record your own recommendation. The lesson retains all scoring and feedback."
+    }
+   ]
+  },
+  "master.iii-b.monitor-with-earned-value-and-correct": {
+   "task": "Compute cost and schedule variances and indices, forecast the final cost, and choose a corrective action with a date to check it.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    },
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.iii-b.portfolio-performance-measures": {
+   "task": "Compute benefit realization, on-time completion, cycle time and time to clear the portfolio, and read them together against thresholds.",
+   "links": [
+    {
+     "url": "/lean-games/plant-manager/",
+     "title": "Plant Manager Simulator",
+     "focus": "Run a separate simulated operating shift and inspect production, cost, quality, delivery and maintenance results; relate the management decision to the lesson’s measure without treating simulated savings as real business evidence."
+    },
+    {
+     "url": "/lean-games/run-the-funnel/",
+     "title": "Run the Funnel",
+     "focus": "Screen and prioritize improvement projects through the stage-gate simulation; test the budget and resource trade-off before advancing a project. Do not let a high score replace evidence."
+    }
+   ]
+  },
+  "master.v-b.review-a-statistical-report-five-checks": {
+   "task": "Re-analyse five claims from a report: a mismatched test, many looks, an underpowered null, a tiny significant effect and an untested prediction.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use the test advisor to specify the question, sample layout and significance level. Run the appropriate simulated test, inspect estimates/intervals and check assumptions before interpreting its p-value."
+    }
+   ]
+  },
+  "master.vi-a.gage-rr-and-capability-with-intervals": {
+   "task": "Estimate variance components for a gage study, judge the gauge, and report capability with an interval that shows what the sample supports.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Use crossed Gage R&R, the ANOVA components and available uncertainty output; compare study variation and part-to-part variation before combining the gauge and capability evidence."
+    },
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "Evaluate capability only after reviewing stability; compare within and overall spread and check both Cp/Cpk and Pp/Ppk against specifications rather than control limits."
+    }
+   ]
+  },
+  "master.vi-a.attribute-and-destructive-measurement-systems": {
+   "task": "Assess attribute and ordinal measurement systems with kappa and Kendall W, handle destructive tests with a nested study, and propagate errors in a calculated value.",
+   "links": [
+    {
+     "url": "/lean-games/msa-lab/",
+     "title": "Measurement System Analysis Lab",
+     "focus": "Compare Attribute agreement and Nested R&R using the separate Quality tools worksheets. Preserve ordered rating categories and use parts nested in appraiser for destructive coupons where required."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Choose a descriptive-statistics or graphical-analysis study, isolate the relevant worksheet columns, and explain the summary, units and data limitations before drawing a conclusion."
+    }
+   ]
+  },
+  "master.vi-a.non-normal-capability-short-run-charts-and-apc": {
+   "task": "Compute Ppk by the percentile method for Weibull data, standardize short-run data, and decide between APC and SPC.",
+   "links": [
+    {
+     "url": "/lean-games/spc-lab/",
+     "title": "SPC & Process Capability Lab",
+     "focus": "In Chart studio, inspect Normality and transformation and compare an original-distribution analysis with Box–Cox where values are strictly positive. Do not transform specification limits inconsistently."
+    }
+   ]
+  },
+  "master.vi-b.multiple-regression-and-collinearity": {
+   "task": "Fit a multiple regression, diagnose collinearity with the variance inflation factor, and check the residuals before using the model.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Choose Multiple regression; compare predictors and residuals, and inspect multicollinearity rather than ranking a model by R² alone."
+    }
+   ]
+  },
+  "master.vi-b.autocorrelation-time-series-and-arima-forecasting": {
+   "task": "Detect autocorrelation, fit an AR(1) model, forecast with it, and recognize when differencing and ARIMA or exponential smoothing are needed.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Open Time series; examine ACF/PACF and the ARIMA study. Compare residual autocorrelation and held-forward forecasts before assuming independence."
+    }
+   ]
+  },
+  "master.vi-b.logistic-regression-binary-ordinal-and-nominal": {
+   "task": "Fit and interpret logistic models for binary, ordinal and nominal outcomes, with odds ratios and their intervals.",
+   "links": [
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Use Model a binary outcome / Binary logistic regression and interpret the coefficient and odds ratio. This lab does not fit ordinal or nominal multi-category outcomes; those are separate studies in Applied Statistics."
+    },
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Under Regression, select Ordinal logistic and Nominal logistic to compare response ordering and model interpretation. Inspect fitted probabilities and reference coding; do not treat ordered categories as equally spaced."
+    }
+   ]
+  },
+  "master.vi-b.nonlinear-fits-and-general-linear-models": {
+   "task": "Fit an exponential decay by iteration, read its half-life, and compare groups adjusted for a covariate.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Open Nonlinear regression or General linear model with covariates. Inspect coefficient uncertainty, residuals and model assumptions; a curved fit does not justify extrapolation."
+    },
+    {
+     "url": "/lean-games/inference-lab/",
+     "title": "Hypothesis Testing & Regression Lab",
+     "focus": "Try quadratic regression as a contrasting curved-model example and inspect residuals. The general nonlinear/ANCOVA work belongs in the Applied Statistics & Analytics Lab."
+    }
+   ]
+  },
+  "master.vi-b.components-of-variation-and-nested-designs": {
+   "task": "Estimate variance components from a nested design, test the upper level against the right mean square, and plan sampling around them.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Select Nested ANOVA and trace the part-within-supplier or lot structure; identify the appropriate variance component rather than treating nested units as crossed."
+    },
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Study factor structure and randomized experiment planning; use the Applied Statistics Nested ANOVA study for nested variance-component estimation where needed."
+    }
+   ]
+  },
+  "master.vi-b.simulation-queuing-and-linear-programming": {
+   "task": "Simulate a project’s duration from ranges, size a service desk with the Erlang C formula, and allocate scarce hours with linear programming.",
+   "links": [
+    {
+     "url": "/lean-games/monte-carlo-lab/",
+     "title": "Monte Carlo Simulation & Risk Lab",
+     "focus": "Choose a risk/decision scenario, vary the uncertain inputs and correlation assumptions, and compare percentile or probability results with a deterministic decision."
+    }
+   ]
+  },
+  "master.vi-b.reliability-modelling-and-weibull-life-data": {
+   "task": "Fit a Weibull life model with censored data, read the shape, compute B10 and reliability, and combine components in series and parallel.",
+   "links": [
+    {
+     "url": "/lean-games/reliability-lab/",
+     "title": "Reliability Engineering Lab",
+     "focus": "Use simulated lifetime/failure records and the reliability analyses to distinguish failure rate, availability and maintenance strategy; compare conclusions with the assumed population and censoring."
+    }
+   ]
+  },
+  "master.vi-c.fractional-factorial-and-aliasing": {
+   "task": "Plan an eight-run half fraction, estimate effects, read the aliases, and decide which follow-up runs separate the effects that matter.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Use fractional-factorial lessons to compare generators, alias chains and resolution; record which effects are aliased before recommending a confirmation design."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Choose the half-factorial launch design, compare its runs and model terms with a full factorial, and confirm promising settings with independent runs."
+    }
+   ]
+  },
+  "master.vi-c.response-surface-and-other-design-structures": {
+   "task": "Fit a second-order model from a central composite design, find the stationary point, and choose among mixture, EVOP, split-plot, Taguchi, D-optimal and screening designs.",
+   "links": [
+    {
+     "url": "/lean-games/doe-lab/",
+     "title": "Design of Experiments (DOE) Lab",
+     "focus": "Run a response-surface study, inspect curvature and model predictions, then plan independent confirmation at the proposed settings."
+    },
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Compare the quadratic response-surface design with a simpler factorial, inspect competing response targets and independently validate selected settings."
+    }
+   ]
+  },
+  "master.vi-d.data-quality-and-a-tested-prediction": {
+   "task": "Audit a data set, fix problems at source, fit a simple model, test it on held-out data, and judge it against a baseline and the cost of errors.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Use worksheet checks and a predictive-analytics study on simulated data. Identify missing/duplicate values and reserve data for validation; do not treat in-sample fit as a forecast."
+    }
+   ]
+  },
+  "master.vi-d.data-management-elements-and-predictive-methods": {
+   "task": "Name the elements of enterprise data management, score data quality, and choose among decision trees, forests, neural networks, PLS, text and image methods.",
+   "links": [
+    {
+     "url": "/lean-games/statistical-engineering-lab/",
+     "title": "Applied Statistics & Analytics Lab",
+     "focus": "Use worksheet checks and a predictive-analytics study on simulated data. Identify missing/duplicate values and reserve data for validation; do not treat in-sample fit as a forecast."
+    }
+   ]
+  },
+  "master.vi-e.design-for-six-sigma-qfd-and-tolerances": {
+   "task": "Rank design characteristics from customer needs with a QFD matrix, and compare worst case, RSS and simulated tolerance stacks.",
+   "links": [
+    {
+     "url": "/lean-games/precision-launch/",
+     "title": "Design of Experiments II — Precision Launch Lab",
+     "focus": "Plan the simulated precision-launch experiment, compare experimental settings and quality responses, and record a confirmation decision. This is applied launch practice, not a substitute for every DFSS tool."
+    }
+   ]
+  },
+  "yellow.i-c.who-does-what": {
+   "task": "Match roles to responsibilities, find the right first contact, and count what a project team costs in hours.",
+   "links": [],
+   "worksheets": [
+    {
+     "file": "practice-data/yellow-team-cost-evidence.xlsx",
+     "title": "Team role and time evidence",
+     "instructions": "Use as a working sheet to calculate the lesson measures and record your reasoning before consulting the in-lesson feedback."
+    }
+   ]
+  },
+  "yellow.i-d.teams-and-how-they-develop": {
+   "task": "Name team types and development stages, read a team from observed behaviour, and choose a helpful response.",
+   "links": [],
+   "worksheets": [
+    {
+     "file": "practice-data/yellow-team-observations.xlsx",
+     "title": "Team meeting observation evidence",
+     "instructions": "Use as a working sheet to calculate the lesson measures and record your reasoning before consulting the in-lesson feedback."
+    }
+   ]
+  },
+  "yellow.i-d.deciding-together": {
+   "task": "Use brainstorming, multivoting and the nominal group technique, check the result against data, and keep the team on track with agendas, minutes and status reports.",
+   "links": [],
+   "worksheets": [
+    {
+     "file": "practice-data/yellow-voting-evidence.xlsx",
+     "title": "Multivoting and prioritization evidence",
+     "instructions": "Use as a working sheet to calculate the lesson measures and record your reasoning before consulting the in-lesson feedback."
+    }
+   ]
+  }
+ }
+}

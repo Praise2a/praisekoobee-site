@@ -1,0 +1,155 @@
+[
+  {
+    "lesson": "yellow.i-a.variation-customer",
+    "file": "practice-data/tube-length-before-after.csv",
+    "title": "Tube-length before/after",
+    "instructions": "Open Applied Statistics & Analytics Lab → Import CSV / Excel / MWX; confirm the worksheet replacement. Select the Before_mm or After_mm column in Descriptive Statistics / Histogram; preserve the paired row order for paired analyses.",
+    "lab": "/lean-games/statistical-engineering-lab/",
+    "source": "six-sigma-sensei/yellow-belt/downloads/define-and-flow/define-and-flow-workbook.xlsx",
+    "worksheet": "Variation",
+    "rows": 10,
+    "columns": 2,
+    "sourceCellRows": "4:13",
+    "sourceColumnNumbers": [
+      2,
+      3
+    ],
+    "hasHeader": true
+  },
+  {
+    "lesson": "yellow.iii-a.centre-and-spread",
+    "file": "practice-data/mill-speed-by-product.csv",
+    "title": "Mill speed by product",
+    "instructions": "Open Applied Statistics & Analytics Lab → Import CSV / Excel / MWX; choose the file, confirm worksheet replacement, then summarize each product column separately before considering a pooled result.",
+    "lab": "/lean-games/statistical-engineering-lab/",
+    "source": "six-sigma-sensei/yellow-belt/downloads/measure-and-analyze/measure-and-analyze-workbook.xlsx",
+    "worksheet": "Mill speed",
+    "rows": 14,
+    "columns": 2,
+    "sourceCellRows": "4:17",
+    "sourceColumnNumbers": [
+      2,
+      3
+    ],
+    "hasHeader": true
+  },
+  {
+    "lesson": "yellow.iv-f.correlation-and-regression",
+    "file": "practice-data/yellow-speed-rejects.csv",
+    "title": "Speed and rejects (24 rows)",
+    "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Reject % is first (Y); speed is second (X).",
+    "lab": "/lean-games/inference-lab/",
+    "source": "six-sigma-sensei/yellow-belt/downloads/improve-and-control/improve-and-control-workbook.xlsx",
+    "worksheet": "Speed and rejects",
+    "rows": 24,
+    "columns": 2,
+    "sourceCellRows": "4:27",
+    "sourceColumnNumbers": [
+      3,
+      2
+    ],
+    "hasHeader": true
+  },
+  {
+    "lesson": "green.iv-a.correlation-and-regression",
+    "file": "practice-data/green-speed-rejects.csv",
+    "title": "Line speed and rejects (20 runs)",
+    "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Reject % is first (Y); speed is second (X).",
+    "lab": "/lean-games/inference-lab/",
+    "source": "six-sigma-sensei/green-belt/downloads/analyze/green-analyze-workbook.xlsx",
+    "worksheet": "Regression",
+    "rows": 20,
+    "columns": 2,
+    "sourceCellRows": "4:23",
+    "sourceColumnNumbers": [
+      2,
+      1
+    ],
+    "hasHeader": true
+  },
+  {
+    "lesson": "black.vi-a.relationships-between-variables",
+    "file": "practice-data/black-speed-thickness.csv",
+    "title": "Speed and thickness (30 runs)",
+    "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question. Keep First row contains column names checked; upload this file. Choose Model a continuous response, Simple regression. Thickness is first (Y); speed is second (X).",
+    "lab": "/lean-games/inference-lab/",
+    "source": "six-sigma-sensei/black-belt/downloads/analyze/black-analyze-workbook.xlsx",
+    "worksheet": "Regression",
+    "rows": 30,
+    "columns": 2,
+    "sourceCellRows": "4:33",
+    "sourceColumnNumbers": [
+      3,
+      2
+    ],
+    "hasHeader": true
+  },
+  {
+    "lesson": "green.vi-a.build-and-read-a-control-chart",
+    "file": "practice-data/green-carton-subgroups.csv",
+    "title": "Carton fill weights, 25 subgroups",
+    "instructions": "Open SPC & Process Capability Lab → Chart studio. Select X̄–R; Import CSV (no header, five measurements per row). To reproduce the lesson baseline, select Hold first-stage parameters and enter last baseline row 20. Choose Original readings; clear Nelson tests and enable test 1 only for the three-sigma beyond-limit comparison. Analyze the later subgroups against that baseline.",
+    "lab": "/lean-games/spc-lab/",
+    "source": "six-sigma-sensei/green-belt/downloads/control/green-control-workbook.xlsx",
+    "worksheet": "X-bar and R",
+    "rows": 25,
+    "columns": 5,
+    "sourceCellRows": "4:28",
+    "sourceColumnNumbers": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hasHeader": false
+  },
+  {
+    "lesson": "green.vi-a.charts-for-counts-and-proportions",
+    "file": "practice-data/green-carton-p-chart.csv",
+    "title": "Carton reject counts, 20 days",
+    "instructions": "Open SPC & Process Capability Lab → Chart studio → P chart. The headerless rows are Rejects, Cartons inspected. Choose one set of limits, clear the Nelson tests and enable test 1 for the beyond-limit comparison; import and analyze those denominator-dependent limits.",
+    "lab": "/lean-games/spc-lab/",
+    "source": "six-sigma-sensei/green-belt/downloads/control/green-control-workbook.xlsx",
+    "worksheet": "p and c charts",
+    "rows": 20,
+    "columns": 2,
+    "sourceCellRows": "4:23",
+    "sourceColumnNumbers": [
+      3,
+      2
+    ],
+    "hasHeader": false
+  },
+  {
+    "lesson": "green.iii-e.can-the-gauge-be-trusted",
+    "file": "practice-data/green-gage-crossed.csv",
+    "title": "Crossed gauge measurements (60 readings)",
+    "instructions": "Open the CSV as text and copy all rows. In Measurement System Analysis Lab select Quality tools & worksheets → Analyze Gage R&R worksheet; Crossed design, paste Sample, Appraiser, Trial, Measurement (no header). Select ANOVA · retain interaction; set the worked-example tolerance width to 4 mm. Check 10 parts, 3 appraisers and 2 repeats before Analyze. The separate Try-it example has different inputs.",
+    "lab": "/lean-games/msa-lab/",
+    "source": "six-sigma-sensei/green-belt/downloads/measure/green-measure-workbook.xlsx",
+    "worksheet": "Gage R&R",
+    "rows": 60,
+    "columns": 4,
+    "sourceCellRows": "4:33",
+    "sourceColumnNumbers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "hasHeader": false
+  },
+  {
+    "lesson": "black.vii.interaction",
+    "file": "practice-data/black-entry-method-shift.csv",
+    "title": "Replicated entry-method × shift pilot",
+    "instructions": "Open Hypothesis Testing & Regression Lab → Upload data or change the question, header checked; choose this CSV, then Study two experimental factors / Two-way ANOVA · 2 × 2. Response Time_min first; Entry_method −1 manual / +1 automated; Shift −1 day / +1 night.",
+    "lab": "/lean-games/inference-lab/",
+    "source": "/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/",
+    "worksheet": "Try it, Replicated pilot table",
+    "rows": 24,
+    "columns": 3,
+    "hasHeader": true
+  }
+]
