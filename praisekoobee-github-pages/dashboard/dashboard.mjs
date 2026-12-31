@@ -41,6 +41,19 @@ function evidenceRow(item){
   return li;
 }
 function tile(label,value,caption){return append(node('article','dash-tile'),node('span','dash-label',label),node('strong',null,value),node('p',null,caption))}
+// Separate the full native next-lesson title from its short call-to-action.
+function nextLessonTitle(label){
+  return typeof label==='string'&&label.startsWith('Continue: ')?label.slice('Continue: '.length):'';
+}
+function lessonPreview(label){
+  const title=nextLessonTitle(label);
+  return title?append(node('p','dash-next-lesson'),node('span','dash-next-label','Next lesson'),node('span','dash-next-title',title)):null;
+}
+function compactAction(url,label,cls){
+  const title=nextLessonTitle(label),action=link(url,title?'Continue lesson':label,cls+' dash-compact-action');
+  if(title)action.setAttribute('aria-label','Continue lesson: '+title);
+  return action;
+}
 function courseCard(c){
   const e=node('article','dash-course');
   append(e,node('span','dash-label',c.kind),node('h3',null,c.title));
@@ -51,7 +64,8 @@ function courseCard(c){
     const bar=node('progress','dash-progress');bar.max=100;bar.value=c.progress;bar.setAttribute('aria-label',c.title+' recorded progress');append(e,bar,node('p','dash-caption',c.kind==='Lean Sensei'?c.progress+'% course progress · '+c.levelPassed+'/'+c.levelTotal+' level passes · '+(c.capstone?'capstone passed':'capstone not marked passed'):c.progress+'% lesson completion'+(c.derived?' · '+c.derived+' legacy completion records pending native migration':'')));
   }
   const actions=node('div','dash-card-actions');
-  append(actions,link(c.available?c.next.url:c.url,c.available?c.next.label:'Open native course','btn btn-solid'),link(c.url,'Course overview'),c.practice?link(c.practice,'Practice'):null);
+  if(c.available)append(e,lessonPreview(c.next.label));
+  append(actions,compactAction(c.available?c.next.url:c.url,c.available?c.next.label:'Open native course','btn btn-solid'),link(c.url,'Course overview'),c.practice?link(c.practice,'Practice'):null);
   append(e,actions);return e;
 }
 function courseFilter(){
@@ -65,7 +79,7 @@ function renderCompleted(){
   limited('completed-lesson-list',list,evidenceRow,'No matching completed lesson records.',6,24);
 }
 function cardRecommendation(label,detail,url,cta){
-  return append(node('article','dash-panel'),node('span','dash-label','Suggested next step'),node('h3',null,label),node('p',null,detail),link(url,cta,'btn btn-ghost'));
+  return append(node('article','dash-panel dash-recommendation-card'),node('span','dash-label','Suggested next step'),node('h3',null,label),node('p',null,detail),lessonPreview(cta),compactAction(url,cta,'btn btn-ghost'));
 }
 function recommendations(){
   const out=[],started=model.courses.filter(c=>c.started).sort((a,b)=>b.latest-a.latest);
