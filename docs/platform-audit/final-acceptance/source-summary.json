@@ -1,0 +1,10 @@
+{
+  "baseline_html": 345,
+  "final_html": 349,
+  "baseline_missing": 0,
+  "changed_public_files": 389,
+  "frozen_file_changes": 0,
+  "static_imports_checked": 730,
+  "sitemap_urls": 329,
+  "findings": 0
+}

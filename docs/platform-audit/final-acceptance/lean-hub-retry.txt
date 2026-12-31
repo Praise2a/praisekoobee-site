@@ -1,0 +1,3 @@
+PASS: 10 game cards, valid game routes, thumbnails and mobile layout
+PASS: shared keyboard toggle, focus restoration, ARIA state, retry and editable-input handling
+PASS: 120 consecutive framing calls use one DOM geometry read and projection update; hide, resize and narrow view reframe

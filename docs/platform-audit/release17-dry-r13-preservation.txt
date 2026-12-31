@@ -1,0 +1,15 @@
+frameworks/index.html original text/links/title/IDs/diagram/scripts preserved; new links 3
+frameworks/4d-approach/index.html original text/links/title/IDs/diagram/scripts preserved; new links 14
+frameworks/dift-index/index.html original text/links/title/IDs/diagram/scripts preserved; new links 16
+frameworks/g-framework/index.html original text/links/title/IDs/diagram/scripts preserved; new links 18
+frameworks/higher-sid/index.html original text/links/title/IDs/diagram/scripts preserved; new links 10
+frameworks/petrol/index.html original text/links/title/IDs/diagram/scripts preserved; new links 16
+frameworks/post-at-lab/index.html original text/links/title/IDs/diagram/scripts preserved; new links 12
+frameworks/profit/index.html original text/links/title/IDs/diagram/scripts preserved; new links 15
+frameworks/scale/index.html original text/links/title/IDs/diagram/scripts preserved; new links 16
+advisory/index.html original text/links/title/IDs/diagram/scripts preserved; new links 11
+leadership-case-studies/index.html original text/links/title/IDs/diagram/scripts preserved; new links 3
+leadership-case-studies/portfolio-management/index.html original text/links/title/IDs/diagram/scripts preserved; new links 5
+leadership-case-studies/strategy-deployment/index.html original text/links/title/IDs/diagram/scripts preserved; new links 4
+leadership-case-studies/team-development/index.html original text/links/title/IDs/diagram/scripts preserved; new links 5
+New unique local destination HTTP 200: 42

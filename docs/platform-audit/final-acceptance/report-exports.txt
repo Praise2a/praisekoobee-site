@@ -1,0 +1,169 @@
+Export 0 DOCX
+Export 0 XLSX
+Export 0 PPTX
+Export 0 PDF
+Export 0 CSV
+Export 0 PNG
+1 Daily maintenance report 6 formats passed
+Export 1 DOCX
+Export 1 XLSX
+Export 1 PPTX
+Export 1 PDF
+Export 1 CSV
+Export 1 PNG
+2 Shift handover report 6 formats passed
+Export 2 DOCX
+Export 2 XLSX
+Export 2 PPTX
+Export 2 PDF
+Export 2 CSV
+Export 2 PNG
+3 Weekly maintenance performance report 6 formats passed
+Export 3 DOCX
+Export 3 XLSX
+Export 3 PPTX
+Export 3 PDF
+Export 3 CSV
+Export 3 PNG
+4 Monthly maintenance management report 6 formats passed
+Export 4 DOCX
+Export 4 XLSX
+Export 4 PPTX
+Export 4 PDF
+Export 4 CSV
+Export 4 PNG
+5 Quarterly reliability report 6 formats passed
+Export 5 DOCX
+Export 5 XLSX
+Export 5 PPTX
+Export 5 PDF
+Export 5 CSV
+Export 5 PNG
+6 Annual maintenance report 6 formats passed
+Export 6 DOCX
+Export 6 XLSX
+Export 6 PPTX
+Export 6 PDF
+Export 6 CSV
+Export 6 PNG
+7 Equipment history report 6 formats passed
+Export 7 DOCX
+Export 7 XLSX
+Export 7 PPTX
+Export 7 PDF
+Export 7 CSV
+Export 7 PNG
+8 Equipment condition report 6 formats passed
+Export 8 DOCX
+Export 8 XLSX
+Export 8 PPTX
+Export 8 PDF
+Export 8 CSV
+Export 8 PNG
+9 Preventive maintenance compliance report 6 formats passed
+Export 9 DOCX
+Export 9 XLSX
+Export 9 PPTX
+Export 9 PDF
+Export 9 CSV
+Export 9 PNG
+10 Maintenance backlog report 6 formats passed
+Export 10 DOCX
+Export 10 XLSX
+Export 10 PPTX
+Export 10 PDF
+Export 10 CSV
+Export 10 PNG
+11 Work order report 6 formats passed
+Export 11 DOCX
+Export 11 XLSX
+Export 11 PPTX
+Export 11 PDF
+Export 11 CSV
+Export 11 PNG
+12 Breakdown investigation report 6 formats passed
+Export 12 DOCX
+Export 12 XLSX
+Export 12 PPTX
+Export 12 PDF
+Export 12 CSV
+Export 12 PNG
+13 Spare parts inventory report 6 formats passed
+Export 13 DOCX
+Export 13 XLSX
+Export 13 PPTX
+Export 13 PDF
+Export 13 CSV
+Export 13 PNG
+14 Maintenance expenditure report 6 formats passed
+Export 14 DOCX
+Export 14 XLSX
+Export 14 PPTX
+Export 14 PDF
+Export 14 CSV
+Export 14 PNG
+15 Technician productivity report 6 formats passed
+Export 15 DOCX
+Export 15 XLSX
+Export 15 PPTX
+Export 15 PDF
+Export 15 CSV
+Export 15 PNG
+16 Shutdown performance report 6 formats passed
+Export 16 DOCX
+Export 16 XLSX
+Export 16 PPTX
+Export 16 PDF
+Export 16 CSV
+Export 16 PNG
+17 Weibull analysis report 6 formats passed
+Export 17 DOCX
+Export 17 XLSX
+Export 17 PPTX
+Export 17 PDF
+Export 17 CSV
+Export 17 PNG
+18 FMEA report 6 formats passed
+Export 18 DOCX
+Export 18 XLSX
+Export 18 PPTX
+Export 18 PDF
+Export 18 CSV
+Export 18 PNG
+19 Root cause analysis report 6 formats passed
+Export 19 DOCX
+Export 19 XLSX
+Export 19 PPTX
+Export 19 PDF
+Export 19 CSV
+Export 19 PNG
+20 Equipment replacement report 6 formats passed
+Export 20 DOCX
+Export 20 XLSX
+Export 20 PPTX
+Export 20 PDF
+Export 20 CSV
+Export 20 PNG
+21 Capital investment proposal 6 formats passed
+Export 21 DOCX
+Export 21 XLSX
+Export 21 PPTX
+Export 21 PDF
+Export 21 CSV
+Export 21 PNG
+22 Maintenance strategy comparison report 6 formats passed
+Export 22 DOCX
+Export 22 XLSX
+Export 22 PPTX
+Export 22 PDF
+Export 22 CSV
+Export 22 PNG
+23 Training assessment report 6 formats passed
+Export 23 DOCX
+Export 23 XLSX
+Export 23 PPTX
+Export 23 PDF
+Export 23 CSV
+Export 23 PNG
+24 Final management presentation 6 formats passed
+PASS 24 reports × 6 native browser exports (144 downloads), actual 48-hour data.

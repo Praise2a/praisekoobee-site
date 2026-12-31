@@ -1,0 +1,172 @@
+id,release,title,result,successful_run
+R1-preservation,1,"Existing lesson save, all 13 lab initials, ReliabilityWorks campaign/guide continuity",PASS,acceptance
+app-doe-lab-builder-mjs,1,Existing targeted engine regression: doe-lab/tests/builder.mjs,PASS,acceptance
+app-doe-lab-mill-mjs,1,Existing targeted engine regression: doe-lab/tests/mill.mjs,PASS,acceptance
+app-inference-lab-verify-cjs,1,Existing targeted engine regression: inference-lab/tests/verify.cjs,PASS,acceptance
+app-lean-factory-floor-engine-cjs,1,Existing targeted engine regression: lean-factory-floor/tests/engine.cjs,PASS,acceptance
+app-msa-lab-nelson-mjs,1,Existing targeted engine regression: msa-lab/tests/nelson.mjs,PASS,acceptance
+app-msa-lab-qa-mjs,1,Existing targeted engine regression: msa-lab/tests/qa.mjs,PASS,acceptance
+app-precision-launch-model-mjs,1,Existing targeted engine regression: precision-launch/tests/model.mjs,PASS,acceptance
+app-spc-lab-studio-mjs,1,Existing targeted engine regression: spc-lab/tests/studio.mjs,PASS,acceptance
+app-statistical-engineering-lab-bank56-cjs,1,Existing targeted engine regression: statistical-engineering-lab/tests/bank56.cjs,PASS,acceptance
+game-5s-workplace-engine.test.js,1,Existing engine regression: 5s-workplace / engine.test.js,PASS,acceptance
+game-heijunka-production-leveling-engine.test.js,1,Existing engine regression: heijunka-production-leveling / engine.test.js,PASS,acceptance
+game-heijunka-production-leveling-quality.test.js,1,Existing engine regression: heijunka-production-leveling / quality.test.js,PASS,acceptance
+game-jidoka-andon-engine.test.js,1,Existing engine regression: jidoka-andon / engine.test.js,PASS,acceptance
+game-jidoka-andon-regression.test.js,1,Existing engine regression: jidoka-andon / regression.test.js,PASS,acceptance
+game-one-piece-flow-quality.test.js,1,Existing engine regression: one-piece-flow / quality.test.js,PASS,acceptance
+game-plant-manager-auxiliary-scada.test.mjs,1,Existing engine regression: plant-manager / auxiliary-scada.test.mjs,PASS,acceptance
+game-plant-manager-campaign.test.mjs,1,Existing engine regression: plant-manager / campaign.test.mjs,PASS,acceptance
+game-plant-manager-career-certificate.test.mjs,1,Existing engine regression: plant-manager / career-certificate.test.mjs,PASS,acceptance
+game-plant-manager-career-playthrough.test.mjs,1,Existing engine regression: plant-manager / career-playthrough.test.mjs,PASS,acceptance
+game-plant-manager-components.test.mjs,1,Existing engine regression: plant-manager / components.test.mjs,PASS,acceptance
+game-plant-manager-corporate-finance.test.mjs,1,Existing engine regression: plant-manager / corporate-finance.test.mjs,PASS,acceptance
+game-plant-manager-corporate-strategy.test.mjs,1,Existing engine regression: plant-manager / corporate-strategy.test.mjs,PASS,acceptance
+game-plant-manager-department-rooms.test.mjs,1,Existing engine regression: plant-manager / department-rooms.test.mjs,PASS,acceptance
+game-plant-manager-disruptions.test.mjs,1,Existing engine regression: plant-manager / disruptions.test.mjs,PASS,acceptance
+game-plant-manager-engineering-studies.test.mjs,1,Existing engine regression: plant-manager / engineering-studies.test.mjs,PASS,acceptance
+game-plant-manager-engineering.test.mjs,1,Existing engine regression: plant-manager / engineering.test.mjs,PASS,acceptance
+game-plant-manager-enterprise-extension.test.mjs,1,Existing engine regression: plant-manager / enterprise-extension.test.mjs,PASS,acceptance
+game-plant-manager-enterprise.test.mjs,1,Existing engine regression: plant-manager / enterprise.test.mjs,PASS,acceptance
+game-plant-manager-executive.test.mjs,1,Existing engine regression: plant-manager / executive.test.mjs,PASS,acceptance
+game-plant-manager-finishing.test.mjs,1,Existing engine regression: plant-manager / finishing.test.mjs,PASS,acceptance
+game-plant-manager-full-year.test.mjs,1,Existing engine regression: plant-manager / full-year.test.mjs,PASS,acceptance
+game-plant-manager-interactive-facility.test.mjs,1,Existing engine regression: plant-manager / interactive-facility.test.mjs,PASS,acceptance
+game-plant-manager-interlocks.test.mjs,1,Existing engine regression: plant-manager / interlocks.test.mjs,PASS,acceptance
+game-plant-manager-living-yard.test.mjs,1,Existing engine regression: plant-manager / living-yard.test.mjs,PASS,acceptance
+game-plant-manager-material-trace.test.mjs,1,Existing engine regression: plant-manager / material-trace.test.mjs,PASS,acceptance
+game-plant-manager-metallurgy.test.mjs,1,Existing engine regression: plant-manager / metallurgy.test.mjs,PASS,acceptance
+game-plant-manager-parallel-lines.test.mjs,1,Existing engine regression: plant-manager / parallel-lines.test.mjs,PASS,acceptance
+game-plant-manager-physical-logistics.test.mjs,1,Existing engine regression: plant-manager / physical-logistics.test.mjs,PASS,acceptance
+game-plant-manager-portable-campaign.test.mjs,1,Existing engine regression: plant-manager / portable-campaign.test.mjs,PASS,acceptance
+game-plant-manager-predictive-maintenance.test.mjs,1,Existing engine regression: plant-manager / predictive-maintenance.test.mjs,PASS,acceptance
+game-plant-manager-procurement.test.mjs,1,Existing engine regression: plant-manager / procurement.test.mjs,PASS,acceptance
+game-plant-manager-production-flow.test.mjs,1,Existing engine regression: plant-manager / production-flow.test.mjs,PASS,acceptance
+game-plant-manager-quality-inspection.test.mjs,1,Existing engine regression: plant-manager / quality-inspection.test.mjs,PASS,acceptance
+game-plant-manager-safety-management.test.mjs,1,Existing engine regression: plant-manager / safety-management.test.mjs,PASS,acceptance
+game-plant-manager-safety-scorecard.test.mjs,1,Existing engine regression: plant-manager / safety-scorecard.test.mjs,PASS,acceptance
+game-plant-manager-scada.test.mjs,1,Existing engine regression: plant-manager / scada.test.mjs,PASS,acceptance
+game-plant-manager-shift-lighting.test.mjs,1,Existing engine regression: plant-manager / shift-lighting.test.mjs,PASS,acceptance
+game-plant-manager-spare-parts.test.mjs,1,Existing engine regression: plant-manager / spare-parts.test.mjs,PASS,acceptance
+game-plant-manager-talent.test.mjs,1,Existing engine regression: plant-manager / talent.test.mjs,PASS,acceptance
+game-plant-manager-treasury.test.mjs,1,Existing engine regression: plant-manager / treasury.test.mjs,PASS,acceptance
+game-plant-manager-truck-scheduling.test.mjs,1,Existing engine regression: plant-manager / truck-scheduling.test.mjs,PASS,acceptance
+game-plant-manager-vehicle-flow.test.mjs,1,Existing engine regression: plant-manager / vehicle-flow.test.mjs,PASS,acceptance
+game-plant-manager-visual-task.test.mjs,1,Existing engine regression: plant-manager / visual-task.test.mjs,PASS,acceptance
+game-plant-manager-workforce.test.mjs,1,Existing engine regression: plant-manager / workforce.test.mjs,PASS,acceptance
+game-plant-manager-working-capital.test.mjs,1,Existing engine regression: plant-manager / working-capital.test.mjs,PASS,acceptance
+game-plant-manager-yard-audio.test.mjs,1,Existing engine regression: plant-manager / yard-audio.test.mjs,PASS,acceptance
+game-poka-yoke-pcx-engine.test.js,1,Existing engine regression: poka-yoke / pcx-engine.test.js,PASS,acceptance
+game-run-the-funnel-engine.test.js,1,Existing engine regression: run-the-funnel / engine.test.js,PASS,acceptance
+game-smed-changeover-engine.test.js,1,Existing engine regression: smed-changeover / engine.test.js,PASS,acceptance
+game-takt-time-challenge-hk-engine.test.js,1,Existing engine regression: takt-time-challenge / hk-engine.test.js,PASS,acceptance
+game-value-stream-map-engine.test.js,1,Existing engine regression: value-stream-map / engine.test.js,PASS,acceptance
+glossary-unit,1,"Existing glossary catalog, concepts and interactive reference",PASS,resume
+lean-guides,1,Existing nine Help Guides and central hub; frozen Takt excluded,PASS,resume
+lean-hub,1,"Existing Lean game hub routes, launch cards and panel behavior",PASS,lean-hub-retry
+rw-academy,1,ReliabilityWorks native test: academy,PASS,acceptance
+rw-academy-checkpoint-acceptance,1,ReliabilityWorks native test: academy-checkpoint-acceptance,PASS,acceptance
+rw-academy_acceptance,1,ReliabilityWorks native test: academy_acceptance,PASS,acceptance
+rw-academy_review,1,ReliabilityWorks native test: academy_review,PASS,acceptance
+rw-all-report-exports,1,Actual 24 report templates × 6 export formats,PASS,resume
+rw-annual-budget-review,1,ReliabilityWorks native test: annual-budget-review,PASS,acceptance
+rw-challenge-acceptance,1,ReliabilityWorks native test: challenge-acceptance,PASS,acceptance
+rw-challenge-playthrough,1,ReliabilityWorks native test: challenge-playthrough,PASS,acceptance
+rw-checks,1,ReliabilityWorks native test: checks,PASS,acceptance
+rw-clock,1,ReliabilityWorks native test: clock,PASS,acceptance
+rw-core,1,ReliabilityWorks native test: core,PASS,acceptance
+rw-core-acceptance,1,ReliabilityWorks native test: core-acceptance,PASS,acceptance
+rw-core-browser,1,"Native equipment, maintenance planning and permit UI",PASS,resume
+rw-crew,1,ReliabilityWorks native test: crew,PASS,acceptance
+rw-detection,1,ReliabilityWorks native test: detection,PASS,acceptance
+rw-deterioration-review,1,ReliabilityWorks native test: deterioration-review,PASS,acceptance
+rw-diagnostics,1,ReliabilityWorks native test: diagnostics,PASS,acceptance
+rw-engine,1,ReliabilityWorks native test: engine,PASS,acceptance
+rw-enterprise,1,ReliabilityWorks native test: enterprise,PASS,acceptance
+rw-enterprise-acceptance,1,ReliabilityWorks native test: enterprise-acceptance,PASS,acceptance
+rw-experiment-records,1,ReliabilityWorks native test: experiment-records,PASS,acceptance
+rw-facility-logistics,1,ReliabilityWorks native test: facility-logistics,PASS,acceptance
+rw-facility-state,1,ReliabilityWorks native test: facility-state,PASS,acceptance
+rw-finance-acceptance,1,ReliabilityWorks native test: finance-acceptance,PASS,acceptance
+rw-finance-browser,1,Native financial investment/approval UI and responsive widths,PASS,resume
+rw-guide-browser,1,"Actual Help Guide and every simulator navigation link, desktop/mobile",PASS,resume
+rw-hazard-scenario,1,ReliabilityWorks native test: hazard-scenario,PASS,acceptance
+rw-help-guide,1,ReliabilityWorks native test: help-guide,PASS,acceptance
+rw-history,1,ReliabilityWorks native test: history,PASS,acceptance
+rw-inventory,1,ReliabilityWorks native test: inventory,PASS,acceptance
+rw-live_shutdown,1,ReliabilityWorks native test: live_shutdown,PASS,acceptance
+rw-long-continuity-browser,1,Native 10-year IndexedDB restoration and history CSV,PASS,resume
+rw-maintenance-period,1,ReliabilityWorks native test: maintenance-period,PASS,acceptance
+rw-management,1,ReliabilityWorks native test: management,PASS,acceptance
+rw-meeting-audio-browser,1,"Programmed 52-turn playback and non-zero decoded audio signal, synthetic browser only",PASS,resume
+rw-next-instrument-boundaries,1,ReliabilityWorks native test: next-instrument-boundaries,PASS,acceptance
+rw-next-protocol-acceptance,1,ReliabilityWorks native test: next-protocol-acceptance,PASS,acceptance
+rw-planning,1,ReliabilityWorks native test: planning,PASS,acceptance
+rw-pm,1,ReliabilityWorks native test: pm,PASS,acceptance
+rw-protocols,1,ReliabilityWorks native test: protocols,PASS,acceptance
+rw-purchasing,1,ReliabilityWorks native test: purchasing,PASS,acceptance
+rw-reconciliation-browser,1,"Native dashboard/review period fixture, exact corrected KPI values",PASS,resume
+rw-ref-advanced-analytics,1,Local independent SciPy/reference calculations (not external software certification): advanced-analytics.py,PASS,acceptance
+rw-ref-calibration-reference,1,Local independent SciPy/reference calculations (not external software certification): calibration-reference.py,PASS,acceptance
+rw-ref-review-analytics,1,Local independent SciPy/reference calculations (not external software certification): review-analytics.py,PASS,acceptance
+rw-ref-review-protocols,1,Local independent SciPy/reference calculations (not external software certification): review-protocols.py,PASS,acceptance
+rw-reference-browser,1,Native calibration/reference UI and explicit evidence boundary,PASS,resume
+rw-reference-calibration,1,ReliabilityWorks native test: reference-calibration,PASS,acceptance
+rw-review-boundaries,1,ReliabilityWorks native test: review-boundaries,PASS,acceptance
+rw-review-multiyear,1,ReliabilityWorks native test: review-multiyear,PASS,acceptance
+rw-review-reconciliation,1,"Protected reconciliation: PM 50%, planned 80%, emergency 20%, $900k/$1M, $100k over, 11.11% across scorecard, appraisal and reports",PASS,acceptance
+rw-risk,1,ReliabilityWorks native test: risk,PASS,acceptance
+rw-risk-review,1,ReliabilityWorks native test: risk-review,PASS,acceptance
+rw-safety-acceptance,1,ReliabilityWorks native test: safety-acceptance,PASS,acceptance
+rw-server-existing,1,Existing local classroom durable SQLite test,PASS,acceptance
+rw-shift-meeting-dialogue,1,52-turn shift meeting and 11 recorded voices,PASS,acceptance
+rw-ten-year-fixture,1,"10-year active campaign, exact yearly finance and save, generated synthetic archive",PASS,resume
+rw-utilities,1,ReliabilityWorks native test: utilities,PASS,acceptance
+source-continuity,1,"Every original HTML route, static href/src/import links, sitemap and Takt freeze",PASS,lean-hub-retry
+src-reliability-src-operator-interview.test,1,Existing source numerical/content test: reliability-src / operator-interview.test.cjs,PASS,acceptance
+src-sim3d-src-oee-record.test,1,Existing source numerical/content test: sim3d-src / oee-record.test.js,PASS,acceptance
+src-sim3d-src-pk-sig.test,1,Existing source numerical/content test: sim3d-src / pk-sig.test.js,PASS,acceptance
+src-sim3d-src-pk-trace.test,1,Existing source numerical/content test: sim3d-src / pk-trace.test.js,PASS,acceptance
+src-sim3d-src-vm-trace.test,1,Existing source numerical/content test: sim3d-src / vm-trace.test.js,PASS,acceptance
+src-toc-src-content.test,1,Existing source numerical/content test: toc-src / content.test.js,PASS,acceptance
+src-toc-src-unit.test,1,Existing source numerical/content test: toc-src / unit.test.js,PASS,acceptance
+src-tpm-src-content.test,1,Existing source numerical/content test: tpm-src / content.test.js,PASS,acceptance
+src-tpm-src-unit.test,1,Existing source numerical/content test: tpm-src / unit.test.js,PASS,acceptance
+statistics-allReports,1,Existing statistical lab reports/edge validation allReports.py,PASS,resume
+statistics-edge56,1,Existing statistical lab reports/edge validation edge56.py,PASS,resume
+statistics-numeric,1,Existing Applied Statistics independent numerical checks,PASS,acceptance
+statistics-workflow,1,Existing statistical lab worksheet workflow and mobile,PASS,resume
+R2-homepage,2,"Homepage brand, evidence, mobile primary actions, original contact target",PASS,acceptance
+R3-showcase,3,Homepage showcased simulations and valid routes,PASS,acceptance
+R4-center,4,"Catalog thumbnails, 35 launches, guides, application links",PASS,acceptance
+R5-discovery-browser,5,Search/filter/favorites/recents/share round-trip,PASS,acceptance
+R5-discovery-final,5,"Theme-width contrast, accessible favorites, clipboard fallback",PASS,acceptance
+R5-discovery-model,5,"Simulation Center filters, preferences, history model",PASS,acceptance
+R5-site-search-browser,5,"Search UI, keyboard, navigation",PASS,acceptance
+R5-site-search-unit,5,"Source counts, OEE, acronym, partial and category search",PASS,acceptance
+R7-pathways,7,"Role pathways, read-only learning evidence and links",PASS,acceptance
+R8-lean-all-lessons,8,"Native course locks, actual marks, 595 lesson routes and contextual practice render",PASS,acceptance
+R8-lean-links,8,All contextual practice reference source links,PASS,acceptance
+R9-instructional-register,9,"Per-lesson source review, retrieval/download/contextual evidence and independently checked subsets",PASS,acceptance
+R9-six-sigma-all-lessons,9,"All 188 released lessons, links, downloads, responsive belt cases",PASS,acceptance
+R9-six-sigma-certificates,9,"Native marks, legacy migration, explicit unmarks and four certificate flows",PASS,acceptance
+R9-six-sigma-datasets,9,Lesson-specific dataset import/workspaces,PASS,acceptance
+R9-six-sigma-downloads,9,"Actual workbooks, PDFs, manual links",PASS,acceptance
+R9-six-sigma-numerical,9,Source-derived numerical comparisons,PASS,acceptance
+R10-engineering-directory,10,"Engineering Lab filters, 13 applications and help links",PASS,acceptance
+R11-certificate-parity,11,"Four belts × four scenarios, dashboard and actual native eligibility match",PASS,resume
+R11-dashboard-browser,11,"Dashboard 18 layouts, native mark/launch continuity, IDB count, backup/restore",PASS,resume
+R11-dashboard-unit,11,"Read-only local adapters, strict backup import, exact raw restore rollback",PASS,acceptance
+R12-downloads-audit,12,Resource downloads and linked templates,PASS,acceptance
+R12-library-browser,12,"Resource discovery, examples, related resources",PASS,resume
+R12-metrics-audit,12,638 metric inventory and independently calculable example subset,PASS,acceptance
+R13-framework-browser,13,"Framework mapping, advisory and real contact target",PASS,resume
+R13-framework-preservation,13,"Existing eight frameworks, professional achievements and advisory source preserved",PASS,acceptance
+R14-classroom-hardening,14,"Secure path/data, headers and role hardening",PASS,acceptance
+R14-classroom-local-tls,14,"Two isolated guest contexts over loopback trusted TLS, process restart, durability",PASS,resume
+R14-classroom-service,14,"Synthetic auth, invitation, roles, assignments, sync, submit, reports, durable DB",PASS,acceptance
+R15-portfolio-browser,15,"Portfolio form, records, exports, restore, local data protections",PASS,resume
+R15-portfolio-model,15,"Portfolio schema validation, local records/backup and no false competency claims",PASS,acceptance
+R16-quality-browser,16,"Entry page contrast, keyboard, viewports, performance",PASS,resume
+R16-seo-audit,16,Read-only SEO/metadata/sitemap findings inventory,PASS,acceptance
+integrated-browser,17,Final integrated route and viewport matrix,PASS,acceptance
