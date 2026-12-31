@@ -1,0 +1,68 @@
+=== TOC curriculum and engine ===
+✔ simulation figures quoted in lessons match the model (three seeds, 22 days) (221.812744ms)
+✔ ten levels, lessons with blocks, 30 and 25 advanced topics, 8 cases of 13 sections (0.491331ms)
+✔ 200 questions, 20 a level, numeric answers agree with the hand working (0.597841ms)
+✔ grading: correct answers pass, wrong fail, near-miss gets half credit, 80% gate and retake (2.104162ms)
+✔ capstone: 17 tasks in five parts of 20%, model answers 100%, blank 0%, partial credit (0.852876ms)
+✔ case studies are internally consistent (0.273553ms)
+✔ product mix example: ranking optimal with one constraint, not with two (0.246852ms)
+✔ activities: 20 defined with titles and scored steps (0.228264ms)
+✔ capacity, demand load, Little and Kingman (1.50598ms)
+✔ throughput accounting (0.186601ms)
+✔ LP and integer product mix agree with brute force (1.771781ms)
+✔ TPCM ranking is not optimal with two constraints; the LP finds the better mix (0.678604ms)
+✔ setups are handled: a product may be dropped when its setup costs more than it earns (0.241194ms)
+✔ LP handles bounds and infeasibility (0.142245ms)
+✔ buffers and percentiles (0.19226ms)
+✔ critical chain: resource-feasible schedule, chain, buffers (1.199368ms)
+✔ critical chain follows a resource conflict, not only logic (0.279461ms)
+✔ thinking-process logic checks (0.997023ms)
+✔ capacity plan of the steel cell matches the hand calculation (0.479873ms)
+✔ drum and actions (0.63023ms)
+✔ simulator: same seed gives the same run; material is conserved (40.059308ms)
+✔ simulator: a deterministic line runs at the slowest station (6.788202ms)
+✔ simulator: queues build in front of the constraint when release is uncontrolled (13.591057ms)
+✔ simulator: DBR cuts WIP and lead time for almost the same throughput (20.083771ms)
+✔ simulator: CONWIP caps the work in the line (11.824986ms)
+✔ simulator: improving non-constraints does not raise throughput; exploiting the constraint does (23.92802ms)
+✔ simulator: the constraint migrates after elevation (8.422727ms)
+✔ simulator: downtime events and outages (50.315419ms)
+✔ simulator: DBR buffer status and shortages (8.779945ms)
+✔ simulator: delivery performance and money use the stated prices (8.806455ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.358868
+=== TPM curriculum and engine ===
+content tests passed: 1566
+✔ tpm-src/tests/content.test.js (108.572879ms)
+unit tests passed: 167
+✔ tpm-src/tests/unit.test.js (968.441746ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 979.46954
+=== Kanban signal model ===
+checks 298377 failed 0 []
+kanban    ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 135 peak 144 short periods 1
+triangle  ok fill 99.5 avg 147 peak 202 | broken fill 54.0 avg 72 peak 97 short periods 64
+twobin    ok fill 100.0 avg 172 peak 231 | broken fill 84.2 avg 184 peak 232 short periods 27
+supplier  ok fill 100.0 avg 255 peak 347 | broken fill 59.6 avg 83 peak 120 short periods 58
+ekanban   ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 121 peak 132 short periods 1
+fifo      ok fill 97.3 avg 103 peak 120 | broken fill 99.5 avg 458 peak 794 short periods 1
+conwip    ok fill 97.3 avg 103 peak 120 | broken fill 98.6 avg 110 peak 133 short periods 10
+=== Kanban trace ===
+combos 5184 mismatch 0
+{ cards: 11, fill: 98.16715221828288, avg: 108.22896286126226 } 97.34399641789754 100
+=== Value stream trace ===
+60 runs, 0 problems
+=== OEE record ===
+records 48 mismatch 0
