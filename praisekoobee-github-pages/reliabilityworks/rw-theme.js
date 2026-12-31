@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const root=document.documentElement,key='pk-theme';
- function current(){return root.getAttribute('data-theme')==='light'?'light':'dark'}
+ function current(){return root.getAttribute('data-rw-theme')==='dark'?'dark':'light'}
  function apply(theme){
   if(theme==='light')root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
   root.setAttribute('data-rw-theme',theme);
@@ -12,10 +12,10 @@
   if(b){b.setAttribute('aria-pressed',String(theme==='light'));b.setAttribute('aria-label',theme==='light'?'Switch to dark background':'Switch to light background');b.textContent=theme==='light'?'Dark background':'Light background'}
   try{window.dispatchEvent(new Event('pk-themechange'))}catch(_){}
  }
- let theme='dark';
+ let theme='light'; // light is the starting look; a saved choice (the toggle or the site) wins
  try{
   const requested=new URLSearchParams(location.search).get('theme'),saved=localStorage.getItem(key);
-  theme=requested==='light'||requested==='dark'?requested:saved==='light'?'light':'dark';
+  theme=requested==='light'||requested==='dark'?requested:saved==='dark'?'dark':'light';
   if(requested==='light'||requested==='dark')localStorage.setItem(key,theme)
  }catch(_){}
  apply(theme);
