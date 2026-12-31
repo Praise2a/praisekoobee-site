@@ -11,8 +11,8 @@
 | Release | Scope | Status | Evidence / next work |
 |---|---|---|---|
 | 1 | Current inventory and regression baseline | ✅ Completed and verified | 345 live byte matches, 665 render checks, 55 engine tests, curriculum, catalog and storage audits. Findings assigned to subsequent releases. |
-| 2 | Homepage and mobile presentation | ✅ Completed and verified locally; deployment pending | Mobile portrait/credibility layout, four audience journeys, visible CTA, 18 width/theme checks. |
-| 3 | Featured simulator showcase | 🔴 Outstanding | Authentic current-app screenshots, outcomes, audience, level, guides and links. |
+| 2 | Homepage and mobile presentation | ✅ Completed and verified live | PR #290; Pages workflow 52910753290 success; exact production HTML/CSS verified. |
+| 3 | Featured simulator showcase | 🔵 Implemented; deployment pending | Actual screenshots, four cards, verified destinations, 18 width/theme checks. |
 | 4 | Industrial Simulation Center | 🔴 Outstanding | New route; complete verified catalog and Learning Hub anchor. |
 | 5 | Unified catalog/search | 🔴 Outstanding | Unified data; relevance, filters, favorites, recency, URLs. |
 | 6 | Navigation | 🔴 Outstanding | Preserve links; add unobtrusive access to search, simulators and dashboard. |
@@ -56,3 +56,11 @@ Release 1: baseline and documentation only, no public application assets changed
 - Homepage-only CSS; mobile primary action now appears at 325px vertical at 390px width (previously 1,149px); no page overflow, 44px+ action targets. Portrait and credibility copy form a two-column mobile block. No app engine or learner store changes.
 - Files: `praisekoobee-github-pages/index.html`, `home-integration.css`; evidence [18 checks](homepage-tests.csv), [dark mobile](screenshots/home-after-dark-390.webp), [light mobile](screenshots/home-after-light-390.webp), [dark desktop](screenshots/home-after-dark-1440.webp), [light desktop](screenshots/home-after-light-1440.webp). All 9 widths x 2 themes pass, all new paths resolve; two browser navigation round trips and source headline/claims checked.
 - Release 3 adds application showcase; Release 4 supplies dedicated simulation URL.
+
+Release 2 live: https://praisekoobee.com/?v=platform-r2; both production assets byte-match the tested release.
+
+## Release 3: featured industrial simulations
+
+- Expanded existing Learn it, then practise it section without replacing it. Four featured application cards include actual browser captures for Plant Manager, ReliabilityWorks, Applied Statistics & Analytics and Lean Factory Floor (Lean Games collection), objectives, audience, named launch actions and existing guides. ReliabilityWorks guide is clearly in-app, not a fabricated URL. Difficulty/level is labelled either published mode or suggested practice level.
+- Four lightweight lazy-loaded 840×525 WebP assets; no additional simulation engine or embedded 3D app runs on homepage. Added homepage-only card styling. Original app routes, guide controls and course progress unchanged.
+- [18 responsive checks](showcase-tests.csv), [mobile dark](screenshots/showcase-dark-390.webp), [desktop dark](screenshots/showcase-dark-1440.webp), [mobile light](screenshots/showcase-light-390.webp), [desktop light](screenshots/showcase-light-1440.webp). Every launch/help href, image decode, exact headline and metrics, CTA visibility and overflow checked. The all-simulations link temporarily resolves to the existing Learning Hub section until Release 4; no broken routes.
