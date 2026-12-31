@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
 const root=path.resolve(__dirname,'../..','praisekoobee-github-pages');
 const api=require(path.join(root,'hub-search.js')),d=JSON.parse(fs.readFileSync(path.join(root,'search/search-index.json'))),ix=api.compile(d);
 assert.equal(new Set(d.entries.map(x=>x.u)).size,d.entries.length);
-const counts=Object.fromEntries(['Lean Sensei lesson','Six Sigma lesson','Glossary term','Industry metric','Engineering Lab','Lean Game','Embedded simulator'].map(t=>[t,d.entries.filter(x=>x.t===t).length]));
-assert.deepEqual(counts,{'Lean Sensei lesson':595,'Six Sigma lesson':188,'Glossary term':353,'Industry metric':638,'Engineering Lab':13,'Lean Game':10,'Embedded simulator':12});
+const counts=Object.fromEntries(['Lean Sensei lesson','Six Sigma lesson','Glossary term','Industry metric','Engineering Lab','Management simulator','Lean Game','Embedded simulator'].map(t=>[t,d.entries.filter(x=>x.t===t).length]));
+const entries=JSON.parse(fs.readFileSync(path.join(root,'simulators/catalog.json'))).entries;const simulationCounts=Object.fromEntries(['Engineering Lab','Management simulator','Lean Game','Embedded simulator'].map(t=>[t,entries.filter(x=>x.type===t).length]));assert.deepEqual(counts,{'Lean Sensei lesson':595,'Six Sigma lesson':188,'Glossary term':353,'Industry metric':638,...simulationCounts});
 for(const r of d.entries){
  const u=new URL(r.u,'http://localhost');
  assert.equal(u.origin,'http://localhost');

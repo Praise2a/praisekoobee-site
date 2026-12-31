@@ -1,0 +1,150 @@
+[
+  {
+    "id": "kanban-supermarket",
+    "title": "Kanban Supermarket & Pull System Challenge",
+    "description": "Manage a pump-housing assembly line with a production supermarket, two Kanban card loops, milk-run transport, demand changes and supplier disruptions. Compare consumption-driven pull with forecast push.",
+    "categories": [
+      "Lean manufacturing",
+      "Industrial engineering",
+      "Supply chain and inventory",
+      "Manufacturing operations",
+      "Operational performance"
+    ],
+    "tags": [
+      "3D factory",
+      "Kanban",
+      "Supermarket pull",
+      "Replenishment"
+    ],
+    "learningObjectives": [
+      "Size production and withdrawal Kanban loops from demand rate, lead time, safety allowance and container quantity",
+      "Operate a replenishment loop that maintains physical stock and card conservation",
+      "Compare forecast push against consumption-triggered pull under matched demand",
+      "Balance service, work in process, transport, inventory and emergency costs",
+      "Respond to changing product mix, carrier delay and demand peaks"
+    ],
+    "difficultyRecommended": "Introductory to Advanced",
+    "trainingModes": "Four simulated missions and policy comparison",
+    "audience": [
+      "Manufacturing supervisors",
+      "Materials planners",
+      "Continuous improvement practitioners",
+      "Industrial engineering students",
+      "Instructors"
+    ],
+    "prerequisites": [
+      "Basic inventory, demand and flow concepts"
+    ],
+    "relatedCourses": [
+      "/lean-sensei/pull-kanban-and-heijunka/",
+      "/lean-sensei/eight-wastes-and-flow/",
+      "/lean-sensei/value-stream-mapping/"
+    ],
+    "relatedTemplates": [],
+    "relatedArticles": [],
+    "relatedSimulations": [
+      "heijunka-production-leveling",
+      "supply-chain-lab",
+      "embedded-pull-kanban-and-heijunka",
+      "lean-factory-floor",
+      "value-stream-map"
+    ],
+    "url": "/lean-games/kanban-supermarket/",
+    "canonicalUrl": "https://praisekoobee.com/lean-games/kanban-supermarket/",
+    "type": "Lean Game",
+    "guide": {
+      "kind": "page",
+      "url": "/lean-games/kanban-supermarket/help.html"
+    },
+    "difficulty": null,
+    "difficultySource": "Suggested level only; no formal admission restriction verified",
+    "audienceSource": "Suggested from actual training tasks; no admission requirement",
+    "prerequisiteSource": "Recommended background only; no formal prerequisite verified",
+    "estimatedDuration": null,
+    "durationSource": "No verified learner seat time",
+    "availability": "available",
+    "lastMeaningfulUpdate": "2026-12-31",
+    "lastMeaningfulUpdateSource": "New verified playable Lean Game released December 31, 2026",
+    "screenshot": {
+      "url": "/img/simulators/kanban-supermarket.webp",
+      "filename": "kanban-supermarket.webp",
+      "alt": "Actual Kanban Supermarket & Pull System Challenge interface with an industrial warehouse, supermarket racks, assembly line and card-flow controls.",
+      "captureSha256": "513284ef665066f7dc8f32bd8fabf59bba3b95f0dc5b66bab970464ee307dc23"
+    }
+  },
+  {
+    "id": "standardized-work-twi",
+    "title": "Standardized Work & TWI Challenge",
+    "description": "Lead a pump assembly cell. Observe manual work, walking and automatic testing; calculate takt, design a safe repeatable work sequence and standard WIP, train operators through TWI Job Instruction, then validate and sustain the new standard.",
+    "categories": [
+      "Lean manufacturing",
+      "Industrial engineering",
+      "Manufacturing operations",
+      "Operational performance",
+      "Quality engineering",
+      "Management and leadership"
+    ],
+    "tags": [
+      "3D assembly",
+      "Standardized work",
+      "Time study",
+      "TWI Job Instruction"
+    ],
+    "learningObjectives": [
+      "Gather time-study evidence and separate manual, walking, automatic and waiting time",
+      "Calculate customer takt and evaluate bottleneck cycle time and predicted capacity",
+      "Design a standardized work sequence, work chart, combination table and work-in-process limit",
+      "Apply the four TWI Job Instruction steps and important steps, key points and reasons",
+      "Verify service, quality, variation, and WIP using a finite-shift model and revised demand"
+    ],
+    "difficultyRecommended": "Introductory to Advanced",
+    "trainingModes": "Three industrial missions with time study, redesign, TWI instruction and validation",
+    "audience": [
+      "Production supervisors",
+      "Industrial engineers",
+      "Continuous improvement practitioners",
+      "Manufacturing trainers",
+      "Students"
+    ],
+    "prerequisites": [
+      "Basic takt, cycle time and quality concepts"
+    ],
+    "relatedCourses": [
+      "/lean-sensei/standard-work/",
+      "/lean-sensei/line-balancing/",
+      "/lean-sensei/kaizen-and-sustainment/",
+      "/lean-sensei/jidoka/"
+    ],
+    "relatedTemplates": [],
+    "relatedArticles": [],
+    "relatedSimulations": [
+      "embedded-standard-work",
+      "embedded-line-balancing",
+      "takt-time-challenge",
+      "one-piece-flow",
+      "poka-yoke"
+    ],
+    "url": "/lean-games/standardized-work-twi/",
+    "canonicalUrl": "https://praisekoobee.com/lean-games/standardized-work-twi/",
+    "type": "Lean Game",
+    "guide": {
+      "kind": "page",
+      "url": "/lean-games/standardized-work-twi/help.html"
+    },
+    "difficulty": null,
+    "difficultySource": "Suggested level only; no formal admission restriction verified",
+    "audienceSource": "Suggested from actual training tasks; no admission requirement",
+    "prerequisiteSource": "Recommended background only; no formal prerequisite verified",
+    "estimatedDuration": null,
+    "durationSource": "No verified learner seat time",
+    "availability": "available",
+    "lastMeaningfulUpdate": "2026-12-31",
+    "lastMeaningfulUpdateSource": "New verified playable Lean Game released December 31, 2026",
+    "screenshot": {
+      "url": "/img/simulators/standardized-work-twi.webp",
+      "filename": "standardized-work-twi.webp",
+      "alt": "Actual Standardized Work & TWI Challenge pump assembly cell with operator stations, parts, guarded test fixture and training controls.",
+      "captureSha256": "405b93015bd33eeff77ce2d9066b0d9e2eb4c6198b1dbc819716994a5a442aed"
+    }
+  }
+]

@@ -16,6 +16,11 @@ DIR = SITE / "simulators"
 DIR.mkdir(parents=True, exist_ok=True)
 source = json.loads(SOURCE.read_text())
 entries = source["entries"]
+additions = Path(__file__).resolve().parent / "catalog-additions.json"
+if additions.is_file():
+    extra = json.loads(additions.read_text())
+    first = next(i for i, e in enumerate(entries) if e["type"] == "Embedded simulator")
+    entries[first:first] = extra
 for entry in entries:
     if entry["id"] in ("plant-manager","reliabilityworks"): entry["type"]="Management simulator"
 release_dates = ROOT / "docs/platform-audit/catalog-release-dates.json"
@@ -30,7 +35,7 @@ if guide_routes.exists():
         if entry["id"] in guide_map: entry["guide"] = guide_map[entry["id"]]
 e = lambda v: html.escape(str(v), quote=True)
 lookup = {x["id"]: x for x in entries}
-assert len(lookup) == 35
+assert len(lookup) == len(entries) and len(entries)>=35
 groups = [("Management simulator","management-simulators","Management simulators","Manage production and staffing in Plant Manager or plan maintenance and weigh downtime costs in ReliabilityWorks.",None,None), ("Engineering Lab", "engineering-labs", "Engineering laboratories", "Run experiments and analyse simulated industrial data.", "/learning-hub/engineering-lab/", "Engineering Lab overview"), ("Lean Game", "lean-games", "Lean manufacturing games", "Practise practical Lean concepts through interactive manufacturing challenges.", "/lean-games/", "Lean Games overview"), ("Embedded simulator", "course-simulators", "Simulators inside Lean Sensei", "Launch each course simulator directly, or find individual activities and calculators within its lessons.", "/lean-sensei/", "Lean Sensei courses")]
 def valid(url):
     p = urlparse(url)
@@ -203,8 +208,9 @@ controls_html='''<section class="sim-discovery" id="sim-discovery" aria-labelled
     <div class="sim-share-fallback" id="sim-share-fallback" hidden><label for="sim-share-url">Copy this link manually</label><input id="sim-share-url" type="url" readonly></div>
   </form>
   <p class="sim-storage-note" id="sim-storage-note">Favorites and recently launched items are saved only in this browser. A copied filter link never includes your personal saved items or course progress.</p>
-  <p class="sim-results-status" id="sim-results-status" role="status" aria-live="polite" aria-atomic="true">35 launch destinations</p>
+  <p class="sim-results-status" id="sim-results-status" role="status" aria-live="polite" aria-atomic="true">{len(entries)} launch destinations</p>
 </section>'''
+controls_html=controls_html.replace("{len(entries)}",str(len(entries)))
 results_html='''<section class="sim-filter-results" id="sim-filter-results" aria-labelledby="sim-results-heading" hidden>
   <h2 id="sim-results-heading" tabindex="-1">Filtered simulations</h2>
   <p id="sim-empty-results" hidden></p>
@@ -218,7 +224,7 @@ page=f'''{head}
 <header class="pk-page pk-dark-hero sim-hero"><div class="wrap">
   <p class="eyebrow">Learning Hub / Industrial Simulation Center</p>
   <h1>Industrial <em>Simulation Center</em></h1>
-  <p class="lede">Run a production line, investigate a defect or plan a repair. Choose a collection or search all 35 simulations.</p>
+  <p class="lede">Run a production line, investigate a defect or plan a repair. Choose a collection or search all {len(entries)} simulations.</p>
   <nav aria-label="Simulation collections" class="sim-jump"><a href="#management-simulators"><strong>2</strong><span>Management simulators</span></a><a href="#engineering-labs"><strong>11</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
   <p class="sim-note">Each simulation opens independently. Start at any level.</p>
 </div></header>

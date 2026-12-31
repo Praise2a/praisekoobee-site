@@ -54,7 +54,7 @@ def directory():
  sections=''.join(f'<section class="sg-group" id="{id}" aria-labelledby="{id}-title"><h2 id="{id}-title">{esc(name)} <span class="sg-count">{len(items)}</span></h2><p>{esc(desc)}</p><div class="sg-grid">{cards(items)}</div></section>' for id,name,desc,items in GROUPS)
  main=f'''<main id="main" class="sg-main"><header class="sg-hero"><div class="wrap"><p class="eyebrow"><a href="/learning-hub/">Learning Hub</a> / <a href="/simulators/">Industrial Simulation Center</a></p><h1>Simulator <em>Help Guides</em></h1><p class="sg-lede">Find the instructions for every named game, management simulator, engineering laboratory and Lean Sensei course simulator. Read a guide first, or keep it open beside the exercise.</p><div class="sg-counts" aria-label="Guide categories">{counts}</div><div class="sg-actions"><a class="sg-action" href="/simulators/">Explore all {n} simulations</a></div></div></header>
 <div class="wrap sg-directory"><form id="sg-search" class="sg-filter" role="search" hidden><label for="sg-query">Find a Helper Guide</label><div><input id="sg-query" type="search" placeholder="Search by title or topic..." autocomplete="off"><button type="button" id="sg-clear" class="sg-action">Clear</button></div><p id="sg-status" role="status" aria-live="polite">{n} guides</p></form>{sections}<p class="sg-note">These guides are instructional resources; opening one does not earn course credit or change your saved campaign.</p></div></main>'''
- write(BASE,page('Simulator Help Guides','Complete player and engineering handbooks for all 35 industrial simulations, Lean Games, laboratories and course studios.',BASE,main,[('Home','/'),('Simulators','/simulators/'),('Simulator Help Guides',BASE)]))
+ write(BASE,page('Simulator Help Guides',f'Complete player and engineering handbooks for all {len(ENTRIES)} industrial simulations, Lean Games, laboratories and course studios.',BASE,main,[('Home','/'),('Simulators','/simulators/'),('Simulator Help Guides',BASE)]))
 def guide(item):
  slug=item['id'];e=BY['embedded-'+slug];url=BASE+slug+'/';sections=item['sections'];name=item['title']
  assert e['guide']['url']==url and len(sections)>=4
@@ -65,7 +65,7 @@ def guide(item):
 <div class="wrap sg-guide-layout"><aside class="sg-toc" aria-label="Guide contents"><h2>In this guide</h2><ol>{toc}</ol><a class="sg-action" href="{BASE}#course-guides">All course simulator guides</a></aside><article class="sg-article">{chapters}<div class="sg-actions">{action}</div></article></div></main>'''
  write(url,page(name+' — Simulator Help Guide',item['subtitle'],url,main,[('Home','/'),('Simulators','/simulators/'),('Simulator Help Guides',BASE),(name,url)]))
 if __name__=='__main__':
- assert len(ENTRIES)==35 and len({e['id'] for e in ENTRIES})==35
+ assert len(ENTRIES)==len({e['id'] for e in ENTRIES}) and len(ENTRIES)>=35
  assert all(e.get('guide',{}).get('kind')=='page' and e['guide'].get('url') for e in ENTRIES)
  data=json.loads((HERE/'helper-guide-content.json').read_text())
  assert {i['id'] for i in data}=={e['id'].removeprefix('embedded-') for e in ENTRIES if e['type']=='Embedded simulator'}
