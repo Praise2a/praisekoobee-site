@@ -52,8 +52,17 @@ with sync_playwright() as p:
    assert page.locator('.pk-coach-panel').evaluate("(e)=>getComputedStyle(e).backgroundColor")==other_bg
    page.evaluate("(theme)=>{if(theme==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme')}",theme)
    assert page.evaluate("localStorage.getItem('pk-unchanged-probe')")=='keep'
-   page.on('dialog',lambda d:d.accept())
+   dialogs=[];page.on('dialog',lambda d:(dialogs.append(d.message),d.dismiss()))
    page.locator('.pk-coach-quiet').click();page.locator('.pk-coach-intro').wait_for();assert page.locator('.pk-coach-assistant').count()==0
+   assert not dialogs,dialogs
+   assert page.locator('#pk-coach-input').input_value()==''
+   assert page.evaluate("sessionStorage.getItem('pk.leanCoach.session.v1')")== '[]'
+   assert page.locator('.pk-coach-status').inner_text()=='New chat started.'
+   assert page.locator('#pk-coach-input').evaluate('(e)=>document.activeElement===e')
+   page.reload();page.locator('.pk-coach-intro').wait_for();assert page.locator('.pk-coach-assistant').count()==0
+   page.locator('#pk-coach-input').fill('A fresh conversation');page.locator('.pk-coach-send').click();page.locator('.pk-coach-assistant').wait_for()
+   assert asks[-1]['messages']==[{'role':'user','content':'A fresh conversation'}];assert not dialogs
+   page.locator('.pk-coach-quiet').click();page.locator('.pk-coach-intro').wait_for()
    if width==1440 and theme=='light':page.screenshot(path='/tmp/lean-coach-preview.png',full_page=True)
    assert not errors,errors
    ctx.close()
