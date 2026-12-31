@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Render static Simulation Center and reusable catalog from audited metadata.
+
+Images are separately maintained in img/simulators. This build will never run or
+modify any simulation engine, or assume unknown formal difficulty or duration.
+Run from any directory, using Python 3's standard library.
+"""
+from pathlib import Path
+from collections import Counter
+from urllib.parse import urlparse
+import hashlib, html, json, re
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / "praisekoobee-github-pages"
+SOURCE = ROOT / "docs/platform-audit/catalog-audit.json"
+DIR = SITE / "simulators"
+DIR.mkdir(parents=True, exist_ok=True)
+source = json.loads(SOURCE.read_text())
+entries = source["entries"]
+e = lambda v: html.escape(str(v), quote=True)
+lookup = {x["id"]: x for x in entries}
+assert len(lookup) == 35
+groups = [("Engineering Lab", "engineering-labs", "Engineering laboratories", "Conduct realistic industrial analyses, experiments and management exercises.", "/learning-hub/engineering-lab/", "Engineering Lab overview"), ("Lean Game", "lean-games", "Lean manufacturing games", "Practise practical Lean concepts through interactive manufacturing challenges.", "/lean-games/", "Lean Games overview"), ("Embedded simulator", "course-simulators", "Simulators inside Lean Sensei", "Launch each course simulator directly, or find individual activities and calculators within its lessons.", "/lean-sensei/", "Lean Sensei courses")]
+def valid(url):
+    p = urlparse(url)
+    assert not p.scheme and not p.netloc and p.path.startswith("/"), url
+    path = SITE / p.path.lstrip("/")
+    return (path / "index.html" if path.is_dir() else path).is_file()
+def label(url):
+    p = SITE / urlparse(url).path.lstrip("/")
+    p = p / "index.html" if p.is_dir() else p
+    if p.suffix == ".html" and p.exists():
+        match = re.search(r"<title[^>]*>(.*?)</title>",p.read_text(errors="ignore"),re.I|re.S)
+        if match:
+            text = html.unescape(" ".join(match.group(1).split()))
+            text = re.sub(r"\s*\|\s*Praise Koobee(?:.*)?$", "", text, flags=re.I)
+            return text
+    return urlparse(url).path.rstrip("/").split("/")[-1].replace("-"," ").capitalize()
+def link(url, text, **attrs):
+    assert valid(url), url
+    extra = "".join(f' {k}="{e(v)}"' for k,v in attrs.items())
+    return f'<a href="{e(url)}"{extra}>{e(text)}</a>'
+def list_html(values):
+    return "<ul>"+"".join(f"<li>{e(v)}</li>" for v in values)+"</ul>"
+def refs(values):
+    return "<ul>"+"".join(f"<li>{link(url,label(url))}</li>" for url in values if valid(url))+"</ul>"
+def guide_html(x):
+    g=x.get("guide")
+    if not g:
+        return ""
+    kind=g.get("kind")
+    title={"page":"Help guide","dialog":"Field guide in app","in-app":"Help guide in app (START → Help Guide)","course":"Course dashboard and training"}[kind]
+    control=g.get("control")
+    return link(g["url"], title, **({"title": control} if control else {}))
+def lesson_html(x):
+    lessons=x.get("lessonTools",[])
+    if not lessons:return ""
+    content=[]
+    for tool in lessons:
+        names=list(dict.fromkeys(t.get("widgetTitle") or t.get("title") or {"act":"Practical activity","sim":"Simulation","widget":"Interactive calculator","line3d":"3D line simulation","vsm3d":"3D value stream","tool":"Interactive tool"}.get(t.get("type"),"Interactive learning tool") for t in tool["interactive"]))
+        content.append(f'<li>{link(tool["url"],tool["lessonTitle"])} <span class="sim-lesson-level">Level {e(tool["level"])}</span><span class="sim-lesson-tools">{e(" · ".join(names))}</span></li>')
+    return f'<details class="sim-lessons"><summary>Explore {len(lessons)} individual lesson activities</summary><p>These links open the original course lesson and preserve its normal progression. Level 1 is open; later levels may require course progress.</p><ul>{"".join(content)}</ul></details>'
+def card(x):
+    i=x["id"];guide=guide_html(x)
+    public=x.get("difficulty"); suggest=x.get("difficultyRecommended")
+    level = f"Level: {public}" if public else f"Suggested level: {suggest}" if suggest else "Level varies by exercise"
+    modes=x.get("trainingModes"); mode=f'<p class="sim-modes"><strong>Training options:</strong> {e(modes)}</p>' if modes else ""
+    details=f'<p><strong>Audience:</strong> {e(", ".join(x["audience"]))}</p><p><strong>Recommended background:</strong> {e("; ".join(x["prerequisites"]) or "Varies by exercise")}</p>'
+    for key,title in (("relatedCourses","Courses"),("relatedTemplates","Templates"),("relatedArticles","Articles")):
+        if x.get(key):details+=f'<h4>{title}</h4>'+refs(x[key])
+    if x.get("relatedSimulations"):
+        details+="<h4>Related simulations</h4><ul>"+"".join(f'<li><a href="#{e(j)}">{e(lookup[j]["title"])}</a></li>' for j in x["relatedSimulations"] if j in lookup)+"</ul>"
+    img=x["screenshot"]
+    return f'''
+<article class="sim-card" id="{e(i)}" data-sim-id="{e(i)}" data-type="{e(x["type"])}">
+  <img class="sim-shot" src="{e(img["url"])}" width="840" height="525" alt="{e(img["alt"])}" loading="lazy" decoding="async">
+  <div class="sim-card-body">
+    <div class="sim-label">{e(level)}</div>
+    <h3>{e(x["title"])}</h3>
+    <p class="sim-description">{e(x["description"])}</p>
+    <ul class="sim-category" aria-label="Topics">{"".join(f"<li>{e(t)}</li>" for t in x["categories"])}</ul>
+    <h4>Practice objectives</h4>
+    {list_html(x["learningObjectives"])}
+    {mode}
+    <div class="sim-actions">{link(x["url"],"Launch "+x["title"],**{"class":"btn btn-solid sim-launch"})}{guide}</div>
+    <details class="sim-details"><summary>Audience, background and related resources</summary><div class="sim-detail-content">{details}</div></details>
+    {lesson_html(x)}
+  </div>
+</article>'''
+# Derive compact public catalog, retaining nullable evidence rather than guesses.
+fields=("id","title","url","canonicalUrl","description","type","categories","tags","learningObjectives","difficulty","difficultySource","difficultyRecommended","trainingModes","audience","audienceSource","prerequisites","prerequisiteSource","estimatedDuration","durationSource","availability","lastMeaningfulUpdate","lastMeaningfulUpdateSource","relatedCourses","relatedTemplates","relatedArticles","relatedSimulations","guide","lessonTools","widgetDefinitions","courseTitle")
+pub=[]
+for x in entries:
+    assert valid(x["url"]), x["url"]
+    if x.get("guide"):assert valid(x["guide"]["url"])
+    for k in ("relatedCourses","relatedTemplates","relatedArticles"):
+        for u in x.get(k,[]):assert valid(u),u
+    for t in x.get("lessonTools",[]):assert valid(t["url"])
+    img=x["screenshot"]
+    asset = SITE / "img/simulators" / img["filename"]
+    assert asset.is_file(), asset
+    img["url"]="/img/simulators/"+img["filename"]
+    img["captureSha256"]=hashlib.sha256(asset.read_bytes()).hexdigest()
+    item={k:x[k] for k in fields if k in x}
+    item["screenshot"]={"url":img["url"],"alt":img["alt"],"captureSha256":img["captureSha256"]}
+    pub.append(item)
+(DIR/"catalog.json").write_text(json.dumps({"schemaVersion":1,"baselineCommit":source["baselineCommit"],"entries":pub},ensure_ascii=False,separators=(",",":"))+"\n")
+hub=(SITE/"learning-hub/index.html").read_text()
+nav=re.search(r"<!-- pk-nav:start -->.*?<!-- pk-nav:end -->",hub,re.S).group()
+foot=re.search(r"<!-- pk-footer:start -->.*?<!-- pk-footer:end -->",hub,re.S).group()
+head=hub.split("</head>")[0]
+head=head.replace("Learning Hub | Courses, Games, Templates and Articles","Industrial Simulation Center | Praise Koobee").replace("Lean courses, 3D games, simulations, templates, a glossary and articles for people who run or improve complex operations.","Launch 35 industrial simulators, laboratories and Lean games. Explore authentic manufacturing environments, engineering experiments and interactive course activities.").replace("https://praisekoobee.com/learning-hub/","https://praisekoobee.com/simulators/").replace("Find it, learn it, practise it.","Industrial Simulation Center")
+head+='\n<link rel="stylesheet" href="/simulators/center.css?v=1">\n</head>'
+rows=[]
+for typ,slug,title,desc,route,overview in groups:
+    cards=[x for x in entries if x["type"]==typ]
+    rows.append(f'<section class="sim-group" id="{slug}" aria-labelledby="{slug}-heading"><div class="sim-group-heading"><div><p class="eyebrow">{len(cards)} launch destinations</p><h2 id="{slug}-heading">{title}</h2><p>{desc}</p></div>{link(route,overview,**{"class":"sim-overview"})}</div><div class="sim-grid">{"".join(card(x) for x in cards)}</div></section>')
+page=f'''{head}
+<body data-route="simulators">
+{nav}
+<main id="main">
+<header class="pk-page pk-dark-hero sim-hero"><div class="wrap">
+  <p class="eyebrow">Learning Hub / Industrial Simulation Center</p>
+  <h1>Industrial <em>Simulation Center</em></h1>
+  <p class="lede">Learn engineering principles, investigate industrial problems and make operational decisions in interactive manufacturing environments.</p>
+  <p class="sim-intro">Explore 35 existing applications across three collections, with authentic screenshots, direct launch links, learning objectives, help and related resources. The simulations use instructional scenarios and their original progress systems.</p>
+  <nav aria-label="Simulation collections" class="sim-jump"><a href="#engineering-labs"><strong>13</strong><span>Engineering labs</span></a><a href="#lean-games"><strong>10</strong><span>Lean games</span></a><a href="#course-simulators"><strong>12</strong><span>Course simulators</span></a></nav>
+  <p class="sim-note">For learners, instructors, engineers and operations leaders. Suggested levels are recommendations, not entry requirements. Each simulator opens independently.</p>
+</div></header>
+<div class="wrap sim-directory" id="sim-directory">
+{"".join(rows)}
+<p class="sim-return"><a href="/learning-hub/">← Back to Learning Hub</a></p>
+</div>
+</main>
+{foot}
+<script src="/nav.js"></script>
+<script src="/theme.js"></script>
+</body>
+</html>'''
+(DIR/"index.html").write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")
+print("Built",len(entries),"destinations;",sum(len(x.get("lessonTools",[])) for x in entries),"lesson links")

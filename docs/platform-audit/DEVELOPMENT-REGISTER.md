@@ -12,8 +12,8 @@
 |---|---|---|---|
 | 1 | Current inventory and regression baseline | ✅ Completed and verified | 345 live byte matches, 665 render checks, 55 engine tests, curriculum, catalog and storage audits. Findings assigned to subsequent releases. |
 | 2 | Homepage and mobile presentation | ✅ Completed and verified live | PR #290; Pages workflow 52910753290 success; exact production HTML/CSS verified. |
-| 3 | Featured simulator showcase | 🔵 Implemented; deployment pending | Actual screenshots, four cards, verified destinations, 18 width/theme checks. |
-| 4 | Industrial Simulation Center | 🔴 Outstanding | New route; complete verified catalog and Learning Hub anchor. |
+| 3 | Featured simulator showcase | ✅ Completed and verified live | PR #291; Pages workflow 52911229555 success; all six production assets byte-matched. |
+| 4 | Industrial Simulation Center | 🔵 Implemented; deployment pending | 35 applications, 316 interactive lesson links, actual screenshots, 18/18 responsive and 35/35 launch tests. |
 | 5 | Unified catalog/search | 🔴 Outstanding | Unified data; relevance, filters, favorites, recency, URLs. |
 | 6 | Navigation | 🔴 Outstanding | Preserve links; add unobtrusive access to search, simulators and dashboard. |
 | 7 | Learning Hub/role pathways | 🔴 Outstanding | Contextual sequences; preserve existing sections. |
@@ -64,3 +64,9 @@ Release 2 live: https://praisekoobee.com/?v=platform-r2; both production assets 
 - Expanded existing Learn it, then practise it section without replacing it. Four featured application cards include actual browser captures for Plant Manager, ReliabilityWorks, Applied Statistics & Analytics and Lean Factory Floor (Lean Games collection), objectives, audience, named launch actions and existing guides. ReliabilityWorks guide is clearly in-app, not a fabricated URL. Difficulty/level is labelled either published mode or suggested practice level.
 - Four lightweight lazy-loaded 840×525 WebP assets; no additional simulation engine or embedded 3D app runs on homepage. Added homepage-only card styling. Original app routes, guide controls and course progress unchanged.
 - [18 responsive checks](showcase-tests.csv), [mobile dark](screenshots/showcase-dark-390.webp), [desktop dark](screenshots/showcase-dark-1440.webp), [mobile light](screenshots/showcase-light-390.webp), [desktop light](screenshots/showcase-light-1440.webp). Every launch/help href, image decode, exact headline and metrics, CTA visibility and overflow checked. The all-simulations link temporarily resolves to the existing Learning Hub section until Release 4; no broken routes.
+
+Release 3 live: https://praisekoobee.com/?v=platform-r3#simulation-showcase; all six changed production assets verified.
+
+## Release 4: central catalog
+
+[Full release evidence](release-04-simulation-center.md). 35 audited applications and 316 linked interactive lessons, 168 widget definitions in the reusable catalog. 18 responsive checks and 35 actual launches passed in isolated browser. Original routes, guides, lesson gates and storage untouched. Public URL /simulators/ awaits deployment. Release 5 adds filters, recency, favorites and shared site search.
