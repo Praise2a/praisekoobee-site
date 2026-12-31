@@ -189,3 +189,9 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .lb-l3-fb{min-height:1.4em;margin:6px 0}
 @media (max-width:560px){.lb-l3-view{aspect-ratio:4/3;min-height:240px}}
 .lb-l3-chart{margin:8px 0}
+
+/* R5: the 3D result's target-cycle marker stays readable inside the mobile chart.
+   Its plot begins after the 170px label column, leaving room to the left. */
+@media (max-width:640px){
+  #lb-main .lb-l3-chart .ls3d-bline span{left:auto;right:0;transform:none;text-align:right}
+}

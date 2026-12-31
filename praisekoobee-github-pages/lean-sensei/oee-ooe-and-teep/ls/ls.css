@@ -207,3 +207,9 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (max-width:560px){.oee-w3-view{aspect-ratio:4/3;min-height:240px}}
 .oee-w3-leg i{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px;vertical-align:-1px;border:1px solid #0006}.oee-w3-leg i:first-child{margin-left:0}
 .oee-w3-chart{margin:8px 0}
+
+/* R5: keep the long loss-choice options inside the free simulator on phones. */
+@media (max-width:640px){
+  #jd-main .oee-w3-row label{min-width:0;max-width:100%}
+  #jd-main .oee-w3-row select{min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
+}

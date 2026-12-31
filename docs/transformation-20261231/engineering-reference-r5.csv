@@ -1,0 +1,9 @@
+lab,suite,exit,evidence
+statistical-engineering-lab,tests/numeric_audit.py,0,"Core and advanced numerical checks passed against SciPy and formulas, including 14 DOE designs and independent MSA."
+msa-lab,tests/qa.mjs,0,"PASS: seven MSA modes and corrective confirmation, exact crossed ANOVA, no-spread diagnosis, attribute agreement/CI, acceptance sampling and analytic gage."
+spc-lab,tests/studio.mjs,0,"Rule, stage, variable limit and transformation checks passed
+PASS guide example, X̄/R limits, I/MR, EWMA startup and product-specific moving-range breaks"
+inference-lab,tests/verify.cjs,0,24 methods matched independent references; zero-effect F tests and invalid-input/zero-variance guards passed.
+doe-lab,tests/builder.mjs,0,Matrix checks and zero-error inference safeguards passed
+supply-chain-lab,quality.test.mjs,0,"PASS default day 1/7/90 worked case, 216 90-day scenarios with order/capacity/material balances, deterministic replay, manual/expedite edge cases and planning formulas"
+oee-lab,quality.test.mjs,0,"PASS default/reclassification worked cases, 1,000 randomized weeks, loss and output reconciliation, daily 24-hour Pareto denominator and undefined off-schedule ratios"

@@ -1,0 +1,57 @@
+page,viewport,action,result
+/,390,Simulators dropdown,PASS
+/about/,390,Simulators dropdown,PASS
+/frameworks/,390,Simulators dropdown,PASS
+/learning-hub/,390,Simulators dropdown,PASS
+/simulators/,390,Simulators dropdown,PASS
+/lean-games/,390,Simulators dropdown,PASS
+/learning-hub/engineering-lab/,390,Simulators dropdown,PASS
+/lean-sensei/,390,Simulators dropdown,PASS
+/six-sigma-sensei/,390,Simulators dropdown,PASS
+/dashboard/,390,Simulators dropdown,PASS
+/search/,390,Simulators dropdown,PASS
+/library/industry-metrics/,390,Simulators dropdown,PASS
+/,390,Learning Hub dropdown,PASS
+four directories,390,All cards exact links,PASS
+/lean-sensei/eight-wastes-and-flow/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/value-stream-mapping/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/5s-visual-management/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/standard-work/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/pull-kanban-and-heijunka/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/kaizen-and-sustainment/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/oee-ooe-and-teep/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/line-balancing/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/jidoka/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/jishuken/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/theory-of-constraints/#/sim,390,Native simulator opens separate guide,PASS
+/lean-sensei/total-productive-maintenance/#/sim,390,Native simulator opens separate guide,PASS
+/lean-games/precision-launch/,390,Native Field guide plus standalone,PASS
+/search/,390,Site search Help guides category,PASS
+/,1440,Simulators dropdown,PASS
+/about/,1440,Simulators dropdown,PASS
+/frameworks/,1440,Simulators dropdown,PASS
+/learning-hub/,1440,Simulators dropdown,PASS
+/simulators/,1440,Simulators dropdown,PASS
+/lean-games/,1440,Simulators dropdown,PASS
+/learning-hub/engineering-lab/,1440,Simulators dropdown,PASS
+/lean-sensei/,1440,Simulators dropdown,PASS
+/six-sigma-sensei/,1440,Simulators dropdown,PASS
+/dashboard/,1440,Simulators dropdown,PASS
+/search/,1440,Simulators dropdown,PASS
+/library/industry-metrics/,1440,Simulators dropdown,PASS
+/,1440,Learning Hub dropdown,PASS
+four directories,1440,All cards exact links,PASS
+/lean-sensei/eight-wastes-and-flow/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/value-stream-mapping/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/5s-visual-management/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/standard-work/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/pull-kanban-and-heijunka/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/kaizen-and-sustainment/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/oee-ooe-and-teep/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/line-balancing/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/jidoka/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/jishuken/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/theory-of-constraints/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-sensei/total-productive-maintenance/#/sim,1440,Native simulator opens separate guide,PASS
+/lean-games/precision-launch/,1440,Native Field guide plus standalone,PASS
+/search/,1440,Site search Help guides category,PASS

@@ -8,10 +8,22 @@ export const CATEGORIES = Object.freeze([
 ]);
 export const LEVELS = Object.freeze(['Introductory','Intermediate','Advanced']);
 export const TYPES = Object.freeze(['Management simulator','Engineering Lab','Lean Game','Embedded simulator']);
-export const VIEWS = Object.freeze(['all','favorites','recent','updated']);
+export const VIEWS = Object.freeze(['browse','all','favorites','recent','updated']);
+export const ROLES=Object.freeze(['Continuous improvement practitioners','Engineers','Industrial engineers','Instructors','Maintenance practitioners','Manufacturing supervisors','Operations managers','Process engineers','Quality engineers','Reliability engineers','Senior leaders','Six Sigma practitioners','Students','Supply chain practitioners']);
+/* Business-problem groups are an explicit mapping to verified catalog topics,
+   not claims of a new scenario or an admissions requirement. */
+export const PROBLEMS=Object.freeze({
+ 'Reduce equipment downtime':['Maintenance and reliability'],
+ 'Improve quality and prevent defects':['Quality engineering'],
+ 'Diagnose process variation':['Measurement systems','Statistical Process Control','Statistical engineering'],
+ 'Improve flow and production performance':['Lean manufacturing','Industrial engineering','Operational performance'],
+ 'Plan inventory and customer service':['Supply chain and inventory'],
+ 'Evaluate risk and leadership decisions':['Risk and decision analysis','Management and leadership'],
+ 'Investigate root causes':['Structured problem-solving']
+});
 export const FAVORITES_KEY = 'pk.simCenter.favorites.v1';
 export const RECENTS_KEY = 'pk.simCenter.recent.v1';
-export const FILTER_PARAMS = ['q','category','difficulty','type','view'];
+export const FILTER_PARAMS = ['q','category','difficulty','type','view','role','problem'];
 /* Technical vocabulary and industrial problem phrasing grounded in the catalog's
  * verified objectives, source guides and existing course modules. This is a
  * retrieval aid, not a claim that every method is available in every app. */
@@ -123,10 +135,13 @@ export function levelsFor(entry){
 const known=(value,values)=>values.find(x=>slug(x)===slug(value))||'';
 export function readFilters(url){
  const p=(url instanceof URL?url:new URL(url,'https://praisekoobee.com/simulators/')).searchParams;
- return {q:(p.get('q')||'').slice(0,160),category:known(p.get('category'),CATEGORIES),difficulty:known(p.get('difficulty'),LEVELS),type:known(p.get('type'),TYPES),view:VIEWS.includes(p.get('view'))?p.get('view'):'all'};
+ const state={q:(p.get('q')||'').slice(0,160),category:known(p.get('category'),CATEGORIES),difficulty:known(p.get('difficulty'),LEVELS),type:known(p.get('type'),TYPES),view:VIEWS.includes(p.get('view'))?p.get('view'):'all'};
+ const role=known(p.get('role'),ROLES),problem=known(p.get('problem'),Object.keys(PROBLEMS));
+ if(role)state.role=role;if(problem)state.problem=problem;
+ return state;
 }
 export const defaultFilters=()=>({q:'',category:'',difficulty:'',type:'',view:'all'});
-export function hasFilters(s){return !!(s.q.trim()||s.category||s.difficulty||s.type||s.view!=='all');}
+export function hasFilters(s){return !!(s.q.trim()||s.category||s.difficulty||s.type||s.role||s.problem||(s.view!=='all'&&s.view!=='browse'));}
 export function filterURL(url,s){
  const next=new URL(url);
  for(const key of FILTER_PARAMS)next.searchParams.delete(key);
@@ -134,7 +149,9 @@ export function filterURL(url,s){
  if(s.category)next.searchParams.set('category',slug(s.category));
  if(s.difficulty)next.searchParams.set('difficulty',slug(s.difficulty));
  if(s.type)next.searchParams.set('type',slug(s.type));
- if(s.view!=='all')next.searchParams.set('view',s.view);
+ if(s.role)next.searchParams.set('role',slug(s.role));
+ if(s.problem)next.searchParams.set('problem',slug(s.problem));
+ if(s.view!=='all'&&s.view!=='browse')next.searchParams.set('view',s.view);
  return next;
 }
 export function updateDate(value){
@@ -152,6 +169,8 @@ export function select(index,s,favorites=[],recent=[]){
   if(s.category&&!(x.categories||[]).includes(s.category))continue;
   if(s.difficulty&&!levelsFor(x).includes(s.difficulty))continue;
   if(s.type&&x.type!==s.type)continue;
+  if(s.role&&!(x.audience||[]).includes(s.role))continue;
+  if(s.problem&&!(PROBLEMS[s.problem]||[]).some(c=>(x.categories||[]).includes(c)))continue;
   if(s.view==='favorites'&&!f.has(x.id))continue;
   if(s.view==='recent'&&!r.has(x.id))continue;
   if(s.view==='updated'&&updateDate(x.lastMeaningfulUpdate)===null)continue;

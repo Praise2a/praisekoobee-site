@@ -1,0 +1,5 @@
+course,version,exact native delta (timestamp excluded),guide open,other learner fields,result
+theory-of-constraints,baseline,"{""acts"": [], ""lt"": 1.43, ""mode"": ""A"", ""net"": 4037, ""otd"": 79.1, ""th"": 79.1, ""wip"": 122.3}",guide popup byte invariant,all other learner fields invariant,PASS
+theory-of-constraints,enhanced,"{""acts"": [], ""lt"": 1.43, ""mode"": ""A"", ""net"": 4037, ""otd"": 79.1, ""th"": 79.1, ""wip"": 122.3}",guide popup byte invariant,all other learner fields invariant,PASS
+total-productive-maintenance,baseline,"{""practice.simA"": true}",guide popup byte invariant,all other learner fields invariant,PASS
+total-productive-maintenance,enhanced,"{""practice.simA"": true}",guide popup byte invariant,all other learner fields invariant,PASS

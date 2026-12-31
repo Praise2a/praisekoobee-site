@@ -1,0 +1,614 @@
+[
+  {
+    "theme": "light",
+    "width": 320,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 430,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 320,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 430,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "images": [
+      {
+        "src": "/img/simulators/plant-manager.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/reliabilityworks.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/statistical-engineering-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      },
+      {
+        "src": "/img/simulators/doe-lab.webp",
+        "width": 840,
+        "height": 525,
+        "loading": "eager",
+        "fit": "contain"
+      }
+    ]
+  }
+]

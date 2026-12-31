@@ -1,0 +1,415 @@
+type,route,theme,width,result,main_height,contrast,pageerrors,details
+directory,/learning-hub/engineering-lab/,dark,320,pass,6565,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,375,pass,5405,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,390,pass,5306,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,430,pass,5142,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,768,pass,5706,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,1024,pass,5427,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,1366,pass,4037,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,1440,pass,4037,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,dark,1920,pass,4037,7.8,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,320,pass,6564,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,375,pass,5404,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,390,pass,5305,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,430,pass,5141,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,768,pass,5705,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,1024,pass,5426,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,1366,pass,4036,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,1440,pass,4036,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+directory,/learning-hub/engineering-lab/,light,1920,pass,4036,5.51,,"11 catalog entries; category/filter, keyboard disclosure"
+guide,/lean-games/doe-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/doe-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/inference-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/monte-carlo-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/msa-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/oee-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/precision-launch/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/rca-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/reliability-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/spc-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/statistical-engineering-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,dark,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,320,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,375,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,390,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,430,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,768,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,1024,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,1366,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,1440,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+guide,/lean-games/supply-chain-lab/help.html,light,1920,pass,,7.96,,13 evidence-linked elements; keyboard disclosure/anchor; original guide launch
+native,/lean-games/doe-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,390,pass,,,,"8-run DOE synthetic worksheet, residual SS 8"
+native,/lean-games/doe-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,dark,1440,pass,,,,"8-run DOE synthetic worksheet, residual SS 8"
+native,/lean-games/doe-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,390,pass,,,,"8-run DOE synthetic worksheet, residual SS 8"
+native,/lean-games/doe-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/doe-lab/,light,1440,pass,,,,"8-run DOE synthetic worksheet, residual SS 8"
+native,/lean-games/doe-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,390,pass,,,,Analyze renders report
+native,/lean-games/inference-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,dark,1440,pass,,,,Analyze renders report
+native,/lean-games/inference-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,390,pass,,,,Analyze renders report
+native,/lean-games/inference-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/inference-lab/,light,1440,pass,,,,Analyze renders report
+native,/lean-games/inference-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,390,pass,,,,"1,000 paired-trial simulation result"
+native,/lean-games/monte-carlo-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,dark,1440,pass,,,,"1,000 paired-trial simulation result"
+native,/lean-games/monte-carlo-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,390,pass,,,,"1,000 paired-trial simulation result"
+native,/lean-games/monte-carlo-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/monte-carlo-lab/,light,1440,pass,,,,"1,000 paired-trial simulation result"
+native,/lean-games/monte-carlo-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,390,pass,,,,one new measurement
+native,/lean-games/msa-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,dark,1440,pass,,,,one new measurement
+native,/lean-games/msa-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,390,pass,,,,one new measurement
+native,/lean-games/msa-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/msa-lab/,light,1440,pass,,,,one new measurement
+native,/lean-games/msa-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,390,pass,,,,save baseline and scenario change
+native,/lean-games/oee-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,dark,1440,pass,,,,save baseline and scenario change
+native,/lean-games/oee-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,390,pass,,,,save baseline and scenario change
+native,/lean-games/oee-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/oee-lab/,light,1440,pass,,,,save baseline and scenario change
+native,/lean-games/oee-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,390,pass,,,,"native Field guide open/close, full guide link (instructional only)"
+native,/lean-games/precision-launch/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,dark,1440,pass,,,,"native Field guide open/close, full guide link (instructional only)"
+native,/lean-games/precision-launch/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,390,pass,,,,"native Field guide open/close, full guide link (instructional only)"
+native,/lean-games/precision-launch/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/precision-launch/,light,1440,pass,,,,"native Field guide open/close, full guide link (instructional only)"
+native,/lean-games/precision-launch/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,390,pass,,,,A3 mode and Case file
+native,/lean-games/rca-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,dark,1440,pass,,,,A3 mode and Case file
+native,/lean-games/rca-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,390,pass,,,,A3 mode and Case file
+native,/lean-games/rca-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/rca-lab/,light,1440,pass,,,,A3 mode and Case file
+native,/lean-games/rca-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,390,pass,,,,asset selection and expanded return
+native,/lean-games/reliability-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,dark,1440,pass,,,,asset selection and expanded return
+native,/lean-games/reliability-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,390,pass,,,,asset selection and expanded return
+native,/lean-games/reliability-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/reliability-lab/,light,1440,pass,,,,asset selection and expanded return
+native,/lean-games/reliability-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,390,pass,,,,Next sample changes evidence count
+native,/lean-games/spc-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,dark,1440,pass,,,,Next sample changes evidence count
+native,/lean-games/spc-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,390,pass,,,,Next sample changes evidence count
+native,/lean-games/spc-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/spc-lab/,light,1440,pass,,,,Next sample changes evidence count
+native,/lean-games/spc-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,390,pass,,,,native Run analysis result
+native,/lean-games/statistical-engineering-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,dark,1440,pass,,,,native Run analysis result
+native,/lean-games/statistical-engineering-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,390,pass,,,,native Run analysis result
+native,/lean-games/statistical-engineering-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/statistical-engineering-lab/,light,1440,pass,,,,native Run analysis result
+native,/lean-games/statistical-engineering-lab/,light,1920,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,320,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,375,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,390,pass,,,,advance one day and update ledger clock
+native,/lean-games/supply-chain-lab/,dark,430,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,768,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,1024,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,1366,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,dark,1440,pass,,,,advance one day and update ledger clock
+native,/lean-games/supply-chain-lab/,dark,1920,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,320,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,375,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,390,pass,,,,advance one day and update ledger clock
+native,/lean-games/supply-chain-lab/,light,430,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,768,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,1024,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,1366,pass,,,,native launch and helper guide link
+native,/lean-games/supply-chain-lab/,light,1440,pass,,,,advance one day and update ledger clock
+native,/lean-games/supply-chain-lab/,light,1920,pass,,,,native launch and helper guide link

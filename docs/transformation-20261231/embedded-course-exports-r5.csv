@@ -1,0 +1,9 @@
+course,control,native filename,bytes,result
+value-stream-mapping,#st2xj,steel-pipe-current-state.vsm.json,5405,PASS
+5s-visual-management,#ds3xj,operator-tool-board.json,671,PASS
+standard-work,Combination table (CSV),steel-pipe-forming-and-finishing-cell-current-combination-table.csv,1078,PASS
+pull-kanban-and-heijunka,Loop sizing table (CSV),loop-sizing.csv,260,PASS
+kaizen-and-sustainment,Changeover elements and result (CSV),changeover-elements.csv,998,PASS
+jishuken,Export results,gemba-studio-pipe.md,570,PASS
+theory-of-constraints,#tc-csv,toc-simulation-mode-A.csv,844,PASS
+total-productive-maintenance,#tp-exp,tpm-simulation-A.json,17833,PASS

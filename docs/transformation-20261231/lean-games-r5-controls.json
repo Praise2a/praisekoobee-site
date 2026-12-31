@@ -1,0 +1,52 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "state_test": "Baseline 340, all four controls 450 shipped; finish-shift result displayed",
+    "js_errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "state_test": "Prediction bypass, baseline result 4:46, reset, alternative scenario 90 s",
+    "js_errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "state_test": "Baseline, 16/16 correct sort, dependency plan, improved result displayed",
+    "js_errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "state_test": "Without-Jidoka final comparison at 480 minutes; challenge started after restart",
+    "js_errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "state_test": "Start walk; accepted-map setup via native test hook; reference design/check, 40-day runs, review, valid PNG and print action",
+    "js_errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "state_test": "Beginner, inspect, correct item decision feedback, save and resume (representative stage 1)",
+    "js_errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "state_test": "G3 limit 3, 61 decisions across all 12 months, year-end result",
+    "js_errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "state_test": "Round 1 walkthrough, week result, time reset and forward/back replay",
+    "js_errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "state_test": "Fixed-value fastener counter: intentional 3/4 error and 4/4 good test, native scored result",
+    "js_errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "state_test": "Frozen Takt Level 1 feedback and Level 2 failed/successful balance using native completion test hook",
+    "js_errors": 0
+  }
+]

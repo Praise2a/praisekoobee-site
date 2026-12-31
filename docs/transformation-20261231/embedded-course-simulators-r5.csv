@@ -1,0 +1,49 @@
+course,theme,viewport,native_url,guide_url,control,result_evidence,guide_overflow,native_overflow,result
+5s-visual-management,dark,390,/lean-sensei/5s-visual-management/#/sim,/simulators/guides/5s-visual-management/,#fs2model,14.6,0,0,PASS
+5s-visual-management,dark,1440,/lean-sensei/5s-visual-management/#/sim,/simulators/guides/5s-visual-management/,#fs2model,14.6,0,0,PASS
+5s-visual-management,light,390,/lean-sensei/5s-visual-management/#/sim,/simulators/guides/5s-visual-management/,#fs2model,14.6,0,0,PASS
+5s-visual-management,light,1440,/lean-sensei/5s-visual-management/#/sim,/simulators/guides/5s-visual-management/,#fs2model,14.6,0,0,PASS
+eight-wastes-and-flow,dark,390,/lean-sensei/eight-wastes-and-flow/#/sim,/simulators/guides/eight-wastes-and-flow/,#sm1cmp,Average WIP in the bay (joints),0,0,PASS
+eight-wastes-and-flow,dark,1440,/lean-sensei/eight-wastes-and-flow/#/sim,/simulators/guides/eight-wastes-and-flow/,#sm1cmp,Average WIP in the bay (joints),0,0,PASS
+eight-wastes-and-flow,light,390,/lean-sensei/eight-wastes-and-flow/#/sim,/simulators/guides/eight-wastes-and-flow/,#sm1cmp,Average WIP in the bay (joints),0,0,PASS
+eight-wastes-and-flow,light,1440,/lean-sensei/eight-wastes-and-flow/#/sim,/simulators/guides/eight-wastes-and-flow/,#sm1cmp,Average WIP in the bay (joints),0,0,PASS
+jidoka,dark,390,/lean-sensei/jidoka/#/sim,/simulators/guides/jidoka/,#sm1cmp,Good units shipped: 281 against 380.,0,0,PASS
+jidoka,dark,1440,/lean-sensei/jidoka/#/sim,/simulators/guides/jidoka/,#sm1cmp,Good units shipped: 281 against 380.,0,0,PASS
+jidoka,light,390,/lean-sensei/jidoka/#/sim,/simulators/guides/jidoka/,#sm1cmp,Good units shipped: 281 against 380.,0,0,PASS
+jidoka,light,1440,/lean-sensei/jidoka/#/sim,/simulators/guides/jidoka/,#sm1cmp,Good units shipped: 281 against 380.,0,0,PASS
+jishuken,dark,390,/lean-sensei/jishuken/#/sim,/simulators/guides/jishuken/,Observe: Hydrostatic test,The tester walks to a rack at the other end of the bay,0,0,PASS
+jishuken,dark,1440,/lean-sensei/jishuken/#/sim,/simulators/guides/jishuken/,Observe: Hydrostatic test,The tester walks to a rack at the other end of the bay,0,0,PASS
+jishuken,light,390,/lean-sensei/jishuken/#/sim,/simulators/guides/jishuken/,Observe: Hydrostatic test,The tester walks to a rack at the other end of the bay,0,0,PASS
+jishuken,light,1440,/lean-sensei/jishuken/#/sim,/simulators/guides/jishuken/,Observe: Hydrostatic test,The tester walks to a rack at the other end of the bay,0,0,PASS
+kaizen-and-sustainment,dark,390,/lean-sensei/kaizen-and-sustainment/#/sim,/simulators/guides/kaizen-and-sustainment/,SMED conversion,"Machine-stopped time: 186 min before, 64 min after",0,0,PASS
+kaizen-and-sustainment,dark,1440,/lean-sensei/kaizen-and-sustainment/#/sim,/simulators/guides/kaizen-and-sustainment/,SMED conversion,"Machine-stopped time: 186 min before, 64 min after",0,0,PASS
+kaizen-and-sustainment,light,390,/lean-sensei/kaizen-and-sustainment/#/sim,/simulators/guides/kaizen-and-sustainment/,SMED conversion,"Machine-stopped time: 186 min before, 64 min after",0,0,PASS
+kaizen-and-sustainment,light,1440,/lean-sensei/kaizen-and-sustainment/#/sim,/simulators/guides/kaizen-and-sustainment/,SMED conversion,"Machine-stopped time: 186 min before, 64 min after",0,0,PASS
+line-balancing,dark,390,/lean-sensei/line-balancing/#/sim,/simulators/guides/line-balancing/,#simfree-bal,Ranked Positional Weight produced 5 stations.,0,0,PASS
+line-balancing,dark,1440,/lean-sensei/line-balancing/#/sim,/simulators/guides/line-balancing/,#simfree-bal,Ranked Positional Weight produced 5 stations.,0,0,PASS
+line-balancing,light,390,/lean-sensei/line-balancing/#/sim,/simulators/guides/line-balancing/,#simfree-bal,Ranked Positional Weight produced 5 stations.,0,0,PASS
+line-balancing,light,1440,/lean-sensei/line-balancing/#/sim,/simulators/guides/line-balancing/,#simfree-bal,Ranked Positional Weight produced 5 stations.,0,0,PASS
+oee-ooe-and-teep,dark,390,/lean-sensei/oee-ooe-and-teep/#/sim,/simulators/guides/oee-ooe-and-teep/,#sm1cmp,"Run A against run B, same seed.",0,0,PASS
+oee-ooe-and-teep,dark,1440,/lean-sensei/oee-ooe-and-teep/#/sim,/simulators/guides/oee-ooe-and-teep/,#sm1cmp,"Run A against run B, same seed.",0,0,PASS
+oee-ooe-and-teep,light,390,/lean-sensei/oee-ooe-and-teep/#/sim,/simulators/guides/oee-ooe-and-teep/,#sm1cmp,"Run A against run B, same seed.",0,0,PASS
+oee-ooe-and-teep,light,1440,/lean-sensei/oee-ooe-and-teep/#/sim,/simulators/guides/oee-ooe-and-teep/,#sm1cmp,"Run A against run B, same seed.",0,0,PASS
+pull-kanban-and-heijunka,dark,390,/lean-sensei/pull-kanban-and-heijunka/#/sim,/simulators/guides/pull-kanban-and-heijunka/,Loop sizer,"Cards: 12 before rounding, 12 after",0,0,PASS
+pull-kanban-and-heijunka,dark,1440,/lean-sensei/pull-kanban-and-heijunka/#/sim,/simulators/guides/pull-kanban-and-heijunka/,Loop sizer,"Cards: 12 before rounding, 12 after",0,0,PASS
+pull-kanban-and-heijunka,light,390,/lean-sensei/pull-kanban-and-heijunka/#/sim,/simulators/guides/pull-kanban-and-heijunka/,Loop sizer,"Cards: 12 before rounding, 12 after",0,0,PASS
+pull-kanban-and-heijunka,light,1440,/lean-sensei/pull-kanban-and-heijunka/#/sim,/simulators/guides/pull-kanban-and-heijunka/,Loop sizer,"Cards: 12 before rounding, 12 after",0,0,PASS
+standard-work,dark,390,/lean-sensei/standard-work/#/sim,/simulators/guides/standard-work/,Operator balance,Cell cycle 3.3 min,0,0,PASS
+standard-work,dark,1440,/lean-sensei/standard-work/#/sim,/simulators/guides/standard-work/,Operator balance,Cell cycle 3.3 min,0,0,PASS
+standard-work,light,390,/lean-sensei/standard-work/#/sim,/simulators/guides/standard-work/,Operator balance,Cell cycle 3.3 min,0,0,PASS
+standard-work,light,1440,/lean-sensei/standard-work/#/sim,/simulators/guides/standard-work/,Operator balance,Cell cycle 3.3 min,0,0,PASS
+theory-of-constraints,dark,390,/lean-sensei/theory-of-constraints/#/sim,/simulators/guides/theory-of-constraints/,#tc-end,79.1,0,0,PASS
+theory-of-constraints,dark,1440,/lean-sensei/theory-of-constraints/#/sim,/simulators/guides/theory-of-constraints/,#tc-end,79.1,0,0,PASS
+theory-of-constraints,light,390,/lean-sensei/theory-of-constraints/#/sim,/simulators/guides/theory-of-constraints/,#tc-end,79.1,0,0,PASS
+theory-of-constraints,light,1440,/lean-sensei/theory-of-constraints/#/sim,/simulators/guides/theory-of-constraints/,#tc-end,79.1,0,0,PASS
+total-productive-maintenance,dark,390,/lean-sensei/total-productive-maintenance/#/sim,/simulators/guides/total-productive-maintenance/,#tp-end,Breakdown downtime by asset (hours),0,0,PASS
+total-productive-maintenance,dark,1440,/lean-sensei/total-productive-maintenance/#/sim,/simulators/guides/total-productive-maintenance/,#tp-end,Breakdown downtime by asset (hours),0,0,PASS
+total-productive-maintenance,light,390,/lean-sensei/total-productive-maintenance/#/sim,/simulators/guides/total-productive-maintenance/,#tp-end,Breakdown downtime by asset (hours),0,0,PASS
+total-productive-maintenance,light,1440,/lean-sensei/total-productive-maintenance/#/sim,/simulators/guides/total-productive-maintenance/,#tp-end,Breakdown downtime by asset (hours),0,0,PASS
+value-stream-mapping,dark,390,/lean-sensei/value-stream-mapping/#/sim,/simulators/guides/value-stream-mapping/,#tabs1tcmp,Takt 2.8 min,0,0,PASS
+value-stream-mapping,dark,1440,/lean-sensei/value-stream-mapping/#/sim,/simulators/guides/value-stream-mapping/,#tabs1tcmp,Takt 2.8 min,0,0,PASS
+value-stream-mapping,light,390,/lean-sensei/value-stream-mapping/#/sim,/simulators/guides/value-stream-mapping/,#tabs1tcmp,Takt 2.8 min,0,0,PASS
+value-stream-mapping,light,1440,/lean-sensei/value-stream-mapping/#/sim,/simulators/guides/value-stream-mapping/,#tabs1tcmp,Takt 2.8 min,0,0,PASS

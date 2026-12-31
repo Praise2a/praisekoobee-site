@@ -1,0 +1,30 @@
+[
+  {
+    "app": "lean-games/plant-manager",
+    "theme": "light",
+    "pages": 13,
+    "bytes": 491017,
+    "status": "PASS"
+  },
+  {
+    "app": "lean-games/plant-manager",
+    "theme": "dark",
+    "pages": 13,
+    "bytes": 491033,
+    "status": "PASS"
+  },
+  {
+    "app": "reliabilityworks",
+    "theme": "light",
+    "pages": 40,
+    "bytes": 553492,
+    "status": "PASS"
+  },
+  {
+    "app": "reliabilityworks",
+    "theme": "dark",
+    "pages": 40,
+    "bytes": 553476,
+    "status": "PASS"
+  }
+]

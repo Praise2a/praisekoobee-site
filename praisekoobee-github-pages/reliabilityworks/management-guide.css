@@ -1,0 +1,34 @@
+/* Shared standalone management handbooks only; native simulation panes and campaign controls are unchanged. */
+body.management-guide{--ink:var(--pk-editorial-text);--muted:var(--pk-editorial-muted);--teal:var(--pk-editorial-gold);--line:var(--pk-editorial-line);--bg:var(--pk-editorial-bg);--paper:var(--pk-editorial-surface);--accent:var(--pk-editorial-gold);background:var(--bg);color:var(--ink);font-family:var(--pk-font);color-scheme:light}
+html[data-rw-theme=dark] body.management-guide{color-scheme:dark}
+body.management-guide :is(.content,#handbook,.sidebar,footer) a:not(.button){color:var(--pk-editorial-gold)}
+body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.sidebar,.management-learning-brief){background:var(--paper);border-color:var(--line);color:var(--ink)}
+body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.sidebar,.management-learning-brief) :is(h2,h3,h4){color:var(--ink)}
+body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.management-learning-brief) :is(.kicker,.chapter-no,.rw-guide-index,.rw-guide-kicker,.rw-guide-heading>span,.lead){color:var(--pk-editorial-gold)}
+body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.management-learning-brief) :is(.card,.note,.rw-guide-note,.rw-guide-read,.rw-guide-filter,.flow b,.key,th,.chapter-no span,.rw-guide-hero-stats>div){background:var(--pk-editorial-soft);border-color:var(--line);color:var(--ink)}
+body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero) .warning{background:var(--pk-editorial-soft);border-color:var(--pk-editorial-warning);color:var(--pk-editorial-text)}
+body.management-guide .rw-guide-filter :is(input,select){background:var(--pk-editorial-bg);border-color:var(--line);color:var(--ink)}
+body.management-guide :is(.chapter,.rw-guide-chapter) :is(td,th,.steps li){border-color:var(--line)}
+body.management-guide .steps li::before{background:var(--pk-editorial-action);color:var(--pk-editorial-action-ink)}
+body.management-guide .sidebar a:hover{background:var(--pk-editorial-soft)}
+body.management-guide .metric,body.management-guide .flow span{color:var(--pk-editorial-gold)}
+body.management-guide .rw-guide .rw-guide-link{color:var(--pk-editorial-gold)}
+body.management-guide .rw-guide button,body.management-guide #rwThemeToggle{background:var(--pk-editorial-action);border-color:var(--pk-editorial-line);color:var(--pk-editorial-action-ink);font:650 .875rem/1.4 var(--pk-font);min-height:44px;text-transform:none;letter-spacing:0}
+body.management-guide #rwThemeToggle{border-radius:6px;padding:8px 13px}
+body.management-guide .rw-guide button:hover,body.management-guide #rwThemeToggle:hover{background:var(--pk-editorial-action-hover)}
+body.management-guide footer{color:var(--pk-editorial-muted)}
+body.management-guide .management-learning-brief{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.7vw,25px);margin-bottom:20px;scroll-margin-top:90px}
+body.management-guide .management-brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+body.management-guide .management-brief-grid>div{background:var(--pk-editorial-soft);border:1px solid var(--line);border-radius:8px;padding:13px;min-width:0}
+body.management-guide .management-brief-grid dt{font-weight:700;color:var(--pk-editorial-gold)}
+body.management-guide .management-brief-grid dd{margin:4px 0 0;overflow-wrap:anywhere}
+@media(max-width:650px){body.management-guide .management-brief-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{
+ body.management-guide{background:white!important;color:#202020!important}
+ body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.management-learning-brief,.card,.note,.warning,.rw-guide-note,.rw-guide-read,.management-brief-grid>div,.rw-guide-brief-grid>div,th,td){background:white!important;color:#202020!important;border-color:#aaa!important}
+ body.management-guide :is(.chapter,.rw-guide-chapter,.rw-guide-hero,.management-learning-brief) :is(h2,h3,h4,p,dt,dd,span,li,a,th,td){color:#202020!important}
+ body.management-guide .management-brief-grid>div,body.management-guide .rw-guide-brief-grid>div{break-inside:avoid}
+ body.management-guide #rwThemeToggle,body.management-guide .topbar{display:none!important}
+}
+body.management-guide main>.note{background:var(--pk-editorial-soft);color:var(--pk-editorial-text);border-color:var(--pk-editorial-gold)}
+@media print{body.management-guide main>.note{background:white!important;color:#202020!important;border-color:#aaa!important}}

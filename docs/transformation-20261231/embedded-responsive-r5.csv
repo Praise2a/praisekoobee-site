@@ -1,0 +1,37 @@
+course,theme,width,baseline overflow,revised overflow,baseline unclipped offenders,revised unclipped offenders,result
+oee-ooe-and-teep,light,320,138,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,light,375,83,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,light,390,68,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,light,430,28,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,light,768,0,0,,,PASS
+oee-ooe-and-teep,light,1024,0,0,,,PASS
+oee-ooe-and-teep,light,1366,0,0,,,PASS
+oee-ooe-and-teep,light,1440,0,0,,,PASS
+oee-ooe-and-teep,light,1920,0,0,,,PASS
+oee-ooe-and-teep,dark,320,138,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,dark,375,83,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,dark,390,68,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,dark,430,28,0,LABEL::; SELECT::,,PASS
+oee-ooe-and-teep,dark,768,0,0,,,PASS
+oee-ooe-and-teep,dark,1024,0,0,,,PASS
+oee-ooe-and-teep,dark,1366,0,0,,,PASS
+oee-ooe-and-teep,dark,1440,0,0,,,PASS
+oee-ooe-and-teep,dark,1920,0,0,,,PASS
+line-balancing,light,320,54,0,SPAN::,,PASS
+line-balancing,light,375,49,0,SPAN::,,PASS
+line-balancing,light,390,48,0,SPAN::,,PASS
+line-balancing,light,430,44,0,SPAN::,,PASS
+line-balancing,light,768,0,0,,,PASS
+line-balancing,light,1024,0,0,,,PASS
+line-balancing,light,1366,0,0,,,PASS
+line-balancing,light,1440,0,0,,,PASS
+line-balancing,light,1920,0,0,,,PASS
+line-balancing,dark,320,0,0,,,PASS
+line-balancing,dark,375,0,0,,,PASS
+line-balancing,dark,390,0,0,,,PASS
+line-balancing,dark,430,0,0,,,PASS
+line-balancing,dark,768,0,0,,,PASS
+line-balancing,dark,1024,0,0,,,PASS
+line-balancing,dark,1366,0,0,,,PASS
+line-balancing,dark,1440,0,0,,,PASS
+line-balancing,dark,1920,0,0,,,PASS
