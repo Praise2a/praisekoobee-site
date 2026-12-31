@@ -359,6 +359,16 @@ a.card:hover .expand{color:var(--accent)}
 .prose .refs{font-size:.84rem;color:var(--muted);padding-left:20px}
 .prose .refs li{margin-bottom:8px}
 .elems .ltr{white-space:nowrap}
+.sc-stages{list-style:none;margin:8px 0 32px;padding:0;counter-reset:none;position:relative}
+.sc-stages li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;margin:0;padding:0 0 20px;border:0;background:none;scroll-margin-top:96px}
+.sc-stages.seq li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.sc-stages .sc-badge{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);font-family:var(--display);font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.sc-stages .sc-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:18px 22px 18px}
+.sc-stages li:target .sc-card{border-color:var(--accent)}
+.sc-stages .sc-step{margin:0 0 2px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sc-stages .sc-name{margin:0 0 8px;font-family:var(--display);font-size:1.35rem;font-weight:500;color:var(--paper);line-height:1.2}
+.sc-stages .sc-body{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65}
+@media(max-width:560px){.sc-stages li{grid-template-columns:40px minmax(0,1fr);gap:12px}.sc-stages .sc-badge{width:40px;height:40px;font-size:1.25rem}.sc-stages.seq li:not(:last-child)::before{left:19px;top:40px}.sc-stages .sc-card{padding:14px 14px}}
 .gap{background:rgba(200,120,60,.07);border:1px solid rgba(200,120,60,.35);padding:20px 22px;margin:28px 0}
 .gap p{color:var(--muted);font-size:.92rem;margin:0}
 .gap b{color:var(--accent);display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
@@ -692,14 +702,14 @@ footer{padding:72px 0 40px}
         <p>The One-Page Gate Case is powered by PROFIT, a methodology rather than a form. The six elements that spell PROFIT are a required sequence of reasoning. The one-page constraint is a consequence of that reasoning being disciplined, not the goal in itself.</p>
 
         <h2 id="method-the-six-elements">The six elements</h2>
-        <ul class="elems">
-          <li id="method-element-1"><span class="ltr">P</span><div><b>Problem</b><span>What is wrong, where, how big, and what it costs to leave alone. Stated as a condition, never as a missing solution. "The transformer is at end of life" is a problem. "We need a new transformer" is a recommendation wearing a problem's clothes.</span></div></li>
-          <li id="method-element-2"><span class="ltr">R</span><div><b>Recommendation</b><span>One course of action, stated plainly, second on the page. A case that recommends two things has not finished its analysis. Putting the answer here rather than at the end is what lets a reader decide how much of the rest they need.</span></div></li>
-          <li id="method-element-3"><span class="ltr">O</span><div><b>Options</b><span>The alternatives genuinely considered, including doing nothing, and why each was rejected. Placed after the recommendation, options do the job they are actually for: proving the answer survived comparison rather than building suspense toward it.</span></div></li>
-          <li id="method-element-4"><span class="ltr">F</span><div><b>Financial impact</b><span>What it costs, what it returns, over what period, and on what assumptions. Assumptions stated openly. A case with no visible assumptions is not conservative, it is unexaminable.</span></div></li>
-          <li id="method-element-5"><span class="ltr">I</span><div><b>Implementation</b><span>How it gets done, by whom, in what sequence, and what has to be true for that sequence to hold. This is where most approved projects quietly die, so it belongs in the decision, not in a follow-up document.</span></div></li>
-          <li id="method-element-6"><span class="ltr">T</span><div><b>Threats</b><span>What could go wrong, what it would cost, and what reduces the exposure. Last in the sequence and never optional.</span></div></li>
-        </ul>
+        <ol class="sc-stages">
+<li id="method-element-1"><div class="sc-badge" aria-hidden="true">P</div><div class="sc-card"><p class="sc-step">Element 1 of 6</p><h3 class="sc-name">Problem</h3><p class="sc-body">What is wrong, where, how big, and what it costs to leave alone. Stated as a condition, never as a missing solution. "The transformer is at end of life" is a problem. "We need a new transformer" is a recommendation wearing a problem's clothes.</p></div></li>
+<li id="method-element-2"><div class="sc-badge" aria-hidden="true">R</div><div class="sc-card"><p class="sc-step">Element 2 of 6</p><h3 class="sc-name">Recommendation</h3><p class="sc-body">One course of action, stated plainly, second on the page. A case that recommends two things has not finished its analysis. Putting the answer here rather than at the end is what lets a reader decide how much of the rest they need.</p></div></li>
+<li id="method-element-3"><div class="sc-badge" aria-hidden="true">O</div><div class="sc-card"><p class="sc-step">Element 3 of 6</p><h3 class="sc-name">Options</h3><p class="sc-body">The alternatives genuinely considered, including doing nothing, and why each was rejected. Placed after the recommendation, options do the job they are actually for: proving the answer survived comparison rather than building suspense toward it.</p></div></li>
+<li id="method-element-4"><div class="sc-badge" aria-hidden="true">F</div><div class="sc-card"><p class="sc-step">Element 4 of 6</p><h3 class="sc-name">Financial impact</h3><p class="sc-body">What it costs, what it returns, over what period, and on what assumptions. Assumptions stated openly. A case with no visible assumptions is not conservative, it is unexaminable.</p></div></li>
+<li id="method-element-5"><div class="sc-badge" aria-hidden="true">I</div><div class="sc-card"><p class="sc-step">Element 5 of 6</p><h3 class="sc-name">Implementation</h3><p class="sc-body">How it gets done, by whom, in what sequence, and what has to be true for that sequence to hold. This is where most approved projects quietly die, so it belongs in the decision, not in a follow-up document.</p></div></li>
+<li id="method-element-6"><div class="sc-badge" aria-hidden="true">T</div><div class="sc-card"><p class="sc-step">Element 6 of 6</p><h3 class="sc-name">Threats</h3><p class="sc-body">What could go wrong, what it would cost, and what reduces the exposure. Last in the sequence and never optional.</p></div></li>
+</ol>
 
         <h3>Why the recommendation comes second</h3>
         <p>Most business case formats build toward the recommendation. Problem, then analysis, then options weighed, then the conclusion at the bottom. It reads like an argument being constructed, which is how the author experienced the work.</p>

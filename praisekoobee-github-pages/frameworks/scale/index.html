@@ -361,7 +361,7 @@ a.card:hover .expand{color:var(--accent)}
 .elems .ltr{white-space:nowrap}
 .sc-stages{list-style:none;margin:8px 0 32px;padding:0;counter-reset:none;position:relative}
 .sc-stages li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;margin:0;padding:0 0 20px;border:0;background:none;scroll-margin-top:96px}
-.sc-stages li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.sc-stages.seq li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--line))}
 .sc-stages .sc-badge{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);font-family:var(--display);font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
 .sc-stages .sc-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:18px 22px 18px}
 .sc-stages li:target .sc-card{border-color:var(--accent)}
@@ -370,7 +370,7 @@ a.card:hover .expand{color:var(--accent)}
 .sc-stages .sc-body{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65}
 .sc-stages .sc-gate{margin:14px 0 0;padding:10px 14px;border-radius:4px;background:rgba(168,134,69,.12);border:1px solid rgba(168,134,69,.35);color:var(--paper);font-size:.9rem;line-height:1.6;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
 .sc-stages .sc-gate b{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-@media(max-width:560px){.sc-stages li{grid-template-columns:40px minmax(0,1fr);gap:12px}.sc-stages .sc-badge{width:40px;height:40px;font-size:1.25rem}.sc-stages li:not(:last-child)::before{left:19px;top:40px}.sc-stages .sc-card{padding:14px 14px}.sc-stages .sc-gate{grid-template-columns:1fr;gap:2px}}
+@media(max-width:560px){.sc-stages li{grid-template-columns:40px minmax(0,1fr);gap:12px}.sc-stages .sc-badge{width:40px;height:40px;font-size:1.25rem}.sc-stages.seq li:not(:last-child)::before{left:19px;top:40px}.sc-stages .sc-card{padding:14px 14px}.sc-stages .sc-gate{grid-template-columns:1fr;gap:2px}}
 .gap{background:rgba(200,120,60,.07);border:1px solid rgba(200,120,60,.35);padding:20px 22px;margin:28px 0}
 .gap p{color:var(--muted);font-size:.92rem;margin:0}
 .gap b{color:var(--accent);display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
@@ -708,7 +708,7 @@ footer{padding:72px 0 40px}
         <p>SCALE separates the two questions. Each product mix gets a target built from its own batches over the last full twelve months. Leadership chooses how far above the median that target sits, according to what it will commit to in return. Each day, the plant target is built up from the targets of the mixes that actually ran, weighted by tons.</p>
 
         <h2 id="method-the-five-stages">The five stages</h2>
-        <ol class="sc-stages">
+        <ol class="sc-stages seq">
           <li id="method-element-1"><div class="sc-badge" aria-hidden="true">S</div><div class="sc-card"><p class="sc-step">Stage 1 of 5</p><h3 class="sc-name">Screen</h3><p class="sc-body">Take the last full twelve months of batch yields for each mix. Check that each mix is stable on an individuals chart, then test whether the mixes differ from one another (Kruskal-Wallis).</p><p class="sc-gate"><b>Gate</b><span>Use separate targets only if the mixes differ, otherwise pool them. Find and correct special-cause signals before the baseline is accepted.</span></p></div></li>
           <li id="method-element-2"><div class="sc-badge" aria-hidden="true">C</div><div class="sc-card"><p class="sc-step">Stage 2 of 5</p><h3 class="sc-name">Calibrate</h3><p class="sc-body">For each mix, compute the ventile cut points of batch yield, with bootstrap intervals to show how uncertain each one is. Then show what each candidate step would mean: the plant target, the shortfall in tons and the share of batches that would meet it.</p><p class="sc-gate"><b>Gate</b><span>Report the consequence of every candidate step, not a single number.</span></p></div></li>
           <li id="method-element-3"><div class="sc-badge" aria-hidden="true">A</div><div class="sc-card"><p class="sc-step">Stage 3 of 5</p><h3 class="sc-name">Agree</h3><p class="sc-body">Leadership selects the step according to the improvement commitments it is willing to make, matched to the stage the organization has reached in the Six Sigma Maturity Model.</p><p class="sc-gate"><b>Gate</b><span>The median is the lowest step. Record the owner, the commitment and the due date. No commitment, no step above the median.</span></p></div></li>

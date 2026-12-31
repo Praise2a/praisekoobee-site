@@ -359,6 +359,16 @@ a.card:hover .expand{color:var(--accent)}
 .prose .refs{font-size:.84rem;color:var(--muted);padding-left:20px}
 .prose .refs li{margin-bottom:8px}
 .elems .ltr{white-space:nowrap}
+.sc-stages{list-style:none;margin:8px 0 32px;padding:0;counter-reset:none;position:relative}
+.sc-stages li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;margin:0;padding:0 0 20px;border:0;background:none;scroll-margin-top:96px}
+.sc-stages.seq li:not(:last-child)::before{content:"";position:absolute;left:25px;top:52px;bottom:0;width:2px;background:linear-gradient(var(--accent),var(--line))}
+.sc-stages .sc-badge{width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);background:var(--panel);color:var(--accent);font-family:var(--display);font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.sc-stages .sc-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:18px 22px 18px}
+.sc-stages li:target .sc-card{border-color:var(--accent)}
+.sc-stages .sc-step{margin:0 0 2px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sc-stages .sc-name{margin:0 0 8px;font-family:var(--display);font-size:1.35rem;font-weight:500;color:var(--paper);line-height:1.2}
+.sc-stages .sc-body{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65}
+@media(max-width:560px){.sc-stages li{grid-template-columns:40px minmax(0,1fr);gap:12px}.sc-stages .sc-badge{width:40px;height:40px;font-size:1.25rem}.sc-stages.seq li:not(:last-child)::before{left:19px;top:40px}.sc-stages .sc-card{padding:14px 14px}}
 .gap{background:rgba(200,120,60,.07);border:1px solid rgba(200,120,60,.35);padding:20px 22px;margin:28px 0}
 .gap p{color:var(--muted);font-size:.92rem;margin:0}
 .gap b{color:var(--accent);display:block;margin-bottom:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
@@ -707,25 +717,25 @@ footer{padding:72px 0 40px}
         <div class="pull">POST defines the metric so it can be trusted. AT confirms it is worth tracking. LAB puts it to work every day.</div>
 
         <h3 id="method-post-clarity-ownership-and-visibility">POST: clarity, ownership and visibility</h3>
-        <ul class="elems">
-          <li><span class="ltr">P</span><div><b>Predictive</b><span>Built on leading indicators that give early warning, not lagging results reported after the fact. If the measure only tells you what already happened, it arrives too late to change it.</span></div></li>
-          <li><span class="ltr">O</span><div><b>Owned</b><span>Assigned to a named, accountable owner who tracks it and acts when it moves. A person, not a function, and someone with the authority to change the thing being measured. A measure owned by someone who can only report on it will only be reported on.</span></div></li>
-          <li><span class="ltr">S</span><div><b>Standardized</b><span>Calculated the same way, from the same source, every time, so the number itself is trusted. If two people pulling it from the same system get different answers, the measure is finished, and no explanation in the meeting recovers it.</span></div></li>
-          <li><span class="ltr">T</span><div><b>Transparent</b><span>Visible and easy to read at a glance, so performance and progress are clear to everyone who depends on it.</span></div></li>
-        </ul>
+        <ol class="sc-stages">
+<li><div class="sc-badge" aria-hidden="true">P</div><div class="sc-card"><p class="sc-step">Check 1 of 9</p><h3 class="sc-name">Predictive</h3><p class="sc-body">Built on leading indicators that give early warning, not lagging results reported after the fact. If the measure only tells you what already happened, it arrives too late to change it.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">O</div><div class="sc-card"><p class="sc-step">Check 2 of 9</p><h3 class="sc-name">Owned</h3><p class="sc-body">Assigned to a named, accountable owner who tracks it and acts when it moves. A person, not a function, and someone with the authority to change the thing being measured. A measure owned by someone who can only report on it will only be reported on.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">S</div><div class="sc-card"><p class="sc-step">Check 3 of 9</p><h3 class="sc-name">Standardized</h3><p class="sc-body">Calculated the same way, from the same source, every time, so the number itself is trusted. If two people pulling it from the same system get different answers, the measure is finished, and no explanation in the meeting recovers it.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">T</div><div class="sc-card"><p class="sc-step">Check 4 of 9</p><h3 class="sc-name">Transparent</h3><p class="sc-body">Visible and easy to read at a glance, so performance and progress are clear to everyone who depends on it.</p></div></li>
+</ol>
 
         <h3 id="method-at-strategic-alignment-and-focus">AT: strategic alignment and focus</h3>
-        <ul class="elems">
-          <li><span class="ltr">A</span><div><b>Aligned</b><span>Directly linked to a business objective or strategic priority. If it does not ladder up, it does not belong.</span></div></li>
-          <li><span class="ltr">T</span><div><b>Targeted, time-bound, tight</b><span>Carries a clear target and a defined timeframe, so anyone can tell at a glance whether it is on track. The target needs a stated basis. One that appeared without a derivation gets treated as arbitrary, so missing it carries no weight and beating it carries no credit.</span></div></li>
-        </ul>
+        <ol class="sc-stages">
+<li><div class="sc-badge" aria-hidden="true">A</div><div class="sc-card"><p class="sc-step">Check 5 of 9</p><h3 class="sc-name">Aligned</h3><p class="sc-body">Directly linked to a business objective or strategic priority. If it does not ladder up, it does not belong.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">T</div><div class="sc-card"><p class="sc-step">Check 6 of 9</p><h3 class="sc-name">Targeted, time-bound, tight</h3><p class="sc-body">Carries a clear target and a defined timeframe, so anyone can tell at a glance whether it is on track. The target needs a stated basis. One that appeared without a derivation gets treated as arbitrary, so missing it carries no weight and beating it carries no credit.</p></div></li>
+</ol>
 
         <h3 id="method-lab-execution-and-effectiveness">LAB: execution and effectiveness</h3>
-        <ul class="elems">
-          <li><span class="ltr">L</span><div><b>Limited</b><span>Kept to a small set, typically five to seven KPIs per team, so attention is not spread across too many numbers.</span></div></li>
-          <li><span class="ltr">A</span><div><b>Actionable</b><span>When it moves outside its range, it triggers a defined action or decision, not just a conversation.</span></div></li>
-          <li><span class="ltr">B</span><div><b>Balanced</b><span>Mixes leading and lagging indicators across quality, cost, delivery and people, so improving one does not quietly damage another.</span></div></li>
-        </ul>
+        <ol class="sc-stages">
+<li><div class="sc-badge" aria-hidden="true">L</div><div class="sc-card"><p class="sc-step">Check 7 of 9</p><h3 class="sc-name">Limited</h3><p class="sc-body">Kept to a small set, typically five to seven KPIs per team, so attention is not spread across too many numbers.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">A</div><div class="sc-card"><p class="sc-step">Check 8 of 9</p><h3 class="sc-name">Actionable</h3><p class="sc-body">When it moves outside its range, it triggers a defined action or decision, not just a conversation.</p></div></li>
+<li><div class="sc-badge" aria-hidden="true">B</div><div class="sc-card"><p class="sc-step">Check 9 of 9</p><h3 class="sc-name">Balanced</h3><p class="sc-body">Mixes leading and lagging indicators across quality, cost, delivery and people, so improving one does not quietly damage another.</p></div></li>
+</ol>
 
         <h2 id="method-one-kpi-card-annotated">One KPI card, annotated</h2>
         <p>The checks are easiest to see on a single card. This is an illustrative weekly card for a caster, laid out the way a team would see it on the board, with each of the nine checks marked against it: POST on the left, AT and LAB on the right, on a wide screen.</p>
