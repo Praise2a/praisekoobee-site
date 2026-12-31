@@ -1,0 +1,12 @@
+supplemental False theme dark width 320 overflow 61
+supplemental False theme dark width 375 overflow 6
+supplemental False theme dark width 390 overflow 0
+supplemental False theme light width 320 overflow 61
+supplemental False theme light width 375 overflow 6
+supplemental False theme light width 390 overflow 0
+supplemental True theme dark width 320 overflow 61
+supplemental True theme dark width 375 overflow 6
+supplemental True theme dark width 390 overflow 0
+supplemental True theme light width 320 overflow 61
+supplemental True theme light width 375 overflow 6
+supplemental True theme light width 390 overflow 0

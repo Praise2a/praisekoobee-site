@@ -16,8 +16,8 @@
 | 4 | Industrial Simulation Center | ✅ Completed and verified live | PR #292; Pages workflow 52911879550 success; 37 production files verified exactly. |
 | 5 | Unified catalog/search | ✅ Completed and verified live (unknown dates remain noted) | PR #293; Pages workflow 52912845151 success; all 12 live assets exact. |
 | 6 | Navigation | ✅ Completed and verified live (My Learning deferred) | PR #294; Pages workflow 52913337926 success, ten live production files exact. Dashboard link follows actual Release 11. |
-| 7 | Learning Hub/role pathways | 🔵 Implemented; deployment pending | 11 distinct roles, 57 action steps, 26 original destinations retained, 78 verified routes. |
-| 8 | Lean Sensei integration | 🔴 Outstanding | Link actual lessons and applicable resources. |
+| 7 | Learning Hub/role pathways | ✅ Completed and verified live | PR #295; Pages workflow 52913878095 success, all three live assets exact. |
+| 8 | Lean Sensei integration | 🔵 Implemented; deployment pending | 595 original lessons, 128 verified resources, 386 topic-specific mappings, 209 context links; all native lesson, progress and responsive checks passed. |
 | 9 | Six Sigma Sensei integration | 🔴 Outstanding | Per-lesson audit, relevant labs; preserve learning and certificate logic. |
 | 10 | Engineering Lab enhancement | 🔴 Outstanding | Filters, sequence, screenshots, metadata, recency and guides. |
 | 11 | Personal learning dashboard | 🔴 Outstanding | Read-only adapters, local progress disclosure, validated backup/restore. |
@@ -88,3 +88,9 @@ Release 6 live: https://praisekoobee.com/?v=platform-r6; all ten changed product
 ## Release 7: role-based learning pathways
 
 [Detailed evidence](release-07-pathways.md). Five original pathways and six additional distinct specialist paths; 57 actionable steps, 26 original hrefs retained, 78 unique resource routes verified and 11 actual role launches. Original Learning Hub headline/sections/search/navigation retained, read-only positive/zero/legacy/malformed course completion evidence, no store changes, all 18 width/theme checks on isolated build. Awaiting production verification.
+
+Release 7 live: https://praisekoobee.com/learning-hub/?v=platform-r7#pathways; all three production assets byte-matched; rerun after search/navigation integration passed.
+
+## Release 8: Lean Sensei contextual practice
+
+[Full evidence](release-08-lean-sensei-integration.md). Preserved 12 independent course shells, 595 lesson IDs, curriculum, gates, assessment and engines. Contextual links to 128 verified resources: 386 topic-specific/209 conservative course-context. 595 native lesson renders, 216 scoped width/theme checks and 12 actual Mark Complete and reload/gate checks; 83 exact glossary/metric hash routes; all prior TOC/TPM/Kanban/VSM/OEE reference tests passed. Pre-existing Jishuken document overflow at 320/375 is tracked for Release 16; supplemental practice panel itself fits. Awaiting public deployment.
