@@ -1,0 +1,7 @@
+check,result
+"CRUD, filters, keyboard popup, local progress, print, JSON export/import conflict, malicious payload, confirmation, other keys unchanged",pass
+Storage blocked: explicit memory mode and downloadable backup,pass
+Corrupt local portfolio preserved; recovery session temporary,pass
+Quota/write failure: previous persisted copy unchanged; both session entries export,pass
+Concurrent-tab stale save blocked; newer project preserved,pass
+Catalog unavailable: manual portfolio remains usable,pass

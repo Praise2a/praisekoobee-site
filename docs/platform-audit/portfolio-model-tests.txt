@@ -1,0 +1,13 @@
+✔ versioned local record and private backup round-trip (3.05811ms)
+✔ required field, exact date, context, category, review status, timestamp and reference schemas (0.629419ms)
+✔ corrupt backups, oversized and prototype injection rejected; HTML-like text remains literal (4.852956ms)
+✔ merge never overwrites and rejects capacity truncation (3.158692ms)
+✔ filters, chronological sorting and descriptive evidence coverage (7.903896ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.512229
