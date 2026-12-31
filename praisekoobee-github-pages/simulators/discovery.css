@@ -1,0 +1,57 @@
+/* Simulation Center discovery. Scoped to this directory; original app engines
+ * and stylesheets remain independent. */
+#sim-directory [hidden]{display:none!important}
+.sim-discovery{padding:clamp(24px,4vw,38px);margin:clamp(24px,5vw,48px) 0 0;border:1px solid var(--line);background:var(--panel);border-radius:9px;color:var(--paper)}
+.sim-discovery h2,.sim-sequences h2,.sim-filter-results h2{font:500 clamp(1.6rem,4vw,2.5rem)/1.16 var(--display,Georgia,serif);margin:.3rem 0 .65rem;color:var(--paper)}
+.sim-discovery-intro,.sim-sequences>p:not(.eyebrow){color:var(--t3);font-size:.94rem;line-height:1.55;max-width:75ch}
+.sim-discovery form{margin-top:1.3rem}
+.sim-filter-query,.sim-filter-selects>div,.sim-share-fallback{display:grid;gap:6px;min-width:0}
+.sim-discovery label{font-size:.85rem;font-weight:650;color:var(--paper)}
+.sim-discovery input,.sim-discovery select{box-sizing:border-box;width:100%;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:5px;padding:10px 11px;background:var(--panel-2);color:var(--paper);font:inherit;font-size:.95rem;line-height:1.4}
+.sim-discovery input::placeholder{color:var(--muted);opacity:1}
+.sim-discovery select{padding-right:24px}
+.sim-filter-query input{min-height:50px}
+.sim-filter-selects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.sim-filter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:15px}
+.sim-tool-button,.sim-favorite{font:600 .86rem/1.3 var(--body,sans-serif);min-height:44px;border:1px solid var(--line);border-radius:5px;padding:9px 14px;background:var(--panel-2);color:var(--paper);cursor:pointer;white-space:normal;text-align:left}
+.sim-tool-button:hover,.sim-favorite:hover{border-color:var(--accent);color:var(--accent)}
+.sim-favorite{display:inline-flex;align-items:center;gap:6px}
+.sim-favorite[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.sim-favorite-icon{font-size:1.05rem;line-height:1}
+.sim-discovery :focus-visible,.sim-sequence :focus-visible,.sim-filter-results h2:focus-visible,.sim-favorite:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sim-storage-note{margin-top:15px;font-size:.82rem;color:var(--t3);line-height:1.5}
+.sim-results-status{font-size:.87rem;font-weight:650;color:var(--paper);margin:13px 0 0}
+#sim-share-status{font-size:.84rem;color:var(--paper)}
+.sim-share-fallback{margin-top:12px}
+.sim-sequences{margin:clamp(28px,5vw,46px) 0 0}
+.sim-sequence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin-top:18px;align-items:start}
+.sim-sequence{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 15px 12px;min-width:0}
+.sim-sequence summary{font-weight:650;color:var(--paper);cursor:pointer;padding:11px 0 8px;line-height:1.4;min-height:44px}
+.sim-sequence summary span{font-weight:500;color:var(--t3);font-size:.78rem;display:block;margin-left:1.2em}
+.sim-sequence p{font-size:.88rem;color:var(--t3);line-height:1.5;margin:3px 0 10px}
+.sim-sequence ol{font-size:.85rem;color:var(--t3);padding-left:1.45em;margin:0;line-height:1.45}
+.sim-sequence li+li{margin-top:5px}
+.sim-sequence a{display:inline-block;min-height:44px;padding:8px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sim-filter-results{padding:clamp(30px,5vw,58px) 0}
+.sim-filter-results h2{margin-bottom:20px}
+.sim-filter-results #sim-empty-results{padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:6px;color:var(--paper);line-height:1.5}
+.sim-lesson-matches{background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:12px}
+.sim-lesson-matches ul{margin-top:7px!important}
+.sim-lesson-matches a{display:inline-block;min-height:36px;padding:7px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sim-lesson-matches li+li{margin-top:2px}
+.sim-lesson-matches p{font-size:.8rem!important;color:var(--t3)}
+:root[data-theme="light"] .sim-discovery,:root[data-theme="light"] .sim-sequence{background:#fff;color:#211b13}
+:root[data-theme="light"] .sim-discovery h2,:root[data-theme="light"] .sim-discovery label,:root[data-theme="light"] .sim-results-status,:root[data-theme="light"] .sim-sequence summary,:root[data-theme="light"] .sim-filter-results h2,:root[data-theme="light"] #sim-share-status{color:#211b13}
+:root[data-theme="light"] .sim-discovery input,:root[data-theme="light"] .sim-discovery select,:root[data-theme="light"] .sim-tool-button,:root[data-theme="light"] .sim-favorite{background:#faf9f5;color:#211b13;border-color:#9e927c}
+:root[data-theme="light"] .sim-discovery input::placeholder{color:#62564a}
+:root[data-theme="light"] .sim-tool-button:hover,:root[data-theme="light"] .sim-favorite:hover,:root[data-theme="light"] .sim-favorite[aria-pressed="true"],:root[data-theme="light"] .sim-sequence a,:root[data-theme="light"] .sim-lesson-matches a{color:#74551f;border-color:#74551f}
+:root[data-theme="light"] .sim-discovery :focus-visible,:root[data-theme="light"] .sim-sequence :focus-visible,:root[data-theme="light"] .sim-favorite:focus-visible{outline-color:#74551f}
+@media(max-width:1000px){.sim-filter-selects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.sim-discovery{padding:18px 15px}.sim-filter-selects{grid-template-columns:minmax(0,1fr);gap:10px}.sim-filter-actions{align-items:stretch}.sim-filter-actions button{flex:1 1 110px;text-align:center}.sim-filter-actions #sim-share-status{flex-basis:100%}.sim-sequence-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sim-discovery *,.sim-sequences *,.sim-filter-results *{scroll-behavior:auto!important;transition:none!important}}
+/* Visible control boundaries and focus positioning below the sticky site header. */
+.sim-discovery,.sim-discovery input,.sim-discovery select,.sim-discovery button,.sim-filter-results h2,.sim-sequence{scroll-margin-top:108px}
+:root:not([data-theme="light"]) .sim-discovery :is(input,select,button),:root:not([data-theme="light"]) .sim-favorite{border-color:#786b59}
+:root:not([data-theme="light"]) .sim-discovery button:hover,:root:not([data-theme="light"]) .sim-favorite:hover,:root:not([data-theme="light"]) .sim-favorite[aria-pressed="true"]{border-color:var(--accent)}
+:root[data-theme="light"] .sim-discovery :is(input,select,button),:root[data-theme="light"] .sim-favorite{border-color:#91836d}
+:root[data-theme="light"] .sim-discovery button:hover,:root[data-theme="light"] .sim-favorite:hover,:root[data-theme="light"] .sim-favorite[aria-pressed="true"]{border-color:#74551f}
