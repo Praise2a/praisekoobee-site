@@ -1,7 +1,7 @@
 /* 3D Dual-Funnel for the Koobee Method map (home page, /frameworks/, Learning Hub).
    Two funnels meeting at the G3 chamber. Gold orbs are projects: they enter at G0, gather at G2, and the next one enters G3
    only after one has left it for G4 (the limit of 3 is an example). It never turns by itself: drag sideways or use the left and right
-   arrow keys (up to about 57 degrees either way); the centre line always stays level (flat-on orthographic camera). Lights the part of the funnel where the chosen
+   arrow keys; the centre line always stays level (flat-on orthographic camera). Lights the part of the funnel where the chosen
    framework acts. Loads three.js lazily; if that fails the SVG funnel in the page stays. Respects prefers-reduced-motion. */
 (function () {
   window.__pkF3d = 1;   // the head script keeps the first-paint hold only while this has not run
@@ -128,40 +128,33 @@
 
     /* camera: flat-on, turns about the vertical axis only, so the centre line stays level */
     var W = 1, H = 1, yaw = 0.42, drag = null, visible = false, raf = 0, last = 0;
-    var LS = 68;   /* height of the label strip under the funnel, px */
     function size() {
-      var b = cv.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height); LS = W < 560 ? 54 : 68;
+      var b = cv.getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height);
       var dpr = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
-      /* the funnel gets the area above the label strip; the camera centre sits in the middle of that area */
-      var area = H - LS, sc = Math.min(W / 13.6, area / 6.0);
-      cam.left = -W / 2 / sc; cam.right = W / 2 / sc; cam.top = (area / 2) / sc; cam.bottom = -(H - area / 2) / sc; cam.updateProjectionMatrix();
+      var asp = W / H, needW = W < 560 ? 15.5 : 13.6, needH = W < 560 ? 11 : 7.6, hh = Math.max(needH / 2, needW / (2 * asp));
+      cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.updateProjectionMatrix();
     }
     /* turning stops well before end-on, so the labels and their lines never run across the funnel */
-    function clampYaw(v) { return Math.max(-1.0, Math.min(1.0, v)); }
+    function clampYaw(v) { return Math.max(-0.7, Math.min(0.7, v)); }
     function place() { cam.position.set(Math.sin(yaw) * 30, 0, Math.cos(yaw) * 30); cam.lookAt(0, 0, 0); }
 
-    /* labels: one even row under the funnel, in the order the gates appear on screen, each tied to its ring by a leader line */
+    /* labels, alternating above and below, with leader lines */
     var lay = document.createElement('div'); lay.className = 'pk-f3d-labels'; lay.setAttribute('aria-hidden', 'true');
     var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'pk-f3d-leaders'); svg.setAttribute('aria-hidden', 'true');
     wrap.appendChild(svg); wrap.appendChild(lay);
     var labs = GATES.map(function (g) {
       var d = document.createElement('div'); d.className = 'pk-f3d-lab' + (g.neck ? ' neck' : ''); d.innerHTML = '<b>' + g.id + '</b><span>' + g.name + '</span>'; lay.appendChild(d);
-      var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'), dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', '3.2'); svg.appendChild(ln); svg.appendChild(dot);
-      return { g: g, d: d, ln: ln, dot: dot, px: 0, py: 0, on: null };
+      var ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); svg.appendChild(ln); return { g: g, d: d, ln: ln, lx: 0, px: 0, py: 0, on: null };
     });
     var v3 = new THREE.Vector3();
     function layoutLabels() {
-      cam.updateMatrixWorld(); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var n = labs.length, narrow = W < 560, gapPx = narrow ? 4 : 14, side = narrow ? 6 : 14;
-      var bw = Math.min(132, (W - 2 * side - gapPx * (n - 1)) / n), bh = narrow ? 40 : 46, rowW = n * bw + (n - 1) * gapPx, x0 = (W - rowW) / 2, top = H - bh - (narrow ? 8 : 12);
-      labs.forEach(function (o) { v3.set(o.g.x * LX, -r(o.g.x) * LR, 0).project(cam); o.px = (v3.x * 0.5 + 0.5) * W; o.py = (-v3.y * 0.5 + 0.5) * H; });
-      var order = labs.slice().sort(function (a, b) { return a.px - b.px; });
-      order.forEach(function (o, i) {
-        var cx = x0 + i * (bw + gapPx) + bw / 2, on = rings1 || inFocus(o.g.x);
-        if (o.on !== on) { o.on = on; o.d.classList.toggle('lit', !!focus && on); o.ln.setAttribute('class', on ? 'on' : ''); o.dot.setAttribute('class', on ? 'on' : ''); }
-        o.d.style.width = bw + 'px'; o.d.style.height = bh + 'px'; o.d.style.left = (cx - bw / 2) + 'px'; o.d.style.top = top + 'px'; o.d.style.fontSize = narrow ? '8.8px' : '';
-        o.ln.setAttribute('x1', o.px); o.ln.setAttribute('y1', o.py); o.ln.setAttribute('x2', cx); o.ln.setAttribute('y2', top);
-        o.dot.setAttribute('cx', o.px); o.dot.setAttribute('cy', o.py);
+      cam.updateMatrixWorld(); var bw = Math.min(124, Math.max(86, W * 0.12)), gap = bw + 8, bh = 46; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      labs.forEach(function (o) { var rr = r(o.g.x) * LR * (o.g.up ? 1 : -1); v3.set(o.g.x * LX, rr, 0).project(cam); o.px = (v3.x * 0.5 + 0.5) * W; o.py = (-v3.y * 0.5 + 0.5) * H; o.lx = o.px; });
+      [true, false].forEach(function (u) { var side = labs.filter(function (o) { return o.g.up === u; }).sort(function (a, b) { return a.px - b.px; }); for (var it = 0; it < 40; it++) { for (var q = 1; q < side.length; q++) { var d = side[q].lx - side[q - 1].lx; if (d < gap) { var s = (gap - d) / 2; side[q].lx += s; side[q - 1].lx -= s; } } side.forEach(function (o) { o.lx = Math.max(bw / 2 + 4, Math.min(W - bw / 2 - 4, o.lx)); }); } });
+      labs.forEach(function (o) {
+        var up = o.g.up, on = rings1 || inFocus(o.g.x); if (o.on !== on) { o.on = on; o.d.classList.toggle('lit', !!focus && on); o.ln.setAttribute('class', on ? 'on' : ''); }
+        o.d.style.width = bw + 'px'; o.d.style.left = (o.lx - bw / 2) + 'px'; o.d.style.top = up ? '8px' : (H - bh - 8) + 'px';
+        var ey = up ? 8 + bh : H - bh - 8; o.ln.setAttribute('x1', o.px); o.ln.setAttribute('y1', o.py); o.ln.setAttribute('x2', o.lx); o.ln.setAttribute('y2', ey);
       });
     }
     /* counter under the figure */
