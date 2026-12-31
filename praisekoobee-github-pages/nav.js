@@ -14,27 +14,100 @@
   var menuInner = menuRoot && menuRoot.querySelector('.inner');
   var topList = nav.querySelector('.wrap > ul');
   var enhanced = !frozenApp && !!(topList && menuInner && topList.querySelector('a[data-sec="hub"]'));
-  // Shared guide destinations are available even on earlier editorial pages
-  // that have not yet regenerated the canonical header markup.
-  function guideLink(id, after, href, title, detail, desktop) {
-    var container = document.getElementById(id);
-    if (!container || container.querySelector('a[href="' + href + '"]')) return;
-    var origin = container.querySelector('a[href="' + after + '"]');
-    if (!origin) return;
-    var link = document.createElement('a'); link.href = href;
-    if (desktop) { var b = document.createElement('b'); b.textContent = title; link.appendChild(b); }
-    else link.appendChild(document.createTextNode(title));
-    var small = document.createElement('small'); small.textContent = detail; link.appendChild(small);
-    origin.insertAdjacentElement('afterend', link);
+  // One canonical information architecture for existing editorial headers.
+  // Preserve the underlying page routes and standalone application chrome.
+  var groups = {
+    method: {overview:['Method overview','/frameworks/','See how all eight frameworks work together'], groups:[
+      ['Portfolio & strategy',[
+        ['Dual-Funnel Stage-Gate System','/frameworks/g-framework/','G-Framework: portfolio governance and G3 WIP limit','01'],
+        ['Connected-Plant Maturity Model','/frameworks/higher-sid/','H.I.G.H.E.R. S.I.D.: cross-department systems thinking','06']]],
+      ['Measurement & performance',[
+        ['Actionable KPI Architecture','/frameworks/post-at-lab/','POST AT LAB: performance measurement','04'],
+        ['SCALE','/frameworks/scale/','Yield targets by product mix','08'],
+        ['DIFT Downtime Index','/frameworks/dift-index/','Prioritize downtime and reliability losses','02']]],
+      ['Investment & implementation',[
+        ['One-Page Gate Case','/frameworks/profit/','PROFIT: capital and gate decisions','03'],
+        ['G2 Readiness Filter','/frameworks/petrol/','PETROL: feasibility and operational readiness','05'],
+        ['4D Capital Revalidation Protocol','/frameworks/4d-approach/','Discover, Design, Decide, Deliver','07']]]
+    ]},
+    hub: {overview:['Learning Hub','/learning-hub/','Explore all professional learning resources'], groups:[
+      ['Learn',[
+        ['Lean Sensei','/lean-sensei/','Twelve courses with worked arithmetic'],
+        ['Six Sigma Sensei','/six-sigma-sensei/','Belt training and practice exams'],
+        ['Learning pathways','/learning-hub/#pathways','Find a role-based starting point'],
+        ['Training resources','/learning-hub/#learn','Courses and professional development']]],
+      ['Apply & develop',[
+        ['Industry Toolkits','/consulting/','99 consulting frameworks, explained'],
+        ['Templates and Tools','/library/templates/','Practical tools and downloadable forms'],
+        ['Self-Assessment','/assessment/','Assess operational excellence maturity'],
+        ['My Learning','/dashboard/','Resume your learning and track progress']]],
+      ['Reference',[
+        ['Glossary','/library/glossary/','Lean terms and worked definitions'],
+        ['Industry Metrics','/library/industry-metrics/','Formulas, calculators and examples'],
+        ['Questions and Answers','/library/qa/','Practical Lean questions'],
+        ['Knowledge Library','/learning-hub/#reference','Browse the reference collection']]]
+    ]},
+    simulators:{overview:['All Simulations','/simulators/','Explore all 35 applications'], groups:[
+      ['Management',[
+        ['Plant Manager Simulator','/lean-games/plant-manager/','Run a pipe mill'],
+        ['ReliabilityWorks','/reliabilityworks/','Manage maintenance and reliability']]],
+      ['Engineering',[
+        ['Engineering Lab','/learning-hub/engineering-lab/','11 engineering laboratories'],
+        ['Applied Statistics & Analytics Lab','/lean-games/statistical-engineering-lab/','Statistical engineering studies'],
+        ['SPC & Process Capability','/lean-games/spc-lab/','Study quality and process variation'],
+        ['Reliability Engineering','/lean-games/reliability-lab/','Study asset reliability']]],
+      ['Interactive learning',[
+        ['Lean Games','/lean-games/','Ten interactive Lean games'],
+        ['Course Simulators','/simulators/#course-simulators','Twelve embedded course exercises'],
+        ['Simulator Help Guides','/simulators/guides/','All 35 guides'],
+        ['Engineering Lab guides','/learning-hub/engineering-lab/help.html','Laboratory walkthroughs'],
+        ['Lean Games guides','/lean-games/help.html','Gameplay and scoring'],
+        ['Course simulator guides','/simulators/guides/#course-guides','All twelve course guides']]]
+    ]},
+    insights:{overview:['Articles and Publications','/learning-hub/articles/','Browse published perspectives and technical writing'], groups:[
+      ['Evidence & perspectives',[
+        ['Leadership case studies','/leadership-case-studies/','Real professional experience and results'],
+        ['The Operating Brief','/#brief','Operational excellence newsletter']]],
+      ['Selected insights',[
+        ['Strategy execution','/learning-hub/articles/why-strategy-execution-fails/','Why strategy execution fails'],
+        ['Operational excellence','/learning-hub/articles/economics-of-operational-excellence/','Economics of operational excellence'],
+        ['Technical articles','/learning-hub/articles/when-a-good-oee-hides-a-bad-week/','When a good OEE hides a bad week']]]
+    ]}
+  };
+  function link(entry,desktop) {
+    var a=document.createElement('a'); a.href=entry[1];
+    if(entry[3]) a.dataset.pkFrameworkNumber=entry[3];
+    if(desktop){var b=document.createElement('b');b.textContent=entry[0];a.appendChild(b);}
+    else a.appendChild(document.createTextNode(entry[0]));
+    var small=document.createElement('small');small.textContent=entry[2];a.appendChild(small);
+    return a;
   }
-  if (enhanced) {
-    ['dd','m'].forEach(function(prefix) {
-      var desktop = prefix === 'dd';
-      guideLink(prefix+'-simulators','/simulators/','/simulators/guides/','All Simulator Help Guides','35 guides, controls and worked examples',desktop);
-      guideLink(prefix+'-simulators','/simulators/#course-simulators','/simulators/guides/#course-guides','Course simulator guides','Walkthroughs for all 12 Lean Sensei studios',desktop);
-      guideLink(prefix+'-hub','/learning-hub/#pathways','/simulators/guides/','Simulator Help Guides','Find guides for every game and lab',desktop);
-    });
-  }
+  if (enhanced) Object.keys(groups).forEach(function(key){
+    var data=groups[key],desktop=document.getElementById('dd-'+key),mobile=document.getElementById('m-'+key);
+    if(desktop){
+      var panel=desktop.querySelector('.dp');
+      if(panel){
+        desktop.classList.add('pk-nav-grouped');
+        panel.textContent='';
+        var overview=link(data.overview,true);overview.classList.add('pk-nav-overview');panel.appendChild(overview);
+        var cols=document.createElement('div');cols.className='dcols pk-nav-columns';
+        cols.style.setProperty('--pk-nav-columns',String(data.groups.length));
+        data.groups.forEach(function(group){
+          var col=document.createElement('div');col.className='dcol';
+          var heading=document.createElement('p');heading.className='dh';heading.textContent=group[0];col.appendChild(heading);
+          group[1].forEach(function(entry){col.appendChild(link(entry,true));});cols.appendChild(col);
+        });panel.appendChild(cols);
+      }
+    }
+    if(mobile){
+      mobile.classList.add('pk-nav-grouped');mobile.textContent='';
+      var over=link(data.overview,false);over.classList.add('pk-nav-overview');mobile.appendChild(over);
+      data.groups.forEach(function(group){
+        var heading=document.createElement('p');heading.className='mh';heading.textContent=group[0];mobile.appendChild(heading);
+        group[1].forEach(function(entry){mobile.appendChild(link(entry,false));});
+      });
+    }
+  });
   /* Skip link target: give the page's main landmark the id the link points to. */
   var mn = document.querySelector('main');
   if (mn && !mn.id && !document.getElementById('main')) mn.id = 'main';
@@ -54,7 +127,7 @@
   var cur = '';
   SECTIONS.forEach(function (s) { if (s[1].test(path)) cur = s[0]; });
   if (enhanced && /^\/six-sigma-sensei(?:\/|$)/.test(path)) cur = 'hub';
-  if (enhanced && /^\/(lean-games|learning-hub\/engineering-lab)\//.test(path)) cur = 'simulators';
+  if (enhanced && /^\/(lean-games|learning-hub\/engineering-lab|reliabilityworks)\//.test(path)) cur = 'simulators';
   nav.querySelectorAll('a.link[data-sec]').forEach(function (a) {
     a.classList.toggle('on', a.getAttribute('data-sec') === cur);
   });
@@ -95,6 +168,7 @@
     var c = li.querySelector('.caret');
     if (open) { items.forEach(function (o) { if (o !== li) setDrop(o, false); }); place(li); }
     li.classList.toggle('open', open);
+    if(open) li.classList.remove('shut');
     if (c) c.setAttribute('aria-expanded', String(open));
   }
   items.forEach(function (li) {
@@ -122,7 +196,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     items.forEach(function (li) {
-      if (li.classList.contains('open')) { setDrop(li, false); var c = li.querySelector('.caret'); if (c) c.focus(); }
+      if (li.classList.contains('open') || li.matches(':hover')) { setDrop(li, false); li.classList.add('shut'); var c = li.querySelector('.caret'); if (c) c.focus(); }
     });
   });
 

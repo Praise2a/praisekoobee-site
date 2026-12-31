@@ -682,7 +682,7 @@ footer{padding:72px 0 40px}
 
 
 <!-- pk-nav:start -->
-<link rel="stylesheet" href="/nav.css?v=cards1"><link rel="stylesheet" href="/sharp.css?v=b2"><link rel="stylesheet" href="/home-integration.css?v=5">
+<link rel="stylesheet" href="/nav.css?v=transformation-r1"><link rel="stylesheet" href="/sharp.css?v=b2"><link rel="stylesheet" href="/home-integration.css?v=5">
 <a class="skip-link" href="#view-home">Skip to main content</a>
 <nav class="nav" aria-label="Main" data-pk-nav-enhanced>
   <div class="wrap">
@@ -729,15 +729,15 @@ footer{padding:72px 0 40px}
 <noscript><nav class="pk-nav-fallback" aria-label="Quick links without JavaScript"><a href="/learning-hub/">Learning Hub</a><a href="/simulators/">Simulators</a><a href="/dashboard/">My Learning</a><a href="/search/">Search</a><a href="/#contact">Get in Touch</a></nav></noscript>
 <!-- pk-nav:end -->
 
-<main id="view-home">
-
-<!-- 01 HERO AND IMPACT -->
+<link rel="stylesheet" href="/design-system.css?v=transform1"><link rel="stylesheet" href="/home-transformation.css?v=1">
+<main id="view-home" class="pk-design-system pk-home-transform">
+<!-- 01 HERO -->
 <section class="pk-sec first pk-hero pk-dark-hero" id="top" aria-labelledby="h-hero">
   <div class="wrap pk-herogrid pk-hero-b">
    <div class="pk-herotext">
     <p class="eyebrow">Operational Excellence &amp; Strategy Execution</p>
     <h1 id="h-hero">Strategy that reaches <em>the shift that runs it.</em></h1>
-    <p class="lede">I help manufacturing leaders choose which projects to fund, turn targets into daily work and keep improvements on track across plants.</p>
+    <p class="lede">I help manufacturing leaders choose which projects to fund, turn strategic priorities into daily work and sustain operational improvements across plants.</p>
     <p class="pk-proof">I led the business system across eight steel and tubular mills. Today I work with executives, plant managers and improvement teams.</p>
     <div class="cta">
       <a class="btn btn-solid" data-contact href="#contact">Discuss Your Operational Challenge</a>
@@ -746,6 +746,12 @@ footer{padding:72px 0 40px}
     <div class="pk-hero-learning" aria-label="Learning and simulations"><a href="/learning-hub/">Explore the Learning Hub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2h11v11"/></svg></a><a href="/simulators/">Launch a Simulator <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div>
    </div>
    <figure class="pk-heroph" style="margin:0;width:100%;max-width:430px;justify-self:end"><img src="/img/praise-koobee-portrait-3.jpg" width="720" height="901" alt="Praise Koobee" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:720/901;object-fit:cover"></figure>
+  </div>
+</section>
+
+<!-- 02 PROFESSIONAL CREDIBILITY -->
+<section class="pk-sec pk-home-credentials" id="career-experience" aria-label="Professional credibility">
+  <div class="wrap">
     <div class="pk-metwrap">
     <p class="eyebrow pk-metlabel">Career experience</p>
     <ul class="pk-metrics" aria-label="Career experience">
@@ -758,165 +764,17 @@ footer{padding:72px 0 40px}
     <p class="pk-metnote">These achievements reflect my leadership experience at a Canadian steel and tubular manufacturer. Financial savings were reported by Finance.</p>
   </div>
 </section>
-
-<!-- 01a LEADERSHIP CASE STUDIES (proof straight after the numbers) -->
-<section class="pk-sec pk-cases-sec" id="case-studies" aria-labelledby="h-cases">
-  <div class="wrap">
-    <div class="pk-cases">
-      <p class="eyebrow">Leadership case studies</p>
-      <h2 id="h-cases" style="font-family:var(--display);font-weight:400;font-size:1.6rem;margin:8px 0 18px">Inside the mills.</h2>
-      <div class="cs-grid"><a class="cs-card" href="/leadership-case-studies/strategy-deployment/"><span class="eyebrow">Performance management</span><b>Standardizing KPI reporting across eight mills</b><small>One reporting format, targets set for each product mix and weekly reviews, so mill leaders could act on recurring gaps.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/portfolio-management/"><span class="eyebrow">Portfolio management</span><b>Leading a portfolio of 1,200+ improvement projects</b><small>A business case before entry, a limit on work in progress, and a clear line between a promising case and a result Finance reports.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/team-development/"><span class="eyebrow">People leadership</span><b>Building and leading an operational excellence team of five</b><small>Changeovers on target went from about one in seven to more than nine in ten with the crews, and held for a year. The same thinking shaped how engineers were developed.</small><span class="go">Read the case study &rarr;</span></a></div>
-      <p class="cs-more"><a href="/leadership-case-studies/">All leadership case studies</a></p>
-    </div>
-  </div>
-</section>
-
-<section id="shift-preview" aria-labelledby="shift-title" hidden>
- <div class="wrap shift-wrap">
-  <div>
-   <p class="eyebrow">Try a shift · Pipe mill</p>
-   <h2 id="shift-title">What could you make in <em>20 more minutes?</em></h2>
-   <p>A changeover takes an hour of an eight-hour shift. Move the slider to see how a shorter changeover affects output and overall equipment effectiveness (OEE).</p>
-   <a class="shift-link" href="/lean-games/oee-lab/">Open the Production Effectiveness Lab →</a>
-  </div>
-  <div class="shift-console">
-   <div class="shift-line"><label for="change-time">Changeover time</label><b data-minutes></b></div>
-   <input type="range" id="change-time" min="10" max="120" step="10" value="40">
-   <div class="shift-line"><span>10 min</span><button type="button">Reset to 60 min</button><span>120 min</span></div>
-   <div class="shift-track" aria-hidden="true"></div>
-   <div class="shift-line"><span data-runtime></span><span>480 min planned</span></div>
-   <output for="change-time" aria-live="polite" aria-atomic="true">
-    <span><b data-good></b>Good tubes</span><span><b data-oee></b>OEE</span>
-    <strong data-gain></strong>
-   </output>
-   <details><summary>How the numbers work</summary>
-    <p>In this example the mill runs at its ideal speed of 2 tubes per minute with 95% first-pass yield. Changeover is the only stop. Good tubes = (480 − changeover minutes) × 2 × 0.95. OEE = good tubes ÷ 960, expressed as a percentage. The 60-minute baseline produces 798 good tubes.</p>
-   </details>
-  </div>
- </div>
-</section>
-<script defer src="/shift-preview.js?v=1"></script>
-
-<!-- 01b PATHWAYS -->
+<!-- 03 THREE CONNECTED DESTINATIONS -->
 <section class="pk-sec pk-paths-sec" id="pathways" aria-labelledby="h-paths">
   <div class="wrap">
-    <div class="pk-path-intro"><p class="eyebrow">Where to start</p><h2 id="h-paths">Choose the work you want to do.</h2></div>
-    <div class="pk-paths">
-      <a class="pk-path" href="/advisory/"><span class="k">For organizations</span><h3>Improve Operational Performance</h3><p>Help organizations translate strategic priorities into measurable and sustainable operational results.</p><span class="go">Explore Advisory Services <i aria-hidden="true">&rarr;</i></span></a>
-      <a class="pk-path" href="/frameworks/"><span class="k">For leaders and practitioners</span><h3>Discover the Koobee Method</h3><p>Explore original frameworks developed to address practical challenges in strategy execution, performance management and complex operations.</p><span class="go">Explore the Method <i aria-hidden="true">&rarr;</i></span></a>
-      <a class="pk-path" href="/learning-hub/"><span class="k">For learners</span><h3>Build Your Capabilities</h3><p>Develop practical operational excellence skills through interactive courses, simulations, games, templates and professional resources.</p><span class="go">Explore the Learning Hub <i aria-hidden="true">&rarr;</i></span></a>
-      <a class="pk-path" href="/simulators/"><span class="k">For engineers and instructors</span><h3>Experiment in the Industrial Lab</h3><p>Investigate engineering problems, practise decisions and connect classroom principles to the manufacturing floor.</p><span class="go">Launch a Simulator <i aria-hidden="true">&rarr;</i></span></a>
+    <div class="pk-path-intro"><p class="eyebrow">Three connected experiences</p><h2 id="h-paths">Choose your destination.</h2></div>
+    <div class="pk-paths pk-home-destinations">
+      <a class="pk-path pk-home-dest" href="/advisory/"><span class="k">For organizations</span><h3>Advisory</h3><p>Solve an operational challenge. Turn strategic priorities into measurable results.</p><span class="go">Explore advisory <i aria-hidden="true">→</i></span></a>
+      <a class="pk-path pk-home-dest" href="/learning-hub/"><span class="k">For professionals &amp; students</span><h3>Learning Hub</h3><p>Build professional capabilities through courses, examples and practical resources.</p><span class="go">Start learning <i aria-hidden="true">→</i></span></a>
+      <a class="pk-path pk-home-dest" href="/simulators/"><span class="k">For practitioners &amp; instructors</span><h3>Simulators</h3><p>Practise industrial decisions and observe operational consequences.</p><span class="go">Launch a simulator <i aria-hidden="true">→</i></span></a>
     </div>
-  </div>
-</section>
-
-<!-- 02 THE KOOBEE METHOD -->
-<section class="pk-sec" id="method" aria-labelledby="h-method"><span id="frameworks"></span>
-  <div class="wrap">
-    <div class="pk-head">
-      <p class="eyebrow">The Koobee Method</p>
-      <h2 id="h-method">Eight frameworks, <em>one way of working.</em></h2>
-      <p class="lede">Each one came out of a real problem on a real line in steel and tubular operations, then was generalized once it held up across sites. They work as a set, with a stage-gate portfolio at the centre that applies the Asymmetric Funnel: the Dual-Funnel Stage-Gate System. Choose a framework to see the problem it was built for.</p>
-    </div>
-    <div class="pk-map ">
-  <div class="pk-fwrap"><svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
-  <rect class="neck" x="368" y="0" width="24" height="160"/>
-  <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
-  <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
-  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="380" y="154">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
-</svg><canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Gold dots are projects: the next one enters G3 only after one has left it. Drag it sideways, or use the left and right arrow keys, to turn it."></canvas></div>
-  <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
-  <div class="pk-tier"><h3>Core Operating Systems</h3><div class="pk-core"><a class="pk-fw" href="/frameworks/g-framework/" data-focus="all" data-rings="0" data-where="The whole funnel, G0 to G5" data-name="Dual-Funnel Stage-Gate System" data-sub="G-Framework" data-stage="Strategy execution" data-problem="Too many initiatives started and too few finished." data-text="Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 mills." data-href="/frameworks/g-framework/" data-link="Dual-Funnel Stage-Gate System"><b>Dual-Funnel Stage-Gate System</b><em>G-Framework</em><span>Governs multi-site project portfolios with a hard WIP limit at execution—pulling new initiatives only when active work finishes and tying every gate to a strategic target.</span></a><a class="pk-fw" href="/frameworks/dift-index/" data-focus="-1,-0.06" data-rings="0" data-where="G0 to G2: the DIFT Downtime Index shows why a project is needed" data-name="DIFT Downtime Index" data-sub="" data-stage="Strategy planning" data-problem="The loudest breakdown beating the most expensive one." data-text="Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site." data-href="/frameworks/dift-index/" data-link="DIFT Downtime Index"><b>DIFT Downtime Index</b><span>Prioritizes maintenance and reliability losses by scoring duration, impact, frequency, and trend—so engineering time targets the costliest breakdowns, not just the loudest ones.</span></a><a class="pk-fw" href="/frameworks/profit/" data-focus="-1,-0.06" data-rings="1" data-where="Strategy planning: the intake side, and the business case reviewed at each gate" data-name="One-Page Gate Case" data-sub="powered by PROFIT" data-stage="Strategy planning" data-problem="A business case that makes the decision maker hunt for the answer." data-text="A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. Applied in all eight mills. An article on PROFIT is in progress for ASQ’s Lean &amp; Six Sigma Review." data-href="/frameworks/profit/" data-link="One-Page Gate Case"><b>One-Page Gate Case</b><em>powered by PROFIT</em><span>Standardizes capital and CI gate reviews into a single decision-first page that pairs the recommendation with multi-criteria plant impact, options, financials, and threats.</span></a><a class="pk-fw" href="/frameworks/post-at-lab/" data-focus="-1,-0.06" data-rings="0" data-where="Strategy planning: the intake side of the funnel, G0 to G2" data-name="Actionable KPI Architecture" data-sub="POST AT LAB" data-stage="Strategy planning" data-problem="A scorecard nobody trusts." data-text="A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts." data-href="/frameworks/post-at-lab/" data-link="Actionable KPI Architecture"><b>Actionable KPI Architecture</b><em>POST AT LAB</em><span>Designs plant-floor metrics that trigger specific shift-level decisions rather than lagging reports nobody trusts.</span></a></div></div>
-  <div class="pk-tier"><h3>Supporting Frameworks</h3><div class="pk-support"><a class="pk-fw" href="/frameworks/petrol/" data-focus="-0.33,-0.06" data-rings="0" data-where="G2: the feasibility check before work enters the backlog as pullable" data-name="G2 Readiness Filter" data-sub="formerly PETROL" data-stage="Strategy planning" data-problem="An initiative that is technically sound and operationally impossible." data-text="A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot." data-href="/frameworks/petrol/" data-link="G2 Readiness Filter"><b>G2 Readiness Filter</b><em>formerly PETROL</em><span>Feasibility check at G2</span></a><a class="pk-fw" href="/frameworks/higher-sid/" data-focus="0.06,1" data-rings="0" data-where="Strategy deployment: the widening side of the funnel, G4 to G5" data-name="Connected-Plant Maturity Model" data-sub="H.I.G.H.E.R. S.I.D." data-stage="Strategy deployment" data-problem="Departments defending their own numbers instead of the plant as a system." data-text="A systems thinking framework for seeing a plant as a connected system. Used alongside Prosci’s 4P’s in the business system rollout." data-href="/frameworks/higher-sid/" data-link="Connected-Plant Maturity Model"><b>Connected-Plant Maturity Model</b><em>H.I.G.H.E.R. S.I.D.</em><span>Systems thinking across departments</span></a><a class="pk-fw" href="/frameworks/4d-approach/" data-focus="none" data-rings="0" data-where="Capital programs: runs alongside the funnel, so no single gate is lit" data-name="4D Capital Revalidation Protocol" data-sub="4D Approach" data-stage="Capital programs" data-problem="Requirements that were fixed years before the doors open." data-text="Discover, Design, Decide, Deliver. Four phases and four gates for revalidating a requirements set with the people who will have to live with it, built for capital programs where the specification was fixed years before the doors open." data-href="/frameworks/4d-approach/" data-link="4D Capital Revalidation Protocol"><b>4D Capital Revalidation Protocol</b><em>4D Approach</em><span>Capital program requirements</span></a><a class="pk-fw" href="/frameworks/scale/" data-focus="0.06,1" data-rings="0" data-where="Strategy deployment: the widening side of the funnel, G4 to G5" data-name="SCALE" data-sub="" data-stage="Strategy deployment" data-problem="One yield target for many products, so the hard ones look like failures and the easy ones like wins." data-text="Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. It is not an improvement framework: the improvement comes from the projects leadership commits to. Acts at G4 to G5, where results are tracked and sustained. Leadership picks how far above the median the target sits according to what it will commit to." data-href="/frameworks/scale/" data-link="SCALE"><b>SCALE</b><span>Yield targets by product mix</span></a></div></div>
-  <div class="pk-detail" aria-live="polite">
-    <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
-    <a class="pk-link" href="/frameworks/"></a>
-  </div>
-</div>
-    <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>
-  </div>
-</section>
-
-<!-- 03 LEARNING HUB -->
-<section class="pk-sec" id="learning-hub" aria-labelledby="h-hub"><span id="services"></span>
-  <div class="wrap">
-    <div class="pk-head">
-      <p class="eyebrow">Learning Hub</p>
-      <h2 id="h-hub">Learn it, <em>then practise it.</em></h2>
-      <p class="lede">You do not learn a system by hearing it described. Study the courses, run the games against a clock, then take the templates to your own floor.</p>
-    </div>
-    <div class="pk-hubgrid">
-      <div>
-        <h3>Learn</h3>
-        <ul class="pk-list">
-          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Twelve courses with worked arithmetic</small></a></li>
-          <li><a href="/six-sigma-sensei/"><b>Six Sigma Sensei</b><small>Belt training with practice exams</small></a></li>
-          <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
-          <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Practice</h3>
-        <section class="pk-games lean-picker" aria-label="Lean Games">
-          <h4>Lean Games</h4>
-          <p>Run a factory, compare workflows or cut changeover time.</p>
-          <ol><li><a href="/lean-games/lean-factory-floor/"><i aria-hidden="true">01</i>Lean Factory Floor</a></li><li><a href="/lean-games/one-piece-flow/"><i aria-hidden="true">02</i>One-Piece Flow vs Batch</a></li><li><a href="/lean-games/smed-changeover/"><i aria-hidden="true">03</i>SMED Changeover</a></li></ol>
-          <details><summary><span>Show 7 more games</span><span>Show fewer games</span></summary>
-            <ol start="4"><li><a href="/lean-games/jidoka-andon/"><i aria-hidden="true">04</i>Jidoka at the Andon</a></li><li><a href="/lean-games/value-stream-map/"><i aria-hidden="true">05</i>Value Stream Map Builder</a></li><li><a href="/lean-games/5s-workplace/"><i aria-hidden="true">06</i>5S Workplace Transformation</a></li><li><a href="/lean-games/run-the-funnel/"><i aria-hidden="true">07</i>Run the Funnel</a></li><li><a href="/lean-games/heijunka-production-leveling/"><i aria-hidden="true">08</i>Heijunka Production Leveling</a></li><li><a href="/lean-games/poka-yoke/"><i aria-hidden="true">09</i>Poka-Yoke: Prevent the Mistake</a></li><li><a href="/lean-games/takt-time-challenge/"><i aria-hidden="true">10</i>Takt Time Challenge</a></li></ol>
-          </details>
-          <a class="btn btn-solid" href="/lean-games/">Browse all 10 games</a>
-          <p><a href="/lean-games/help.html">All 10 Lean Games Helper Guides &rarr;</a></p>
-        </section>
-        <ul class="pk-list" style="margin-top:12px">
-          <li><a href="/learning-hub/engineering-lab/"><b>Engineering Lab</b><small>Eleven applications in quality, statistics, maintenance, operations, supply chain, risk and problem solving</small></a></li>
-          <li><a href="/simulators/"><b>Interactive Simulations</b><small>35 launch destinations across laboratories, games and courses</small></a></li>
-          <li><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Reference</h3>
-        <ul class="pk-list">
-          <li><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a></li>
-          <li><a href="/library/industry-metrics/"><b>Industry Metrics</b><small>Formulas, examples and what drives each one</small></a></li>
-          <li><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="pk-simulator-showcase" id="simulation-showcase" aria-labelledby="simulator-showcase-title">
-      <div class="pk-sim-head">
-        <div><p class="eyebrow">Industrial Simulation Center</p><h3 id="simulator-showcase-title">Experience operational excellence in action.</h3><p>Run a shift, investigate a failure or test a process change. Start with one of these four simulations.</p></div>
-        <a class="btn btn-ghost" href="/simulators/">Explore All Industrial Simulations <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="pk-sim-grid">
-        <article class="pk-sim-card">
-          <img src="/img/simulators/plant-manager.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual Plant Manager Simulator plant overview with industrial buildings, production metrics and maintenance budget.">
-          <div class="pk-sim-body"><p class="pk-sim-level">Manufacturing operations · Beginner to advanced management</p><h4>Plant Manager Simulator</h4><p>Manage a pipe mill across production, quality, maintenance and financial decisions.</p><ul><li>Plan a shift and manage production orders</li><li>Respond to workforce, equipment and quality constraints</li><li>Evaluate economic and operational performance</li></ul><p class="pk-sim-audience"><strong>For:</strong> supervisors, operations managers and engineers</p><div class="pk-sim-actions"><a class="btn btn-solid" href="/lean-games/plant-manager/">Launch Plant Manager</a><a href="/lean-games/plant-manager/help.html">Help guide</a></div></div>
-        </article>
-        <article class="pk-sim-card">
-          <img src="/img/simulators/reliabilityworks.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual ReliabilityWorks application showing plant overview, reliability metrics and 3D machine line.">
-          <div class="pk-sim-body"><p class="pk-sim-level">Maintenance &amp; reliability · Suggested: Introductory to advanced</p><h4>ReliabilityWorks</h4><p>Plan maintenance, diagnose equipment and understand the operational consequences of reliability decisions.</p><ul><li>Inspect, monitor and investigate equipment</li><li>Manage work orders and spare parts</li><li>Compare maintenance strategies and costs</li><li>Develop a simulated maintenance career</li></ul><p class="pk-sim-audience"><strong>For:</strong> maintenance, reliability and operations professionals</p><div class="pk-sim-actions"><a class="btn btn-solid" href="/reliabilityworks/">Launch ReliabilityWorks</a><a href="/reliabilityworks/help.html" title="Open ReliabilityWorks and select START → Help Guide">Helper Guide</a></div></div>
-        </article>
-        <article class="pk-sim-card">
-          <img src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual statistical study output with analysis results and example industrial worksheet.">
-          <div class="pk-sim-body"><p class="pk-sim-level">Statistical engineering · Fundamentals to Master Black Belt</p><h4>Applied Statistics &amp; Analytics Lab</h4><p>Investigate industrial datasets, compare statistical methods and interpret graphical output.</p><ul><li>Select a method and run an analysis</li><li>Work with sample or imported datasets</li><li>Interpret statistical evidence and uncertainty</li></ul><p class="pk-sim-audience"><strong>For:</strong> engineers, Six Sigma learners and instructors</p><div class="pk-sim-actions"><a class="btn btn-solid" href="/lean-games/statistical-engineering-lab/">Launch Statistics Lab</a><a href="/lean-games/statistical-engineering-lab/help.html">Help guide</a></div></div>
-        </article>
-        <article class="pk-sim-card">
-          <img src="/img/simulators/lean-factory-floor.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual Lean Factory Floor game showing the 3D manufacturing line and real-time learning metrics.">
-          <div class="pk-sim-body"><p class="pk-sim-level">Lean manufacturing · Introductory to advanced practice</p><h4>Lean Games</h4><p>Practise Lean principles in playable manufacturing environments, including a 3D transformation of a pump-set factory.</p><ul><li>Compare batch and flow production</li><li>Use pull, Kanban and takt concepts</li><li>Test changes and evaluate output, WIP and lead time</li></ul><p class="pk-sim-audience"><strong>For:</strong> students, improvement practitioners and instructors</p><div class="pk-sim-actions"><a class="btn btn-solid" href="/lean-games/">Explore Lean Games</a><a href="/lean-games/help.html">Help guides</a></div></div>
-        </article>
-      </div>
-      <p class="pk-sim-guide-all"><a class="btn btn-ghost" href="/simulators/guides/">All Simulator Help Guides</a></p><p class="pk-sim-note">Screenshots show the actual applications. Simulations use instructional industrial scenarios, not live commercial production. Suggested levels are recommendations, not entry restrictions.</p>
-    </div>
-
-    <p class="pk-brieftie">Short notes on operational excellence arrive in <a href="#brief">The Operating Brief</a>.</p>
-    <a class="btn btn-ghost pk-more" href="/learning-hub/">Explore the Learning Hub</a>
-  </div>
-</section>
-
-<!-- 04 ADVISORY -->
-<section class="pk-sec" id="advisory" aria-labelledby="h-adv"><span id="practice"></span>
-  <div class="wrap">
+<details class="pk-home-disclosure" id="advisory"><summary>How advisory engagements work <span>Strategy planning, deployment and execution</span></summary><span id="practice"></span>
+  <div>
     <div class="strategy-overview">
       <p class="eyebrow">Advisory</p>
       <div class="strategy-intro">
@@ -960,28 +818,151 @@ footer{padding:72px 0 40px}
       </div>
     </div>
   </div>
+</details>
+  </div>
+</section>
+<!-- 04 EVIDENCE OF LEADERSHIP -->
+<section class="pk-sec pk-cases-sec" id="case-studies" aria-labelledby="h-cases">
+  <div class="wrap">
+    <div class="pk-cases">
+      <p class="eyebrow">Leadership case studies</p>
+      <h2 id="h-cases">Inside the mills.</h2>
+      <div class="cs-grid"><a class="cs-card" href="/leadership-case-studies/strategy-deployment/"><span class="eyebrow">Performance management</span><strong class="pk-home-evidence">8 mills</strong><b>Standardizing KPI reporting</b><small>One reporting format, product-mix targets and weekly reviews.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/portfolio-management/"><span class="eyebrow">Portfolio management</span><strong class="pk-home-evidence">1,200+ projects</strong><b>Leading improvement portfolios</b><small>Decision-first business cases, work-in-progress limits and results reported by Finance.</small><span class="go">Read the case study &rarr;</span></a><a class="cs-card" href="/leadership-case-studies/team-development/"><span class="eyebrow">People leadership</span><strong class="pk-home-evidence">93.5% on target</strong><b>Building and leading an operational excellence team of five</b><small>Changeover performance improved from about one in seven on target to more than nine in ten, holding for a year.</small><span class="go">Read the case study &rarr;</span></a></div>
+      <p class="cs-more"><a href="/leadership-case-studies/">All leadership case studies</a></p>
+    </div>
+  </div>
 </section>
 
-<!-- 05 ABOUT AND CONNECT -->
-<section class="pk-sec" id="about" aria-labelledby="h-about">
-  <div class="wrap pk-about">
-    <div>
-      <p class="eyebrow">About</p>
-      <h2 id="h-about" style="margin-top:12px">Grounded in operations.<br><em>Driven by strategy and execution.</em></h2>
-      <p class="bio">I am Praise Koobee, a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. I bring together engineering, business strategy, project and portfolio management, continuous improvement and organizational change to help organizations translate strategic priorities into measurable and sustainable business outcomes.</p>
-      <p class="bio">My approach is rooted in systems thinking, evidence-based decision-making and the practical realities of industrial operations. I believe sustainable improvement requires clear strategic direction, disciplined execution and the development of people and organizational capabilities.</p>
-      <p class="bio">These principles shaped the <a href="/frameworks/">Koobee Method</a>, an integrated system of eight original frameworks. <a href="/about/">More about my background and experience</a>.</p>
-      <ul class="pk-facts">
+<!-- 05 THE KOOBEE METHOD -->
+<section class="pk-sec" id="method" aria-labelledby="h-method"><span id="frameworks"></span>
+  <div class="wrap">
+    <div class="pk-head">
+      <p class="eyebrow">The Koobee Method</p>
+      <h2 id="h-method">Eight frameworks, <em>one way of working.</em></h2>
+      <p class="lede">Eight original frameworks developed from real steel and tubular operating problems. At the centre is the Dual-Funnel Stage-Gate System, which limits work in progress at G3. Select a framework to see its purpose.</p>
+    </div>
+    <div class="pk-map ">
+  <div class="pk-fwrap"><svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
+  <rect class="neck" x="368" y="0" width="24" height="160"/>
+  <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
+  <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
+  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="380" y="154">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
+</svg><canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Gold dots are projects: the next one enters G3 only after one has left it. Drag it sideways, or use the left and right arrow keys, to turn it."></canvas></div>
+  <ol class="pk-home-gates" aria-label="Six portfolio gates"><li>G0 <span>Concept</span></li><li>G1 <span>Initiation</span></li><li>G2 <span>Planned</span></li><li>G3 <span>WIP limit</span></li><li>G4 <span>Transfer</span></li><li>G5 <span>Sustainment</span></li></ol>
+  <p class="pk-fcap" aria-live="polite"><span>Lit: </span><b class="pk-where"></b> <i>Drag to turn.</i></p>
+  <div class="pk-tier"><h3>Core Operating Systems</h3><div class="pk-core"><a class="pk-fw" href="/frameworks/g-framework/" data-focus="all" data-rings="0" data-where="The whole funnel, G0 to G5" data-name="Dual-Funnel Stage-Gate System" data-sub="G-Framework" data-stage="Strategy execution" data-problem="Too many initiatives started and too few finished." data-text="Stage gate portfolio management as two opposing funnels meeting at G3. Selection converges through concept, initiation and planning into execution at the neck, then diverges again through transfer into sustainment. The neck is a hard WIP limit. In production across 8 mills." data-href="/frameworks/g-framework/" data-link="Dual-Funnel Stage-Gate System"><b>Dual-Funnel Stage-Gate System</b><em>G-Framework</em><span>Portfolio flow and WIP limits</span></a><a class="pk-fw" href="/frameworks/dift-index/" data-focus="-1,-0.06" data-rings="0" data-where="G0 to G2: the DIFT Downtime Index shows why a project is needed" data-name="DIFT Downtime Index" data-sub="" data-stage="Strategy planning" data-problem="The loudest breakdown beating the most expensive one." data-text="Weighted multi-criteria downtime prioritization scored on Duration, Impact, Frequency and Trend. Validated on three weld lines. The worked example on its page uses synthetic data, so it does not reflect the real site." data-href="/frameworks/dift-index/" data-link="DIFT Downtime Index"><b>DIFT Downtime Index</b><span>Prioritize downtime losses</span></a><a class="pk-fw" href="/frameworks/profit/" data-focus="-1,-0.06" data-rings="1" data-where="Strategy planning: the intake side, and the business case reviewed at each gate" data-name="One-Page Gate Case" data-sub="powered by PROFIT" data-stage="Strategy planning" data-problem="A business case that makes the decision maker hunt for the answer." data-text="A six-element structure for capital and CI gate reviews: Problem, Recommendation, Options, Financial impact, Implementation, Threats. The recommendation comes second because a decision maker reads the answer first. Applied in all eight mills. An article on PROFIT is in progress for ASQ’s Lean &amp; Six Sigma Review." data-href="/frameworks/profit/" data-link="One-Page Gate Case"><b>One-Page Gate Case</b><em>powered by PROFIT</em><span>Decision-first business cases</span></a><a class="pk-fw" href="/frameworks/post-at-lab/" data-focus="-1,-0.06" data-rings="0" data-where="Strategy planning: the intake side of the funnel, G0 to G2" data-name="Actionable KPI Architecture" data-sub="POST AT LAB" data-stage="Strategy planning" data-problem="A scorecard nobody trusts." data-text="A KPI design framework for building measures people can act on, rather than measures that only report. Written for operations leaders who inherit a scorecard nobody trusts." data-href="/frameworks/post-at-lab/" data-link="Actionable KPI Architecture"><b>Actionable KPI Architecture</b><em>POST AT LAB</em><span>Actionable shift-level metrics</span></a></div></div>
+  <div class="pk-tier"><h3>Supporting Frameworks</h3><div class="pk-support"><a class="pk-fw" href="/frameworks/petrol/" data-focus="-0.33,-0.06" data-rings="0" data-where="G2: the feasibility check before work enters the backlog as pullable" data-name="G2 Readiness Filter" data-sub="formerly PETROL" data-stage="Strategy planning" data-problem="An initiative that is technically sound and operationally impossible." data-text="A six-dimension feasibility checklist completed at G2, before an initiative is allowed to sit in the project backlog as pullable. It catches the problem before it consumes a scarce execution slot." data-href="/frameworks/petrol/" data-link="G2 Readiness Filter"><b>G2 Readiness Filter</b><em>formerly PETROL</em><span>Feasibility check at G2</span></a><a class="pk-fw" href="/frameworks/higher-sid/" data-focus="0.06,1" data-rings="0" data-where="Strategy deployment: the widening side of the funnel, G4 to G5" data-name="Connected-Plant Maturity Model" data-sub="H.I.G.H.E.R. S.I.D." data-stage="Strategy deployment" data-problem="Departments defending their own numbers instead of the plant as a system." data-text="A systems thinking framework for seeing a plant as a connected system. Used alongside Prosci’s 4P’s in the business system rollout." data-href="/frameworks/higher-sid/" data-link="Connected-Plant Maturity Model"><b>Connected-Plant Maturity Model</b><em>H.I.G.H.E.R. S.I.D.</em><span>Systems thinking across departments</span></a><a class="pk-fw" href="/frameworks/4d-approach/" data-focus="none" data-rings="0" data-where="Capital programs: runs alongside the funnel, so no single gate is lit" data-name="4D Capital Revalidation Protocol" data-sub="4D Approach" data-stage="Capital programs" data-problem="Requirements that were fixed years before the doors open." data-text="Discover, Design, Decide, Deliver. Four phases and four gates for revalidating a requirements set with the people who will have to live with it, built for capital programs where the specification was fixed years before the doors open." data-href="/frameworks/4d-approach/" data-link="4D Capital Revalidation Protocol"><b>4D Capital Revalidation Protocol</b><em>4D Approach</em><span>Capital program requirements</span></a><a class="pk-fw" href="/frameworks/scale/" data-focus="0.06,1" data-rings="0" data-where="Strategy deployment: the widening side of the funnel, G4 to G5" data-name="SCALE" data-sub="" data-stage="Strategy deployment" data-problem="One yield target for many products, so the hard ones look like failures and the easy ones like wins." data-text="Five stages, Screen, Calibrate, Agree, Launch and Evaluate, for setting yield targets by product mix in batch manufacturing, each stage ending in a gate. It is not an improvement framework: the improvement comes from the projects leadership commits to. Acts at G4 to G5, where results are tracked and sustained. Leadership picks how far above the median the target sits according to what it will commit to." data-href="/frameworks/scale/" data-link="SCALE"><b>SCALE</b><span>Yield targets by product mix</span></a></div></div>
+  <div class="pk-detail" aria-live="polite">
+    <div><span class="pp"></span><h3></h3><p class="pd-prob"></p><p class="pd-text"></p></div>
+    <a class="pk-link" href="/frameworks/"></a>
+  </div>
+</div>
+    <a class="btn btn-ghost pk-more" href="/frameworks/">Explore the Koobee Method</a>
+  </div>
+</section>
+
+<!-- 06 INDUSTRIAL LEARNING EXPERIENCE -->
+<section class="pk-sec pk-home-simulations" id="simulation-showcase" aria-labelledby="simulator-showcase-title">
+  <div class="wrap">
+    <div class="pk-sim-head">
+      <div><p class="eyebrow">Industrial Simulation Center</p><h2 id="simulator-showcase-title">Practise industrial decisions.</h2><p>Run a shift, investigate equipment or test a process change with real interactive exercises.</p></div>
+    </div>
+    <div class="pk-sim-grid">
+      <article class="pk-sim-card"><a href="/lean-games/plant-manager/" class="pk-home-sim-image"><img src="/img/simulators/plant-manager.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual Plant Manager simulator plant overview and operating metrics"></a><div class="pk-sim-body"><p class="pk-sim-level">Manufacturing operations</p><h3>Plant Manager Simulator</h3><p>Run a pipe mill across production, quality, maintenance and finance.</p><div class="pk-sim-actions"><a class="pk-home-textlink" href="/lean-games/plant-manager/">Launch simulator →</a><a href="/lean-games/plant-manager/help.html">Help guide</a></div></div></article>
+      <article class="pk-sim-card"><a href="/reliabilityworks/" class="pk-home-sim-image"><img src="/img/simulators/reliabilityworks.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual ReliabilityWorks overview, reliability metrics and 3D machine line"></a><div class="pk-sim-body"><p class="pk-sim-level">Maintenance and reliability</p><h3>ReliabilityWorks</h3><p>Diagnose equipment, manage maintenance and compare reliability strategies.</p><div class="pk-sim-actions"><a class="pk-home-textlink" href="/reliabilityworks/">Launch simulator →</a><a href="/reliabilityworks/help.html">Help guide</a></div></div></article>
+      <article class="pk-sim-card"><a href="/lean-games/statistical-engineering-lab/" class="pk-home-sim-image"><img src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual statistical study output and industrial worksheet"></a><div class="pk-sim-body"><p class="pk-sim-level">Statistical engineering</p><h3>Applied Statistics &amp; Analytics Lab</h3><p>Analyse industrial datasets, compare methods and interpret uncertainty.</p><div class="pk-sim-actions"><a class="pk-home-textlink" href="/lean-games/statistical-engineering-lab/">Launch lab →</a><a href="/lean-games/statistical-engineering-lab/help.html">Help guide</a></div></div></article>
+      <article class="pk-sim-card"><a href="/lean-games/doe-lab/" class="pk-home-sim-image"><img src="/img/simulators/doe-lab.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual Design of Experiments Laboratory interface"></a><div class="pk-sim-body"><p class="pk-sim-level">Engineering experiments</p><h3>Design of Experiments Lab</h3><p>Design experiments, analyse factors and test process settings.</p><div class="pk-sim-actions"><a class="pk-home-textlink" href="/lean-games/doe-lab/">Launch lab →</a><a href="/lean-games/doe-lab/help.html">Help guide</a></div></div></article>
+    </div>
+    <div class="pk-home-sim-cta"><a class="btn btn-solid" href="/simulators/">Explore all 35 simulations</a><a class="pk-home-textlink" href="/simulators/guides/">All simulator help guides →</a></div>
+    <p class="pk-sim-note">Actual application screenshots. Simulations use instructional industrial scenarios, not live commercial production.</p>
+<details class="pk-home-disclosure"><summary>Try a quick shift experiment <span>Changeover time and OEE</span></summary><section id="shift-preview" aria-labelledby="shift-title" hidden>
+ <div class="wrap shift-wrap">
+  <div>
+   <p class="eyebrow">Try a shift · Pipe mill</p>
+   <h2 id="shift-title">What could you make in <em>20 more minutes?</em></h2>
+   <p>A changeover takes an hour of an eight-hour shift. Move the slider to see how a shorter changeover affects output and overall equipment effectiveness (OEE).</p>
+   <a class="shift-link" href="/lean-games/oee-lab/">Open the Production Effectiveness Lab →</a>
+  </div>
+  <div class="shift-console">
+   <div class="shift-line"><label for="change-time">Changeover time</label><b data-minutes></b></div>
+   <input type="range" id="change-time" min="10" max="120" step="10" value="40">
+   <div class="shift-line"><span>10 min</span><button type="button">Reset to 60 min</button><span>120 min</span></div>
+   <div class="shift-track" aria-hidden="true"></div>
+   <div class="shift-line"><span data-runtime></span><span>480 min planned</span></div>
+   <output for="change-time" aria-live="polite" aria-atomic="true">
+    <span><b data-good></b>Good tubes</span><span><b data-oee></b>OEE</span>
+    <strong data-gain></strong>
+   </output>
+   <details><summary>How the numbers work</summary>
+    <p>In this example the mill runs at its ideal speed of 2 tubes per minute with 95% first-pass yield. Changeover is the only stop. Good tubes = (480 − changeover minutes) × 2 × 0.95. OEE = good tubes ÷ 960, expressed as a percentage. The 60-minute baseline produces 798 good tubes.</p>
+   </details>
+  </div>
+ </div>
+</section>
+<script defer src="/shift-preview.js?v=1"></script>
+
+</details><details class="pk-home-disclosure" id="learning-hub"><summary id="h-hub">Learning Hub resources <span>Courses, games, labs and references</span></summary><span id="services"></span>    <div class="pk-hubgrid">
+      <div>
+        <h3>Learn</h3>
+        <ul class="pk-list">
+          <li><a href="/lean-sensei/"><b>Lean Sensei</b><small>Twelve courses with worked arithmetic</small></a></li>
+          <li><a href="/six-sigma-sensei/"><b>Six Sigma Sensei</b><small>Belt training with practice exams</small></a></li>
+          <li><a href="/consulting/"><b>Industry Toolkits</b><small>99 consulting frameworks, each with a diagram and a worked example</small></a></li>
+          <li><a href="/learning-hub/articles/"><b>Articles and Publications</b><small>Writing and published work</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Practice</h3>
+        <section class="pk-games lean-picker" aria-label="Lean Games">
+          <h4>Lean Games</h4>
+          <p>Run a factory, compare workflows or cut changeover time.</p>
+          <ol><li><a href="/lean-games/lean-factory-floor/"><i aria-hidden="true">01</i>Lean Factory Floor</a></li><li><a href="/lean-games/one-piece-flow/"><i aria-hidden="true">02</i>One-Piece Flow vs Batch</a></li><li><a href="/lean-games/smed-changeover/"><i aria-hidden="true">03</i>SMED Changeover</a></li></ol>
+          <details><summary><span>Show 7 more games</span><span>Show fewer games</span></summary>
+            <ol start="4"><li><a href="/lean-games/jidoka-andon/"><i aria-hidden="true">04</i>Jidoka at the Andon</a></li><li><a href="/lean-games/value-stream-map/"><i aria-hidden="true">05</i>Value Stream Map Builder</a></li><li><a href="/lean-games/5s-workplace/"><i aria-hidden="true">06</i>5S Workplace Transformation</a></li><li><a href="/lean-games/run-the-funnel/"><i aria-hidden="true">07</i>Run the Funnel</a></li><li><a href="/lean-games/heijunka-production-leveling/"><i aria-hidden="true">08</i>Heijunka Production Leveling</a></li><li><a href="/lean-games/poka-yoke/"><i aria-hidden="true">09</i>Poka-Yoke: Prevent the Mistake</a></li><li><a href="/lean-games/takt-time-challenge/"><i aria-hidden="true">10</i>Takt Time Challenge</a></li></ol>
+          </details>
+          <a class="btn btn-solid" href="/lean-games/">Browse all 10 games</a>
+          <p><a href="/lean-games/help.html">All 10 Lean Games Helper Guides &rarr;</a></p>
+        </section>
+        <ul class="pk-list" style="margin-top:12px">
+          <li><a href="/learning-hub/engineering-lab/"><b>Engineering Lab</b><small>Eleven applications in quality, statistics, maintenance, operations, supply chain, risk and problem solving</small></a></li>
+          <li><a href="/simulators/"><b>Interactive Simulations</b><small>35 launch destinations across laboratories, games and courses</small></a></li>
+          <li><a href="/library/templates/"><b>Templates and Tools</b><small>Audit and A3 templates, free to download</small></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reference</h3>
+        <ul class="pk-list">
+          <li><a href="/library/glossary/"><b>Glossary</b><small>Lean terms with diagrams</small></a></li>
+          <li><a href="/library/industry-metrics/"><b>Industry Metrics</b><small>Formulas, examples and what drives each one</small></a></li>
+          <li><a href="/library/qa/"><b>Questions and Answers</b><small>Short answers to common questions</small></a></li>
+        </ul>
+      </div>
+    </div>
+
+<div class="pk-home-resources-extra">        <article class="pk-sim-card">
+          <img src="/img/simulators/lean-factory-floor.webp" width="840" height="525" loading="lazy" decoding="async" alt="Actual Lean Factory Floor game showing the 3D manufacturing line and real-time learning metrics.">
+          <div class="pk-sim-body"><p class="pk-sim-level">Lean manufacturing · Introductory to advanced practice</p><h4>Lean Games</h4><p>Practise Lean principles in playable manufacturing environments, including a 3D transformation of a pump-set factory.</p><ul><li>Compare batch and flow production</li><li>Use pull, Kanban and takt concepts</li><li>Test changes and evaluate output, WIP and lead time</li></ul><p class="pk-sim-audience"><strong>For:</strong> students, improvement practitioners and instructors</p><div class="pk-sim-actions"><a class="btn btn-solid" href="/lean-games/">Explore Lean Games</a><a href="/lean-games/help.html">Help guides</a></div></div>
+        </article></div><p class="pk-brieftie">Short notes on operational excellence arrive in <a href="#brief">The Operating Brief</a>.</p><a class="pk-home-textlink" href="/learning-hub/">Explore the full Learning Hub →</a></details></div></section>
+<!-- 07 PROFESSIONAL INTRODUCTION -->
+<section class="pk-sec pk-home-about" id="about" aria-labelledby="h-about">
+  <div class="wrap pk-home-about-grid">
+    <figure class="pk-home-bio-portrait"><img src="/img/praise-koobee-portrait-3.jpg" width="720" height="901" loading="lazy" decoding="async" alt="Praise Koobee, professional engineer"></figure>
+    <div><p class="eyebrow">About Praise Koobee</p><h2 id="h-about">Grounded in operations. <em>Driven by strategy and execution.</em></h2>
+    <p class="pk-home-bio">I am a professional engineer and operational excellence leader specializing in strategy planning, deployment and execution. I bring engineering, business strategy, portfolio management and organizational change together to sustain improvements across plants.</p>
+    <div class="pk-home-profile-links"><a href="/about/">Complete About profile →</a><a href="/about/#experience">Professional experience →</a><a href="/praise-koobee-executive-profile.pdf" download>Executive profile (PDF) ↓</a></div>
+    <details class="pk-home-disclosure" id="home-credentials"><summary>Credentials, industries and contact</summary>      <ul class="pk-facts">
         <li id="credentials"><b>Credentials</b><span>P.Eng. (APEGS) &middot; PMP &middot; ASQ Certified Six Sigma Black Belt &middot; ASQ Certified Manager of Quality / Organizational Excellence &middot; ASQ Certified Quality Engineer &middot; ASQ Lean Specialized Credential &middot; Prosci Certified Change Practitioner &middot; DASSM. ASQ Master Black Belt portfolio in progress.</span></li>
         <li><b>Industries</b><span><span class="pk-ln">Heavy Manufacturing</span><span class="pk-ln">Transportation &amp; Logistics</span><span class="pk-ln">Energy</span></span></li>
         <li><b>Location</b><span>Regina, Saskatchewan, Canada</span></li>
         <li><b>Email</b><span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span></li>
       </ul>
-    </div>
-    <!-- Portrait: none supplied yet. When a real photo exists, add it above the facts list. -->
-    <div class="pk-connect" id="contact">
-      <h3>Get in touch</h3>
-      <p class="pk-sub">I welcome conversations about leadership opportunities, strategic advisory, operational excellence and professional collaboration. If you have an opportunity to discuss or a challenge to explore, I would be pleased to hear from you.</p>
+</details></div>
+  </div>
+</section>
+<!-- 08 CONTACT AND NEWSLETTER -->
+<section class="pk-sec pk-home-contact" id="contact-section" aria-labelledby="h-contact"><div class="wrap">    <div class="pk-connect" id="contact">
+      <h2 id="h-contact">What operational challenge are you working through?</h2>
+      <p class="pk-sub">Start a conversation about leadership, strategy, operational excellence or professional collaboration.</p>
       <form id="enquireform" name="enquiry" method="POST" novalidate>
         <div class="formgrid">
           <div class="field"><label for="eq-name">Name</label><input type="text" id="eq-name" name="name" autocomplete="name"></div>
@@ -1008,13 +989,14 @@ footer{padding:72px 0 40px}
         <p id="signupmsg" role="status" hidden></p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Unpublished: the Insights section (six draft article teasers). It was removed from the page when the five-section layout went in.
-     The text is in git history (commit before "Simplify site into three pillars"). Articles go live under /learning-hub/articles/. -->
-
+</div></section>
 </main>
+<script>
+(function(){
+ function revealHomeAnchor(){var id=decodeURIComponent(location.hash.slice(1));if(!id)return;var el=document.getElementById(id);if(!el)return;for(var parent=el;parent;parent=parent.parentElement){if(parent.tagName==='DETAILS')parent.open=true;} }
+ window.addEventListener('hashchange',revealHomeAnchor);revealHomeAnchor();
+})();
+</script>
 
 
 
@@ -1812,7 +1794,7 @@ footer{padding:72px 0 40px}
   kick();
 })();
 </script>
-<script src="/nav.js?v=guides20261231"></script>
+<script src="/nav.js?v=transformation-r1"></script>
 <script src="/pk.js"></script>
 <script src="/funnel3d.js?v=dual6" defer onerror="document.documentElement.classList.remove('js3d')"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>

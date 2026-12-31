@@ -250,3 +250,7 @@ Using Cloudflare's documented Gemma configuration (`chat_template_kwargs: { enab
 ### Ask Praise — one-click New chat (31 December 2026)
 
 The owner requested removal of the browser-native confirmation after clicking New chat. The control immediately clears only the Ask Praise tab's conversation and input, returns focus to the composer, and shows a brief inline confirmation. It does not affect learner storage, game progress, courses, or the AI host. Regression checks: eight theme/viewport configurations, no browser dialog on reset, empty session after refresh, new request contains only the new question, multi-turn history and retry preserved, five floating launcher routes, frozen Takt and embedded simulator exclusions. All passed.
+
+## New website transformation program (seven releases, 16 phases) — 31 December 2026
+
+Follow the owner's new presentation/integration roadmap after the previous release program. Requirement-by-requirement register and exact initial inventory: [Transformation register](../transformation-20261231/REGISTER.md). Release 1 introduces the shared premium design system, condensed eight-section homepage and purpose-grouped desktop/mobile nav, preserving all 35 apps and 369 existing page routes.

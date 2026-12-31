@@ -1,0 +1,164 @@
+[
+  {
+    "theme": "dark",
+    "width": 320,
+    "height": 850,
+    "document_height": 9231,
+    "screens": 10.86,
+    "baseline": null,
+    "cta_top": 362
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "height": 850,
+    "document_height": 8386,
+    "screens": 9.87,
+    "baseline": null,
+    "cta_top": 337
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "height": 850,
+    "document_height": 8253,
+    "screens": 9.71,
+    "baseline": 18283,
+    "cta_top": 321
+  },
+  {
+    "theme": "dark",
+    "width": 430,
+    "height": 850,
+    "document_height": 7981,
+    "screens": 9.39,
+    "baseline": null,
+    "cta_top": 304
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "height": 850,
+    "document_height": 7585,
+    "screens": 8.92,
+    "baseline": null,
+    "cta_top": 321
+  },
+  {
+    "theme": "dark",
+    "width": 1024,
+    "height": 900,
+    "document_height": 5958,
+    "screens": 6.62,
+    "baseline": null,
+    "cta_top": 464
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "height": 900,
+    "document_height": 6192,
+    "screens": 6.88,
+    "baseline": null,
+    "cta_top": 522
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "document_height": 6250,
+    "screens": 6.94,
+    "baseline": null,
+    "cta_top": 526
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "height": 900,
+    "document_height": 6392,
+    "screens": 7.1,
+    "baseline": null,
+    "cta_top": 526
+  },
+  {
+    "theme": "light",
+    "width": 320,
+    "height": 850,
+    "document_height": 9233,
+    "screens": 10.86,
+    "baseline": null,
+    "cta_top": 362
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "height": 850,
+    "document_height": 8388,
+    "screens": 9.87,
+    "baseline": null,
+    "cta_top": 337
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "height": 850,
+    "document_height": 8255,
+    "screens": 9.71,
+    "baseline": 18287,
+    "cta_top": 321
+  },
+  {
+    "theme": "light",
+    "width": 430,
+    "height": 850,
+    "document_height": 7983,
+    "screens": 9.39,
+    "baseline": null,
+    "cta_top": 304
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "height": 850,
+    "document_height": 7587,
+    "screens": 8.93,
+    "baseline": null,
+    "cta_top": 321
+  },
+  {
+    "theme": "light",
+    "width": 1024,
+    "height": 900,
+    "document_height": 5903,
+    "screens": 6.56,
+    "baseline": null,
+    "cta_top": 464
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "height": 900,
+    "document_height": 6194,
+    "screens": 6.88,
+    "baseline": null,
+    "cta_top": 522
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "document_height": 6252,
+    "screens": 6.95,
+    "baseline": null,
+    "cta_top": 526
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "height": 900,
+    "document_height": 6394,
+    "screens": 7.1,
+    "baseline": null,
+    "cta_top": 526
+  }
+]
