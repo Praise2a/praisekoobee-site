@@ -43,3 +43,22 @@
 @media(max-width:660px){.sim-grid{grid-template-columns:1fr}.sim-jump{grid-template-columns:1fr;gap:7px}.sim-jump a{min-height:52px;padding:8px 14px}.sim-jump strong{font-size:1.6rem}.sim-group-heading{display:block}.sim-actions .sim-launch{width:100%}.sim-overview{margin-top:10px}}
 
 .sim-verified-update{font-size:.82rem;color:var(--muted);margin:0;line-height:1.4}
+
+/* Keep launch actions visible, with the complete lesson brief in the disclosure. */
+.sim-grid{align-items:start}
+.sim-grid .sim-card{width:100%}
+.sim-card .sim-card-body{padding:16px 18px 8px;gap:8px}
+.sim-card .sim-shot{aspect-ratio:2/1;object-position:top}
+.sim-card .sim-card-body h3{font-size:clamp(1.3rem,1.7vw,1.62rem);text-wrap:balance}
+.sim-card .sim-label{font-size:.72rem;letter-spacing:.01em}
+.sim-card .sim-actions{gap:10px;padding-top:4px}
+.sim-card .sim-actions .sim-launch{width:auto;min-width:0;padding:10px 16px;font-size:.72rem}
+.sim-card .sim-actions .sim-launch::after{display:none}
+.sim-card .sim-actions .sim-favorite{justify-content:center;width:44px;min-width:44px;padding:0;margin-left:auto}
+.sim-card .sim-favorite span+span{display:none}
+.sim-card .sim-favorite-icon{font-size:1.32rem}
+.sim-card .sim-card-body details{padding-top:0}
+.sim-card .sim-card-body summary{font-size:.83rem}
+.sim-card .sim-detail-content{padding-bottom:12px}
+.sim-grid:not(:has(details[open])){align-items:stretch}
+.sim-grid .sim-card:has(.sim-lessons) .sim-details{margin-bottom:0}

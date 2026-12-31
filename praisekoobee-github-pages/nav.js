@@ -61,6 +61,25 @@
     ensureMobile('/dashboard/', 'My Learning', 'dashboard', menuInner.querySelector('a.m[data-sec="search"]'));
     ensureHubExtra(document.getElementById('dd-hub'), true);
     ensureHubExtra(document.getElementById('m-hub'), false);
+    // One catalog entry per menu. The old in-page anchor still works via direct links.
+    ['dd-hub','m-hub'].forEach(function(id){
+      var menu = document.getElementById(id);
+      if (!menu || !menu.querySelector('a[href="/simulators/"]')) return;
+      var legacy = menu.querySelector('a[href="/learning-hub/#simulations"]');
+      if (legacy) legacy.remove();
+    });
+    function utility(el, name, drawing) {
+      if (!el) return;
+      el.title=name;
+      el.setAttribute('aria-label',name);
+      el.classList.add('pk-utility');
+      el.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+drawing+'</svg>';
+    }
+    utility(searchTop,'Search','<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>');
+    utility(topList.querySelector('a[data-sec="dashboard"]'),'My Learning','<path d="M3 3h18v18H3zM3 10h18M10 10v11"/>');
+    // The mobile header already has its own visible search control.
+    var mobileSearch=menuInner.querySelector('a.m[data-sec="search"]');
+    if(mobileSearch && nav.querySelector('.pk-search-shortcut')) mobileSearch.remove();
     /* Correct the old eight-lab directory count without removing its link. */
     var desktopLab = document.querySelector('#dd-hub a[href="/learning-hub/engineering-lab/"] b');
     if (desktopLab && desktopLab.textContent.trim() === 'Explore all eight labs') desktopLab.textContent = 'Explore all 13 applications';
