@@ -15,8 +15,8 @@
 | 3 | Featured simulator showcase | ✅ Completed and verified live | PR #291; Pages workflow 52911229555 success; all six production assets byte-matched. |
 | 4 | Industrial Simulation Center | ✅ Completed and verified live | PR #292; Pages workflow 52911879550 success; 37 production files verified exactly. |
 | 5 | Unified catalog/search | ✅ Completed and verified live (unknown dates remain noted) | PR #293; Pages workflow 52912845151 success; all 12 live assets exact. |
-| 6 | Navigation | 🔵 Implemented; deployment pending | Simulators and Search, 20 width/theme matrices; dashboard navigation deferred until real Release 11. |
-| 7 | Learning Hub/role pathways | 🔴 Outstanding | Contextual sequences; preserve existing sections. |
+| 6 | Navigation | ✅ Completed and verified live (My Learning deferred) | PR #294; Pages workflow 52913337926 success, ten live production files exact. Dashboard link follows actual Release 11. |
+| 7 | Learning Hub/role pathways | 🔵 Implemented; deployment pending | 11 distinct roles, 57 action steps, 26 original destinations retained, 78 verified routes. |
 | 8 | Lean Sensei integration | 🔴 Outstanding | Link actual lessons and applicable resources. |
 | 9 | Six Sigma Sensei integration | 🔴 Outstanding | Per-lesson audit, relevant labs; preserve learning and certificate logic. |
 | 10 | Engineering Lab enhancement | 🔴 Outstanding | Filters, sequence, screenshots, metadata, recency and guides. |
@@ -82,3 +82,9 @@ Release 5 live: https://praisekoobee.com/search/?q=OEE and https://praisekoobee.
 ## Release 6: shared editorial navigation
 
 [Detailed evidence](release-06-navigation.md). Direct Simulators and Search in editorial header with responsive menu, preserved original 29 unique nav destination URLs, keyboard/Escape, touch and no-script fallbacks on eight core pages, shared builder and idempotent runtime for existing editorial pages. App-specific nav and Takt Time frozen, no dead dashboard link before Release 11. 20/20 matrices across 4 main routes, 8 dynamic editorial/course checks, 8 protected app checks, 4 no-JS fallback cases. Integrated post-Release5 rerun passed. Awaiting public deployment.
+
+Release 6 live: https://praisekoobee.com/?v=platform-r6; all ten changed production assets verified.
+
+## Release 7: role-based learning pathways
+
+[Detailed evidence](release-07-pathways.md). Five original pathways and six additional distinct specialist paths; 57 actionable steps, 26 original hrefs retained, 78 unique resource routes verified and 11 actual role launches. Original Learning Hub headline/sections/search/navigation retained, read-only positive/zero/legacy/malformed course completion evidence, no store changes, all 18 width/theme checks on isolated build. Awaiting production verification.
