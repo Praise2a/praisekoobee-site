@@ -11,7 +11,7 @@ with sync_playwright() as pw:
   route.fulfill(response=res,body=res.text()+"""\nwindow.verify=()=>({s:studies[k],l:lessons[k],n:rows.length,c:columns})""")
  p.route('**/app.js*',instrument)
  p.goto(sys.argv[1])
- p.wait_for_selector('#brief h2')
+ p.wait_for_selector('.tracks:not([inert]) ~ #analysisArea[aria-busy="false"]:not([inert]) #steps button:not([disabled])')
  result=p.evaluate("""async()=>{
  const $=id=>document.getElementById(id),labs=[],tasks=[]
  for(let i=0;i<$('method').options.length;i++){

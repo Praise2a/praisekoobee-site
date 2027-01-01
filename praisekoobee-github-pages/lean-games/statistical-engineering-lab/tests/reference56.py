@@ -26,7 +26,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  p=b.new_page(ignore_https_errors=True)
  p.goto(sys.argv[1])
- p.wait_for_selector('#brief h2')
+ p.wait_for_selector('.tracks:not([inert]) ~ #analysisArea[aria-busy="false"]:not([inert]) #steps button:not([disabled])')
  for k,name,limits,places,signals in cases:
   cols=worksheet(name)
   y,x=cols if k>=47 else cols[::-1]

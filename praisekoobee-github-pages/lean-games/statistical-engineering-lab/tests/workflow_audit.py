@@ -7,7 +7,7 @@ with sync_playwright() as pw:
     for width,height in [(1440,900),(390,844),(320,780)]:
         p=b.new_page(viewport={'width':width,'height':height},is_mobile=width<500,has_touch=width<500)
         errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:d.accept())
-        p.goto(url,wait_until='domcontentloaded');p.wait_for_selector('#brief h2')
+        p.goto(url,wait_until='domcontentloaded');p.wait_for_selector('.tracks:not([inert]) ~ #analysisArea[aria-busy="false"]:not([inert]) #steps button:not([disabled])')
         assert p.locator('#method option').count()>=189
         assert p.evaluate('document.documentElement.scrollWidth===innerWidth')
         for id in ['pathOpen','fieldOpen','projectOpen','labOpen']:

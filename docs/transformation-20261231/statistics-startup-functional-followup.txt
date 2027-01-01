@@ -1,0 +1,57 @@
+[
+  [
+    "light",
+    320,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "delayed data, exact brief, native analysis, progress",
+    "PASS"
+  ],
+  [
+    "light",
+    1280,
+    "**/Pipe-Shifts.csv*",
+    "PASS"
+  ],
+  [
+    "light",
+    1280,
+    "**/topics.json",
+    "PASS"
+  ],
+  [
+    "light",
+    1280,
+    "no JS study brief and guide",
+    "PASS"
+  ]
+]
+9 startup checks passed
