@@ -1,7 +1,7 @@
 /* Release 4 / Phase 7.4. Directory cards ONLY, never the lesson or app UI. */
 body:is([data-route="lean-sensei"],[data-route="six-sigma-sensei"]) .pk-training-card{
  background:var(--pk-editorial-surface);color:var(--pk-editorial-text);
- border:1px solid var(--pk-editorial-line);border-top:3px solid var(--pk-editorial-teal);
+ border:1px solid var(--pk-editorial-line);border-top:3px solid var(--pk-editorial-gold);
  border-radius:var(--pk-editorial-radius);padding:clamp(16px,2vw,24px);
  min-width:0;max-width:100%;height:100%;gap:12px;transform:none;
  font-family:var(--pk-font);overflow-wrap:anywhere;
@@ -14,27 +14,27 @@ body:is([data-route="lean-sensei"],[data-route="six-sigma-sensei"]) .lsx-grid{
 body:is([data-route="lean-sensei"],[data-route="six-sigma-sensei"]) .pk-training-card :is(h3,.lsx-track,.lsx-fmt,.lsx-num){color:var(--pk-editorial-gold)}
 body:is([data-route="lean-sensei"],[data-route="six-sigma-sensei"]) .pk-training-card h3{color:var(--pk-editorial-text);font:400 var(--pk-editorial-card-size)/1.2 var(--pk-editorial-serif)}
 .pk-training-card h3 a::after{content:none!important}
-.pk-training-card h3 a:hover{color:var(--pk-editorial-teal)!important;text-decoration:underline}
+.pk-training-card h3 a:hover{color:var(--pk-editorial-gold)!important;text-decoration:underline}
 .pk-training-card .lsx-fmt{font-size:.75rem;letter-spacing:.02em;border-color:var(--pk-editorial-line)}
 .pk-training-card .lsx-track{font:650 .8rem/1.35 var(--pk-font);letter-spacing:.035em}
 .pk-training-card .lsx-hook,.pk-training-card .pk-training-prereq,.pk-training-card .lsx-det :is(p,ul){font:400 .9rem/1.55 var(--pk-font);color:var(--pk-editorial-text)}
-.pk-training-level{display:flex;flex-wrap:wrap;gap:6px 12px;font:650 .78rem/1.45 var(--pk-font);color:var(--pk-editorial-teal);margin:0}
+.pk-training-level{display:flex;flex-wrap:wrap;gap:6px 12px;font:650 .78rem/1.45 var(--pk-font);color:var(--pk-editorial-gold);margin:0}
 .pk-training-card .lsx-chips li{font:500 .77rem/1.45 var(--pk-font);background:var(--pk-editorial-soft);color:var(--pk-editorial-text);border-color:var(--pk-editorial-line);max-width:100%}
 .pk-training-card .pk-training-prereq{border-top:1px solid var(--pk-editorial-line);padding-top:12px;font-size:.82rem;color:var(--pk-editorial-muted)}
 .pk-training-card .pk-training-prereq strong{color:var(--pk-editorial-text)}
 .pk-training-progress,.pk-training-card .ssx-prog{padding:10px 0 0;display:grid;gap:5px;margin-top:auto;color:var(--pk-editorial-text);font:500 .82rem/1.45 var(--pk-font)}
 .pk-training-progress-label,.pk-training-card .ssx-plbl{font:650 .75rem/1.45 var(--pk-font);letter-spacing:.025em;color:var(--pk-editorial-gold)}
-.pk-training-card progress{width:100%;height:8px;border:0;border-radius:99px;background:var(--pk-editorial-soft);accent-color:var(--pk-editorial-teal)}
+.pk-training-card progress{width:100%;height:8px;border:0;border-radius:99px;background:var(--pk-editorial-soft);accent-color:var(--pk-editorial-gold)}
 .pk-training-card progress::-webkit-progress-bar{background:var(--pk-editorial-soft);border-radius:99px}
-.pk-training-card progress::-webkit-progress-value{background:var(--pk-editorial-teal);border-radius:99px}
+.pk-training-card progress::-webkit-progress-value{background:var(--pk-editorial-gold);border-radius:99px}
 .pk-training-card .ssx-bar-track{height:8px;background:var(--pk-editorial-soft)}
-.pk-training-card .ssx-bar-fill{background:var(--pk-editorial-teal)}
+.pk-training-card .ssx-bar-fill{background:var(--pk-editorial-gold)}
 body .pk-training-card .lsx-more{margin-top:0;border-color:var(--pk-editorial-line);padding-top:0}
 body .pk-training-card .lsx-more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--pk-editorial-text);font:650 .85rem/1.4 var(--pk-font);letter-spacing:0;text-transform:none}
 body .pk-training-card .lsx-more[open] .lsx-det,:root[data-theme="light"] body .pk-training-card .lsx-more[open] .lsx-det{position:static;padding:0;margin:8px 0 0;border:0;box-shadow:none;background:none}
 .pk-training-card .lsx-det h4{color:var(--pk-editorial-gold);font:650 .78rem/1.3 var(--pk-font);letter-spacing:.025em;text-transform:none}
-body .pk-training-card .lsx-go{background:var(--pk-editorial-teal-fill);color:var(--pk-editorial-teal-ink);border:1px solid var(--pk-editorial-teal-fill);border-radius:7px;text-align:center;min-height:44px;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:0;padding:8px 12px;font:650 .9rem/1.4 var(--pk-font);letter-spacing:0;text-transform:none}
-body .pk-training-card .lsx-go:hover{text-decoration:underline;color:var(--pk-editorial-teal-ink)}
+body .pk-training-card .lsx-go{background:var(--pk-editorial-action);color:var(--pk-editorial-action-ink);border:1px solid var(--pk-editorial-action);border-radius:7px;text-align:center;min-height:44px;display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin:0;padding:8px 12px;font:650 .9rem/1.4 var(--pk-font);letter-spacing:0;text-transform:none}
+body .pk-training-card .lsx-go:hover{text-decoration:underline;color:var(--pk-editorial-action-ink)}
 body .pk-training-card .pk-course-guide-link{color:var(--pk-editorial-text);border-color:var(--pk-editorial-line);width:100%;margin:0}
 .pk-training-card :is(a,summary):focus-visible{outline:3px solid var(--pk-editorial-focus);outline-offset:3px}
 .pk-training-note{margin:0 0 20px;font:500 .92rem/1.55 var(--pk-font);color:var(--pk-editorial-muted);max-width:78ch}

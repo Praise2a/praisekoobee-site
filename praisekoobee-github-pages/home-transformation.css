@@ -1,5 +1,5 @@
 /* Compact editorial homepage. Only the homepage is scoped here; no learner or app UI changes. */
-#view-home.pk-home-transform{--home-surface:var(--pk-editorial-surface,var(--panel));--home-text:var(--pk-editorial-text,var(--paper));--home-muted:var(--pk-editorial-muted,var(--t3));--home-line:var(--pk-editorial-line,var(--line));--home-gold:var(--pk-editorial-gold,var(--accent));--home-teal:var(--pk-editorial-teal,#28786f)}
+#view-home.pk-home-transform{--home-surface:var(--pk-editorial-surface,var(--panel));--home-text:var(--pk-editorial-text,var(--paper));--home-muted:var(--pk-editorial-muted,var(--t3));--home-line:var(--pk-editorial-line,var(--line));--home-gold:var(--pk-editorial-gold,var(--accent));--home-teal:var(--pk-editorial-gold,#d1b676)}
 #view-home.pk-home-transform>.pk-sec{padding:clamp(32px,4.3vw,64px) 0}
 #view-home.pk-home-transform>.pk-sec>.wrap{max-width:1200px;width:100%;padding-inline:clamp(15px,3vw,36px)}
 #view-home.pk-home-transform>.pk-sec .eyebrow{font-size:12px;letter-spacing:.075em;font-weight:600}

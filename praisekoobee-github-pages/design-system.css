@@ -106,8 +106,8 @@
 }
 .pk-design-card--executive{border-block-start:3px solid var(--pk-editorial-gold)}
 .pk-design-card--framework{border-inline-start:3px solid var(--pk-editorial-gold)}
-.pk-design-card--learning{--pk-card-accent:var(--pk-editorial-teal);border-block-start:3px solid var(--pk-editorial-teal)}
-.pk-design-card--application{--pk-card-accent:var(--pk-editorial-teal);padding:0;overflow:hidden}
+.pk-design-card--learning{--pk-card-accent:var(--pk-editorial-gold);border-block-start:3px solid var(--pk-editorial-gold)}
+.pk-design-card--application{--pk-card-accent:var(--pk-editorial-gold);padding:0;overflow:hidden}
 .pk-design-card--resource{--pk-card-accent:var(--pk-editorial-gold);box-shadow:none}
 .pk-design-card__image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--pk-editorial-soft);border-radius:calc(var(--pk-editorial-radius) - 1px) calc(var(--pk-editorial-radius) - 1px) 0 0}
 .pk-design-card__body{display:flex;flex-direction:column;flex:1;gap:10px;padding:clamp(16px,2.1vw,22px);min-width:0}
@@ -123,8 +123,8 @@
 .pk-design-button:hover{color:var(--pk-editorial-action-ink);background:var(--pk-editorial-action-hover)}
 .pk-design-button--secondary{background:transparent;border-color:var(--pk-editorial-line);color:var(--pk-editorial-text)}
 .pk-design-button--secondary:hover{background:var(--pk-editorial-soft);border-color:var(--pk-editorial-gold);color:var(--pk-editorial-text)}
-.pk-design-button--interactive{background:var(--pk-editorial-teal-fill);color:var(--pk-editorial-teal-ink)}
-.pk-design-button--interactive:hover{background:var(--pk-editorial-teal-fill);color:var(--pk-editorial-teal-ink);text-decoration:underline;text-underline-offset:3px}
+.pk-design-button--interactive{background:var(--pk-editorial-action);color:var(--pk-editorial-action-ink)}
+.pk-design-button--interactive:hover{background:var(--pk-editorial-action);color:var(--pk-editorial-action-ink);text-decoration:underline;text-underline-offset:3px}
 .pk-design-card:focus-visible,.pk-design-button:focus-visible,.pk-design-card__action:focus-visible,.pk-design-system :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--pk-editorial-focus);outline-offset:3px}
 .pk-design-status{font:650 var(--pk-editorial-support-size)/1.45 var(--pk-font);color:var(--pk-editorial-muted)}
 .pk-design-status--success{color:var(--pk-editorial-success)}

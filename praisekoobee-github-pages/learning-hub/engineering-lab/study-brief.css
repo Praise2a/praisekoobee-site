@@ -1,9 +1,9 @@
 /* Engineering Academy guide insert, scoped to study briefs. Native guide styles remain intact. */
-.pk-lab-study-brief{background:var(--pk-editorial-surface,#1e1c19);color:var(--pk-editorial-text,#ece3da);border:1px solid var(--pk-editorial-line,#514a41);border-inline-start:3px solid var(--pk-editorial-teal,#8be1d1);border-radius:10px;padding:clamp(12px,2.2vw,20px);margin:0 0 20px;font:400 15px/1.55 var(--pk-font,system-ui);min-width:0;overflow-wrap:break-word;scroll-margin-top:108px}
+.pk-lab-study-brief{background:var(--pk-editorial-surface,#1e1c19);color:var(--pk-editorial-text,#ece3da);border:1px solid var(--pk-editorial-line,#514a41);border-inline-start:3px solid var(--pk-editorial-gold,#d1b676);border-radius:10px;padding:clamp(12px,2.2vw,20px);margin:0 0 20px;font:400 15px/1.55 var(--pk-font,system-ui);min-width:0;overflow-wrap:break-word;scroll-margin-top:108px}
 .pk-lab-study-brief .pk-lab-kicker{margin:0 0 4px;color:var(--pk-editorial-gold);font-size:.8rem;font-weight:650}
 .pk-lab-study-brief h2{font:400 clamp(1.45rem,2.4vw,2rem)/1.2 var(--pk-editorial-serif,Georgia);color:var(--pk-editorial-text);margin:0 0 8px}
 .pk-lab-study-brief p{font-size:.9rem;line-height:1.55;color:var(--pk-editorial-muted);margin:0 0 10px}
-.pk-lab-study-brief a{color:var(--pk-editorial-teal);text-underline-offset:3px}
+.pk-lab-study-brief a{color:var(--pk-editorial-gold);text-underline-offset:3px}
 .pk-lab-study-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .pk-lab-study-actions a{display:inline-flex;align-items:center;min-height:40px;padding:6px 10px;border:1px solid var(--pk-editorial-line);border-radius:6px;background:var(--pk-editorial-bg);font-weight:650;text-decoration:none;font-size:.85rem}
 .pk-lab-study-brief details{background:var(--pk-editorial-soft);border:1px solid var(--pk-editorial-line);border-radius:7px;padding:8px 12px;margin:0}
