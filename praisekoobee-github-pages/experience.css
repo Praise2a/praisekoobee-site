@@ -61,3 +61,6 @@
  #lab-list.lab-list .eng-supplement{padding-block:0}
  .sim-storage-note{padding-right:42px}
 }
+@media screen and (max-width:700px){
+ #lab-list.lab-list .eng-entry{content-visibility:auto;contain-intrinsic-block-size:auto 230px}
+}
