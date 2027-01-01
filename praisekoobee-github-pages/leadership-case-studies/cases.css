@@ -57,3 +57,6 @@
 .case-main.case-index .method-case-index h2{margin:8px 0}
 .case-main .method-context-actions a{background:var(--pk-editorial-surface);border:1px solid var(--pk-editorial-line);color:var(--pk-editorial-gold);padding:8px 12px}
 @media(max-width:760px){.case-main .case-directory{grid-template-columns:1fr}.case-main .case-facts{grid-template-columns:1fr}.case-main .case-flow ol{grid-template-columns:1fr}.case-main .case-flow li{display:flex;align-items:baseline;gap:10px}.case-main .case-flow li:before{margin:0}.case-main .case-bars div{grid-template-columns:48px minmax(0,1fr) 54px;gap:6px}.case-main .case-stats{gap:6px}.case-main .case-stats div{padding:9px}}
+
+/* Phones: the case summary cards keep their inner padding, so text no longer touches the box edge (2027-01-01). */
+@media(max-width:760px){.case-main .case-facts.method-case-facts>div{padding:12px 13px}}

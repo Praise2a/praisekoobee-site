@@ -210,3 +210,6 @@ html:root[data-theme="light"] body .lf-panel em{color:#e0c786!important}
 }
 /* A fallback notice belongs to the scene, not above active decision panels. */
 :is(#hj-nogl,#vm-nogl){z-index:0;pointer-events:none}
+
+/* Phones: the batch table gets a wider first column and tighter cells so "(one-piece)" stays on one line (2027-01-01). */
+@media(max-width:560px){.lf-table{min-width:0;font-size:.82rem}.lf-table th,.lf-table td{padding:8px 6px}.lf-table thead th{letter-spacing:0;text-transform:none;font-size:.64rem;line-height:1.25}.lf-table th,.lf-table td{padding:8px 3px}.lf-table th:first-child,.lf-table td:first-child{min-width:4.2rem}.lf-table tbody th:first-child{word-break:normal}}

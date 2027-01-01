@@ -204,3 +204,6 @@
 
 /* R7: step numbers are supporting content, not decorative low contrast. */
 :root[data-theme="light"] .doe #track span{opacity:1}
+
+/* Phones: space between the walkthrough button and the mission label (2027-01-01). */
+.doe #station>button[data-act="walk"]:first-child{margin-bottom:10px}
