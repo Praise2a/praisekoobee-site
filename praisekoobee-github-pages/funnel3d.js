@@ -5,9 +5,9 @@
    framework acts. Loads three.js lazily; if that fails the SVG funnel in the page stays. Respects prefers-reduced-motion. */
 (function () {
   window.__pkF3d = 1;
-  // Keep the complete SVG visible until the corresponding 3D view has been
-  // initialized. The reserved wrapper prevents a layout jump on enhancement.
-  document.documentElement.classList.remove('js3d');
+  // The head script adds js3d when WebGL2 is available: the flat SVG stays hidden and the panel is held at its final size,
+  // so visitors only ever see the 3D funnel. If 3D cannot start, the class is removed and the SVG shows instead.
+  function fallBack(map) { document.documentElement.classList.remove('js3d'); if (map) map.classList.remove('has3d'); }
   var maps = Array.prototype.filter.call(document.querySelectorAll('.pk-map'), function(map) {
     return map.querySelector('.pk-fwrap') && map.querySelector('canvas.pk-f3d');
   });
@@ -30,12 +30,13 @@
     map.dataset.pkFunnelRequested = '1';
     // Demand-driven: no heavy Three.js download at all when the browser
     // cannot render this enhanced view. The original SVG remains usable.
-    if (!supportsWebGL2()) return;
+    if (!supportsWebGL2()) { fallBack(map); return; }
+    var giveUp = setTimeout(function() { if (!map.classList.contains('has3d')) fallBack(map); }, 12000);
     if (!modulePromise) modulePromise = import('/lean-games/vendor/three/three.module.min.js');
     modulePromise.then(function(THREE) {
-      try { if (!init(map, THREE)) map.classList.remove('has3d'); }
-      catch(e) { map.classList.remove('has3d'); }
-    }).catch(function() { map.classList.remove('has3d'); });
+      try { if (!init(map, THREE)) fallBack(map); else clearTimeout(giveUp); }
+      catch(e) { fallBack(map); }
+    }).catch(function() { fallBack(map); });
   }
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function(entries) {
