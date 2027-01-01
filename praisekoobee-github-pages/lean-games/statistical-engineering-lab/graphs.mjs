@@ -116,7 +116,7 @@ function plot(i, a, labels) {
     height: 420,
     margin: { l: 60, r: 25, b: 65, t: 28 },
     showlegend: false,
-    colorway: ["#116e70", "#b85b31"],
+    colorway: ["#2365ac", "#b85b31"],
     xaxis: { title: { text: labels[0] } },
     yaxis: { title: { text: labels[1] || "Count" } },
   };
@@ -210,21 +210,27 @@ function plot(i, a, labels) {
   if ([9, 11].includes(i) && !s)
     throw Error("A normal fit needs varying data.");
   if (i === 9) {
-    axes("Normal quantile", labels[0]);
+    axes(labels[0], "Percent");
     const q = order.map((j) =>
       jStat.normal.inv((j + 0.625) / (n + 0.25), 0, 1),
     );
     data = [
-      { ...scatter, x: q, y: sorted },
-      { x: q, y: q.map((t) => m + s * t), mode: "lines" },
+      {
+        ...scatter,
+        x: sorted,
+        y: q,
+        customdata: order.map((j) => (100 * (j + 0.625)) / (n + 0.25)),
+        hovertemplate: "%{x} · %{customdata:.2f}%<extra></extra>",
+      },
+      { y: q, x: q.map((t) => m + s * t), mode: "lines", hoverinfo: "skip" },
     ];
   }
   if (i === 10) {
-    axes(labels[0], "Cumulative fraction");
+    axes(labels[0], "Percent");
     data = [
       {
         x: [sorted[0], ...sorted],
-        y: seq(n + 1).map((j) => j / n),
+        y: seq(n + 1).map((j) => (100 * j) / n),
         mode: "lines",
         line: { shape: "hv" },
       },
@@ -274,7 +280,7 @@ function plot(i, a, labels) {
                 jitter: 0.65,
                 pointpos: 0,
                 line: { width: 0 },
-                marker: { color: "#116e70" },
+                marker: { color: "#2365ac" },
                 fillcolor: "transparent",
               }
             : {}),
@@ -382,6 +388,96 @@ function plot(i, a, labels) {
       yaxis: { title: { text: labels[1] } },
       zaxis: { title: { text: labels[2] } },
     };
+  const small = window.innerWidth < 640;
+  const name = charts[i][0];
+  const caption =
+    labels.length === 1
+      ? labels[0]
+      : labels.length === 2
+        ? labels[1] + " vs " + labels[0]
+        : [2, 3, 16].includes(i)
+          ? labels.join(", ")
+          : labels[2] + " vs " + labels[0] + ", " + labels[1];
+  const title = name + " of " + caption;
+  const lines = [];
+  const limit = small ? 30 : 65;
+  let rest = title;
+  while (rest.length > limit) {
+    const split = rest.lastIndexOf(" ", limit);
+    const cut = split > limit / 3 ? split : limit;
+    lines.push(rest.slice(0, cut));
+    rest = rest.slice(cut).trim();
+  }
+  lines.push(rest);
+  const subtitle = i === 9 ? "Normal" : i === 13 ? "95% CI for the Mean" : "";
+  if (subtitle)
+    lines.push('<span style="font-size:13px">' + subtitle + "</span>");
+  Object.assign(layout, {
+    paper_bgcolor: "#eeeeee",
+    plot_bgcolor: "#ffffff",
+    font: { family: "Arial, sans-serif", size: small ? 11 : 13, color: "#222" },
+    title: {
+      text: lines.join("<br>"),
+      x: 0.5,
+      xanchor: "center",
+      y: 0.97,
+      yanchor: "top",
+      font: { size: small ? 15 : 20 },
+    },
+    height: (small ? 325 : 455) + 22 * (lines.length - 1),
+    margin: {
+      l: small ? 53 : 76,
+      r: small ? 18 : 34,
+      b: small ? 54 : 64,
+      t: 55 + 23 * (lines.length - 1),
+    },
+    colorway: [
+      "#2365ac",
+      "#b02e26",
+      "#31844d",
+      "#8051a1",
+      "#df9227",
+      "#378b99",
+    ],
+  });
+  for (const key of ["xaxis", "yaxis", "xaxis2", "yaxis2"]) {
+    const axis = layout[key];
+    if (!axis) continue;
+    Object.assign(axis, {
+      showline: true,
+      linecolor: "#777",
+      mirror: true,
+      ticks: "outside",
+      tickcolor: "#666",
+      ticklen: 4,
+      zeroline: false,
+      gridcolor: "#dedede",
+      showgrid: true,
+      automargin: true,
+    });
+    if (axis.title)
+      Object.assign(axis.title, {
+        font: { size: small ? 12 : 15 },
+        standoff: 10,
+      });
+  }
+  for (const trace of data) {
+    if (trace.mode?.includes("markers") && !trace.marker)
+      trace.marker = {
+        size: n > 250 ? 5 : 8,
+        color: "#2365ac",
+        line: { color: "#154778", width: 0.6 },
+      };
+    if (["bar", "histogram"].includes(trace.type))
+      trace.marker = { color: "#80a9d5", line: { color: "#334962", width: 1 } };
+  }
+  if (i === 6) axes(labels[0], "Frequency");
+  if (i === 9) {
+    const pct = [0.1, 1, 5, 10, 25, 50, 75, 90, 95, 99, 99.9];
+    const ticks = pct.map((p) => jStat.normal.inv(p / 100, 0, 1));
+    Object.assign(layout.yaxis, { tickvals: ticks, ticktext: pct.map(String) });
+    note = "Normal fit · Mean " + num(m) + " · StDev " + num(s) + " · N " + n;
+  }
   return { data, layout, note };
 }
 export function graphs(current) {
@@ -413,15 +509,17 @@ export function graphs(current) {
     ["X / Measurement", "Y", "Z"]
       .map((t) => "<label>" + t + "<select></select></label>")
       .join("") +
-    '</div><p></p><div role="status"></div><div class="canvas"></div>';
+    '</div><p></p><div role="status"></div><div class="canvas"></div><button type="button" id="chartSave" hidden>Download PNG</button>';
   document.body.append(d);
   const sample = d.querySelector("#chartExample"),
     [type, ...selectors] = d.querySelectorAll("select"),
     status = d.querySelector("[role=status]"),
     canvas = d.querySelector(".canvas");
   charts.forEach(([name], i) => type.add(new Option(name, i)));
+  const save = d.querySelector("#chartSave");
   let token = 0;
   function clear() {
+    save.hidden = true;
     if (canvas.firstChild?.data) window.Plotly.purge(canvas.firstChild);
     canvas.replaceChildren();
   }
@@ -483,8 +581,19 @@ export function graphs(current) {
       await Plotly.newPlot(pane, data, layout, {
         responsive: true,
         displaylogo: false,
+        displayModeBar: "hover",
         scrollZoom: false,
       });
+      if (ticket !== token) return;
+      save.hidden = false;
+      save.onclick = () =>
+        Plotly.downloadImage(pane, {
+          format: "png",
+          scale: 2,
+          filename: name,
+        }).catch(() => {
+          status.textContent = "Download failed. Try again.";
+        });
       if (ticket === token)
         status.textContent =
           rows.length + " rows · " + name + (note ? " · " + note : "");

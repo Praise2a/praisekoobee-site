@@ -25,6 +25,11 @@ for width in [390,1440]:
     status=p.locator('#builder [role=status]').inner_text()
     assert status.startswith(('96 rows','Stem-and-Leaf')),status
     assert p.locator('#builder .canvas svg,#builder pre').count()>0
+    if i!=8:
+        assert p.locator("#builder .gtitle").first.text_content()
+        assert p.locator("#chartSave").is_visible()
+    if i==9:
+        assert p.locator("#builder .ytitle").first.text_content()=="Percent"
     assert p.evaluate('()=>builder.scrollWidth<=builder.clientWidth+2'),(i,width)
  p.keyboard.press('Escape')
  assert p.locator('#plot g').count()==4

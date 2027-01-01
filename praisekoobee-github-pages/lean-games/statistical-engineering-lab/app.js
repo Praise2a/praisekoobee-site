@@ -1,5 +1,5 @@
 import {names as choices} from './identify.js'
-import {graphs} from './graphs.mjs'
+import {graphs} from './graphs.mjs?v=output1'
 import {companion} from './companion.mjs'
 import {when} from './when.mjs'
 import {studyFor} from './teaching.js?v=life52'
