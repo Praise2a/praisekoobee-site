@@ -3,6 +3,16 @@
 (function () {
   var nav = document.querySelector('.nav');
   if (!nav) return;
+  // Include both the visible monogram and wordmark for voice navigation.
+  var homeBrand = nav.querySelector('a.brand[href="/"]');
+  if (homeBrand && homeBrand.querySelector('.mono') && homeBrand.querySelector('.bname')) {
+    if (homeBrand.textContent.replace(/\s/g,'') === 'PKPraiseKoobee') {
+      homeBrand.querySelector('.mono').after(' ');
+      var surname = homeBrand.querySelector('.bname small');
+      if (surname) surname.before(' ');
+    }
+    homeBrand.setAttribute('aria-label', 'PK Praise Koobee – Home');
+  }
   var path = location.pathname.replace(/index\.html$/, '');
 
   /* Shared editorial navigation only. Local application shells (including the
@@ -306,7 +316,7 @@
     fetch('/learning-hub/ask-praise/host.json?v=1',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
       if(!c||c.status!=='active'||typeof c.url!=='string')return;
       window.__pkLeanCoachConfig=c;
-      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=transform-r6';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
+      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=gate-clearance1';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
     }).catch(function(){});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadCoach,{once:true});else loadCoach();

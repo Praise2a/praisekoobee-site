@@ -105,8 +105,36 @@
   }
   function render(){log.replaceChildren();if(!ready)log.append(el('div','pk-coach-notice','AI hosting has not been activated. This interface is a preview, and no questions are sent.'));if(!messages.length)log.append(intro);else messages.forEach(addMessage);log.scrollTop=messages.length?log.scrollHeight:0;}
   function update(){send.disabled=!ready||busy;input.disabled=!ready||busy;clear.disabled=busy;panel.setAttribute('aria-busy',String(busy));}
+  // Use the stationary wrapper as the reference so moving the button cannot
+  // cause repeated collisions. Leave the chat panel in its normal position.
+  const funnel = !standalone && document.querySelector('.pk-fwrap');
+  function positionLauncher(){
+    if (!funnel || launcher.hidden) return;
+    const box = funnel.getBoundingClientRect(), anchor = wrap.getBoundingClientRect();
+    const crosses = box.width && box.right + 8 > anchor.left &&
+      box.bottom + 8 > anchor.top && box.top - 8 < anchor.bottom;
+    const above = box.top - anchor.bottom - 10;
+    const shift = crosses && anchor.top + above > 72 ? above : 0;
+    launcher.style.transform = shift ? 'translateY('+shift+'px)' : '';
+  }
+  if (funnel) {
+    let pending = false;
+    function schedule(){
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(()=>{pending=false;positionLauncher();});
+    }
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(schedule);
+      observer.observe(funnel);
+      observer.observe(document.body);
+    }
+    schedule();
+  }
   function show(){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');if(ready)input.focus();else close.focus();}
-  function hide(){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');launcher.focus();}
+  function hide(){panel.hidden=true;launcher.hidden=false;positionLauncher();launcher.setAttribute('aria-expanded','false');launcher.focus();}
   if(!standalone){launcher.addEventListener('click',show);close.addEventListener('click',hide);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&wrap.contains(document.activeElement)){e.stopPropagation();hide();}});}
   clear.addEventListener('click',()=>{if(busy)return;messages=[];input.value='';lastRequest=null;save();status.textContent='New chat started.';render();if(ready)input.focus();});
   function error(msg){status.replaceChildren(el('span',null,msg));}
@@ -136,7 +164,7 @@
    if(standalone)return;
    const active=/^\/lean-games\/[^/]+(?:\/|$)/.test(path)||/^\/reliabilityworks(?:\/|$)/.test(path)||document.fullscreenElement||document.webkitFullscreenElement||/(?:^#\/)(?:sim|exam|assessment|quiz)(?:\/|$)/i.test(location.hash);
    wrap.hidden=!!active;
-   if(active&&!panel.hidden){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');}
+   if(active&&!panel.hidden){panel.hidden=true;launcher.hidden=false;positionLauncher();launcher.setAttribute('aria-expanded','false');}
   }
   document.addEventListener('fullscreenchange',fullscreen);document.addEventListener('webkitfullscreenchange',fullscreen);window.addEventListener('hashchange',fullscreen);
   render();update();fullscreen();
