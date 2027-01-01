@@ -1,0 +1,2 @@
+PASS independent commissioned lines, two simultaneous runs, shared lot/steel accounting, line-only standby, shared hold and one-time maintenance/capital, role authority, legacy peer
+PASS 750 paired shifts all managed flow, quality, finishing, credit, procurement and safety; 1114 simultaneous two-line shifts, 1093 three-line shifts, 194155.2 t additional gross, 4 installations, 158 service/repair records; finance reconciles

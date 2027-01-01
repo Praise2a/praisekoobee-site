@@ -1,0 +1,2 @@
+PASS: 732 paired managed shifts with randomized attendance, cover, events, balanced material and cash records
+PASS: opt-in baseline, separate rosters, compatible relief, absences by crew, staffing holds, real production/finance effects, traceability, SCADA, emergency maintenance and attendance CSV

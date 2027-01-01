@@ -1,0 +1,5 @@
+PASS: independent modeled opening/closing condition and 14 SCADA tags, stable rolls, recorded telemetry
+PASS: independent simultaneous faults, slitting and inspection hold, pace constraint, posted cost, acknowledgment and corrective handover
+PASS: core PM priority, crew readiness, actual auxiliary service and restored condition
+PASS: persistent alarm escalation without duplicate handover actions
+PASS: 732 paired shifts 530 independent faults 774 maintenance orders 1125225 actual auxiliary expense 390.88 h added stops 748 escalations; finance and material reconciled

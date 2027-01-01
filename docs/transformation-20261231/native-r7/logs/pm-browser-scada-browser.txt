@@ -1,0 +1,1 @@
+PASS: 19 equipment tags, asset switching, active alarm acknowledgement, line/dispatch holds, linked shift throughput and history

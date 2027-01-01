@@ -1,0 +1,2 @@
+PASS: all 12 reference methods including censored/tied KM + Greenwood CI; four distributions with independent MLEs, pointwise hazard/survival, observed SE and parameter CI; four renewal shapes with independent quadrature. No Minitab desktop data used.
+PASS: all 2,000 actual Monte Carlo draws, empirical mean/SD and type-7 P5/P50/P95 against SciPy inverse CDF with identical random uniforms.

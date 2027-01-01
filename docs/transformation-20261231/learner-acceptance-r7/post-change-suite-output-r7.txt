@@ -1,0 +1,53 @@
+post-change layout + native application dataset retest
+Lean eight-wastes-and-flow 18/18 post-change viewport states passed
+Lean 5s-visual-management 18/18 post-change viewport states passed
+Lean jishuken 18/18 post-change viewport states passed
+Lean jidoka 18/18 post-change viewport states passed
+Lean kaizen-and-sustainment 18/18 post-change viewport states passed
+Lean line-balancing 18/18 post-change viewport states passed
+Lean oee-ooe-and-teep 18/18 post-change viewport states passed
+Lean pull-kanban-and-heijunka 18/18 post-change viewport states passed
+Lean standard-work 18/18 post-change viewport states passed
+Lean theory-of-constraints 18/18 post-change viewport states passed
+Lean total-productive-maintenance 18/18 post-change viewport states passed
+Six Sigma yellow 18/18 post-change viewport states passed
+Six Sigma green 18/18 post-change viewport states passed
+Six Sigma black 18/18 post-change viewport states passed
+Six Sigma master 18/18 post-change viewport states passed
+Lean value-stream-mapping 18/18 post-change viewport states passed
+288 post-R7 viewport/theme states passed.
+['yellow.i-a.variation-customer', 'practice-data/tube-length-before-after.csv', '/lean-games/statistical-engineering-lab/', 10, 'PASS', 'Worksheet tube-length-before-after.csv loaded; 10 source rows; worksheet headers Before_mm, After_mm']
+['yellow.iii-a.centre-and-spread', 'practice-data/mill-speed-by-product.csv', '/lean-games/statistical-engineering-lab/', 14, 'PASS', 'Worksheet mill-speed-by-product.csv loaded; 14 source rows; worksheet headers Product_A_t_per_h, Product_B_t_per_h']
+['yellow.iv-f.correlation-and-regression', 'practice-data/yellow-speed-rejects.csv', '/lean-games/inference-lab/', 24, 'PASS', 'Edited worksheet · 24 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Reject_pct · Speed_t_per_h · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.3617\t0.5319\t0.5106 | Test | F-Value\tP-Value']
+['green.iv-a.correlation-and-regression', 'practice-data/green-speed-rejects.csv', '/lean-games/inference-lab/', 20, 'PASS', 'Edited worksheet · 20 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Reject_pct · Speed_m_per_min · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.6832\t0.6576\t0.6386 | Test | F-Value\tP-Val']
+['black.vi-a.relationships-between-variables', 'practice-data/black-speed-thickness.csv', '/lean-games/inference-lab/', 30, 'PASS', 'Edited worksheet · 30 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Thickness_mm · Speed · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.0507\t0.9396\t0.9374 | Test | F-Value\tP-Value | 435.3']
+['green.vi-a.build-and-read-a-control-chart', 'practice-data/green-carton-subgroups.csv', '/lean-games/spc-lab/', 25, 'PASS', 'X̄–R / FIRST STAGE LIMITS | 25 rows · 2 stages | 3 flagged chart points |  | Blue · reading\u3000 Green · center\u3000 Dashed · limits\u3000 Red · signal |  | Original scale |  | Anderson–Darling p · first stage 0.4971 → 0.4971. Post-fit p-values are exploratory. Box–Cox minimizes']
+['green.vi-a.charts-for-counts-and-proportions', 'practice-data/green-carton-p-chart.csv', '/lean-games/spc-lab/', 20, 'PASS', 'P / SINGLE STUDY | 20 rows · 1 stage | 1 flagged chart points |  | Blue · reading\u3000 Green · center\u3000 Dashed · limits\u3000 Red · signal |  | P | 0.017107 | 0.037555 | 0.058004 | 0.078453 | 0.098901 | Study | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 1 | 15 | 17 | 19 |  | Select a point for its reading and limits. |  | Sho']
+['green.iii-e.can-the-gauge-be-trusted', 'practice-data/green-gage-crossed.csv', '/lean-games/msa-lab/', 60, 'PASS', 'Crossed R&R worksheet analyzed: 60 readings, 10 parts × 3 appraisers × 2 trials, 4 mm tolerance, retain interaction.']
+['black.vii.interaction', 'practice-data/black-entry-method-shift.csv', '/lean-games/inference-lab/', 24, 'PASS', 'Edited worksheet · 24 ROWS · 95% CONFIDENCE LEVEL | Two-way ANOVA · 2 × 2 | Method |  | Significance level α = 0.05 · Time_min · Entry_method · Shift · Response, B, C. Balanced factorial with replication and interaction. Term p-values test individual effects']
+PROGRESS value-stream-mapping PASS
+VIEWPORT value-stream-mapping 18/18 PASS
+LESSONS value-stream-mapping 49 / 49
+TOTAL 18 viewport checks; 49 lesson route checks; 1 course progress checks; 128 destinations; 0 errors
+light 390 PASS
+light 1440 PASS
+dark 390 PASS
+dark 1440 PASS
+PROGRESS line-balancing PASS
+PROGRESS oee-ooe-and-teep PASS
+VIEWPORT line-balancing 18/18 PASS
+VIEWPORT oee-ooe-and-teep 18/18 PASS
+LESSONS oee-ooe-and-teep 38 / 38
+LESSONS line-balancing 42 / 42
+TOTAL 36 viewport checks; 80 lesson route checks; 2 course progress checks; 128 destinations; 0 errors
+PASS 9 widths light
+PASS 9 widths dark
+PASS course filters, recorded lesson search, summary and compact backup exports; no source writes
+PASS archive counted without retrieving payload or creating nonexistent database
+PASS launch preserves source keys and records only new dashboard visit
+PASS validate/preview/skip-existing/restore/malicious rejection
+PASS all browser checks; 18 viewport/theme combinations, zero page errors
+THEME dark 18 viewport+view-state checks PASS
+THEME light 18 viewport+view-state checks PASS
+CRUD/SECURITY PASS
+PASS 36 viewport/view-state checks, 6 functional suites, 0 page errors.

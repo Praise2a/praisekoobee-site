@@ -1,0 +1,2 @@
+Fixture yearend 732 10998400
+PASS: year-end navigation, annual appraisal, continuation and both plants’ history preserved

@@ -1,0 +1,23 @@
+[
+  {
+    "query": "Which simulator should I use to understand process variation?",
+    "http": 200,
+    "latency_seconds": 26.1,
+    "actual_answer": "The best simulator depends on your technical background and whether you want to model a mathematical concept or a physical system.\n\n1. Statistical Software (Best for understanding Probability and Distribution)\nIf your goal is to see how different distributions (Normal, Weibull, Poisson) affect outcomes and how sample sizes impact confidence intervals, use statistical tools.\n* Microsoft Excel: The most accessible option. You can use the Data Analysis Toolpak or functions like NORM.INV and RAND() to create Monte Carlo simulations.\n* Minitab: The industry standard for Six Sigma and quality engineering. It has built-in simulation tools to visualize how process shifts or variation changes your capability indices (Cp/Cpk).\n* R or Python: Best for advanced users. Using libraries like NumPy or SciPy allows you to build complex, custom stochastic models with high precision.\n\n2. Discrete Event Sim",
+    "links": [
+      "/lean-games/spc-lab/",
+      "/lean-games/spc-lab/help.html",
+      "/lean-games/statistical-engineering-lab/",
+      "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/"
+    ],
+    "result": "PASS"
+  },
+  {
+    "query": "What causes the seasons on Earth? Explain in two sentences.",
+    "http": 200,
+    "latency_seconds": 2.41,
+    "actual_answer": "The seasons are caused by the Earth's axial tilt of approximately 23.5 degrees relative to its orbital plane around the Sun. As the Earth orbits the Sun, this tilt causes different hemispheres to receive varying intensities and durations of sunlight throughout the year.",
+    "links": [],
+    "result": "PASS"
+  }
+]

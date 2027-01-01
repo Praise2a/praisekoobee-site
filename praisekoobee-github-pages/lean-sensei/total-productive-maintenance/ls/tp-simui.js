@@ -24,7 +24,7 @@
 
   /* ---------------- flat fallback: same information without WebGL ---------------- */
   function flatView(host) {
-    var box = h('div', { class: 'tc-flat', role: 'img', 'aria-label': 'Schematic of the tube mill finishing line. The asset table lists the same states and findings.' }); host.appendChild(box);
+    var box = h('div', { class: 'tc-flat', role: 'img', tabindex: '0', 'aria-label': 'Schematic of the tube mill finishing line. The asset table lists the same states and findings.' }); host.appendChild(box);
     var pos = { MTR: [20, 30], GBX: [120, 30], LUB: [220, 30], BRG: [220, 120], CLS: [220, 210], SAW: [330, 120], HPU: [330, 30], CNV: [440, 120] }, last = null, cb = null, faults = null, sel = null;
     function draw(s) {
       var b = '<svg viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg"><title>Tube Mill 2 schematic</title><line x1="60" y1="140" x2="540" y2="140" stroke="#8f979c" stroke-width="4"/>';

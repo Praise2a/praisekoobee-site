@@ -1,0 +1,73 @@
+{
+  "preservation": {
+    "lean-games/plant-manager": {
+      "original_files": 170,
+      "changed_original_files": [
+        "help.html"
+      ]
+    },
+    "reliabilityworks": {
+      "original_files": 182,
+      "changed_original_files": [
+        "app.mjs",
+        "help-guide.mjs",
+        "help.html",
+        "index.html",
+        "management-ui.mjs"
+      ]
+    }
+  },
+  "guide_cases": [],
+  "native_cases": [
+    {
+      "app": "lean-games/plant-manager",
+      "theme_preference": "light",
+      "width": 1440,
+      "guide_preserves_clock_and_state": true,
+      "both_mills_posted_shift": true,
+      "native_export": "meeting CSV",
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "light",
+      "width": 1440,
+      "guide_preserves_clock_and_state": true,
+      "native_elapsed_hour": 1,
+      "native_formats": [
+        "PDF",
+        "DOCX",
+        "XLSX",
+        "PPTX",
+        "CSV",
+        "PNG"
+      ],
+      "status": "PASS"
+    },
+    {
+      "app": "lean-games/plant-manager",
+      "theme_preference": "dark",
+      "width": 390,
+      "guide_preserves_clock_and_state": true,
+      "both_mills_posted_shift": true,
+      "native_export": "meeting CSV",
+      "status": "PASS"
+    },
+    {
+      "app": "reliabilityworks",
+      "theme": "dark",
+      "width": 390,
+      "guide_preserves_clock_and_state": true,
+      "native_elapsed_hour": 1,
+      "native_formats": [
+        "PDF",
+        "DOCX",
+        "XLSX",
+        "PPTX",
+        "CSV",
+        "PNG"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

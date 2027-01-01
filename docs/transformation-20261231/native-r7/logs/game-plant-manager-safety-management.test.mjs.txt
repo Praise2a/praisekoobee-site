@@ -1,0 +1,1 @@
+PASS: managed safety, scope holds, funded corrective actions, training, effectiveness, actual follow-ups, 732 paired shifts: 303 cases 175 reviewed/released 768 line holds 148400 actual safety spend 301 training checks

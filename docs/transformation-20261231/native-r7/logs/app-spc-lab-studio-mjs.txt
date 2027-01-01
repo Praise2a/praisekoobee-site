@@ -1,0 +1,2 @@
+Rule, stage, variable limit and transformation checks passed
+PASS guide example, X̄/R limits, I/MR, EWMA startup and product-specific moving-range breaks

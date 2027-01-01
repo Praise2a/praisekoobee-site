@@ -1,0 +1,1 @@
+PASS: whole-order and kit transfers, role authority, corporate allocation, real capex, interview gating and promotion, objectives, targets, annual appraisal

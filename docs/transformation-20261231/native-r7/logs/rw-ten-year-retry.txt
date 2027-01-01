@@ -1,0 +1,11 @@
+Year 1: exact period appraisal and allocation $1500000, actual $38055.00, ledger balances, save 2.74 MB
+Year 2: exact period appraisal and allocation $900000, actual $15000.00, ledger balances, save 4.34 MB
+Year 3: exact period appraisal and allocation $800000, actual $15000.00, ledger balances, save 5.91 MB
+Year 4: exact period appraisal and allocation $900000, actual $15000.00, ledger balances, save 7.40 MB
+Year 5: exact period appraisal and allocation $800000, actual $15000.00, ledger balances, save 8.95 MB
+Year 6: exact period appraisal and allocation $900000, actual $15000.00, ledger balances, save 10.41 MB
+Year 7: exact period appraisal and allocation $800000, actual $16250.00, ledger balances, save 11.94 MB
+Year 8: exact period appraisal and allocation $900000, actual $15000.00, ledger balances, save 13.46 MB
+Year 9: exact period appraisal and allocation $800000, actual $15000.00, ledger balances, save 14.93 MB
+Year 10: exact period appraisal and allocation $900000, actual $15000.00, ledger balances, save 16.46 MB
+PASS 10 management years, actual simulation engine, annual vs cumulative reconciliation and campaign saves.

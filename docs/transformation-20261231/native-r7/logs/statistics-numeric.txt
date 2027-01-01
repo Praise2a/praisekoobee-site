@@ -1,0 +1,1 @@
+Core and advanced numerical checks passed against SciPy and formulas, including 14 DOE designs and independent MSA.

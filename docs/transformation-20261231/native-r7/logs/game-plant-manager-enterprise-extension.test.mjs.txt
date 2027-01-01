@@ -1,0 +1,13 @@
+checked 60 {"simultaneous":54,"three":54,"extraGross":10360.887263373661,"known":16380,"quarantined":0,"convoys":39,"freight":37380,"tenders":1,"capital":24000,"savings":8827.247474130409,"shiftPairs":60}
+checked 120 {"simultaneous":102,"three":102,"extraGross":19432.76226337366,"known":30600,"quarantined":3,"convoys":81,"freight":79700,"tenders":1,"capital":24000,"savings":17177.271349183324,"shiftPairs":120}
+checked 180 {"simultaneous":148,"three":148,"extraGross":28533.162263373662,"known":45090,"quarantined":9,"convoys":117,"freight":116485,"tenders":1,"capital":24000,"savings":23816.227886564626,"shiftPairs":180}
+checked 240 {"simultaneous":210,"three":210,"extraGross":40263.16226337366,"known":64350,"quarantined":14,"convoys":167,"freight":168275,"tenders":1,"capital":24000,"savings":33976.42355021492,"shiftPairs":240}
+checked 300 {"simultaneous":261,"three":261,"extraGross":51164.60219205926,"known":81630,"quarantined":16,"convoys":211,"freight":213650,"tenders":1,"capital":24000,"savings":43668.64323897439,"shiftPairs":300}
+checked 360 {"simultaneous":319,"three":319,"extraGross":62181.36219205926,"known":99595,"quarantined":19,"convoys":261,"freight":260380,"tenders":1,"capital":24000,"savings":51807.35792906866,"shiftPairs":360}
+checked 420 {"simultaneous":378,"three":378,"extraGross":73563.93142351315,"known":118080,"quarantined":28,"convoys":307,"freight":305345,"tenders":1,"capital":24000,"savings":61532.42208548377,"shiftPairs":420}
+checked 480 {"simultaneous":430,"three":430,"extraGross":84958.46795866423,"known":136440,"quarantined":28,"convoys":362,"freight":357815,"tenders":1,"capital":24000,"savings":71564.61477888947,"shiftPairs":480}
+checked 540 {"simultaneous":485,"three":485,"extraGross":95858.46795866423,"known":154165,"quarantined":33,"convoys":405,"freight":403010,"tenders":1,"capital":24000,"savings":79312.45241231093,"shiftPairs":540}
+checked 600 {"simultaneous":547,"three":547,"extraGross":107578.18795866423,"known":173325,"quarantined":36,"convoys":460,"freight":454710,"tenders":2,"capital":24000,"savings":89404.66385342492,"shiftPairs":600}
+checked 660 {"simultaneous":598,"three":598,"extraGross":118374.63015702133,"known":190605,"quarantined":37,"convoys":503,"freight":499960,"tenders":2,"capital":24000,"savings":98774.02561773462,"shiftPairs":660}
+checked 720 {"simultaneous":650,"three":650,"extraGross":127936.60932963759,"known":205695,"quarantined":42,"convoys":543,"freight":540820,"tenders":2,"capital":24000,"savings":105982.02327408179,"shiftPairs":720}
+PASS integrated enterprise: {"simultaneous":677,"three":677,"extraGross":133126.6093296376,"known":214120,"quarantined":44,"convoys":563,"freight":561085,"tenders":2,"capital":24000,"savings":110530.04908028842,"shiftPairs":750}

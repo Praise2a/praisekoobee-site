@@ -1,0 +1,1205 @@
+{
+  "ref": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "selected_jobs": 133,
+  "passes": 127,
+  "fail_or_blocked": 6,
+  "rows": [
+    {
+      "id": "app-doe-lab-builder-mjs",
+      "title": "Existing targeted engine regression: doe-lab/tests/builder.mjs",
+      "script": "praisekoobee-github-pages/lean-games/doe-lab/tests/builder.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.53,
+      "log": "logs/app-doe-lab-builder-mjs.txt"
+    },
+    {
+      "id": "app-doe-lab-mill-mjs",
+      "title": "Existing targeted engine regression: doe-lab/tests/mill.mjs",
+      "script": "praisekoobee-github-pages/lean-games/doe-lab/tests/mill.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.28,
+      "log": "logs/app-doe-lab-mill-mjs.txt"
+    },
+    {
+      "id": "app-inference-lab-verify-cjs",
+      "title": "Existing targeted engine regression: inference-lab/tests/verify.cjs",
+      "script": "praisekoobee-github-pages/lean-games/inference-lab/tests/verify.cjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.08,
+      "log": "logs/app-inference-lab-verify-cjs.txt"
+    },
+    {
+      "id": "app-msa-lab-nelson-mjs",
+      "title": "Existing targeted engine regression: msa-lab/tests/nelson.mjs",
+      "script": "praisekoobee-github-pages/lean-games/msa-lab/tests/nelson.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.32,
+      "log": "logs/app-msa-lab-nelson-mjs.txt"
+    },
+    {
+      "id": "app-msa-lab-qa-mjs",
+      "title": "Existing targeted engine regression: msa-lab/tests/qa.mjs",
+      "script": "praisekoobee-github-pages/lean-games/msa-lab/tests/qa.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.74,
+      "log": "logs/app-msa-lab-qa-mjs.txt"
+    },
+    {
+      "id": "app-spc-lab-studio-mjs",
+      "title": "Existing targeted engine regression: spc-lab/tests/studio.mjs",
+      "script": "praisekoobee-github-pages/lean-games/spc-lab/tests/studio.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.37,
+      "log": "logs/app-spc-lab-studio-mjs.txt"
+    },
+    {
+      "id": "eng-browser-doe-lab",
+      "title": "Native instructional lab interactive acceptance doe-lab",
+      "script": "praisekoobee-github-pages/lean-games/doe-lab/tests/doe-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 63.9,
+      "log": "logs/eng-browser-doe-lab.txt"
+    },
+    {
+      "id": "eng-browser-msa-lab",
+      "title": "Native instructional lab interactive acceptance msa-lab",
+      "script": "praisekoobee-github-pages/lean-games/msa-lab/tests/browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 154.16,
+      "log": "logs/eng-browser-msa-lab.txt"
+    },
+    {
+      "id": "eng-browser-spc-lab",
+      "title": "Native instructional lab interactive acceptance spc-lab",
+      "script": "praisekoobee-github-pages/lean-games/spc-lab/tests/browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 65.48,
+      "log": "logs/eng-browser-spc-lab.txt"
+    },
+    {
+      "id": "eng-oee-lab-quality-test-mjs",
+      "title": "Independent instructional numerical and invariants oee-lab/quality.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/oee-lab/quality.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.99,
+      "log": "logs/eng-oee-lab-quality-test-mjs.txt"
+    },
+    {
+      "id": "eng-statistical-engineering-lab-tests-bank56-cjs",
+      "title": "Independent instructional numerical and invariants statistical-engineering-lab/tests/bank56.cjs",
+      "script": "praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/bank56.cjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.77,
+      "log": "logs/eng-statistical-engineering-lab-tests-bank56-cjs.txt"
+    },
+    {
+      "id": "eng-supply-chain-lab-quality-test-mjs",
+      "title": "Independent instructional numerical and invariants supply-chain-lab/quality.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/supply-chain-lab/quality.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 5.38,
+      "log": "logs/eng-supply-chain-lab-quality-test-mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-auxiliary-scada.test.mjs",
+      "title": "Existing engine regression: plant-manager / auxiliary-scada.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/auxiliary-scada.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 61.58,
+      "log": "logs/game-plant-manager-auxiliary-scada.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-campaign.test.mjs",
+      "title": "Existing engine regression: plant-manager / campaign.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/campaign.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.54,
+      "log": "logs/game-plant-manager-campaign.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-career-certificate.test.mjs",
+      "title": "Existing engine regression: plant-manager / career-certificate.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/career-certificate.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.95,
+      "log": "logs/game-plant-manager-career-certificate.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-career-playthrough.test.mjs",
+      "title": "Existing engine regression: plant-manager / career-playthrough.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/career-playthrough.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 35.17,
+      "log": "logs/game-plant-manager-career-playthrough.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-components.test.mjs",
+      "title": "Existing engine regression: plant-manager / components.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/components.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.29,
+      "log": "logs/game-plant-manager-components.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-corporate-finance.test.mjs",
+      "title": "Existing engine regression: plant-manager / corporate-finance.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/corporate-finance.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.45,
+      "log": "logs/game-plant-manager-corporate-finance.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-corporate-strategy.test.mjs",
+      "title": "Existing engine regression: plant-manager / corporate-strategy.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/corporate-strategy.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 18.77,
+      "log": "logs/game-plant-manager-corporate-strategy.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-department-rooms.test.mjs",
+      "title": "Existing engine regression: plant-manager / department-rooms.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/department-rooms.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.79,
+      "log": "logs/game-plant-manager-department-rooms.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-disruptions.test.mjs",
+      "title": "Existing engine regression: plant-manager / disruptions.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/disruptions.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 35.57,
+      "log": "logs/game-plant-manager-disruptions.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-engineering-studies.test.mjs",
+      "title": "Existing engine regression: plant-manager / engineering-studies.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/engineering-studies.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 43.75,
+      "log": "logs/game-plant-manager-engineering-studies.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-engineering.test.mjs",
+      "title": "Existing engine regression: plant-manager / engineering.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/engineering.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.18,
+      "log": "logs/game-plant-manager-engineering.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-enterprise-extension.test.mjs",
+      "title": "Existing engine regression: plant-manager / enterprise-extension.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/enterprise-extension.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 61.88,
+      "log": "logs/game-plant-manager-enterprise-extension.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-enterprise.test.mjs",
+      "title": "Existing engine regression: plant-manager / enterprise.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/enterprise.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.04,
+      "log": "logs/game-plant-manager-enterprise.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-executive.test.mjs",
+      "title": "Existing engine regression: plant-manager / executive.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/executive.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.31,
+      "log": "logs/game-plant-manager-executive.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-finishing.test.mjs",
+      "title": "Existing engine regression: plant-manager / finishing.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/finishing.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 32.21,
+      "log": "logs/game-plant-manager-finishing.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-full-year.test.mjs",
+      "title": "Existing engine regression: plant-manager / full-year.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/full-year.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.86,
+      "log": "logs/game-plant-manager-full-year.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-interactive-facility.test.mjs",
+      "title": "Existing engine regression: plant-manager / interactive-facility.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/interactive-facility.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 21.27,
+      "log": "logs/game-plant-manager-interactive-facility.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-interlocks.test.mjs",
+      "title": "Existing engine regression: plant-manager / interlocks.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/interlocks.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 32.07,
+      "log": "logs/game-plant-manager-interlocks.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-living-yard.test.mjs",
+      "title": "Existing engine regression: plant-manager / living-yard.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/living-yard.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.46,
+      "log": "logs/game-plant-manager-living-yard.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-material-trace.test.mjs",
+      "title": "Existing engine regression: plant-manager / material-trace.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/material-trace.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 45.87,
+      "log": "logs/game-plant-manager-material-trace.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-metallurgy.test.mjs",
+      "title": "Existing engine regression: plant-manager / metallurgy.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/metallurgy.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.13,
+      "log": "logs/game-plant-manager-metallurgy.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-parallel-lines.test.mjs",
+      "title": "Existing engine regression: plant-manager / parallel-lines.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/parallel-lines.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 69.39,
+      "log": "logs/game-plant-manager-parallel-lines.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-physical-logistics.test.mjs",
+      "title": "Existing engine regression: plant-manager / physical-logistics.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/physical-logistics.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 11.85,
+      "log": "logs/game-plant-manager-physical-logistics.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-portable-campaign.test.mjs",
+      "title": "Existing engine regression: plant-manager / portable-campaign.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/portable-campaign.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.89,
+      "log": "logs/game-plant-manager-portable-campaign.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-predictive-maintenance.test.mjs",
+      "title": "Existing engine regression: plant-manager / predictive-maintenance.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/predictive-maintenance.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 18.36,
+      "log": "logs/game-plant-manager-predictive-maintenance.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-procurement.test.mjs",
+      "title": "Existing engine regression: plant-manager / procurement.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/procurement.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 36.79,
+      "log": "logs/game-plant-manager-procurement.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-production-flow.test.mjs",
+      "title": "Existing engine regression: plant-manager / production-flow.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/production-flow.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 37.98,
+      "log": "logs/game-plant-manager-production-flow.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-quality-inspection.test.mjs",
+      "title": "Existing engine regression: plant-manager / quality-inspection.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/quality-inspection.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.01,
+      "log": "logs/game-plant-manager-quality-inspection.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-safety-management.test.mjs",
+      "title": "Existing engine regression: plant-manager / safety-management.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/safety-management.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 15.24,
+      "log": "logs/game-plant-manager-safety-management.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-safety-scorecard.test.mjs",
+      "title": "Existing engine regression: plant-manager / safety-scorecard.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/safety-scorecard.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 10.16,
+      "log": "logs/game-plant-manager-safety-scorecard.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-scada.test.mjs",
+      "title": "Existing engine regression: plant-manager / scada.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/scada.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.5,
+      "log": "logs/game-plant-manager-scada.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-shift-lighting.test.mjs",
+      "title": "Existing engine regression: plant-manager / shift-lighting.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/shift-lighting.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.34,
+      "log": "logs/game-plant-manager-shift-lighting.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-spare-parts.test.mjs",
+      "title": "Existing engine regression: plant-manager / spare-parts.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/spare-parts.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 14.65,
+      "log": "logs/game-plant-manager-spare-parts.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-talent.test.mjs",
+      "title": "Existing engine regression: plant-manager / talent.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/talent.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 8.8,
+      "log": "logs/game-plant-manager-talent.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-treasury.test.mjs",
+      "title": "Existing engine regression: plant-manager / treasury.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/treasury.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 11.24,
+      "log": "logs/game-plant-manager-treasury.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-truck-scheduling.test.mjs",
+      "title": "Existing engine regression: plant-manager / truck-scheduling.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/truck-scheduling.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 36.8,
+      "log": "logs/game-plant-manager-truck-scheduling.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-vehicle-flow.test.mjs",
+      "title": "Existing engine regression: plant-manager / vehicle-flow.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/vehicle-flow.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.44,
+      "log": "logs/game-plant-manager-vehicle-flow.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-visual-task.test.mjs",
+      "title": "Existing engine regression: plant-manager / visual-task.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/visual-task.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.28,
+      "log": "logs/game-plant-manager-visual-task.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-workforce.test.mjs",
+      "title": "Existing engine regression: plant-manager / workforce.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/workforce.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.65,
+      "log": "logs/game-plant-manager-workforce.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-working-capital.test.mjs",
+      "title": "Existing engine regression: plant-manager / working-capital.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/working-capital.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 34.83,
+      "log": "logs/game-plant-manager-working-capital.test.mjs.txt"
+    },
+    {
+      "id": "game-plant-manager-yard-audio.test.mjs",
+      "title": "Existing engine regression: plant-manager / yard-audio.test.mjs",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/yard-audio.test.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.8,
+      "log": "logs/game-plant-manager-yard-audio.test.mjs.txt"
+    },
+    {
+      "id": "manager-guest",
+      "title": "Both management fixtures: help, shared clock, posted result and real report export",
+      "script": "scripts/transformation/management-r5.py",
+      "result": "FAIL",
+      "exit": 1,
+      "seconds": 5.51,
+      "log": "logs/manager-guest.txt"
+    },
+    {
+      "id": "native-complex",
+      "title": "All eleven engineering labs and management workspaces: native interactions, narrow/mobile/landscape/desktop",
+      "script": "scripts/transformation/native-complex-r6.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 177.8,
+      "log": "logs/native-complex.txt"
+    },
+    {
+      "id": "pm-browser-browser-smoke",
+      "title": "Plant Manager native browser-smoke",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/browser-smoke.py",
+      "result": "FAIL",
+      "exit": 1,
+      "seconds": 198.54,
+      "log": "logs/pm-browser-browser-smoke.txt"
+    },
+    {
+      "id": "pm-browser-corporate-finance-browser",
+      "title": "Plant Manager native corporate-finance-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/corporate-finance-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 25.6,
+      "log": "logs/pm-browser-corporate-finance-browser.txt"
+    },
+    {
+      "id": "pm-browser-engineering-browser",
+      "title": "Plant Manager native engineering-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/engineering-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 19.92,
+      "log": "logs/pm-browser-engineering-browser.txt"
+    },
+    {
+      "id": "pm-browser-facility-realism-browser",
+      "title": "Plant Manager native facility-realism-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/facility-realism-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 148.29,
+      "log": "logs/pm-browser-facility-realism-browser.txt"
+    },
+    {
+      "id": "pm-browser-help-guide-browser",
+      "title": "Plant Manager native help-guide-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/help-guide-browser.py",
+      "result": "FAIL",
+      "exit": 1,
+      "seconds": 6.34,
+      "log": "logs/pm-browser-help-guide-browser.txt"
+    },
+    {
+      "id": "pm-browser-management-meeting-browser",
+      "title": "Plant Manager native management-meeting-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/management-meeting-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 23.68,
+      "log": "logs/pm-browser-management-meeting-browser.txt"
+    },
+    {
+      "id": "pm-browser-portable-browser",
+      "title": "Plant Manager native portable-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/portable-browser.py",
+      "result": "FAIL",
+      "exit": 1,
+      "seconds": 0.23,
+      "log": "logs/pm-browser-portable-browser.txt"
+    },
+    {
+      "id": "pm-browser-safety-management-browser",
+      "title": "Plant Manager native safety-management-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/safety-management-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 46.14,
+      "log": "logs/pm-browser-safety-management-browser.txt"
+    },
+    {
+      "id": "pm-browser-scada-browser",
+      "title": "Plant Manager native scada-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/scada-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 11.58,
+      "log": "logs/pm-browser-scada-browser.txt"
+    },
+    {
+      "id": "pm-browser-year-end-browser",
+      "title": "Plant Manager native year-end-browser",
+      "script": "praisekoobee-github-pages/lean-games/plant-manager/tests/year-end-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 21.47,
+      "log": "logs/pm-browser-year-end-browser.txt"
+    },
+    {
+      "id": "rw-academy",
+      "title": "ReliabilityWorks native test: academy",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/academy.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.84,
+      "log": "logs/rw-academy.txt"
+    },
+    {
+      "id": "rw-academy-checkpoint-acceptance",
+      "title": "ReliabilityWorks native test: academy-checkpoint-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/academy-checkpoint-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 2.2,
+      "log": "logs/rw-academy-checkpoint-acceptance.txt"
+    },
+    {
+      "id": "rw-academy_acceptance",
+      "title": "ReliabilityWorks native test: academy_acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/academy_acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.55,
+      "log": "logs/rw-academy_acceptance.txt"
+    },
+    {
+      "id": "rw-academy_review",
+      "title": "ReliabilityWorks native test: academy_review",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/academy_review.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.27,
+      "log": "logs/rw-academy_review.txt"
+    },
+    {
+      "id": "rw-all-report-exports",
+      "title": "Actual 24 report templates \u00d7 6 export formats",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/report-acceptance.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 114.67,
+      "log": "logs/rw-all-report-exports.txt"
+    },
+    {
+      "id": "rw-annual-budget-review",
+      "title": "ReliabilityWorks native test: annual-budget-review",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/annual-budget-review.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.25,
+      "log": "logs/rw-annual-budget-review.txt"
+    },
+    {
+      "id": "rw-challenge-acceptance",
+      "title": "ReliabilityWorks native test: challenge-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/challenge-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 5.15,
+      "log": "logs/rw-challenge-acceptance.txt"
+    },
+    {
+      "id": "rw-challenge-playthrough",
+      "title": "ReliabilityWorks native test: challenge-playthrough",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/challenge-playthrough.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 82.69,
+      "log": "logs/rw-challenge-playthrough.txt"
+    },
+    {
+      "id": "rw-checks",
+      "title": "ReliabilityWorks native test: checks",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/checks.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.15,
+      "log": "logs/rw-checks.txt"
+    },
+    {
+      "id": "rw-clock",
+      "title": "ReliabilityWorks native test: clock",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/clock.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.25,
+      "log": "logs/rw-clock.txt"
+    },
+    {
+      "id": "rw-core",
+      "title": "ReliabilityWorks native test: core",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/core.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.83,
+      "log": "logs/rw-core.txt"
+    },
+    {
+      "id": "rw-core-acceptance",
+      "title": "ReliabilityWorks native test: core-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/core-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.95,
+      "log": "logs/rw-core-acceptance.txt"
+    },
+    {
+      "id": "rw-core-browser",
+      "title": "Native equipment, maintenance planning and permit UI",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/core-acceptance-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 15.68,
+      "log": "logs/rw-core-browser.txt"
+    },
+    {
+      "id": "rw-crew",
+      "title": "ReliabilityWorks native test: crew",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/crew.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.05,
+      "log": "logs/rw-crew.txt"
+    },
+    {
+      "id": "rw-detection",
+      "title": "ReliabilityWorks native test: detection",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/detection.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.93,
+      "log": "logs/rw-detection.txt"
+    },
+    {
+      "id": "rw-deterioration-review",
+      "title": "ReliabilityWorks native test: deterioration-review",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/deterioration-review.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 2.14,
+      "log": "logs/rw-deterioration-review.txt"
+    },
+    {
+      "id": "rw-diagnostics",
+      "title": "ReliabilityWorks native test: diagnostics",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/diagnostics.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.29,
+      "log": "logs/rw-diagnostics.txt"
+    },
+    {
+      "id": "rw-engine",
+      "title": "ReliabilityWorks native test: engine",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/engine.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 42.44,
+      "log": "logs/rw-engine.txt"
+    },
+    {
+      "id": "rw-enterprise",
+      "title": "ReliabilityWorks native test: enterprise",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/enterprise.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.35,
+      "log": "logs/rw-enterprise.txt"
+    },
+    {
+      "id": "rw-enterprise-acceptance",
+      "title": "ReliabilityWorks native test: enterprise-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/enterprise-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.72,
+      "log": "logs/rw-enterprise-acceptance.txt"
+    },
+    {
+      "id": "rw-experiment-records",
+      "title": "ReliabilityWorks native test: experiment-records",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/experiment-records.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.07,
+      "log": "logs/rw-experiment-records.txt"
+    },
+    {
+      "id": "rw-extra-analytics_browser",
+      "title": "Native ReliabilityWorks analytics_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/analytics_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 28.59,
+      "log": "logs/rw-extra-analytics_browser.txt"
+    },
+    {
+      "id": "rw-extra-clock_browser",
+      "title": "Native ReliabilityWorks clock_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/clock_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 11.65,
+      "log": "logs/rw-extra-clock_browser.txt"
+    },
+    {
+      "id": "rw-extra-core_browser",
+      "title": "Native ReliabilityWorks core_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/core_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 12.6,
+      "log": "logs/rw-extra-core_browser.txt"
+    },
+    {
+      "id": "rw-extra-enterprise_acceptance_browser",
+      "title": "Native ReliabilityWorks enterprise_acceptance_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/enterprise_acceptance_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 23.19,
+      "log": "logs/rw-extra-enterprise_acceptance_browser.txt"
+    },
+    {
+      "id": "rw-extra-facility_browser",
+      "title": "Native ReliabilityWorks facility_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/facility_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 42.53,
+      "log": "logs/rw-extra-facility_browser.txt"
+    },
+    {
+      "id": "rw-extra-management_browser",
+      "title": "Native ReliabilityWorks management_browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/management_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 20.85,
+      "log": "logs/rw-extra-management_browser.txt"
+    },
+    {
+      "id": "rw-extra-safety-acceptance-browser",
+      "title": "Native ReliabilityWorks safety-acceptance-browser",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/safety-acceptance-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 21.36,
+      "log": "logs/rw-extra-safety-acceptance-browser.txt"
+    },
+    {
+      "id": "rw-facility-logistics",
+      "title": "ReliabilityWorks native test: facility-logistics",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/facility-logistics.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.55,
+      "log": "logs/rw-facility-logistics.txt"
+    },
+    {
+      "id": "rw-facility-state",
+      "title": "ReliabilityWorks native test: facility-state",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/facility-state.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.66,
+      "log": "logs/rw-facility-state.txt"
+    },
+    {
+      "id": "rw-finance-acceptance",
+      "title": "ReliabilityWorks native test: finance-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/finance-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 7.51,
+      "log": "logs/rw-finance-acceptance.txt"
+    },
+    {
+      "id": "rw-finance-browser",
+      "title": "Native financial investment/approval UI and responsive widths",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/finance_acceptance_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 9.53,
+      "log": "logs/rw-finance-browser.txt"
+    },
+    {
+      "id": "rw-guide-browser",
+      "title": "Actual Help Guide and every simulator navigation link, desktop/mobile",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/help-guide-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 44.21,
+      "log": "logs/rw-guide-browser.txt"
+    },
+    {
+      "id": "rw-hazard-scenario",
+      "title": "ReliabilityWorks native test: hazard-scenario",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/hazard-scenario.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.07,
+      "log": "logs/rw-hazard-scenario.txt"
+    },
+    {
+      "id": "rw-help-guide",
+      "title": "ReliabilityWorks native test: help-guide",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/help-guide.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.72,
+      "log": "logs/rw-help-guide.txt"
+    },
+    {
+      "id": "rw-history",
+      "title": "ReliabilityWorks native test: history",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/history.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.44,
+      "log": "logs/rw-history.txt"
+    },
+    {
+      "id": "rw-inventory",
+      "title": "ReliabilityWorks native test: inventory",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/inventory.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.61,
+      "log": "logs/rw-inventory.txt"
+    },
+    {
+      "id": "rw-live_shutdown",
+      "title": "ReliabilityWorks native test: live_shutdown",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/live_shutdown.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.45,
+      "log": "logs/rw-live_shutdown.txt"
+    },
+    {
+      "id": "rw-long-continuity-browser",
+      "title": "Native 10-year IndexedDB restoration and history CSV",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/continuity_browser.py",
+      "result": "BLOCKED_PREREQUISITE",
+      "exit": 125,
+      "seconds": 0,
+      "log": "logs/rw-long-continuity-browser.txt"
+    },
+    {
+      "id": "rw-maintenance-period",
+      "title": "ReliabilityWorks native test: maintenance-period",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/maintenance-period.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.82,
+      "log": "logs/rw-maintenance-period.txt"
+    },
+    {
+      "id": "rw-management",
+      "title": "ReliabilityWorks native test: management",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/management.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 2.87,
+      "log": "logs/rw-management.txt"
+    },
+    {
+      "id": "rw-meeting-audio-browser",
+      "title": "Programmed 52-turn playback and non-zero decoded audio signal, synthetic browser only",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/shift-meeting-audio-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 84.61,
+      "log": "logs/rw-meeting-audio-browser.txt"
+    },
+    {
+      "id": "rw-next-instrument-boundaries",
+      "title": "ReliabilityWorks native test: next-instrument-boundaries",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/next-instrument-boundaries.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.69,
+      "log": "logs/rw-next-instrument-boundaries.txt"
+    },
+    {
+      "id": "rw-next-protocol-acceptance",
+      "title": "ReliabilityWorks native test: next-protocol-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/next-protocol-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.64,
+      "log": "logs/rw-next-protocol-acceptance.txt"
+    },
+    {
+      "id": "rw-planning",
+      "title": "ReliabilityWorks native test: planning",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/planning.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.56,
+      "log": "logs/rw-planning.txt"
+    },
+    {
+      "id": "rw-pm",
+      "title": "ReliabilityWorks native test: pm",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/pm.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.46,
+      "log": "logs/rw-pm.txt"
+    },
+    {
+      "id": "rw-protocols",
+      "title": "ReliabilityWorks native test: protocols",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/protocols.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 2.5,
+      "log": "logs/rw-protocols.txt"
+    },
+    {
+      "id": "rw-purchasing",
+      "title": "ReliabilityWorks native test: purchasing",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/purchasing.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.17,
+      "log": "logs/rw-purchasing.txt"
+    },
+    {
+      "id": "rw-reconciliation-browser",
+      "title": "Native dashboard/review period fixture, exact corrected KPI values",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 18.08,
+      "log": "logs/rw-reconciliation-browser.txt"
+    },
+    {
+      "id": "rw-ref-advanced-analytics",
+      "title": "Local independent SciPy/reference calculations (not external software certification): advanced-analytics.py",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/advanced-analytics.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 3.75,
+      "log": "logs/rw-ref-advanced-analytics.txt"
+    },
+    {
+      "id": "rw-ref-calibration-reference",
+      "title": "Local independent SciPy/reference calculations (not external software certification): calibration-reference.py",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/calibration-reference.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.35,
+      "log": "logs/rw-ref-calibration-reference.txt"
+    },
+    {
+      "id": "rw-ref-review-analytics",
+      "title": "Local independent SciPy/reference calculations (not external software certification): review-analytics.py",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-analytics.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.91,
+      "log": "logs/rw-ref-review-analytics.txt"
+    },
+    {
+      "id": "rw-ref-review-protocols",
+      "title": "Local independent SciPy/reference calculations (not external software certification): review-protocols.py",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-protocols.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 12.54,
+      "log": "logs/rw-ref-review-protocols.txt"
+    },
+    {
+      "id": "rw-reference-browser",
+      "title": "Native calibration/reference UI and explicit evidence boundary",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/reference_browser.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 8.39,
+      "log": "logs/rw-reference-browser.txt"
+    },
+    {
+      "id": "rw-reference-calibration",
+      "title": "ReliabilityWorks native test: reference-calibration",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/reference-calibration.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.46,
+      "log": "logs/rw-reference-calibration.txt"
+    },
+    {
+      "id": "rw-review-boundaries",
+      "title": "ReliabilityWorks native test: review-boundaries",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-boundaries.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.8,
+      "log": "logs/rw-review-boundaries.txt"
+    },
+    {
+      "id": "rw-review-multiyear",
+      "title": "ReliabilityWorks native test: review-multiyear",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-multiyear.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 47.96,
+      "log": "logs/rw-review-multiyear.txt"
+    },
+    {
+      "id": "rw-review-reconciliation",
+      "title": "Protected reconciliation: PM 50%, planned 80%, emergency 20%, $900k/$1M, $100k over, 11.11% across scorecard, appraisal and reports",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-reconciliation.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.05,
+      "log": "logs/rw-review-reconciliation.txt"
+    },
+    {
+      "id": "rw-risk",
+      "title": "ReliabilityWorks native test: risk",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/risk.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.56,
+      "log": "logs/rw-risk.txt"
+    },
+    {
+      "id": "rw-risk-review",
+      "title": "ReliabilityWorks native test: risk-review",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/risk-review.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 1.51,
+      "log": "logs/rw-risk-review.txt"
+    },
+    {
+      "id": "rw-safety-acceptance",
+      "title": "ReliabilityWorks native test: safety-acceptance",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/safety-acceptance.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 2.39,
+      "log": "logs/rw-safety-acceptance.txt"
+    },
+    {
+      "id": "rw-shift-meeting-dialogue",
+      "title": "52-turn shift meeting and 11 recorded voices",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/shift-meeting-dialogue.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 6.01,
+      "log": "logs/rw-shift-meeting-dialogue.txt"
+    },
+    {
+      "id": "rw-ten-year-fixture",
+      "title": "10-year active campaign, exact yearly finance and save, generated synthetic archive",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/review-multiyear.mjs",
+      "result": "BLOCKED_TIMEOUT",
+      "exit": 124,
+      "seconds": 480.16,
+      "log": "logs/rw-ten-year-fixture.txt"
+    },
+    {
+      "id": "rw-utilities",
+      "title": "ReliabilityWorks native test: utilities",
+      "script": "praisekoobee-github-pages/reliabilityworks/tests/utilities.mjs",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 0.89,
+      "log": "logs/rw-utilities.txt"
+    },
+    {
+      "id": "statistics-allReports",
+      "title": "Existing statistical lab reports/edge validation allReports.py",
+      "script": "praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/allReports.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 14.33,
+      "log": "logs/statistics-allReports.txt"
+    },
+    {
+      "id": "statistics-edge56",
+      "title": "Existing statistical lab reports/edge validation edge56.py",
+      "script": "praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/edge56.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 3.01,
+      "log": "logs/statistics-edge56.txt"
+    },
+    {
+      "id": "statistics-numeric",
+      "title": "Existing Applied Statistics independent numerical checks",
+      "script": "praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/numeric_audit.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 4.86,
+      "log": "logs/statistics-numeric.txt"
+    },
+    {
+      "id": "statistics-workflow",
+      "title": "Existing statistical lab worksheet workflow and mobile",
+      "script": "praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/workflow_audit.py",
+      "result": "PASS",
+      "exit": 0,
+      "seconds": 14.92,
+      "log": "logs/statistics-workflow.txt"
+    }
+  ]
+}

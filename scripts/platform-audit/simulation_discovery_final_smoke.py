@@ -24,7 +24,7 @@ with sync_playwright() as w:
    c=b.new_context(viewport={'width':width,'height':900 if width>820 else 844})
    p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
    assert p.goto(base+'/simulators/?theme='+theme+'&q=OEE',wait_until='domcontentloaded').ok
-   p.wait_for_selector('#sim-discovery',state='visible')
+   p.wait_for_selector('#sim-filter-form:not([inert])',state='visible')
    assert p.locator('#sim-results-grid .sim-card').first.get_attribute('id')=='oee-lab'
    fits=p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    assert fits,(theme,width)
@@ -37,7 +37,7 @@ with sync_playwright() as w:
     p.screenshot(path=str(root/'docs/platform-audit/screenshots'/f'discovery-final-{theme}-{width}.png'))
    rows.append((theme,width,round(cr,2),round(bc,2),'pass','none'));c.close()
  c=b.new_context();p=c.new_page();p.add_init_script("Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('denied'))}})")
- assert p.goto(base+'/simulators/?q=DOE',wait_until='domcontentloaded').ok;p.wait_for_selector('#sim-discovery',state='visible')
+ assert p.goto(base+'/simulators/?q=DOE',wait_until='domcontentloaded').ok;p.wait_for_selector('#sim-filter-form:not([inert])',state='visible')
  p.locator('#sim-share').click();p.wait_for_selector('#sim-share-fallback',state='visible')
  assert 'q=DOE' in p.locator('#sim-share-url').input_value() and 'manually' in p.locator('#sim-share-status').inner_text()
  print('Manual clipboard fallback PASS')

@@ -1,0 +1,1 @@
+PASS: all reporting managers, both mills, corporate roles, original award compatibility and persisted plant identity

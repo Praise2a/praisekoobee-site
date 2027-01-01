@@ -1,0 +1,3 @@
+PASS: legacy parity, dock capacity, booked future slot, duplicate/cancel, quality hold, no deferred fees, actual dispatch/invoices, CSV and forecast animation
+PASS: authority, order reassignment closes the old appointment without charge or duplication
+PASS: 750 paired shifts, cross-year renewal and JSON storage, 225928 t actually dispatched, 617 convoys, 975 deferrals, 607160 posted freight, consolidated balances reconcile

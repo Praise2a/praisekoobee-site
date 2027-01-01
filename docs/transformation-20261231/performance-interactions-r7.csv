@@ -1,0 +1,13 @@
+stage,route,viewport,CPU,action,action_to_visible_result_ms,recorded Event Timing entries,max event duration ms (synthetic),qualification
+baseline,/search/,390,4x CPU,Search OEE,686.4,0,not recorded (16ms threshold; interactionId required),not field INP
+baseline,/simulators/,390,4x CPU,Filter OEE,1005.4,0,not recorded (16ms threshold; interactionId required),not field INP
+baseline,/reliabilityworks/,390,4x CPU,Open Helper Guide,1284.0,3,672,not field INP
+baseline,/search/,1440,unthrottled CPU,Search OEE,426.6,0,not recorded (16ms threshold; interactionId required),not field INP
+baseline,/simulators/,1440,unthrottled CPU,Filter OEE,243.7,0,not recorded (16ms threshold; interactionId required),not field INP
+baseline,/reliabilityworks/,1440,unthrottled CPU,Open Helper Guide,397.3,3,280,not field INP
+final,/search/,390,4x CPU,Search OEE,1441.0,0,not recorded (16ms threshold; interactionId required),not field INP
+final,/simulators/,390,4x CPU,Filter OEE,885.9,0,not recorded (16ms threshold; interactionId required),not field INP
+final,/reliabilityworks/,390,4x CPU,Open Helper Guide,1356.0,3,752,not field INP
+final,/search/,1440,unthrottled CPU,Search OEE,580.2,0,not recorded (16ms threshold; interactionId required),not field INP
+final,/simulators/,1440,unthrottled CPU,Filter OEE,262.0,0,not recorded (16ms threshold; interactionId required),not field INP
+final,/reliabilityworks/,1440,unthrottled CPU,Open Helper Guide,371.1,3,216,not field INP

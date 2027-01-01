@@ -1,0 +1,1 @@
+PASS: legacy carryover, shared shifts, atomic close, receipts, history, fiscal alignment, 65-shift renewal, leap year, extension, read-only backups, active shift protection

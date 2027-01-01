@@ -1,0 +1,2 @@
+PASS advanced heat review/assay, recipe effects and cost, trace exposure, quarantine transfer and opt-out restrictions, authority and accounting.
+PASS 180 paired advanced shifts: 197 released heats, 13 quarantined heats, 47012.9 t actual assayed inputs, $31200 assurance, corporate balances reconciled.

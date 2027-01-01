@@ -1,0 +1,1 @@
+PASS: complete two-mill JSON and compressed restore validation; malformed, inconsistent, unsafe and nonfinite backups rejected

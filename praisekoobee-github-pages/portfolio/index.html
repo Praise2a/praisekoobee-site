@@ -24,9 +24,9 @@
 <meta name="twitter:title" content="Professional Learning Portfolio | Praise Koobee">
 <meta name="twitter:description" content="A private, browser-local professional learning portfolio for recording simulated learning projects and self-reported evidence, methods, results and review references.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<link href="/fonts/editorial-fonts.css?v=r7" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script>
 <link rel="stylesheet" href="/pk.css?v=hero1">
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css">
@@ -117,13 +117,13 @@
  <div id="pf-app" hidden>
   <div id="pf-storage-warning" class="pf-notice pf-warning" role="status" hidden></div>
   <div class="pf-workspace-heading"><div><p class="eyebrow">Your project record</p><h2 id="pf-workspace-title">Evidence workspace</h2><p>Capture an entry yourself, or open a related application to generate a supporting report.</p></div><button type="button" class="pf-btn pf-btn-primary" id="pf-new">+ New project</button></div>
-  <div class="pf-stats" aria-label="Portfolio summary">
+  <div class="pf-stats" role="group" aria-label="Portfolio summary">
    <div><strong id="pf-count">0</strong><span>Project entries</span></div>
    <div><strong id="pf-sim-count">0</strong><span>Simulated / learning</span></div>
    <div><strong id="pf-real-count">0</strong><span>Real-world, self-reported</span></div>
    <div><strong id="pf-reviewed-count">0</strong><span>Review / assessment evidence recorded</span></div>
   </div>
-  <div class="pf-toolbar" aria-label="Portfolio actions">
+  <div class="pf-toolbar" role="group" aria-label="Portfolio actions">
    <button type="button" class="pf-btn pf-btn-outline" id="pf-export">Download backup JSON</button>
    <button type="button" class="pf-btn pf-btn-outline" id="pf-import">Restore / merge backup</button>
    <button type="button" class="pf-btn pf-btn-outline" id="pf-print">Print filtered entries</button>
@@ -145,7 +145,7 @@
    <button type="button" class="pf-btn pf-btn-outline" id="pf-clear">Clear filters</button>
   </div>
   <p class="pf-list-count" id="pf-list-count" role="status" aria-live="polite"></p>
-  <div id="pf-list" class="pf-list" aria-label="Portfolio entries"></div>
+  <div id="pf-list" class="pf-list" role="group" aria-label="Portfolio entries"></div>
   <section id="pf-empty" class="pf-box pf-empty" hidden><h3 id="pf-empty-heading">Start your first project</h3><p id="pf-empty-description">Choose a simulation or professional learning activity, record what you did, and reference your exported evidence.</p><button type="button" class="pf-btn pf-btn-primary" id="pf-empty-new">Create project</button></section>
   <section id="pf-detail" class="pf-box pf-detail" aria-labelledby="pf-detail-title" hidden></section>
   <section id="pf-editor" class="pf-box pf-editor" aria-labelledby="pf-editor-title" hidden>

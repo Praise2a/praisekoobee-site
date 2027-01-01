@@ -1,0 +1,1 @@
+SciPy independent Weibull right-censored MLE, reliability quantiles, sensor regression, and Wilson intervals verified. No Minitab desktop output used.

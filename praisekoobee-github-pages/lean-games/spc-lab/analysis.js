@@ -132,7 +132,7 @@ function controlOutput(title,axis,points,mode){
   })
  }
  const hits=points.filter(p=>attr||variable?p.tests.length:p.v>p.u||p.v<p.l||p.other<p.l)
- return '<div class="statFrame"><svg role="img" aria-label="'+title+'" style="min-width:'+(right+116)+'px" viewBox="0 0 '+(right+116)+' 322" >'+g+'</svg></div><p><b>Signals</b> · '+(hits.map(p=>p.id+' ('+fmt(p.other<p.l?p.other:p.v,digits)+(p.tests?.length?', test '+p.tests.join(', '):'')+')').join(' · ')||'None')+'</p>'
+ return '<div class="statFrame" tabindex="0" role="region" aria-label="Scrollable statistical chart"><svg role="img" aria-label="'+title+'" style="min-width:'+(right+116)+'px" viewBox="0 0 '+(right+116)+' 322" >'+g+'</svg></div><p><b>Signals</b> · '+(hits.map(p=>p.id+' ('+fmt(p.other<p.l?p.other:p.v,digits)+(p.tests?.length?', test '+p.tests.join(', '):'')+')').join(' · ')||'None')+'</p>'
 }
 function advancedView(){
  const a=rows.slice(base),mu=limits[0][1],se=(limits[0][2]-mu)/(shiftTests[0]||3)

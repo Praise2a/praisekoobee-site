@@ -1,0 +1,1 @@
+PASS: undefined inference, extreme growth, invalid accelerated life, no failures, far-tail hazards, fractional factor guard, shutdown overreservation and binding budget.

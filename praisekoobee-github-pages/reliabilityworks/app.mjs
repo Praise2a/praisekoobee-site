@@ -92,7 +92,7 @@ const status=a=>!operational(a)?a.master?.disposed?'Disposed':'Retired':a.stop?'
 const technician=t=>t.name+' · '+trades[t.trade]
 const roles='Trainee|Technician|Senior technician|Planner|Scheduler|Supervisor|PdM specialist|Reliability engineer|Senior engineer|Superintendent|Maintenance manager|Engineering manager|Plant reliability manager|Regional manager|Corporate director'.split('|')
 const score=()=>Math.min(14,Math.floor(s.done.length/5),s.orders.filter(o=>o.state===5).length)
-const summary=()=>table('Time|Activity',s.events.slice(0,60).map(([h,t])=>[date(s,h),esc(t)]))
+const summary=()=>table('Time|Activity',s.events.slice(0,60).map(([h,t])=>[date(s,h),esc(t)])).replace('<div class="scroll">','<div class="scroll" tabindex="0" role="region" aria-label="Scrollable activity log">')
 function pmReview(a){
  const r=serviceReview(s,a),[purpose,mode,signal,hours]=handbook[assetType(a)]
  return box('Program review · '+asset(id),select('equipment',s.assets.map(a=>asset(a.i)),id)+btn('Select','pick')+btn('Checklist','inspectAsset',id)+btn('Print review','print')+

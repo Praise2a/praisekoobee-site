@@ -1,0 +1,2 @@
+PASS: multiple episodes, seasonal actual order, authority, one-time fee, reduced persistent impact, independent recurrence and reconciled trace
+PASS: 750 paired shifts with cross-year renewal 170 overlapping shifts 36550 response costs 54 seasonal actual orders; consolidated balances reconcile

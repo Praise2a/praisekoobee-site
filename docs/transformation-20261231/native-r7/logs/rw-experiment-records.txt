@@ -1,0 +1,7 @@
+paired recommendation {
+  eligible: true,
+  setting: 1200,
+  index: 1,
+  reason: 'Matched and confirmation runs agree; paired cost intervals exclude zero and availability guard passes.'
+}
+Campaign linking all twenty protocols, paired confirmation integrity, explicit adoption, measured difference, repeat/stale guards and fitted lifetime CSV passed

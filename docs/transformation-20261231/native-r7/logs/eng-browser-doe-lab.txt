@@ -1,0 +1,7 @@
+PASS: in-app 31-check verification bench
+PASS: custom two-factor full factorial, fitted coefficients 20/3/-2/1, df=4, SSE=8, exact CSV run order
+PASS: exact fit withholds roundoff-only SE, t and p values
+PASS: missing-response refusal and worked mill case simulator/export
+PASS: Advanced DOE design, trial execution, model and 3 fresh confirmations
+PASS: scored 2A mission: 13 accepted + 3 independent confirmations, exception handling, score, CSV and saved reload
+PASS: mobile lab and help guide navigation, no JavaScript page errors

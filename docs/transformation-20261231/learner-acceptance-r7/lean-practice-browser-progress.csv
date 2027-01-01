@@ -1,0 +1,13 @@
+course,first_lesson,locked_lesson,progress_key,external_launch,storage_unchanged_by_launch,gate_preserved,assessment_without_links,completion_after_reload
+eight-wastes-and-flow,1.1,2.1,wf.progress.v1,pass,pass,pass,pass,pass
+5s-visual-management,1.1,2.1,fs.progress.v1,pass,pass,pass,pass,pass
+jidoka,1.1,2.1,jd.progress.v1,pass,pass,pass,pass,pass
+jishuken,1.1,2.1,jk.progress.v1,pass,pass,pass,pass,pass
+kaizen-and-sustainment,1.1,2.1,kz.progress.v1,pass,pass,pass,pass,pass
+line-balancing,1.1,2.1,lb.progress.v1,pass,pass,pass,pass,pass
+oee-ooe-and-teep,1.1,2.1,oee.progress.v1,pass,pass,pass,pass,pass
+pull-kanban-and-heijunka,1.1,2.1,pk.progress.v1,pass,pass,pass,pass,pass
+standard-work,1.1,2.1,sw.progress.v1,pass,pass,pass,pass,pass
+theory-of-constraints,1.1,2.1,toc.progress.v1,pass,pass,pass,pass,pass
+total-productive-maintenance,1.1,2.1,tpm.progress.v1,pass,pass,pass,pass,pass
+value-stream-mapping,1.1,2.1,vm.progress.v1,pass,pass,pass,pass,pass

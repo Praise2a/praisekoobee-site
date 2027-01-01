@@ -1,0 +1,190 @@
+{
+  "keyboard": [
+    {
+      "theme": "light",
+      "case": "mobile nav focus, keyboard enter/escape/return",
+      "focus": {
+        "active": true,
+        "style": "solid",
+        "width": "3px",
+        "color": "rgb(116, 85, 31)",
+        "shadow": "none"
+      }
+    },
+    {
+      "theme": "light",
+      "case": "desktop dropdown arrow keyboard focus and escape return"
+    },
+    {
+      "theme": "light",
+      "case": "advisory native disclosure keyboard open/close"
+    },
+    {
+      "theme": "light",
+      "case": "reduced-motion initial simulation paused"
+    },
+    {
+      "theme": "light",
+      "case": "SPC keyboard scroll and analysis view focus/pressed state; named SVG chart"
+    },
+    {
+      "theme": "light",
+      "case": "/lean-games/statistical-engineering-lab/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "light",
+      "case": "/lean-games/precision-launch/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "light",
+      "case": "/lean-games/poka-yoke/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "light",
+      "case": "/lean-games/heijunka-production-leveling/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "light",
+      "case": "/lean-games/takt-time-challenge/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "dark",
+      "case": "mobile nav focus, keyboard enter/escape/return",
+      "focus": {
+        "active": true,
+        "style": "solid",
+        "width": "2px",
+        "color": "rgb(209, 182, 118)",
+        "shadow": "none"
+      }
+    },
+    {
+      "theme": "dark",
+      "case": "desktop dropdown arrow keyboard focus and escape return"
+    },
+    {
+      "theme": "dark",
+      "case": "advisory native disclosure keyboard open/close"
+    },
+    {
+      "theme": "dark",
+      "case": "reduced-motion initial simulation paused"
+    },
+    {
+      "theme": "dark",
+      "case": "SPC keyboard scroll and analysis view focus/pressed state; named SVG chart"
+    },
+    {
+      "theme": "dark",
+      "case": "/lean-games/statistical-engineering-lab/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "dark",
+      "case": "/lean-games/precision-launch/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "dark",
+      "case": "/lean-games/poka-yoke/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "dark",
+      "case": "/lean-games/heijunka-production-leveling/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    },
+    {
+      "theme": "dark",
+      "case": "/lean-games/takt-time-challenge/ named native dialog keyboard trap/escape/return",
+      "axe_open_violations": []
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "light",
+      "sample": "gold CTA darkest gradient stop",
+      "foreground": "#161513",
+      "background": "#937d59",
+      "ratio": 4.621,
+      "pass_4_5": true
+    },
+    {
+      "theme": "light",
+      "sample": "dark guide footer link",
+      "foreground": "#f2eee6",
+      "background": "#23201c",
+      "ratio": 14.016,
+      "pass_4_5": true
+    },
+    {
+      "theme": "light",
+      "sample": "course 3D fallback",
+      "foreground": "#e8e2d6",
+      "background": "#1a1917",
+      "ratio": 13.62,
+      "pass_4_5": true
+    },
+    {
+      "theme": "light",
+      "sample": "SMED internal",
+      "foreground": "#ffffff",
+      "background": "#b63d2c",
+      "ratio": 5.687,
+      "pass_4_5": true
+    },
+    {
+      "theme": "light",
+      "sample": "SMED external",
+      "foreground": "#ffffff",
+      "background": "#237544",
+      "ratio": 5.677,
+      "pass_4_5": true
+    },
+    {
+      "theme": "dark",
+      "sample": "gold CTA darkest gradient stop",
+      "foreground": "#161513",
+      "background": "#937d59",
+      "ratio": 4.621,
+      "pass_4_5": true
+    },
+    {
+      "theme": "dark",
+      "sample": "dark guide footer link",
+      "foreground": "#f2eee6",
+      "background": "#23201c",
+      "ratio": 14.016,
+      "pass_4_5": true
+    },
+    {
+      "theme": "dark",
+      "sample": "course 3D fallback",
+      "foreground": "#e8e2d6",
+      "background": "#1a1917",
+      "ratio": 13.62,
+      "pass_4_5": true
+    },
+    {
+      "theme": "dark",
+      "sample": "SMED internal",
+      "foreground": "#ffffff",
+      "background": "#b63d2c",
+      "ratio": 5.687,
+      "pass_4_5": true
+    },
+    {
+      "theme": "dark",
+      "sample": "SMED external",
+      "foreground": "#ffffff",
+      "background": "#237544",
+      "ratio": 5.677,
+      "pass_4_5": true
+    }
+  ]
+}

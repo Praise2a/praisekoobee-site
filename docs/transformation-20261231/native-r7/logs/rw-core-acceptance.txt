@@ -1,0 +1,2 @@
+Core acceptance: independently verified optimal schedule, emergency replan, OEM/calibration, serialized repairable lifecycle PASS
+Custom SKU purchasing: budget approval, quarantine, partial receipt, serial IDs and insurance-spare economics PASS

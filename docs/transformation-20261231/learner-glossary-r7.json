@@ -1,0 +1,2130 @@
+{
+  "all_terms": [
+    {
+      "id": "5s",
+      "heading": "5S",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "6s",
+      "heading": "6S",
+      "mapped_links": 7,
+      "pass": true
+    },
+    {
+      "id": "red-tagging",
+      "heading": "Red Tagging",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "shadow-boards",
+      "heading": "Shadow Boards",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "visual-management",
+      "heading": "Visual Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "visual-controls",
+      "heading": "Visual Controls",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "andon",
+      "heading": "Andon",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "floor-marking",
+      "heading": "Floor Marking",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "color-coding",
+      "heading": "Color Coding",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "visual-work-instructions",
+      "heading": "Visual Work Instructions",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "production-status-boards",
+      "heading": "Production Status Boards",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "hour-by-hour",
+      "heading": "Hour-by-Hour Production Boards",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kamishibai",
+      "heading": "Kamishibai Boards",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "obeya",
+      "heading": "Obeya Rooms",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "visual-kpi-dashboards",
+      "heading": "Visual KPI Dashboards",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "eight-wastes",
+      "heading": "Eight Wastes",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "muda-mura-muri",
+      "heading": "Muda, Mura, Muri",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "gemba-walks",
+      "heading": "Gemba Walks",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "genchi-genbutsu",
+      "heading": "Genchi Genbutsu",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value-stream-mapping",
+      "heading": "Value Stream Mapping",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "process-mapping",
+      "heading": "Process Mapping",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "spaghetti-diagrams",
+      "heading": "Spaghetti Diagrams",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "swimlane-diagrams",
+      "heading": "Swimlane Diagrams",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "process-activity-mapping",
+      "heading": "Process Activity Mapping",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value-added-analysis",
+      "heading": "Value-Added Analysis",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "pce",
+      "heading": "Process Cycle Efficiency",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "process-observation",
+      "heading": "Process Observation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "work-sampling",
+      "heading": "Work Sampling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "waste-walks",
+      "heading": "Waste Walks",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "information-flow",
+      "heading": "Information Flow",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "material-flow",
+      "heading": "Material Flow",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "product-family",
+      "heading": "Product Family",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "product-family-matrix",
+      "heading": "Product Family Matrix",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value-stream-improvement",
+      "heading": "Value Stream Improvement",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "one-piece-flow",
+      "heading": "One-Piece Flow",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "continuous-flow",
+      "heading": "Continuous Flow",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "cellular-manufacturing",
+      "heading": "Cellular Manufacturing",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "u-cells",
+      "heading": "U-Shaped Production Cells",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "line-balancing",
+      "heading": "Line Balancing",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "yamazumi",
+      "heading": "Yamazumi Charts",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "bottleneck-analysis",
+      "heading": "Bottleneck Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "toc",
+      "heading": "Theory of Constraints",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "drum-buffer-rope",
+      "heading": "Drum-Buffer-Rope",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "takt-time",
+      "heading": "Takt Time",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "cycle-time",
+      "heading": "Cycle Time",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "production-capacity-analysis",
+      "heading": "Production Capacity Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "littles-law",
+      "heading": "Little's Law",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "wip-control",
+      "heading": "Work-in-Process Control",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "fifo-lanes",
+      "heading": "FIFO Lanes",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "workload-leveling",
+      "heading": "Workload Leveling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "production-flow-analysis",
+      "heading": "Production Flow Analysis",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "a-b-control",
+      "heading": "A-B Control",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "batch-and-queue",
+      "heading": "Batch-and-Queue",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "flow-production",
+      "heading": "Flow Production",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "isolated-islands",
+      "heading": "Isolated Islands",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "monument-equipment",
+      "heading": "Monument Equipment",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "process-village",
+      "heading": "Process Village",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kanban",
+      "heading": "Kanban",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "production-kanban",
+      "heading": "Production Kanban",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "withdrawal-kanban",
+      "heading": "Withdrawal Kanban",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "two-bin-kanban",
+      "heading": "Two-Bin Kanban",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "e-kanban",
+      "heading": "Electronic Kanban",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "supermarket",
+      "heading": "Supermarket Pull Systems",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "sequential-pull",
+      "heading": "Sequential Pull",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "conwip",
+      "heading": "CONWIP",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "jit",
+      "heading": "Just-in-Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "inventory-replenishment-systems",
+      "heading": "Inventory Replenishment Systems",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "reorder-point",
+      "heading": "Reorder Point Systems",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "abc-analysis",
+      "heading": "Inventory ABC Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "replenishment-loops",
+      "heading": "Material Replenishment Loops",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "pfep",
+      "heading": "Plan for Every Part (PFEP)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "buffer-stock",
+      "heading": "Buffer Stock",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "pack-out-quantity",
+      "heading": "Pack-Out Quantity",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "pull-production",
+      "heading": "Pull Production",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "push-production",
+      "heading": "Push Production",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "tsurube-system",
+      "heading": "Tsurube System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "fill-up-system",
+      "heading": "Fill-Up System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "finished-goods-inventory",
+      "heading": "Finished Goods Inventory",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "raw-material-inventory",
+      "heading": "Raw Material Inventory",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "safety-stock",
+      "heading": "Safety Stock",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "shipping-stock",
+      "heading": "Shipping Stock",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "replenishment-lead-time",
+      "heading": "Replenishment Lead Time",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "heijunka",
+      "heading": "Heijunka",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "heijunka-box",
+      "heading": "Heijunka Box",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "pitch",
+      "heading": "Production Pitch",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "pacemaker-process",
+      "heading": "Pacemaker Process",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "mixed-model-scheduling",
+      "heading": "Mixed-Model Scheduling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "production-sequencing",
+      "heading": "Production Sequencing",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "level-loading",
+      "heading": "Level Loading",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "epei",
+      "heading": "EPEI (Every Part Every Interval)",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "takt-based-scheduling",
+      "heading": "Takt-Based Scheduling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "capacity-leveling",
+      "heading": "Capacity Leveling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "build-to-order",
+      "heading": "Build-to-Order",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "paced-withdrawal",
+      "heading": "Paced Withdrawal",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "production-control",
+      "heading": "Production Control",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "pitch-board",
+      "heading": "Pitch Board",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "standardized-work",
+      "heading": "Standardized Work",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "sops",
+      "heading": "Standard Operating Procedures (SOPs)",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "combination-table",
+      "heading": "Standardized Work Combination Table",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "standardized-work-chart",
+      "heading": "Standardized Work Chart",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "production-capacity-sheet",
+      "heading": "Production Capacity Sheet",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "job-instruction-breakdown-sheet",
+      "heading": "Job Instruction Breakdown Sheet",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "time-studies",
+      "heading": "Time Studies",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "work-element-analysis",
+      "heading": "Work Element Analysis",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "standard-wip",
+      "heading": "Standard Work-in-Process",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "work-sequence-analysis",
+      "heading": "Work Sequence Analysis",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "operator-machine-charts",
+      "heading": "Operator-Machine Charts",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "multi-activity-charts",
+      "heading": "Multi-Activity Charts",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "standard-time-calculation",
+      "heading": "Standard Time Calculation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "methods-engineering",
+      "heading": "Methods Engineering",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "twi-job-instruction",
+      "heading": "TWI Job Instruction",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "twi-job-methods",
+      "heading": "TWI Job Methods",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "twi-job-relations",
+      "heading": "TWI Job Relations",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "multimachine-handling",
+      "heading": "Multimachine Handling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "multiprocess-handling",
+      "heading": "Multiprocess Handling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "out-of-cycle-work",
+      "heading": "Out-of-Cycle Work",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "jidoka",
+      "heading": "Jidoka",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "poka-yoke",
+      "heading": "Poka-Yoke",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "built-in-quality",
+      "heading": "Built-in Quality",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "quality-at-source",
+      "heading": "Quality at the Source",
+      "mapped_links": 7,
+      "pass": true
+    },
+    {
+      "id": "andon-response",
+      "heading": "Andon Response Systems",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "source-inspection",
+      "heading": "Source Inspection",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "successive-inspection",
+      "heading": "Successive Inspection",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "self-inspection",
+      "heading": "Self-Inspection",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "fpy",
+      "heading": "First-Pass Yield (FPY)",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "defect-rate-analysis",
+      "heading": "Defect Rate Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "root-cause-analysis",
+      "heading": "Root Cause Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "quality-control-circles",
+      "heading": "Quality Control Circles",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "process-control-plans",
+      "heading": "Process Control Plans",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "error-proofing-verification",
+      "heading": "Error-Proofing Verification",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "automatic-line-stop",
+      "heading": "Automatic Line Stop",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "fixed-position-stop-system",
+      "heading": "Fixed-Position Stop System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "design-in-quality",
+      "heading": "Design-In Quality",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "tpm",
+      "heading": "Total Productive Maintenance (TPM)",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "autonomous-maintenance",
+      "heading": "Autonomous Maintenance",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "planned-maintenance",
+      "heading": "Planned Maintenance",
+      "mapped_links": 6,
+      "pass": true
+    },
+    {
+      "id": "focused-improvement",
+      "heading": "Focused Improvement",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "early-equipment-management",
+      "heading": "Early Equipment Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "oee",
+      "heading": "Overall Equipment Effectiveness",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "ooe",
+      "heading": "Overall Operations Effectiveness",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "teep",
+      "heading": "Total Effective Equipment Performance",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "six-big-losses",
+      "heading": "Six Big Losses",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "breakdown-analysis",
+      "heading": "Breakdown Analysis",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "mtbf",
+      "heading": "Mean Time Between Failures (MTBF)",
+      "mapped_links": 6,
+      "pass": true
+    },
+    {
+      "id": "mttr",
+      "heading": "Mean Time to Repair (MTTR)",
+      "mapped_links": 6,
+      "pass": true
+    },
+    {
+      "id": "equipment-condition-monitoring",
+      "heading": "Equipment Condition Monitoring",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "predictive-maintenance",
+      "heading": "Predictive Maintenance",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "maintenance-visual-management",
+      "heading": "Maintenance Visual Management",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "smed",
+      "heading": "Single-Minute Exchange of Die (SMED)",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "internal-setup-analysis",
+      "heading": "Internal Setup Analysis",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "external-setup-analysis",
+      "heading": "External Setup Analysis",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "setup-conversion",
+      "heading": "Setup Conversion",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "changeover-observation-sheets",
+      "heading": "Changeover Observation Sheets",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "ecrs",
+      "heading": "ECRS (Eliminate, Combine, Rearrange, Simplify)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "setup-standardization",
+      "heading": "Setup Standardization",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "changeover-time",
+      "heading": "Changeover Time Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "flexible-manufacturing-cells",
+      "heading": "Flexible Manufacturing Cells",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "pdca",
+      "heading": "PDCA",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "pdsa",
+      "heading": "PDSA",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "sdca",
+      "heading": "SDCA",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "a3-problem-solving",
+      "heading": "A3 Problem-Solving",
+      "mapped_links": 7,
+      "pass": true
+    },
+    {
+      "id": "eight-step-problem-solving",
+      "heading": "Toyota Eight-Step Problem-Solving",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "five-whys",
+      "heading": "5 Whys",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "fishbone",
+      "heading": "Fishbone Diagram",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "pareto",
+      "heading": "Pareto Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "is-is-not",
+      "heading": "Is/Is Not Analysis",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "affinity-diagram",
+      "heading": "Affinity Diagram",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "5w1h",
+      "heading": "5W1H",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "5w2h",
+      "heading": "5W2H",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "check-sheets",
+      "heading": "Check Sheets",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "run-charts",
+      "heading": "Run Charts",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "scatter-diagrams",
+      "heading": "Scatter Diagrams",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "histograms",
+      "heading": "Histograms",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "stratification",
+      "heading": "Process Stratification",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "countermeasure-matrix",
+      "heading": "Countermeasure Matrix",
+      "mapped_links": 3,
+      "pass": true
+    },
+    {
+      "id": "root-cause-verification",
+      "heading": "Root Cause Verification",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "four-ms",
+      "heading": "Four Ms (4M)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kaizen",
+      "heading": "Kaizen",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "daily-kaizen",
+      "heading": "Daily Kaizen",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "point-kaizen",
+      "heading": "Point Kaizen",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "process-kaizen",
+      "heading": "Process Kaizen",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "flow-kaizen",
+      "heading": "Flow Kaizen",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kaizen-events",
+      "heading": "Kaizen Events",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "jishuken",
+      "heading": "Jishuken",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "toyota-kata",
+      "heading": "Toyota Kata",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "improvement-kata",
+      "heading": "Improvement Kata",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "coaching-kata",
+      "heading": "Coaching Kata",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "hansei",
+      "heading": "Hansei",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "yokoten",
+      "heading": "Yokoten",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "employee-suggestion-systems",
+      "heading": "Employee Suggestion Systems",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "improvement-idea-boards",
+      "heading": "Improvement Idea Boards",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "kaizen-newspapers",
+      "heading": "Kaizen Newspapers",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "continuous-improvement-action-plans",
+      "heading": "Continuous Improvement Action Plans",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "before-after-kaizen-reports",
+      "heading": "Before-and-After Kaizen Reports",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kaizen-sustainability-audits",
+      "heading": "Kaizen Sustainability Audits",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "continuous-improvement-culture",
+      "heading": "Continuous Improvement Culture",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "organizational-learning",
+      "heading": "Organizational Learning",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "reflection-learning-cycles",
+      "heading": "Reflection and Learning Cycles",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "kaikaku",
+      "heading": "Kaikaku",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "leader-standard-work",
+      "heading": "Leader Standard Work",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "daily-management-system",
+      "heading": "Daily Management System",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "tier-meetings",
+      "heading": "Tier Meetings",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "daily-accountability",
+      "heading": "Daily Accountability",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "hoshin-kanri",
+      "heading": "Hoshin Kanri",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "catchball",
+      "heading": "Catchball",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "x-matrix",
+      "heading": "X-Matrix",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "gemba-coaching",
+      "heading": "Gemba Coaching",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "visual-performance-reviews",
+      "heading": "Visual Performance Reviews",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "escalation-management",
+      "heading": "Escalation Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "sqcdme-boards",
+      "heading": "SQCDME Performance Boards",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "raci",
+      "heading": "RACI",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "improvement-governance",
+      "heading": "Improvement Governance",
+      "mapped_links": 8,
+      "pass": true
+    },
+    {
+      "id": "lean-maturity-assessment",
+      "heading": "Lean Maturity Assessment",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "lean-leadership-development",
+      "heading": "Lean Leadership Development",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "nemawashi",
+      "heading": "Nemawashi",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "sensei",
+      "heading": "Sensei",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "true-north",
+      "heading": "True North",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-promotion-office",
+      "heading": "Lean Promotion Office",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "group-leader",
+      "heading": "Group Leader",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "team-leader",
+      "heading": "Team Leader",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-coaching",
+      "heading": "Lean Coaching",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "a3-coaching",
+      "heading": "A3 Coaching",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "gemba-management",
+      "heading": "Gemba Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-leadership-behaviors",
+      "heading": "Lean Leadership Behaviors",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "respect-for-people",
+      "heading": "Respect for People",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "strategic-alignment",
+      "heading": "Strategic Alignment",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "management-by-means",
+      "heading": "Management by Means",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "daily-huddles",
+      "heading": "Daily Huddles",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value-stream-manager",
+      "heading": "Value Stream Manager",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lead-time",
+      "heading": "Lead Time",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "throughput",
+      "heading": "Throughput",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "work-in-process",
+      "heading": "Work-in-Process",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "scrap-rate",
+      "heading": "Scrap Rate",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "rework-rate",
+      "heading": "Rework Rate",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "on-time-delivery",
+      "heading": "On-Time Delivery",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "schedule-adherence",
+      "heading": "Schedule Adherence",
+      "mapped_links": 2,
+      "pass": true
+    },
+    {
+      "id": "capacity-utilization",
+      "heading": "Capacity Utilization",
+      "mapped_links": 1,
+      "pass": true
+    },
+    {
+      "id": "labor-productivity",
+      "heading": "Labor Productivity",
+      "mapped_links": 1,
+      "pass": true
+    },
+    {
+      "id": "inventory-turnover",
+      "heading": "Inventory Turnover",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "downtime",
+      "heading": "Downtime",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "cost-of-poor-quality",
+      "heading": "Cost of Poor Quality",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "ole",
+      "heading": "Overall Labor Effectiveness (OLE)",
+      "mapped_links": 1,
+      "pass": true
+    },
+    {
+      "id": "sqcdme-metrics",
+      "heading": "SQCDME Metrics",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "service-level",
+      "heading": "Service Level",
+      "mapped_links": 5,
+      "pass": true
+    },
+    {
+      "id": "lean-management-accounting",
+      "heading": "Lean Management Accounting",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "milk-runs",
+      "heading": "Milk Runs",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-logistics",
+      "heading": "Lean Logistics",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "just-in-time-delivery",
+      "heading": "Just-in-Time Delivery",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "cross-docking",
+      "heading": "Cross-Docking",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "supplier-kanban",
+      "heading": "Supplier Kanban",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "supplier-development",
+      "heading": "Supplier Development",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "point-of-use-delivery",
+      "heading": "Point-of-Use Delivery",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "material-presentation",
+      "heading": "Material Presentation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "inventory-reduction",
+      "heading": "Inventory Reduction",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "logistics-flow-mapping",
+      "heading": "Logistics Flow Mapping",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "delivery-route-optimization",
+      "heading": "Delivery Route Optimization",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "supplier-performance-management",
+      "heading": "Supplier Performance Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "material-handling-optimization",
+      "heading": "Material Handling Optimization",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "point-of-use-storage",
+      "heading": "Point-of-Use Storage",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "material-handling-route",
+      "heading": "Material Handling Route",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "demand-amplification",
+      "heading": "Demand Amplification",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-transformation",
+      "heading": "Lean Transformation",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "toyota-production-system",
+      "heading": "Toyota Production System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "toyota-way",
+      "heading": "Toyota Way",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lppd",
+      "heading": "Lean Product and Process Development",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "set-based-concurrent-engineering",
+      "heading": "Set-Based Concurrent Engineering",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "a3-management",
+      "heading": "A3 Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "rapid-learning-cycles",
+      "heading": "Rapid Learning Cycles",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "design-for-flow",
+      "heading": "Design for Flow",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-automation",
+      "heading": "Lean Automation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "chaku-chaku",
+      "heading": "Chaku-Chaku",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "karakuri",
+      "heading": "Karakuri Kaizen",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "right-sized-equipment",
+      "heading": "Right-Sized Equipment",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "low-cost-intelligent-automation",
+      "heading": "Low-Cost Intelligent Automation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "flexible-manpower",
+      "heading": "Flexible Manpower Systems",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "multi-skilled-operator-development",
+      "heading": "Multi-Skilled Operator Development",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "digital-lean-management",
+      "heading": "Digital Lean Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "digital-vsm",
+      "heading": "Digital Value Stream Mapping",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "discrete-event-simulation",
+      "heading": "Discrete-Event Simulation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "process-mining",
+      "heading": "Process Mining",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-portfolio-management",
+      "heading": "Lean Portfolio Management",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "value-stream-management",
+      "heading": "Value Stream Management",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "continuous-improvement-management-systems",
+      "heading": "Continuous Improvement Management Systems",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "basic-stability",
+      "heading": "Basic Stability",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "capital-linearity",
+      "heading": "Capital Linearity",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "greenfield",
+      "heading": "Greenfield",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "brownfield",
+      "heading": "Brownfield",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "hanedashi",
+      "heading": "Hanedashi",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "labor-linearity",
+      "heading": "Labor Linearity",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "3p",
+      "heading": "Production Preparation Process (3P)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-transformation-roadmap",
+      "heading": "Lean Transformation Roadmap",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "chief-engineer-system",
+      "heading": "Chief Engineer System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "concept-paper",
+      "heading": "Concept Paper",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "concurrent-engineering",
+      "heading": "Concurrent Engineering",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "cross-functional-teams",
+      "heading": "Cross-Functional Teams",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "customer-gemba",
+      "heading": "Customer Gemba",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "decision-flow",
+      "heading": "Decision Flow",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "knowledge-reuse",
+      "heading": "Knowledge Reuse",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "rapid-prototyping",
+      "heading": "Rapid Prototyping",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "study-phase-kentou",
+      "heading": "Study Phase (Kentou)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "target-costing",
+      "heading": "Target Costing",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "trade-off-curves",
+      "heading": "Trade-Off Curves",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "towering-technical-competencies",
+      "heading": "Towering Technical Competencies",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "qfd",
+      "heading": "Quality Function Deployment (QFD)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "resident-engineer",
+      "heading": "Resident Engineer",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-product-launch",
+      "heading": "Lean Product Launch",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-enterprise",
+      "heading": "Lean Enterprise",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-consumption",
+      "heading": "Lean Consumption",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-provision",
+      "heading": "Lean Provision",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-startup",
+      "heading": "Lean Startup",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-thinking",
+      "heading": "Lean Thinking",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "perfection",
+      "heading": "Perfection",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "danaher-business-system",
+      "heading": "Danaher Business System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "fortive-business-system",
+      "heading": "Fortive Business System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "parker-win-strategy",
+      "heading": "The Win Strategy (Parker Hannifin)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "crane-business-system",
+      "heading": "Crane Business System",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "itw-business-model",
+      "heading": "ITW Business Model",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "honeywell-accelerator",
+      "heading": "Honeywell Accelerator",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "nissan-production-way",
+      "heading": "Nissan Production Way",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "world-class-manufacturing",
+      "heading": "World Class Manufacturing (Stellantis)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "change-agent",
+      "heading": "Change Agent",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "design-in",
+      "heading": "Design-In",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "efficiency",
+      "heading": "Efficiency",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "fulfillment-stream",
+      "heading": "Fulfillment Stream",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "gemba",
+      "heading": "Gemba",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "inspection",
+      "heading": "Inspection",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "inventory",
+      "heading": "Inventory",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "lamda-cycle",
+      "heading": "LAMDA Cycle",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-consumption-provision-maps",
+      "heading": "Lean Consumption and Lean Provision Maps",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "lean-production",
+      "heading": "Lean Production",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "level-selling",
+      "heading": "Level Selling",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "machine-cycle-time",
+      "heading": "Machine Cycle Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "operator-cycle-time",
+      "heading": "Operator Cycle Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "processing-time",
+      "heading": "Processing Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "nonvalue-creating-time",
+      "heading": "Nonvalue-Creating Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value-creating-time",
+      "heading": "Value-Creating Time",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "work-element",
+      "heading": "Work Element",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "operation",
+      "heading": "Operation",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "mass-production",
+      "heading": "Mass Production",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "operational-availability-vs-operating-rate",
+      "heading": "Operational Availability versus Operating Rate",
+      "mapped_links": 6,
+      "pass": true
+    },
+    {
+      "id": "overproduction",
+      "heading": "Overproduction",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "plan-for-every-person",
+      "heading": "Plan For Every Person",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "six-sigma",
+      "heading": "Six Sigma",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "takt-image",
+      "heading": "Takt Image",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "total-quality-control",
+      "heading": "Total Quality Control (TQC)",
+      "mapped_links": 4,
+      "pass": true
+    },
+    {
+      "id": "value-stream",
+      "heading": "Value Stream",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "value",
+      "heading": "Value",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "work-categories",
+      "heading": "Work (Value-Creating, Incidental and Waste)",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "ohno-taiichi",
+      "heading": "Taiichi Ohno",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "shingo-shigeo",
+      "heading": "Shigeo Shingo",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "toyoda-kiichiro",
+      "heading": "Kiichiro Toyoda",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "toyoda-sakichi",
+      "heading": "Sakichi Toyoda",
+      "mapped_links": 0,
+      "pass": true
+    },
+    {
+      "id": "layered-process-audit",
+      "heading": "Layered Process Audit",
+      "mapped_links": 4,
+      "pass": true
+    }
+  ],
+  "redirects": {
+    "stopwatch-time-study": "time-studies",
+    "withdrawal-loop": "material-handling-route",
+    "supermarket-replenishment": "fill-up-system",
+    "concurrent-continuous-flow": "concurrent-engineering"
+  },
+  "mapped_term_count": 135,
+  "page_errors": []
+}

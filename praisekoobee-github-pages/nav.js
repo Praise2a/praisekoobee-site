@@ -232,9 +232,13 @@
       if (window.innerWidth > 1099 && !menu.hidden) setMenu(false);
       return;
     }
+    var compact = window.innerWidth < 1240;
+    // Compact is mandatory below this threshold. Font-ready/theme/resize
+    // callbacks cannot change that decision, so avoid toggling the attributes
+    // and closing already hidden desktop dropdowns on every callback.
+    if (compact && nav.hasAttribute('data-pk-nav-compact') && menu.hasAttribute('data-pk-nav-compact')) return;
     nav.removeAttribute('data-pk-nav-compact');
     menu.removeAttribute('data-pk-nav-compact');
-    var compact = window.innerWidth < 1240;
     if (!compact) {
       var wrap = nav.querySelector('.wrap');
       var style = getComputedStyle(wrap);

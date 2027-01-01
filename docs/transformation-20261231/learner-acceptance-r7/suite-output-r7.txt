@@ -1,0 +1,168 @@
+Exact R6 b8490657298b0174f9fd9cfd6817f9141a334520 — isolated git archive
+
+=== lean
+PROGRESS eight-wastes-and-flow PASS
+PROGRESS 5s-visual-management PASS
+PROGRESS jidoka PASS
+VIEWPORT eight-wastes-and-flow 18/18 PASS
+VIEWPORT jidoka 18/18 PASS
+VIEWPORT 5s-visual-management 18/18 PASS
+LESSONS eight-wastes-and-flow 36 / 36
+LESSONS jidoka 38 / 38
+LESSONS 5s-visual-management 34 / 34
+PROGRESS jishuken PASS
+PROGRESS kaizen-and-sustainment PASS
+PROGRESS line-balancing PASS
+VIEWPORT jishuken 18/18 PASS
+VIEWPORT kaizen-and-sustainment 18/18 PASS
+VIEWPORT line-balancing 18/18 PASS
+LESSONS kaizen-and-sustainment 35 / 35
+LESSONS line-balancing 42 / 42
+PROGRESS oee-ooe-and-teep PASS
+PROGRESS pull-kanban-and-heijunka PASS
+LESSONS jishuken 88 / 88
+VIEWPORT oee-ooe-and-teep 18/18 PASS
+PROGRESS standard-work PASS
+VIEWPORT pull-kanban-and-heijunka 18/18 PASS
+LESSONS oee-ooe-and-teep 38 / 38
+VIEWPORT standard-work 18/18 PASS
+LESSONS pull-kanban-and-heijunka 35 / 35
+PROGRESS theory-of-constraints PASS
+PROGRESS total-productive-maintenance PASS
+LESSONS standard-work 39 / 39
+VIEWPORT theory-of-constraints 18/18 PASS
+VIEWPORT total-productive-maintenance 18/18 PASS
+PROGRESS value-stream-mapping PASS
+LESSONS theory-of-constraints 74 / 74
+LESSONS total-productive-maintenance 87 / 87
+VIEWPORT value-stream-mapping 18/18 PASS
+LESSONS value-stream-mapping 49 / 49
+TOTAL 216 viewport checks; 595 lesson route checks; 12 course progress checks; 128 destinations; 0 errors
+
+=== six
+PASS 188 released lesson renders and 72 responsive belt/width/theme cases. Context links, download routes and retrieval counts verified. Existing document-overflow readings: []
+
+=== numeric
+98 independent calculations; review flags: []
+188 per-lesson review records; math flags 42 caution flags 14 retrieval markup flags []
+
+=== datasets
+['yellow.i-a.variation-customer', 'practice-data/tube-length-before-after.csv', '/lean-games/statistical-engineering-lab/', 10, 'PASS', 'Worksheet tube-length-before-after.csv loaded; 10 source rows; worksheet headers Before_mm, After_mm']
+['yellow.iii-a.centre-and-spread', 'practice-data/mill-speed-by-product.csv', '/lean-games/statistical-engineering-lab/', 14, 'PASS', 'Worksheet mill-speed-by-product.csv loaded; 14 source rows; worksheet headers Product_A_t_per_h, Product_B_t_per_h']
+['yellow.iv-f.correlation-and-regression', 'practice-data/yellow-speed-rejects.csv', '/lean-games/inference-lab/', 24, 'PASS', 'Edited worksheet · 24 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Reject_pct · Speed_t_per_h · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.3617\t0.5319\t0.5106 | Test | F-Value\tP-Value']
+['green.iv-a.correlation-and-regression', 'practice-data/green-speed-rejects.csv', '/lean-games/inference-lab/', 20, 'PASS', 'Edited worksheet · 20 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Reject_pct · Speed_m_per_min · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.6832\t0.6576\t0.6386 | Test | F-Value\tP-Val']
+['black.vi-a.relationships-between-variables', 'practice-data/black-speed-thickness.csv', '/lean-games/inference-lab/', 30, 'PASS', 'Edited worksheet · 30 ROWS · 95% CONFIDENCE LEVEL | Simple linear regression | Method |  | Significance level α = 0.05 · Thickness_mm · Speed · Response, X. Test for a nonzero slope. |  | Model Summary | S\tR²\tAdj. R² | 0.0507\t0.9396\t0.9374 | Test | F-Value\tP-Value | 435.3']
+['green.vi-a.build-and-read-a-control-chart', 'practice-data/green-carton-subgroups.csv', '/lean-games/spc-lab/', 25, 'PASS', 'X̄–R / FIRST STAGE LIMITS | 25 rows · 2 stages | 3 flagged chart points |  | Blue · reading\u3000 Green · center\u3000 Dashed · limits\u3000 Red · signal |  | Original scale |  | Anderson–Darling p · first stage 0.4971 → 0.4971. Post-fit p-values are exploratory. Box–Cox minimizes']
+['green.vi-a.charts-for-counts-and-proportions', 'practice-data/green-carton-p-chart.csv', '/lean-games/spc-lab/', 20, 'PASS', 'P / SINGLE STUDY | 20 rows · 1 stage | 1 flagged chart points |  | Blue · reading\u3000 Green · center\u3000 Dashed · limits\u3000 Red · signal |  | P | 0.017107 | 0.037555 | 0.058004 | 0.078453 | 0.098901 | Study | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 1 | 15 | 17 | 19 |  | Select a point for its reading and limits. |  | Sho']
+['green.iii-e.can-the-gauge-be-trusted', 'practice-data/green-gage-crossed.csv', '/lean-games/msa-lab/', 60, 'PASS', 'Crossed R&R worksheet analyzed: 60 readings, 10 parts × 3 appraisers × 2 trials, 4 mm tolerance, retain interaction.']
+['black.vii.interaction', 'practice-data/black-entry-method-shift.csv', '/lean-games/inference-lab/', 24, 'PASS', 'Edited worksheet · 24 ROWS · 95% CONFIDENCE LEVEL | Two-way ANOVA · 2 × 2 | Method |  | Significance level α = 0.05 · Time_min · Entry_method · Shift · Response, B, C. Balanced factorial with replication and interaction. Term p-values test individual effects']
+
+=== downloads
+PASS 15 actual download actions (new and existing)
+
+=== certs
+Current 25/26 + actual mark -> unlocked; 1800×1200 PNG and print image generated; exam records byte-identical; existing legacy answers, grades, history preserved (normal visit updates timestamp/lab draft).
+Actual unmark -> certificate locked, current zero retained.
+Late legacy restore migrated missing 26 entries once; explicit unmark remains zero across reload despite retained completed legacy evidence; re-mark restores certificate.
+Undated legacy completion remains earned; sentinel 1 preserves completion without fabricating date.
+All four independent belt eligibility counts confirmed in synthetic current stores; each unlocks alone with released lesson marks.
+
+=== dashboard-unit
+PASS metadata 12 canonical Lean courses / 595 lessons and 4 belts / 188 lessons
+PASS empty dashboard has no invented evidence or writes
+PASS one completed lesson useful across sixteen courses and counts exact known IDs
+PASS fixture sources parsed, raw records remain byte-identical
+PASS legacy pending native migration reflected without mutation; zero current mark remains zero after migration
+PASS R9 certificate eligibility follows current completion with legacy evidence only for absent IDs
+PASS native unknown-date sentinel remains complete without displaying fabricated epoch date
+PASS malformed and blocked storage does not create or erase progress
+PASS large/stale active campaign not parsed when marker selected
+PASS only known direct lesson/sim launch URLs enter dashboard-owned recent key
+PASS compatible backup excludes private names/assessment names/campaigns and unrelated keys
+PASS backup preview read-only, restore to empty preserving unrelated data and exact raw strings
+PASS existing keys including invalid values never overwritten; restore skips them
+PASS invalid envelope, unknown key, duplicate, oversize, prototype, markup, invalid timestamp rejected before writes
+PASS quota failure rolls back new writes only and leaves unrelated existing key bytes
+PASS unfinished practice excluded instead of reconstructing answer history
+PASS IDB does not open absent databases
+PASS unsupported IDB is explicit
+18 unit checks passed
+
+=== dashboard-browser
+PASS 9 widths light
+PASS 9 widths dark
+PASS course filters, recorded lesson search, summary and compact backup exports; no source writes
+PASS archive counted without retrieving payload or creating nonexistent database
+PASS launch preserves source keys and records only new dashboard visit
+PASS validate/preview/skip-existing/restore/malicious rejection
+PASS all browser checks; 18 viewport/theme combinations, zero page errors
+
+=== dashboard-cert
+PASS all explicit current marks × 4 belts
+PASS all legacy-only completed, migrated true but IDs absent × 4 belts
+PASS explicit unmark overrides legacy × 4 belts
+PASS unknown-date sentinel 1 remains eligible × 4 belts
+16 native/dashboard eligibility checks passed; dashboard did not write any original key.
+
+=== portfolio-unit
+✔ versioned local record and private backup round-trip (3.972063ms)
+✔ required field, exact date, context, category, review status, timestamp and reference schemas (0.717091ms)
+✔ corrupt backups, oversized and prototype injection rejected; HTML-like text remains literal (138.80535ms)
+✔ merge never overwrites and rejects capacity truncation (23.792118ms)
+✔ filters, chronological sorting and descriptive evidence coverage (47.529062ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.711015
+
+=== portfolio-browser
+THEME dark 18 viewport+view-state checks PASS
+THEME light 18 viewport+view-state checks PASS
+CRUD/SECURITY PASS
+PASS 36 viewport/view-state checks, 6 functional suites, 0 page errors.
+
+=== portfolio-link
+dark 390 Dashboard → Portfolio → Dashboard PASS
+dark 1440 Dashboard → Portfolio → Dashboard PASS
+light 390 Dashboard → Portfolio → Dashboard PASS
+light 1440 Dashboard → Portfolio → Dashboard PASS
+
+=== lean-references
+83 exact glossary and metric hash routes rendered, headings matched; metrics formulas present.
+
+=== native-assessment
+yellow PASS native retrieval / mark / resumable 10-question drill / submitted score
+green PASS native retrieval / mark / resumable 10-question drill / submitted score
+black PASS native retrieval / mark / resumable 10-question drill / submitted score
+master PASS native retrieval / mark / resumable 10-question drill / submitted score
+
+=== glossary
+353 original glossary term renders; 135 mapped terms; 4 legacy redirects passed.
+
+=== resource library
+638 structurally complete metrics; 629 calculated default examples; 9 intentionally noncalculating examples; 29 independent definition-based calculations pass
+638 metric routes, 629 defaults, 15 boundary tests PASS
+dark 320 PASS
+dark 375 PASS
+dark 390 PASS
+dark 430 PASS
+dark 768 PASS
+dark 1024 PASS
+dark 1366 PASS
+dark 1440 PASS
+dark 1920 PASS
+light 320 PASS
+light 375 PASS
+light 390 PASS
+light 430 PASS
+light 768 PASS
+light 1024 PASS
+light 1366 PASS
+light 1440 PASS
+light 1920 PASS
+104 layout checks; 120 unique resource links, download availability and cross-navigation PASS
+8 existing downloadable assets verified intact; 5S, FMEA and weighted-score worked example evidence reproduced

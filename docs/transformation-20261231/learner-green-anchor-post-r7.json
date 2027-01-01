@@ -1,0 +1,26 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "anchor": "dom-iii",
+    "actual_native_lesson_launch": true
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "anchor": "dom-iii",
+    "actual_native_lesson_launch": true
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "anchor": "dom-iii",
+    "actual_native_lesson_launch": true
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "anchor": "dom-iii",
+    "actual_native_lesson_launch": true
+  }
+]

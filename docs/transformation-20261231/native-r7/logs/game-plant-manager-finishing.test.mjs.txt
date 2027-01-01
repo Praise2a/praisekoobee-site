@@ -1,0 +1,2 @@
+PASS: real lot progression, unavailable inspector, capacity purchase charges once, actual shipping gated, mass/trace reconciliation
+PASS: 750 paired shifts, cross-year continuation, 228521 packed t 228048 dispatched t 1067 WIP shifts, 2068669 actual finishing expense; consolidated balances reconcile

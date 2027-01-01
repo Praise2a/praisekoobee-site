@@ -1,0 +1,1 @@
+PASS: positional attenuation and left/right panning

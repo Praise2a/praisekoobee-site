@@ -1,0 +1,22 @@
+theme,check,width,evidence,result
+light,G-Framework Canvas2D,390,original 3D drawing + keyboard,PASS
+light,Dynamic navigation,320,"compact True, no overlap",PASS
+light,Dynamic navigation,390,"compact True, no overlap",PASS
+light,Dynamic navigation,1239,"compact True, no overlap",PASS
+light,Dynamic navigation,1240,"compact False, no overlap",PASS
+light,Dynamic navigation,1366,"compact False, no overlap",PASS
+light,Dynamic navigation,1440,"compact False, no overlap",PASS
+light,Dynamic navigation,1920,"compact False, no overlap",PASS
+light,Dynamic navigation,390,"compact True, no overlap",PASS
+dark,G-Framework Canvas2D,390,original 3D drawing + keyboard,PASS
+dark,Dynamic navigation,320,"compact True, no overlap",PASS
+dark,Dynamic navigation,390,"compact True, no overlap",PASS
+dark,Dynamic navigation,1239,"compact True, no overlap",PASS
+dark,Dynamic navigation,1240,"compact False, no overlap",PASS
+dark,Dynamic navigation,1366,"compact False, no overlap",PASS
+dark,Dynamic navigation,1440,"compact False, no overlap",PASS
+dark,Dynamic navigation,1920,"compact False, no overlap",PASS
+dark,Dynamic navigation,390,"compact True, no overlap",PASS
+default,catalog slow,390,"search activated, 4 native lazy images decoded when visible",PASS
+default,catalog failure,390,"explicit unavailable, inert controls, all 35 native launches",PASS
+default,catalog noscript,390,"no JS, all 35 native launches",PASS

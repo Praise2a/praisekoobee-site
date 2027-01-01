@@ -22,3 +22,8 @@
 .hero small{font-size:.75rem;letter-spacing:.12em;font-weight:800;color:#d4cabb;display:block;margin-bottom:10px}.hero>div:not(.tag-row){display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:18px}.topbar span{font-weight:700;font-size:.82rem;letter-spacing:.04em}.sidebar>a{border-bottom:1px solid #efebe6}.sidebar>a:last-child{border-bottom:0}
 @media(max-width:780px){.sidebar:has(>a){display:flex;flex-wrap:wrap;gap:5px}.sidebar>a{border:1px solid var(--line);padding:6px 9px}}
 @media print{.hero .button,.hero button,.chapter .button,.chapter button{display:none!important}.hero>div:not(.tag-row){display:none!important}.hero small{color:#5d503c!important}.guide-card p{flex:none}}
+
+/* R7: shared dark site footer may have a guide-directory link appended
+   directly after the footer wrap. Keep that link legible in either theme. */
+footer:has(>.wrap .ft)>a{color:#f2eee6;text-decoration:underline;text-underline-offset:3px}
+footer:has(>.wrap .ft)>a:focus-visible{outline:2px solid #e0c786;outline-offset:3px}

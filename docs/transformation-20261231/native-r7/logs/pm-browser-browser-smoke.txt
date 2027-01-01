@@ -1,0 +1,28 @@
+initial 2028-02-01 · 07:00
+3d: ⛶ Full screen
+🔇 Yard sound off
+🚶 Walk the facility canvas 1
+closed both 2028-02-01 · 19:00
+download corporate-2028-02.csv
+custom range CSV mill-2028-02-01-to-2028-02-01.csv
+Traceback (most recent call last):
+  File "[disposable-snapshot]/praisekoobee-github-pages/lean-games/plant-manager/tests/browser-smoke.py", line 49, in <module>
+    page.screenshot(path=os.getenv('SIMULATOR_SCREENSHOT','[disposable-snapshot]/acceptance-tmp/unified-campaign.png'),full_page=True)
+  File "site-packages/playwright/sync_api/_generated.py", line 10872, in screenshot
+    self._sync(
+  File "site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "site-packages/playwright/_impl/_page.py", line 828, in screenshot
+    encoded_binary = await self._channel.send(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.screenshot: Timeout 30000ms exceeded.
+Call log:
+  - taking page screenshot
+  - waiting for fonts to load...
+  - fonts loaded

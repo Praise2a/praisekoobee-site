@@ -23,9 +23,9 @@
 <meta name="twitter:title" content="Heijunka Production Leveling Challenge: level volume and mix in a 3D plant. | Praise Koobee">
 <meta name="twitter:description" content="Run a mixed-model steel components plant for a week in 3D. Level the volume, level the mix, build a Heijunka box, handle changeovers.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<link href="/fonts/editorial-fonts.css?v=r7" rel="stylesheet">
 <style>
 #insights[hidden]{display:none!important}
 /* Layout idea: warm near-black editorial — champagne gold on charcoal, high-contrast serif display against a neutral sans, stacked bands over a centered 1180px column with one full-bleed hero panel. */
@@ -664,7 +664,7 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-  <div class="lg-guidebar" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>Mixed A/B/C production must meet weekly demand while balancing inventory, setups, overtime and workload.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Learn volume and mix leveling, slot size, pack-out, pitch, release timing and response to demand or disruption.</dd></div><div><dt>Required background</dt><dd>Know takt, demand-by-SKU, cycle and changeover time, Heijunka box, inventory buffers and constraints.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Choose difficulty and round, inspect mission/calculations, configure schedule and prediction, run the week, inspect playback and compare strategies.</dd></div><div><dt>Data collection · results</dt><dd>Keep difficulty and scenario matched; record service, unmet demand, inventory, changeover time, overtime, station workload, and round score.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Prefer a feasible leveled pattern that meets service without excess stock or overloading equipment; validate setup capability and capacity before tightening lots.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
+  <div class="lg-guidebar" role="group" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>Mixed A/B/C production must meet weekly demand while balancing inventory, setups, overtime and workload.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Learn volume and mix leveling, slot size, pack-out, pitch, release timing and response to demand or disruption.</dd></div><div><dt>Required background</dt><dd>Know takt, demand-by-SKU, cycle and changeover time, Heijunka box, inventory buffers and constraints.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Choose difficulty and round, inspect mission/calculations, configure schedule and prediction, run the week, inspect playback and compare strategies.</dd></div><div><dt>Data collection · results</dt><dd>Keep difficulty and scenario matched; record service, unmet demand, inventory, changeover time, overtime, station workload, and round score.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Prefer a feasible leveled pattern that meets service without excess stock or overloading equipment; validate setup capability and capacity before tightening lots.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
 
 <article class="lf-page hj-page" id="view-lg-8">
   <div class="hj-app" id="hj-app">
@@ -676,7 +676,7 @@ footer{padding:72px 0 40px}
       <div class="hj-hb"><button type="button" class="lf-btn" id="hj-cmpb">Compare</button> <button type="button" class="lf-btn" id="hj-help">Help</button> <button type="button" class="lf-btn" id="hj-reset">Reset round</button></div>
     </div>
     <section class="lf-app hj-main" id="hj-main" aria-label="Heijunka Production Leveling Challenge, a 3D steel components plant">
-      <div class="lf-stage" id="hj-stage" tabindex="0" aria-label="Plant view. Press space to play or pause the replay, left and right arrows to step, 1 to 5 to change the view.">
+      <div class="lf-stage" id="hj-stage" tabindex="0" role="group" aria-label="Plant view. Press space to play or pause the replay, left and right arrows to step, 1 to 5 to change the view.">
         <canvas id="hj-canvas" role="img" aria-label="A 3D steel components plant laid out in a U. Along the top: raw material storage, cutting, forming, welding and inspection. Down the right side a conveyor leads to packaging, then along the bottom to the finished goods warehouse and customer shipping. A Heijunka box hangs in the middle. Products A, B and C are different sizes and colours. Details are in the dashboard and the 2D view."></canvas>
         <div id="hj-nogl" hidden><strong>The 3D view needs WebGL, which this browser or device does not provide.</strong><br>The simple 2D view below shows the same plant and everything else works.</div>
         <div class="lf-lbls" id="hj-lbls" aria-hidden="true"></div>
@@ -891,7 +891,7 @@ footer{padding:72px 0 40px}
 <script src="hj/hj-engine.js?v=leanqa1"></script>
 <script type="module" src="hj/hj-view.js?v=leanqa1"></script>
 <script src="hj/hj-rounds.js"></script>
-<script src="hj/hj-ui.js?v=leanqa1"></script>
+<script src="hj/hj-ui.js?v=accessibility-r7"></script>
 <script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>

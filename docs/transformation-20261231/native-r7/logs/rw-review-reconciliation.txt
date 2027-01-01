@@ -1,0 +1,1 @@
+Codex correction fixtures: live dashboard, current-year scorecard, annual appraisal, prior-year carry, annual budget and selected period reports agree: PM 50%, planned 80%, emergency 20%, overrun $100,000 / 11.11%; no duplicate appraisal, no fallback from explicit null.

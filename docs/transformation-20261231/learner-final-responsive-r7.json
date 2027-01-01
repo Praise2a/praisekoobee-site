@@ -1,0 +1,2882 @@
+[
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "eight-wastes-and-flow",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jishuken",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "jidoka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "5s-visual-management",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "kaizen-and-sustainment",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "line-balancing",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "oee-ooe-and-teep",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "pull-kanban-and-heijunka",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "standard-work",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "total-productive-maintenance",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "theory-of-constraints",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "yellow",
+    "lesson": "yellow.i-a.variation-customer",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loading"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "green",
+    "lesson": "green.i-a.six-sigma-and-organizational-goals",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "black",
+    "lesson": "black.i-a.screen-and-select-projects",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Six Sigma",
+    "course": "master",
+    "lesson": "master.i-a.strategic-planning-and-the-x-matrix",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 320,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 375,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 430,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1024,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1366,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  },
+  {
+    "kind": "Lean",
+    "course": "value-stream-mapping",
+    "lesson": "1.1",
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": 0,
+    "panelOverflow": 0,
+    "fontStatus": "loaded"
+  }
+]

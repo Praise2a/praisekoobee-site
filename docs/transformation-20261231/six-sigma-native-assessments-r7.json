@@ -1,0 +1,42 @@
+[
+  {
+    "belt": "yellow",
+    "retrieval_wrong_correct_feedback_and_reload": true,
+    "native_lesson_mark_separate": true,
+    "practice_mode": "study",
+    "resume_flag_answer_persisted": true,
+    "submitted_expected_score": "1/10",
+    "dashboard_recorded_score": "10%",
+    "mark_review_records_preserved": true
+  },
+  {
+    "belt": "green",
+    "retrieval_wrong_correct_feedback_and_reload": true,
+    "native_lesson_mark_separate": true,
+    "practice_mode": "exam",
+    "resume_flag_answer_persisted": true,
+    "submitted_expected_score": "1/10",
+    "dashboard_recorded_score": "10%",
+    "mark_review_records_preserved": true
+  },
+  {
+    "belt": "black",
+    "retrieval_wrong_correct_feedback_and_reload": true,
+    "native_lesson_mark_separate": true,
+    "practice_mode": "study",
+    "resume_flag_answer_persisted": true,
+    "submitted_expected_score": "1/10",
+    "dashboard_recorded_score": "10%",
+    "mark_review_records_preserved": true
+  },
+  {
+    "belt": "master",
+    "retrieval_wrong_correct_feedback_and_reload": true,
+    "native_lesson_mark_separate": true,
+    "practice_mode": "exam",
+    "resume_flag_answer_persisted": true,
+    "submitted_expected_score": "1/10",
+    "dashboard_recorded_score": "10%",
+    "mark_review_records_preserved": true
+  }
+]

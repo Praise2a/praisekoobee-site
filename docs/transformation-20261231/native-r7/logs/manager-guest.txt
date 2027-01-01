@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "[disposable-snapshot]/scripts/transformation/management-r5.py", line 18, in <module>
+    assert preservation[dirs[0]]['changed_original_files']==['help.html']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

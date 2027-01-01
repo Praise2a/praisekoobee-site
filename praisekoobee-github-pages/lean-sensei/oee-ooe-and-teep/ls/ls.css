@@ -213,3 +213,6 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
   #jd-main .oee-w3-row label{min-width:0;max-width:100%}
   #jd-main .oee-w3-row select{min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
 }
+
+/* R7: dark 3D inset fallback text is independent of surrounding light theme. */
+html:root .oee-w3-view>.jd-sub{color:#e8e2d6}

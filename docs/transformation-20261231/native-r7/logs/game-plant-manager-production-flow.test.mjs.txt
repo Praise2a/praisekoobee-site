@@ -1,0 +1,4 @@
+PASS: no invented opening WIP, pure staging, identity-preserving coil input, actual movement/visual evidence and MRP
+PASS: persistent held WIP, no transfer double allocation, drain, and safe opt-out
+PASS: reservation protection, slitter staffing and actual queue capacity
+PASS: 732 paired shifts 231308 t prepared 231308 t consumed 226892 t dispatched 672 carryover shifts 125 physical transfers 121 staging reasons; no duplicated stock and exact financials

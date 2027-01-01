@@ -1,0 +1,1 @@
+PASS: optional purchasing, lead times, cancellation, actual delayed/received inventory, scoped maintenance, cost and stock records, atomic paired shifts

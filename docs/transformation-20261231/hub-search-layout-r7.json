@@ -1,0 +1,7 @@
+{
+  "path": "praisekoobee-github-pages/learning-hub/index.html",
+  "before_sha256": "d6db9eac300081bf0dbf783b08b3a4980ffe081370607e760c72425459e6bbc9",
+  "after_sha256": "88f31ac219cbf9106e6a07ce17b51091bf35ca2f6a8ce755445886f9702369d7",
+  "static_category_buttons": 11,
+  "source": "existing search/index.html prepopulated disabled category markup; original hub-search.js enables exactly existing controls"
+}

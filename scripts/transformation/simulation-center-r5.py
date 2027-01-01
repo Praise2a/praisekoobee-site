@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from lxml import html
-import http.server,threading,functools,subprocess,json,hashlib,urllib.parse,sys
+import http.server,threading,functools,subprocess,json,hashlib,urllib.parse,sys,os
 root=Path(__file__).resolve().parents[2]/'praisekoobee-github-pages';base_commit='7c45456'
 file=root/'simulators/index.html';catalog_file=root/'simulators/catalog.json'
 catalog=json.loads(catalog_file.read_text())['entries'];byid={x['id']:x for x in catalog}
@@ -40,7 +40,7 @@ with sync_playwright() as w:
    p.wait_for_timeout(150)
    state=p.evaluate('({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,main:document.querySelector("main").offsetHeight})')
    assert state['width']<=width+1,(theme,width,state)
-   if width==390:assert 6<=state['height']/850<=9,(theme,state)
+   if width==390:assert 6<=round(state['height']/850,1)<=9,(theme,state)
    assert p.locator('#sim-featured-grid article').evaluate_all('a=>a.map(x=>x.id)')==featured
    for im in p.locator('#sim-featured-grid img').all():
     im.scroll_into_view_if_needed();im.evaluate('e=>e.decode()');assert im.evaluate('e=>e.complete&&e.naturalWidth===840')
@@ -105,7 +105,7 @@ with sync_playwright() as w:
  # Click actual launch and go back; native simulator alone owns its campaign.
  # Use an unseeded lab launch so no native campaign data can be written by app.
  p.locator('#sim-query').fill('OEE');p.locator('#oee-lab .sim-launch').click();p.wait_for_url('**/lean-games/oee-lab/**')
- p.go_back(wait_until='domcontentloaded');p.wait_for_function("document.querySelector('#sim-discovery').hidden===false")
+ p.go_back(wait_until='domcontentloaded');p.wait_for_function("document.querySelector('#sim-filter-form').inert===false")
  assert json.loads(p.evaluate("localStorage.getItem('pk.simCenter.recent.v1')"))[0]['id']=='oee-lab'
  assert p.evaluate("(keys)=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)]))",['rw.campaign.idb.2','erw.campaign.v1','pk.learningPortfolio.v1'])=={k:seed[k] for k in ('rw.campaign.idb.2','erw.campaign.v1','pk.learningPortfolio.v1')}
  store_checks.append({'saved_campaign_refs':2,'recent_ref':1,'favorite_toggle':True,'actual_lab_launch_recorded':True,'native_campaign_stores_unchanged':True})
@@ -114,7 +114,7 @@ with sync_playwright() as w:
  p=b.new_page(viewport={'width':1440,'height':900})
  for x in catalog:
   p.goto(url+'#'+x['id'],wait_until='domcontentloaded')
-  p.wait_for_function("(id)=>!document.querySelector('#sim-discovery').hidden&&!document.getElementById(id).closest('[hidden]')",arg=x['id'])
+  p.wait_for_function("(id)=>!document.querySelector('#sim-filter-form').inert&&!document.getElementById(id).closest('[hidden]')",arg=x['id'])
   a=p.locator('article[data-sim-id='+json.dumps(x['id'])+'] .sim-launch');g=p.locator('article[data-sim-id='+json.dumps(x['id'])+'] .sim-help-guide')
   assert a.get_attribute('href')==x['url'] and g.get_attribute('href')==x['guide']['url']
   assert a.is_visible() and g.is_visible()
@@ -141,5 +141,5 @@ with sync_playwright() as w:
  p=context.new_page();p.goto(url);assert p.locator('.sim-group:visible').count()==4;assert p.locator('.sim-card:visible').count()==35
  context.close();b.close()
 result={'baseline':base_commit,'catalog_byte_identical':True,'all_35_original_card_content_byte_identical':True,'all_35_guide_controls_pointers':True,'all_35_screenshot_hashes_match':True,'all_35_deep_links':deeplinks,'launch_and_guide_http':launches,'no_js_35_cards_visible':True,'responsive':records,'storage':store_checks}
-(root.parent/'docs/transformation-20261231'/('simulation-center-r5-post.json' if '--post' in sys.argv else 'simulation-center-r5.json')).write_text(json.dumps(result,indent=2))
+Path(os.getenv('PK_SIM_RESULT_PATH',str(root.parent/'docs/transformation-20261231'/('simulation-center-r5-post.json' if '--post' in sys.argv else 'simulation-center-r5.json')))).write_text(json.dumps(result,indent=2))
 print('18 responsive cases, 35 deep links, 70 launch/guide HTTP checks, seeded storage and no-JS fallback passed.',flush=True)

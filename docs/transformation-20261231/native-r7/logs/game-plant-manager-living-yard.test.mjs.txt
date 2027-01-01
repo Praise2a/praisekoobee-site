@@ -1,0 +1,1 @@
+PASS: yard routes, simultaneous role tasks, modeled safety timing, weather, production clock, manual logistics, non-mutating visual state

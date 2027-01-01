@@ -168,7 +168,7 @@
     let h = '<header><p class="lf-kick">Lean Games &middot; Production leveling</p><h1>Heijunka Challenge</h1></header>' + roundBar();
     h += '<div class="hj-rt"><b>Round ' + r.no + ". " + esc(r.title) + '</b><p class="hj-small">' + esc(r.mission) + '</p></div>';
     h += '<div class="hj-stepbar" aria-hidden="true">' + st.map((s, k) => '<i class="' + (k < i ? "past" : k === i ? "on" : "") + '"></i>').join("") + '</div><p class="hj-small hj-stepno">Step ' + (i + 1) + " of " + st.length + "</p>";
-    h += '<p class="hj-next">' + (isRev ? "Read the result, compare strategies, then retry or advance to the next round." : isRun ? "Run the week. The replay controls let you pause, step or jump to Friday." : "Read the task, make your choice or enter your answer, then choose Next.") + '</p><div class="hj-body" id="hj-body">' + stepBody() + "</div>";
+    h += '<p class="hj-next">' + (isRev ? "Read the result, compare strategies, then retry or advance to the next round." : isRun ? "Run the week. The replay controls let you pause, step or jump to Friday." : "Read the task, make your choice or enter your answer, then choose Next.") + '</p><div class="hj-body" id="hj-body" tabindex="0" role="region" aria-label="Current round instructions and task">' + stepBody() + "</div>";
     if (!isRev) h += '<div class="hj-nav">' + (i > 0 ? '<button type="button" class="lf-btn" data-act="back">Back</button>' : "") + (!isRun ? '<button type="button" class="lf-btn pri" data-act="next">' + (st[i + 1] && st[i + 1].t === "run" ? "Go to the run" : "Next") + "</button>" : "") + "</div>";
     else h += '<div class="hj-nav"><button type="button" class="lf-btn" data-act="back">Back to controls</button></div>';
     $("hj-left").innerHTML = h;

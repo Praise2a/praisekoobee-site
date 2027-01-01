@@ -1,0 +1,20 @@
+route,theme,width,check,result
+/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/,light,390,self-hosted font variants + source-preserved layout,PASS
+/learning-hub/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/learning-hub/,light,390,self-hosted font variants + source-preserved layout,PASS
+/frameworks/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/frameworks/,light,390,self-hosted font variants + source-preserved layout,PASS
+/lean-sensei/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/lean-sensei/,light,390,self-hosted font variants + source-preserved layout,PASS
+/six-sigma-sensei/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/six-sigma-sensei/,light,390,self-hosted font variants + source-preserved layout,PASS
+/lean-games/5s-workplace/,dark,390,self-hosted font variants + source-preserved layout,PASS
+/lean-games/5s-workplace/,light,390,self-hosted font variants + source-preserved layout,PASS
+/#method,default,390,no-JS SVG and original links,PASS
+/,default,390,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS
+/frameworks/,default,390,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS
+/#method,default,390,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS
+/,default,1440,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS
+/frameworks/,default,1440,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS
+/#method,default,1440,"actual WebGL2 lazy/anchor, keyboard, reserved geometry",PASS

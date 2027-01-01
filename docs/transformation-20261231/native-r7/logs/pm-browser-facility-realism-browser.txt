@@ -1,0 +1,1 @@
+PASS: actual WebGL exterior/interior details, role-specific crew projection, unchanged shared shift, camera and walk controls ['handover', 'work-order', 'ready', 'handover', 'radio-check', 'ready']

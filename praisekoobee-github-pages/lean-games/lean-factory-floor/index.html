@@ -23,9 +23,9 @@
 <meta name="twitter:title" content="Lean Factory Floor: a 3D line simulation. | Praise Koobee">
 <meta name="twitter:description" content="A 3D assembly line you can run for a shift. Switch on line balancing, pull, parts at the point of use and stop-and-fix, and watch the floor and the numbers change.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<link href="/fonts/editorial-fonts.css?v=r7" rel="stylesheet">
 <style>
 #insights[hidden]{display:none!important}
 /* Layout idea: warm near-black editorial — champagne gold on charcoal, high-contrast serif display against a neutral sans, stacked bands over a centered 1180px column with one full-bleed hero panel. */
@@ -687,7 +687,7 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-  <div class="lg-guidebar" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>Five-station pump-set line struggles to fulfill 450 orders in one productive shift.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Compare controlled Lean changes to learn how availability, constraint capacity, inventory and quality interact.</dd></div><div><dt>Required background</dt><dd>Know takt and cycle time, work in process (WIP), pull and kanban, and built-in quality.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Run the baseline with four improvements off, finish the shift, then change one switch at a time. Use the same seed and compare ten-shift averages.</dd></div><div><dt>Data collection · results</dt><dd>Record on-time delivery, good output, average WIP, lead time, first-pass yield and stock before and after. Use Numbers and the ten-shift comparison.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Prefer changes that improve customer delivery and flow without unnecessary stock or defects; diagnose the constraint rather than maximizing local activity.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
+  <div class="lg-guidebar" role="group" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>Five-station pump-set line struggles to fulfill 450 orders in one productive shift.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Compare controlled Lean changes to learn how availability, constraint capacity, inventory and quality interact.</dd></div><div><dt>Required background</dt><dd>Know takt and cycle time, work in process (WIP), pull and kanban, and built-in quality.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Run the baseline with four improvements off, finish the shift, then change one switch at a time. Use the same seed and compare ten-shift averages.</dd></div><div><dt>Data collection · results</dt><dd>Record on-time delivery, good output, average WIP, lead time, first-pass yield and stock before and after. Use Numbers and the ten-shift comparison.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Prefer changes that improve customer delivery and flow without unnecessary stock or defects; diagnose the constraint rather than maximizing local activity.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
 
 <article class="lf-page" id="view-lg-1">
   <section class="lf-app" id="lf-app" aria-label="Lean Factory Floor simulation">
@@ -715,7 +715,7 @@ footer{padding:72px 0 40px}
       <div class="lf-tabs" role="tablist"><button class="lf-tab on" id="lf-tab-n" role="tab" aria-selected="true" aria-controls="lf-pn" type="button">Numbers</button><button class="lf-tab" id="lf-tab-t" role="tab" aria-selected="false" aria-controls="lf-pt" type="button">Terms</button></div>
       <div id="lf-pn" role="tabpanel" aria-labelledby="lf-tab-n">
         <div id="lf-tiles"></div>
-        <div class="lf-flow" id="lf-flow" aria-label="See station in 3D"></div><h2 class="lf-ph">Where each station spends its time</h2><div id="lf-util"></div>
+        <div class="lf-flow" id="lf-flow" role="group" aria-label="See station in 3D"></div><h2 class="lf-ph">Where each station spends its time</h2><div id="lf-util"></div>
         <p class="lf-legend"><i style="background:#c9a961"></i>Busy<i style="background:#c0564a"></i>Blocked<i style="background:#6e7a84"></i>Starved</p>
         <h2 class="lf-ph">What happened</h2><ol id="lf-log" reversed></ol>
       </div>
@@ -886,7 +886,7 @@ footer{padding:72px 0 40px}
 </script>
 <script src="lf/lf-engine.js?v=leanqa1"></script>
 <script type="module" src="lf/lf-view.js?v=leanqa1"></script>
-<script type="module" src="lf/lf-ui.js?v=leanqa1"></script>
+<script type="module" src="lf/lf-ui.js?v=accessibility-r7"></script>
 <script src="/nav.js"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script></body>
 </html>

@@ -1,0 +1,17 @@
+Live turnaround complete: real WOs, review, reservations, resources, permits, predecessors, seeded disruptions, actual campaign clock, verified release {
+  elapsed: 179,
+  completed: 85,
+  linked: 85,
+  approved: 85,
+  planned: 85,
+  ev: 262600,
+  pv: 262600,
+  ac: 325106.99999999994,
+  spi: 1,
+  cpi: 0.8077340690910993,
+  forecast: 179,
+  late: 107,
+  predictedLate: 107,
+  cashDelta: 320227.00000000006,
+  accepted: true
+}

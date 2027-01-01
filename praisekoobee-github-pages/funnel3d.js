@@ -4,13 +4,53 @@
    arrow keys; the centre line always stays level (flat-on orthographic camera). Lights the part of the funnel where the chosen
    framework acts. Loads three.js lazily; if that fails the SVG funnel in the page stays. Respects prefers-reduced-motion. */
 (function () {
-  window.__pkF3d = 1;   // the head script keeps the first-paint hold only while this has not run
-  var maps = document.querySelectorAll('.pk-map');
+  window.__pkF3d = 1;
+  // Keep the complete SVG visible until the corresponding 3D view has been
+  // initialized. The reserved wrapper prevents a layout jump on enhancement.
+  document.documentElement.classList.remove('js3d');
+  var maps = Array.prototype.filter.call(document.querySelectorAll('.pk-map'), function(map) {
+    return map.querySelector('.pk-fwrap') && map.querySelector('canvas.pk-f3d');
+  });
   if (!maps.length) return;
-  function fallBack() { document.documentElement.classList.remove('js3d'); }
-  import('/lean-games/vendor/three/three.module.min.js').then(function (THREE) {
-    Array.prototype.forEach.call(maps, function (map) { try { if (!init(map, THREE)) fallBack(); } catch (e) { fallBack(); } });
-  }).catch(fallBack);
+  var modulePromise = null, capable = null;
+  function supportsWebGL2() {
+    if (capable !== null) return capable;
+    try {
+      var probe = document.createElement('canvas').getContext('webgl2');
+      capable = !!probe;
+      if (probe) {
+        var lose = probe.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+      }
+    } catch(e) { capable = false; }
+    return capable;
+  }
+  function enhance(map) {
+    if (map.dataset.pkFunnelRequested) return;
+    map.dataset.pkFunnelRequested = '1';
+    // Demand-driven: no heavy Three.js download at all when the browser
+    // cannot render this enhanced view. The original SVG remains usable.
+    if (!supportsWebGL2()) return;
+    if (!modulePromise) modulePromise = import('/lean-games/vendor/three/three.module.min.js');
+    modulePromise.then(function(THREE) {
+      try { if (!init(map, THREE)) map.classList.remove('has3d'); }
+      catch(e) { map.classList.remove('has3d'); }
+    }).catch(function() { map.classList.remove('has3d'); });
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        enhance(entry.target.closest('.pk-map'));
+      });
+    }, { rootMargin:'160px 0px' });
+    maps.forEach(function(map) {
+      observer.observe(map.querySelector('.pk-fwrap'));
+      // Keyboard navigation/direct anchors must not depend on a pointer.
+      map.addEventListener('focusin', function() { enhance(map); }, {once:true});
+    });
+  } else maps.forEach(enhance);
 
   function init(map, THREE) {
     var cv = map.querySelector('canvas.pk-f3d'), wrap = map.querySelector('.pk-fwrap');

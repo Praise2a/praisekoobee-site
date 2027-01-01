@@ -5,7 +5,7 @@
   V.esc = esc;
   var INK = '#C5BDB2', LINE = '#4A443C', ACC = '#D9A441', GRN = '#5FB37C', YEL = '#E3B341', RED = '#E5604D', BLU = '#6BA7D6', PANEL = '#221F1C';
   V.colors = { ink: INK, line: LINE, acc: ACC, green: GRN, yellow: YEL, red: RED, blue: BLU };
-  function svg(w, h, title, desc, body) { return '<svg class="jd-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-labelledby="t" xmlns="http://www.w3.org/2000/svg"><title>' + esc(title) + '</title><desc>' + esc(desc || title) + '</desc>' + body + '</svg>'; }
+  function svg(w, h, title, desc, body) { return '<svg class="jd-svg" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(title + (desc && desc !== title ? '. ' + desc : '')) + '" xmlns="http://www.w3.org/2000/svg"><title>' + esc(title) + '</title><desc>' + esc(desc || title) + '</desc>' + body + '</svg>'; }
   function txt(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || INK) + '" font-size="' + (o.size || 12) + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.bold ? ' font-weight="600"' : '') + '>' + esc(s) + '</text>'; }
   function rect(x, y, w, h, fill, stroke, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 4) + '" fill="' + (fill || 'none') + '" stroke="' + (stroke || 'none') + '"/>'; }
   function wrap(s, n) { var w = String(s).split(' '), out = [], cur = ''; w.forEach(function (x) { if ((cur + ' ' + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += ' ' + x; }); if (cur.trim()) out.push(cur.trim()); return out; }

@@ -1,0 +1,1 @@
+PASS independent risk review: latest/changed permit, strict-mode transition, missing/cancelled work, work-window end, failed-test handback, CPM order/cycle/unknown dependency and FMEA malformed ratings
