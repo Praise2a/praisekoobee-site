@@ -36,3 +36,5 @@ html body .cx-kpi b,html body .jd-dash b,html body td,html body th,html body [cl
 .jd-path li.done b{background:var(--accent)}
 /* Six Sigma contents list: an empty status tag was taking a line of its own */
 #ss-toc small.ssl-st:empty,.ss-toc small.ssl-st:empty{display:none}
+/* font: shorthand resets numerals to old-style in Cormorant; keep lining figures on case study cards */
+.cs-card .figure,.cs-card b,.cs-card strong,.cs-card small,.pk-home-evidence{font-variant-numeric:lining-nums!important;font-feature-settings:"lnum" 1!important}

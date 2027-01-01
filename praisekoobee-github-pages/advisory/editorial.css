@@ -65,7 +65,7 @@
  .adv-r2 #services .method-advisory-actions .method-resource-links{display:grid;grid-template-columns:1fr 1fr;gap:5px}
  .adv-r2 #evidence .cs-card{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
  .adv-r2 #evidence .cs-card .eyebrow{grid-column:1}
- .adv-r2 #evidence .cs-card .figure{grid-column:2;grid-row:1 / 3;font-size:2.3rem;align-self:center}
+ .adv-r2 #evidence .cs-card .figure{grid-column:2;grid-row:1 / 3;font-size:2.3rem;align-self:start;line-height:1;white-space:nowrap;text-align:right}
  .adv-r2 #evidence .cs-card b{grid-row:2;grid-column:1;font-size:1.3rem}
  .adv-r2 #evidence .cs-card small,.adv-r2 #evidence .go{grid-column:1 / -1}
  .adv-r2 #engagement .method-engagement-grid li:not(:last-child)::after{content:'↓';right:auto;left:-11px;top:auto;bottom:-19px}
@@ -145,7 +145,7 @@
  .adv-r2 #services .adv-outcome{margin-top:5px}
  .adv-r2 #services .method-advisory-actions{margin-top:5px}
  .adv-r2 #services .method-resource-links{margin:2px 0 4px}
- .adv-r2 #evidence .cs-grid{gap:8px}
+ .adv-r2 #evidence .cs-grid{gap:14px}
  .adv-r2 #evidence .cs-card{padding:11px}
  .adv-r2 #engagement .method-engagement-grid{gap:8px;margin-block:8px}
  .adv-r2 #how-i-work .adv-facts{padding:8px 11px;margin-top:8px}
@@ -153,5 +153,5 @@
 @media(max-width:700px){
  .adv.adv-r2 .as{padding-block:14px}
  .adv-r2 #services .adv-cols{gap:6px}
- .adv-r2 #evidence .cs-grid{gap:6px}
+ .adv-r2 #evidence .cs-grid{gap:14px}
 }
