@@ -60,7 +60,7 @@ body[data-route="learning-hub"] main .pk-cards a{min-width:0;overflow-wrap:break
 .hub-objective{scroll-margin-top:105px}
 .hub-objective>summary{cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) 18px;align-items:start;gap:10px;padding:15px;min-height:100px;list-style:none}
 .hub-objective>summary::-webkit-details-marker{display:none}
-.hub-objective>summary::after{content:'+';color:var(--pk-editorial-teal,var(--accent));font-size:22px;font-weight:600;line-height:1}
+.hub-objective>summary::after{content:'+';color:var(--pk-editorial-gold,var(--accent));font-size:22px;font-weight:600;line-height:1}
 .hub-objective[open]>summary::after{content:'−'}
 .hub-objective-number{font-size:.78rem;font-weight:650;letter-spacing:.08em;color:var(--pk-editorial-gold,var(--accent));padding-top:3px}
 .hub-objective strong{font:600 clamp(1.05rem,1.6vw,1.34rem)/1.22 var(--pk-editorial-serif,Georgia,serif);display:block}
@@ -70,19 +70,19 @@ body[data-route="learning-hub"] main .pk-cards a{min-width:0;overflow-wrap:break
 .hub-objective-body li{padding:8px 0;border-bottom:1px solid var(--pk-editorial-line,var(--line));font-size:.92rem}
 .hub-objective-body li p{color:var(--pk-editorial-muted,var(--t3));font-size:.85rem;line-height:1.45;margin:5px 0}
 .hub-kicker{font-size:.78rem;margin-top:12px;color:var(--pk-editorial-gold,var(--accent));font-weight:650}
-.hub-objective-body a,.hub-textlink,.hub-resume-card a{color:var(--pk-editorial-teal,var(--accent));font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.hub-objective-body a,.hub-textlink,.hub-resume-card a{color:var(--pk-editorial-gold,var(--accent));font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .hub-resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
 .hub-resume-card{padding:15px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .hub-resume-card h3{font:600 clamp(1.08rem,1.7vw,1.35rem)/1.25 var(--pk-editorial-serif,Georgia,serif);color:var(--pk-editorial-text,var(--paper));margin:0}
 .hub-resume-card p{color:var(--pk-editorial-muted,var(--t3));font-size:.88rem;line-height:1.5;margin:0}
-.hub-resume-card progress{width:100%;height:10px;accent-color:var(--pk-editorial-teal,var(--accent))}
+.hub-resume-card progress{width:100%;height:10px;accent-color:var(--pk-editorial-gold,var(--accent))}
 .hub-resume-card a{margin-top:auto;font-size:.9rem;line-height:1.45}
 .hub-disclosure{padding:0 14px;margin:12px 0 14px;scroll-margin-top:100px}
 .hub-disclosure>summary{font-weight:650;cursor:pointer;padding:12px 0;min-height:44px;color:inherit;line-height:1.5}
 .hub-disclosure[open]{padding-bottom:14px}
 .hub-disclosure[open]>summary{border-bottom:1px solid var(--pk-editorial-line,var(--line))}
 .hub-subheading{margin:16px 0 0}
-.hub-course-mark{display:block;color:var(--pk-editorial-teal,var(--accent));font-size:.8rem;margin-top:4px}.hub-course-mark[hidden]{display:none}
+.hub-course-mark{display:block;color:var(--pk-editorial-gold,var(--accent));font-size:.8rem;margin-top:4px}.hub-course-mark[hidden]{display:none}
 body[data-route=learning-hub] main :is(a,summary,button,input):focus-visible{outline:2px solid var(--pk-editorial-focus,var(--accent));outline-offset:3px}
 body[data-route=learning-hub] main #pathways .path-card{scroll-margin-top:100px}
 @media(max-width:900px){.hub-objective-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-objective>summary{min-height:112px}}

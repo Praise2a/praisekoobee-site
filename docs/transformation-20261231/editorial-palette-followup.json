@@ -1,0 +1,1622 @@
+[
+  [
+    "light",
+    320,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(255, 252, 247)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-mark",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-send",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(255, 252, 247)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-mark",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-send",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(245, 241, 234)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgb(255, 252, 247)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.092102581423125,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(116, 85, 31)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(116, 85, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 6.701722066449394,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-mark",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "light",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-send",
+    {
+      "color": "rgb(36, 29, 17)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(36, 29, 17)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.471073684228289,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(30, 28, 25)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    320,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(30, 28, 25)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    390,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/learning-hub/",
+    ".hub-resume-card a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/learning-hub/",
+    "a.hub-textlink[href=\"/dashboard/\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/dashboard/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/dashboard/",
+    ".dash-quick-links a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#practice"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/learning-hub/articles/",
+    ".pk-insight-categories a:not([aria-current=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "/learning-hub/articles/?category=executive-leadership"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/learning-hub/articles/",
+    ".pk-insight-searchline button",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/lean-sensei/",
+    ".pk-training-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/lean-sensei/",
+    ".pk-training-card .lsx-go",
+    {
+      "color": "rgb(41, 36, 31)",
+      "bg": "rgb(209, 182, 118)",
+      "expected": "rgb(41, 36, 31)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 7.804221959536333,
+      "link": "/lean-sensei/eight-wastes-and-flow/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/learning-hub/engineering-lab/",
+    ".eng-quick-categories button:not([aria-pressed=\"true\"])",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/simulators/",
+    ".sim-textlink",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/reliabilityworks/"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/frameworks/g-framework/",
+    ".pk-fw-practice a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "#af3d"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/frameworks/dift-index/",
+    ".pk-dp button[type=\"reset\"]",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(30, 28, 25)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/frameworks/4d-approach/",
+    ".pk-osdg-label",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/leadership-case-studies/",
+    ".case-link",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/lean-games/spc-lab/help.html",
+    ".pk-lab-study-brief a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgb(22, 21, 19)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": "./"
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/",
+    ".pk-sim-level",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-eyebrow",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 9.266587270038565,
+      "link": null
+    },
+    "PASS"
+  ],
+  [
+    "dark",
+    1440,
+    "/ (Ask Praise)",
+    ".pk-coach-disclaimer a",
+    {
+      "color": "rgb(209, 182, 118)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "expected": "rgb(209, 182, 118)",
+      "expectedFill": "rgb(209, 182, 118)",
+      "ratio": 8.632293883235086,
+      "link": "/learning-hub/ask-praise/#help"
+    },
+    "PASS"
+  ]
+]

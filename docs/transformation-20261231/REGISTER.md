@@ -140,3 +140,5 @@ Final candidate: all source and targeted verification completed. The 1,729-path 
 - Phase 14: [Statistics startup and benchmark revalidation](STATISTICS-STARTUP-FOLLOWUP.md), 12/12 latest laboratory samples met the performance, accessibility, SEO, LCP and CLS targets; field INP and actual contact mailbox remain independently pending as disclosed. All original study output and progress preserved.
 
 - Follow-up live deployment confirmed: PR #329, Pages 53066013473 success; 38/38 production file hashes and 20/20 actual live browser states passed. No existing lesson, scoring, storage, dataset or calculation logic changed.
+
+- Editorial palette follow-up: [owner-reported green controls corrected](EDITORIAL-PALETTE-FOLLOWUP.md) across 14 CSS assets; 108 browser color/contrast checks passed; semantic chart and status colors preserved.

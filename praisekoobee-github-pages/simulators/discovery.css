@@ -95,7 +95,7 @@
 .sim-continue-card{min-width:0;background:var(--pk-editorial-surface,var(--panel));border:1px solid var(--pk-editorial-line,var(--line));color:var(--pk-editorial-text,var(--paper));border-radius:8px;padding:13px;display:flex;flex-direction:column;gap:6px}
 .sim-continue-card h3{font:600 1.14rem/1.2 var(--pk-editorial-serif,Georgia,serif);margin:0;color:inherit}
 .sim-continue-card p{font-size:.84rem;line-height:1.5;margin:0;color:var(--pk-editorial-muted,var(--t3))}
-.sim-textlink{color:var(--pk-editorial-teal,var(--accent));font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sim-textlink{color:var(--pk-editorial-gold,var(--accent));font-weight:650;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .sim-continue-card a{font-size:.88rem;margin-top:auto;min-height:30px}
 .sim-filter-disclosure,.sim-sequence-picker{border:1px solid var(--pk-editorial-line,var(--line));border-radius:7px;padding:0 12px;margin:12px 0}
 .sim-filter-disclosure>summary,.sim-sequence-picker>summary{font-size:.9rem;font-weight:650;cursor:pointer;min-height:44px;padding:10px 0}

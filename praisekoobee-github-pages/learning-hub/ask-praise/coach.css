@@ -9,8 +9,8 @@
 }
 html[data-theme="light"] .pk-coach{
  --cc-bg:var(--pk-white,#fff);--cc-pane:var(--pk-soft,#ecf3f5);--cc-soft:#dcebee;--cc-fg:var(--pk-text,#183348);
- --cc-muted:var(--pk-secondary,#40596a);--cc-line:var(--pk-border,#d3dfe5);--cc-accent:var(--pk-teal,#096d64);
- --cc-accent-ink:#fff;--cc-action:var(--pk-teal,#096d64);--cc-action-hover:var(--pk-teal-hover,#07574f);
+ --cc-muted:var(--pk-secondary,#40596a);--cc-line:var(--pk-border,#d3dfe5);--cc-accent:var(--pk-editorial-gold,#74551f);
+ --cc-accent-ink:#241d11;--cc-action:var(--pk-editorial-action,#d1b676);--cc-action-hover:var(--pk-editorial-action-hover,#c2a363);
  --cc-header:var(--pk-bg,#f5f8fa);--cc-control:var(--pk-white,#fff);--cc-shadow:rgba(16,43,65,.15);color-scheme:light
 }
 .pk-coach *{box-sizing:border-box}
@@ -34,7 +34,7 @@ html[data-theme="light"] .pk-coach{
 .pk-coach-close{font-size:24px!important;min-width:42px}
 .pk-coach-log{overflow:auto;overscroll-behavior:contain;padding:17px;display:flex;flex-direction:column;gap:12px;min-height:0}
 .pk-coach-intro{padding:18px 0 6px;text-align:center}
-.pk-coach-mark{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:var(--cc-accent);color:var(--cc-accent-ink);font-size:24px}
+.pk-coach-mark{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 12px;border-radius:14px;background:var(--cc-action);color:var(--cc-accent-ink);font-size:24px}
 .pk-coach-intro>strong{display:block;font-size:17px;font-weight:750}
 .pk-coach-intro p{margin:7px 0 17px;color:var(--cc-muted);font-size:14px}
 .pk-coach-chips{display:grid;gap:7px;text-align:left}
@@ -81,7 +81,8 @@ html[data-theme="light"] .pk-coach{
  --cc-bg:var(--pk-editorial-surface,#fffcf7);--cc-pane:var(--pk-editorial-soft,#eee6da);--cc-soft:#e9e1d6;
  --cc-fg:var(--pk-editorial-text,#29241f);--cc-muted:var(--pk-editorial-muted,#51483d);--cc-line:var(--pk-editorial-line,#c9bba7);
  --cc-header:var(--pk-editorial-bg,#f5f1ea);--cc-control:var(--pk-editorial-surface,#fffcf7);
- --cc-accent:var(--pk-editorial-teal,#096d64);--cc-action:var(--pk-editorial-teal-fill,#096d64)
+ --cc-accent:var(--pk-editorial-gold,#74551f);--cc-action:var(--pk-editorial-action,#d1b676);
+ --cc-accent-ink:var(--pk-editorial-action-ink,#241d11);--cc-action-hover:var(--pk-editorial-action-hover,#c2a363)
 }
 @media(max-width:520px){.pk-coach:not(.pk-coach-standalone){right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}}
 
