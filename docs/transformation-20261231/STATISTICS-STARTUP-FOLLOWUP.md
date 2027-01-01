@@ -27,3 +27,6 @@ Owner requested that all measurable performance targets be achieved. The origina
 | rw | desktop | 96 | 100 | 100 | 1.366 | 0.06729 |
 
 [Machine-readable official benchmark results](followup-lighthouse-final.csv). Retained all prior measurements in the original report. This matrix is based on the exact revised source before deployment; the live deployment must still be checked.
+
+## Production verification
+All 38 checked public files match the tested release exactly (27 changed public files and 11 protected entrypoints/data files). All 20 actual production browser states passed: 16 grouped menu states plus 4 Statistics native ANOVA/P-chart checks, light/dark at 390/1440, and a seeded progress record was unchanged. The live deployment was PR #329, commit `89f7ba6ce9e543835577cfabb6e6f98e30c1750b`, Pages run 53066013473 successful. See [production byte evidence](followup-production-bytes.json) and [production UI checks](followup-production-browser.json).

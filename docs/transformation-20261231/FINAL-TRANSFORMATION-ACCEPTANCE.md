@@ -78,3 +78,5 @@ The owner can use [PraiseKoobee.com](https://praisekoobee.com/) and independentl
 ## Post-release corrections — 2027-01-01 UTC
 
 The earlier results above are preserved as historical evidence. The owner reported an actual grouped dropdown rendering defect and requested the remaining measurable performance gap be closed. [Dropdown correction](NAV-DROPDOWN-FOLLOWUP.md) and [new performance and Statistics startup acceptance](STATISTICS-STARTUP-FOLLOWUP.md) supersede the earlier dropdown and Statistics performance limitation for the revised source. 12/12 latest page/device samples meet the specified laboratory targets; prior variability and external/inbox/field validation limits remain explicitly disclosed.
+
+Follow-up deployment is verified live: [PR #329](https://github.com/Praise2a/praisekoobee-site/pull/329), Pages run 53066013473 succeeded. 38/38 production files match, 20/20 actual production browser states passed (all four dropdowns and Statistics native output in both themes, phone/desktop). The 12/12 latest comparable lab target scores are documented separately and the prior lower samples remain historical measurements. No actual inquiry was sent.
