@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "validation": "PASS",
+    "mock_failure_preserved": "PASS",
+    "mock_success_reset": "PASS",
+    "payload_area": "PASS",
+    "direct_mailto": "PASS",
+    "real_mail_sent": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "validation": "PASS",
+    "mock_failure_preserved": "PASS",
+    "mock_success_reset": "PASS",
+    "payload_area": "PASS",
+    "direct_mailto": "PASS",
+    "real_mail_sent": false
+  }
+]

@@ -2,6 +2,8 @@
 
 **Scope:** the owner's 16-phase, seven-release enhancement program, not a rebuild of the previous site. The complete requirement-by-requirement development record, source changes, test scripts, and evidence are in [REGISTER.md](REGISTER.md). This independent production acceptance is based on the original public repository baseline `9fd5cfe`, with existing work preserved.
 
+**Overall result:** all seven releases deployed and verified; the authorized implementation and final technical audit are complete. The requested actual contact-mailbox delivery check awaits explicit permission and the measured native Statistics desktop performance/CLS target gap and external validation limitations are reported below. Complete does not mean every performance threshold or external evidence claim has been met.
+
 ## Implementation status by phase
 
 | Phase | Delivery | Verification evidence |
@@ -21,7 +23,7 @@
 | 13. Mobile/tablet | All specified widths and both themes where supported, actual result/fullscreen/landscape workspaces and compact editorial pages. | R6 620 editorial +76 reflow/touch cases, 816 engineering/management opened-state checks, 514 Lean views/actions, 216 embedded workspaces, 12 real fullscreen actions, 180 shared navigation cases. Fixed actual CSS defects; no engines/storage altered. |
 | 14. Technical QA | Implemented and tested. One reproducible native performance target gap remains, and external field/browser certification is not available. | Final SEO, axe, Lighthouse, original source and targeted layout tests below. |
 | 15. Contact | Existing compact form, nine new interest categories, source preselection, direct email retained. | 54 mock-transport/presentation cases; actual live delivery authorization separately requested. |
-| 16. Final verification | Local final candidate and targeted late changes passed; production byte verification to follow deployment. Contact live delivery awaits explicit authorization. | Final browser, numerical/engine, learning/certificate/backup and native management evidence below. |
+| 16. Final verification | Final candidate and targeted late changes passed; production exact bytes verified. Contact live delivery awaits explicit authorization. | Final browser, numerical/engine, learning/certificate/backup and native management evidence below. |
 
 ## Preservation and educational integrity
 
@@ -61,4 +63,14 @@ The latest 11 of 12 performance scores meet the proposed 90+ target, all latest 
 
 The complete technical implementation and verifiable candidate audit have been carried through. Actual production contact-mail delivery has not been tested unless the owner explicitly approves the clearly labelled single QA inquiry. Existing contact form mock transport, validation, origin preselection and 54 UI/presentation cases passed. No unrequested external communication or new subscription/hosting was initiated. The original ReliabilityWorks online classroom and external validation limitations noted above remain outside authorized activation. The native Statistics desktop performance/CLS target gap, field INP and formal accessibility/cross-browser certification are disclosed; no claim of 100% performance or universal standards compliance is made.
 
-Production Release 7 exact-byte confirmation will follow the final deployment and be recorded below.
+## Final production deployment verified
+
+- Release 7 source: [PR #327](https://github.com/Praise2a/praisekoobee-site/pull/327), published main commit `06b7bdcc35fec38bb6687288421838d8bdfdaa30`.
+- [Successful Pages deployment](https://github.com/Praise2a/praisekoobee-site/actions/runs/53062529302).
+- **483/483 actual production files exactly matched** the verified local source, covering all 419 changed/new public files, all 369 HTML routes, all 35 original capture assets, six template-download files and seven key assets (overlapping union). [Exact byte evidence](final-production-bytes-r7.csv) and [summary](final-production-summary-r7.json).
+- [10/10 actual production browser checks](production-smoke-r7.json): homepage, Learning Hub actual OEE search, Simulation Center four featured/All 35, My Learning, Ask Praise stand-alone (phone light and desktop dark). No real learner records or AI calls in these final smoke tests; R6 real AI evidence remains valid.
+- [27/27 real R7 production HTTP timing samples](performance-http-production-r7.csv) returned HTTP 200. Observed executor/proxy median TTFB R6→R7: home 7.017→2.183s; Hub 3.123→2.049s; catalog 6.642→1.684s; Search 4.388→2.010s. Separate transport measurements only, not field Core Web Vitals or guaranteed end-user speed.
+- [2/2 final live contact form UI tests](production-contact-ui-r7.json) in phone light and desktop dark passed validation, retained values on intercepted simulated failure, reset on intercepted simulated success and direct existing email link. The actual transport was intercepted locally; **no real contact inquiry was sent**.
+- This final documentation update contains only the reports/evidence/scripts, not another change to the verified public application source.
+
+The owner can use [PraiseKoobee.com](https://praisekoobee.com/) and independently audit the final website against this report and the complete linked development register.
