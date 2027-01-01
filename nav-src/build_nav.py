@@ -204,7 +204,7 @@ def footer_html():
       {cols}
     </div>
     <div class="fbot">
-      <span>&copy; 2026 Praise Koobee</span>
+      <span>&copy; 2027 Praise Koobee</span>
       <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>
