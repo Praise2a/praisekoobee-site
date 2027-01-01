@@ -307,7 +307,7 @@ HOME_MAIN = '''<main id="view-home">
       <p class="pk-fn">Prefer email? Reach me at <a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a>, or on <a href="https://www.linkedin.com/in/praisekoobee/" rel="me noopener" target="_blank">LinkedIn</a>.</p>
       <div class="pk-brief" id="brief">
         <h4>The Operating Brief</h4>
-        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+        <p class="pk-sub" style="margin-top:6px">A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published.</p>
         <form class="signup" id="signupform" name="brief-signup" method="POST" novalidate>
           <div class="hp" aria-hidden="true"><label for="bf-hp">Leave this empty</label><input type="text" id="bf-hp" name="botcheck" tabindex="-1" autocomplete="off"></div>
           <label for="email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Email address</label>
@@ -487,7 +487,7 @@ def hub_page():
 <section class="pk-sec" id="brief-hub"><div class="wrap">
   <div class="pk-block"><p class="eyebrow">Newsletter</p>
   <h2 style="margin-top:10px" id="brief">The Operating Brief</h2>
-  <p>A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published. No course funnel at the end of it.</p>
+  <p>A short brief on operational excellence: what held, what did not, and the reasoning behind the frameworks as they get published.</p>
   <p style="margin-top:16px"><a class="btn btn-solid" href="/#brief">Subscribe</a></p></div>
 </div></section>
 </main>'''
