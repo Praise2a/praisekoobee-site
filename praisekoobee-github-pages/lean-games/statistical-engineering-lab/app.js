@@ -1,8 +1,9 @@
+import {when} from './when.mjs'
 import {studyFor} from './teaching.js?v=life52'
 import {reportFile,decorate} from './workbookReport.js?v=analyticsname1'
 import {academy} from './exams.js?v=checks56'
 import {minitab} from './worksheet.js?v=graph29'
-import {training} from './curriculum.js?v=checks56'
+import {training} from './curriculum.js?v=grey1'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=checks56'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
@@ -120,6 +121,7 @@ function interpret(){
 }
 function showStep(i){
  step=i
+ $('toolUsage').textContent=when[k]
  const a=studies[k], [name,path,procedure,concept,q,,wrong]=lessons[k]
  const sections=[
   [name,a.title,a.aim,'Why this method?',a.why],
@@ -244,7 +246,7 @@ function method(unlocked=false){
  for(const cell of document.querySelectorAll("#sheet input"))cell.readOnly=challenge()
  document.body.classList.toggle('blind',challenge()&&unlocked!==true)
  $('challenge').hidden=!challenge()
- $('steps').hidden=$('brief').hidden=challenge()
+ $('toolUsage').parentElement.hidden=$('steps').hidden=$('brief').hidden=challenge()
  $('badge').textContent=challenge()?'Independent investigation':'Study brief · '+(+$('method').value+1)+' of '+lessons.length
  if(challenge()&&unlocked!==true){startCase();return}
  k=Number($('method').value)
@@ -465,7 +467,7 @@ $('file').onchange=async e=>{
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
-import {install as installTraining} from './training.mjs'
+import {install as installTraining} from './training.mjs?v=grey1'
 function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
@@ -490,7 +492,7 @@ try{
  academy(lessons,topics,download)
  document.querySelector('.tracks').inert=false
  $('assessments').inert=false
- installTraining(lessons,selectLesson,download)
+ installTraining(lessons,selectLesson,download,refreshPath.desktopTasks)
 }catch(e){
  const workspaceReady=$('analysisArea').getAttribute('aria-busy')==='false'
  $('msg').textContent=e.message

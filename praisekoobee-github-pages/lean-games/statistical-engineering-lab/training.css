@@ -208,3 +208,56 @@
 #mtClose {
   margin-left: auto;
 }
+.mt-usage {
+  background: #f4efe4;
+  border-left: 3px solid #927343;
+  padding: 10px 12px;
+  color: #302b23;
+  line-height: 1.5;
+}
+#mtDialog .mt-entry:disabled,
+#mtDialog #mfActions button:disabled {
+  background: #f0efec;
+  color: #615e59;
+  border-color: #d5d2cc;
+  opacity: 1;
+  cursor: not-allowed;
+}
+#mtDialog .mt-entry:disabled small {
+  color: #655b4c;
+}
+#mtDialog .mt-when {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #514f48;
+}
+#mtDialog .mfResult {
+  padding: 10px 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+#mtDialog #mfActions button {
+  min-width: 0;
+  white-space: normal;
+}
+#mtDialog #mfData textarea {
+  font-family: monospace;
+}
+#mtDialog #mfOut svg {
+  max-width: 510px;
+}
+.pathRow .pathUse {
+  display: block;
+  color: #584d40;
+  font: 400 13px/1.45 system-ui;
+  margin: 4px 0;
+}
+#mtDialog .mt-entry small {
+  white-space: normal;
+}
+#mtDialog input:invalid {
+  border-color: #a32319;
+}

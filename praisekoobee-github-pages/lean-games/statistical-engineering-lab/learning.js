@@ -1,3 +1,4 @@
+import {when,fieldUse} from './when.mjs'
 import {practicalIds} from './practice.js?v=auto53'
 import {esc} from './plot.js?v=steps23'
 // Original lesson indices are stable because progress is saved with these IDs.
@@ -59,7 +60,7 @@ export function learning({topics,lessons,fieldwork,done,finished,openTask,openLa
     for(const o of rows){
      const row=document.createElement('div')
      row.className='pathRow'
-     row.innerHTML='<strong>'+(complete(o)?'✓ ':'')+esc(o.name)+'</strong>'
+     row.innerHTML='<strong>'+(complete(o)?'✓ ':'')+esc(o.name)+'<small class="pathUse">When to use · '+esc(o.labs.length?o.labs.map(i=>when[i]).join(' '):fieldUse(lessons,o.family,o.name))+'</small></strong>'
      function add(label,pass,onclick){
       const b=document.createElement('button');b.textContent=(pass?'✓ ':'')+label;b.onclick=onclick;row.append(b)
      }

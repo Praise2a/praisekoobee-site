@@ -1,5 +1,46 @@
+import { when } from "./when.mjs";
+import { workflows, workspace, ready, prerequisite } from "./follow.mjs";
+import { extra, useSheet, runExtra, example } from "./additions.mjs";
 import { calculate } from "./training-model.mjs";
 const groups = {
+  "Basic Statistics": [
+    1,
+    71,
+    8,
+    12,
+    6,
+    10,
+    11,
+    13,
+    14,
+    114,
+    "rates",
+    15,
+    16,
+    115,
+    72,
+    9,
+    73,
+    "gof",
+  ],
+  Regression: [7, 165, "deming", "pls", "binaryline", 166, 167],
+  ANOVA: [0, "anom", 118, "nested", 163, 17, 67, 91, 92],
+  "Control Charts": [37],
+  "Control Charts → Variables Charts for Subgroups": [
+    28,
+    29,
+    156,
+    "xbar",
+    "rchart",
+    "schart",
+    "zone",
+  ],
+  "Control Charts → Variables Charts for Individuals": [27, "zmr", "ind", "mr"],
+  "Control Charts → Attributes Charts": ["pd", 30, 47, 31, "ud", 33, 48, 32],
+  "Control Charts → Time-Weighted Charts": [97, 95, 96],
+  "Control Charts → Multivariate Charts": ["joint", 168, 169, 170],
+  "Control Charts → Rare Event Charts": [142, 143],
+  "Reliability/Survival": [123, 124, 125, 175, 176, 177, 178, 179, 180, 181],
   Multivariate: [112, 182, "items", 183, 184, 113, 185, 186, 187],
   "Time Series": [
     "Time series plot",
@@ -78,6 +119,12 @@ const groups = {
   "Quality Tools → Gage Study": [39, 43, 154, 40, 41, 42, 155],
 };
 const titles = {
+  114: "1-Sample Poisson Rate",
+  47: "Laney P′",
+  48: "Laney U′",
+  7: "Fitted Line Plot",
+  168: "T²",
+  170: "Multivariate EWMA",
   74: "Tally Individual Variables",
   75: "Cross Tabulation and Chi-Square",
   76: "Chi-Square Test for Association",
@@ -412,6 +459,18 @@ function sample(names) {
   });
 }
 function explain(k, r, args, rows) {
+  if (extra[k]) {
+    const stats = r.stats;
+    if ("Signals" in stats)
+      return stats.Signals + " signals. Inspect departures in time order.";
+    if ("Dispersion" in stats)
+      return "Dispersion near 1 is consistent with nominal variation. A large value warrants investigating special causes before changing limits.";
+    if (k === "rates" || k === "gof")
+      return Object.values(stats).at(-1) < 0.05
+        ? "At 5%, reject the null assumption."
+        : "At 5%, evidence is insufficient to reject the null assumption.";
+    return extra[k][4];
+  }
   const v = Object.values(r.stats),
     number = (i) => fmt(v[i]);
   if ("Power" in r.stats)
@@ -524,8 +583,16 @@ function chart(k, r, rows) {
   const v = r.series,
     scatter = k === "variability",
     ys = scatter ? rows.map((a) => a[1]) : v;
-  const min = ys.reduce((a, b) => Math.min(a, b)),
-    max = ys.reduce((a, b) => Math.max(a, b)),
+  const limits =
+    r.stats.LCL === undefined ? [] : [r.stats.LCL, r.stats.Center, r.stats.UCL];
+  const min = Math.min(
+      ...limits,
+      ys.reduce((a, b) => Math.min(a, b)),
+    ),
+    max = Math.max(
+      ...limits,
+      ys.reduce((a, b) => Math.max(a, b)),
+    ),
     Y = (t) => 155 - (130 * (t - min)) / (max - min || 1);
   const X = (i, n) => 85 + (480 * i) / Math.max(1, n - 1);
   let shapes = "";
@@ -585,12 +652,36 @@ function chart(k, r, rows) {
     fmt(min) +
     "</text>" +
     shapes +
+    limits
+      .map(
+        (l, i) =>
+          '<path fill="none" stroke="' +
+          (i === 1 ? "#075c57" : "#a32f26") +
+          '" stroke-dasharray="6 4" d="M85 ' +
+          Y(l) +
+          ' H565"/>',
+      )
+      .join("") +
+    (limits.length
+      ? v
+          .map((t, i) =>
+            t < limits[0] || t > limits[2]
+              ? '<circle fill="#b92718" r="5" cx="' +
+                X(i, v.length) +
+                '" cy="' +
+                Y(t) +
+                '"/>'
+              : "",
+          )
+          .join("")
+      : "") +
     "</svg></figure>"
   );
 }
-export function install(existing, openStudy, download) {
+export function install(existing, openStudy, download, tasks) {
   const dlg = document.getElementById("mtDialog"),
     $ = (s) => dlg.querySelector(s);
+  Object.assign(lessons, extra);
   const entries = Object.entries(groups).flatMap(([group, ids]) =>
     ids.map((id) => {
       if (id === "Time series plot")
@@ -604,10 +695,37 @@ export function install(existing, openStudy, download) {
       return { id, title, group, native };
     }),
   );
+  entries.push(...workflows());
+  entries.push(...tasks);
+  const order = [
+    "Basic Statistics",
+    "Regression",
+    "ANOVA",
+    "DOE",
+    "Control Charts",
+    "Quality Tools",
+    "Reliability/Survival",
+    "Multivariate",
+    "Time Series",
+    "Tables",
+    "Nonparametrics",
+    "Equivalence Tests",
+    "Power and Sample Size",
+  ];
+  const family = (e) => e.group.split(" → ")[0];
+  entries.sort((a, b) => order.indexOf(family(a)) - order.indexOf(family(b)));
   const group = $("#mtGroup"),
     search = $("#mtSearch"),
     body = $("#mtBody");
-  for (const key in groups) group.add(new Option(key, key));
+  for (const key of order) {
+    group.add(new Option(key, key));
+    for (const sub of new Set(
+      entries
+        .filter((e) => family(e) === key && e.group !== key)
+        .map((e) => e.group),
+    ))
+      group.add(new Option(sub, sub));
+  }
   const records = "pk.analytics.practice.v1";
   let passed = new Set();
   try {
@@ -622,27 +740,61 @@ export function install(existing, openStudy, download) {
     let previous = "";
     const filtered = entries.filter(
       (e) =>
-        (!group.value || group.value === e.group) &&
-        (e.group + " " + e.title + " " + (e.native ? existing[e.id][0] : ""))
+        (!group.value ||
+          group.value === e.group ||
+          group.value === family(e)) &&
+        (
+          e.group +
+          " " +
+          e.title +
+          " " +
+          (e.native ? existing[e.id][0] : "") +
+          " " +
+          (e.use || (e.native ? when[e.id] : useSheet[e.id]))
+        )
           .toLowerCase()
           .includes(search.value.trim().toLowerCase()),
     );
+    for (const e of filtered.slice()) {
+      if (!e.type || ready(e)) continue;
+      const fit = entries.find(
+        (candidate) => candidate.type === e.type && candidate.action === "fit",
+      );
+      if (!filtered.includes(fit)) filtered.splice(filtered.indexOf(e), 0, fit);
+    }
     body.innerHTML =
       filtered
         .map((e) => {
           let heading =
             e.group !== previous ? "<h3>" + esc(e.group) + "</h3>" : "";
           previous = e.group;
+          const locked = e.type && !ready(e);
+          const use = e.use || (e.native ? when[e.id] : useSheet[e.id]);
+          const hint = locked
+            ? prerequisite(e)
+            : e.task
+              ? "Desktop practice"
+              : e.type
+                ? "Model worksheet"
+                : e.native
+                  ? "Browser lab"
+                  : "Practice sheet";
+
           return (
             heading +
-            '<button class="mt-entry" data-index="' +
+            "<button " +
+            (locked ? "disabled " : "") +
+            'class="mt-entry" data-index="' +
             entries.indexOf(e) +
             '">' +
             (passed.has(e.id) ? "✓ " : "") +
             esc(e.title) +
             "<small>" +
-            (e.native ? "Browser lab" : "Practice sheet") +
-            " →</small></button>"
+            esc(hint) +
+            (locked ? "" : " →") +
+            "</small><span class='mt-when'>When to use · " +
+            esc(use) +
+            "</span></button>"
           );
         })
         .join("") ||
@@ -651,6 +803,17 @@ export function install(existing, openStudy, download) {
       (btn) =>
         (btn.onclick = () => {
           const e = entries[btn.dataset.index];
+          if (e.type) {
+            $("#mtFilters").hidden = true;
+            $("#mtBack").hidden = false;
+            workspace(e, body, download);
+            return;
+          }
+          if (e.task) {
+            dlg.close();
+            e.task();
+            return;
+          }
           if (e.native) {
             dlg.close();
             document.getElementById("labOpen").click();
@@ -677,7 +840,7 @@ export function install(existing, openStudy, download) {
       question,
       answer,
     ] = lessons[k];
-    const initial = sample(names)
+    const initial = (extra[k] ? example(k) : sample(names))
       .map((row) => row.join(", "))
       .join("\n");
     $("#mtFilters").hidden = true;
@@ -690,20 +853,25 @@ export function install(existing, openStudy, download) {
       '</div><h3 tabindex="-1">' +
       esc(name) +
       "</h3><p>" +
-      problem +
+      "<b>When to use</b> · " +
+      esc(useSheet[k]) +
+      (extra[k] ? "" : "</p><p>" + problem) +
       '</p><p class="mt-note">' +
       caution +
       "</p><details><summary>Repeat in Minitab</summary><p>" +
-      (names.length
-        ? "Download the input CSV, open it as a worksheet and follow the Stat menu path above. " +
-          (k === "table" || k === "variability"
-            ? "Use Wall as the response and Shift as the grouping variable."
-            : k === "slope"
-              ? "Use Speed as X and Wall as Y."
-              : k === "delta"
-                ? "Use Line A as the first sample and Line B as the second."
-                : "Select " + names.join(", ") + " in worksheet order.")
-        : "Follow the Stat path above. Enter the study settings shown below.") +
+      (extra[k]
+        ? "Download the worksheet and match the named columns in the displayed order. " +
+          extra[k][4]
+        : names.length
+          ? "Download the input CSV, open it as a worksheet and follow the Stat menu path above. " +
+            (k === "table" || k === "variability"
+              ? "Use Wall as the response and Shift as the grouping variable."
+              : k === "slope"
+                ? "Use Speed as X and Wall as Y."
+                : k === "delta"
+                  ? "Use Line A as the first sample and Line B as the second."
+                  : "Select " + names.join(", ") + " in worksheet order.")
+          : "Follow the Stat path above. Enter the study settings shown below.") +
       " Match supported options, then compare the session output, units and assumptions. The browser uses the teaching method documented below. Desktop defaults and algorithms may differ.</p></details><form><fieldset><legend>Worksheet settings</legend>" +
       (names.length
         ? "<label>Simulated data · " +
@@ -790,7 +958,7 @@ export function install(existing, openStudy, download) {
         const rows = parse(),
           args = inputs();
         if (k === "design1" || k === "design2") args.splice(2, 0, 1);
-        const r = calculate(k, rows, args);
+        const r = extra[k] ? runExtra(k, rows) : calculate(k, rows, args);
         if (
           [...Object.values(r.stats), ...r.series, ...r.detail.flat()].some(
             (v) => typeof v === "number" && !Number.isFinite(v),
