@@ -11,7 +11,10 @@
   ['strategy-execution','Strategy Execution'],['operational-performance','Operational Performance'],
   ['continuous-improvement','Continuous Improvement'],['performance-measurement','Performance Measurement'],
   ['maintenance-reliability','Maintenance and Reliability'],['training-capability-development','Training and Capability Development'],
-  ['general-inquiry','General Enquiry']
+  ['general-inquiry','General Enquiry'],
+  ['Learning and Professional Development','Training and Capability Development'],
+  ['Strategy and Operational Excellence','Strategy Execution'],
+  ['Advisory Services','General Enquiry']
  ]);
  function select(value){
   const normalized=bySlug.get(value)||value;

@@ -78,6 +78,7 @@ img{max-width:100%}
 <link rel="stylesheet" href="/lean-games/lean-games.css">
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/learning-hub/engineering-lab/discovery.css?v=10">
 <link rel="stylesheet" href="/design-system.css?v=transform1"><link rel="stylesheet" href="/learning-hub/engineering-lab/compact.css?v=transform6">
+<link rel="stylesheet" href="/experience.css?v=1">
 </head>
 <body data-route="lg-0">
 <style>
@@ -702,7 +703,8 @@ footer{padding:72px 0 40px}
       </style>
       <section class="eng-discover" aria-labelledby="eng-start"><p class="eyebrow">Recommended learning routes</p><h2 id="eng-start">Choose your engineering problem</h2><p>Open laboratories in any order, or follow a suggested sequence. These paths are not prerequisites.</p><div class="eng-sequences"><details class="eng-seq"><summary>Quality engineering</summary><p>Measure first; assess process stability and capability, then test hypotheses and regression, design experiments and confirm the gains. Return to SPC for continuing control.</p><ol><li><a href="/lean-games/msa-lab/">Measurement System Analysis Lab</a></li><li><a href="/lean-games/spc-lab/">SPC &amp; Process Capability Lab</a></li><li><a href="/lean-games/inference-lab/">Hypothesis Testing &amp; Regression Lab</a></li><li><a href="/lean-games/doe-lab/">Design of Experiments (DOE) Lab</a></li><li><a href="/lean-games/precision-launch/">Design of Experiments II — Precision Launch Lab</a></li></ol></details><details class="eng-seq"><summary>Reliability engineering</summary><p>Fit distributions to failure data and simulate the financial risk of downtime.</p><ol><li><a href="/lean-games/reliability-lab/">Reliability Engineering Lab</a></li><li><a href="/lean-games/monte-carlo-lab/">Monte Carlo Simulation &amp; Risk Lab</a></li></ol></details><details class="eng-seq"><summary>Manufacturing operations</summary><p>Start with <a href="/lean-sensei/">Lean manufacturing fundamentals</a> and <a href="/lean-games/">Lean Games</a>, then measure production effectiveness and evaluate supply chain risks.</p><ol><li><a href="/lean-games/oee-lab/">Production Effectiveness Lab</a></li><li><a href="/lean-games/supply-chain-lab/">Supply Chain &amp; Inventory Optimization Lab</a></li><li><a href="/lean-games/monte-carlo-lab/">Monte Carlo Simulation &amp; Risk Lab</a></li></ol></details></div><p><a href="/simulators/">Explore all Industrial Simulations →</a></p>
 <div class="eng-tools" id="eng-tools" hidden><h3>Find a laboratory</h3><p class="eng-quick-label">Browse by technical category (all eleven labs remain in the catalog).</p><div class="eng-quick-categories" role="group" aria-label="Quick technical categories"></div><div class="eng-controls"><label>Technical category<select id="eng-category"><option value="">All categories</option></select></label><label>Suggested level<select id="eng-level"><option value="">All levels</option></select></label><label>Show<select id="eng-view"><option value="all">All labs</option><option value="recent">Recently opened</option></select></label><button type="button" id="eng-clear">Clear filters</button></div><p id="eng-count" role="status" aria-live="polite"></p><p id="eng-recent-note">Recent launches are recorded in this browser only. Original application saves remain independent.</p><div id="eng-resume" hidden><h3>Continue an existing study or campaign</h3><ul id="eng-resume-list"></ul></div></div></section>
-      <div class="lg-grid">
+      <button type="button" hidden class="lab-mode" aria-controls="lab-list">Switch layout</button>
+      <div class="lg-grid" id="lab-list">
         <article class="eng-entry" data-eng-id="statistical-engineering-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card stat-card" href="/lean-games/statistical-engineering-lab/">
           <img class="lg-thumb stat-cover" src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" alt="Applied Statistics &amp; Analytics Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
@@ -920,5 +922,5 @@ footer{padding:72px 0 40px}
 </script>
 <script src="/nav.js?v=guides20261231"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script><script type="module" src="/learning-hub/engineering-lab/discovery.mjs?v=transform5"></script>
-</body>
+<script src="/learning-hub/engineering-lab/layout.js"></script></body>
 </html>

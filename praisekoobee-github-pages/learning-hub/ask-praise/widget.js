@@ -10,7 +10,12 @@
  const el=(tag,cl,text)=>{const x=document.createElement(tag);if(cl)x.className=cl;if(text!==undefined)x.textContent=text;return x;};
  const createButton=(cl,text)=>{const x=el('button',cl,text);x.type='button';return x;};
  const route=base;
- const options=['Explain a difficult concept','Help me write a professional email','Help me solve a workplace problem','Which simulator can I use to understand process variation?'];
+ const options={
+  '/':['Which case study covers KPI reporting?', 'How does the Koobee Method work?', 'Which simulator should I try?'],
+  '/simulators/':['Which simulator teaches downtime reduction?', 'How can I practice process control?'],
+  '/learning-hub/engineering-lab/':['Should I start with MSA or SPC?', 'Which lab teaches experimental design?'],
+  '/advisory/':['How do I prioritize improvement projects?', 'How can I sustain gains after handover?']
+ }[path] || ['Explain a difficult concept','Help me write a professional email','Help me solve a workplace problem','Which simulator can I use to understand process variation?'];
  // Verified local destinations. Keep the worker's existing published resource
  // paths as an exact allowlist and add the roadmap's source-checked links.
  // The general-purpose model and its messages are not altered by this panel.
@@ -107,17 +112,23 @@
   function update(){send.disabled=!ready||busy;input.disabled=!ready||busy;clear.disabled=busy;panel.setAttribute('aria-busy',String(busy));}
   // Use the stationary wrapper as the reference so moving the button cannot
   // cause repeated collisions. Leave the chat panel in its normal position.
-  const funnel = !standalone && document.querySelector('.pk-fwrap');
+  const areas = standalone ? [] : document.querySelectorAll('.pk-fwrap,.sim-filter-query,.sim-filter-actions,.lab-mode,.eng-controls input,.eng-controls select,.demo-strip');
   function positionLauncher(){
-    if (!funnel || launcher.hidden) return;
-    const box = funnel.getBoundingClientRect(), anchor = wrap.getBoundingClientRect();
-    const crosses = box.width && box.right + 8 > anchor.left &&
-      box.bottom + 8 > anchor.top && box.top - 8 < anchor.bottom;
-    const above = box.top - anchor.bottom - 10;
-    const shift = crosses && anchor.top + above > 72 ? above : 0;
+    if (!areas.length || launcher.hidden) return;
+    const anchor = wrap.getBoundingClientRect();
+    let shift = 0;
+    const boxes = Array.from(areas, area=>area.getBoundingClientRect())
+      .filter(box=>box.width && box.right+8>anchor.left && box.left<anchor.right+8)
+      .sort((a,b)=>b.bottom-a.bottom);
+    for(const box of boxes){
+      if(box.bottom+8>anchor.top+shift && box.top-8<anchor.bottom+shift){
+        const above = box.top-anchor.bottom-10;
+        if(anchor.top+above>72) shift=above;
+      }
+    }
     launcher.style.transform = shift ? 'translateY('+shift+'px)' : '';
   }
-  if (funnel) {
+  if (areas.length) {
     let pending = false;
     function schedule(){
       if (pending) return;
@@ -128,7 +139,7 @@
     window.addEventListener('resize',schedule);
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(schedule);
-      observer.observe(funnel);
+      areas.forEach(area=>observer.observe(area));
       observer.observe(document.body);
     }
     schedule();
