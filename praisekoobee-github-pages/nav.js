@@ -28,66 +28,32 @@
   // Preserve the underlying page routes and standalone application chrome.
   var groups = {
     method: {overview:['Method overview','/frameworks/','See how all eight frameworks work together'], groups:[
-      ['Portfolio & strategy',[
+      ['Core frameworks',[
         ['Dual-Funnel Stage-Gate System','/frameworks/g-framework/','G-Framework: portfolio governance and G3 WIP limit','01'],
-        ['Connected-Plant Maturity Model','/frameworks/higher-sid/','H.I.G.H.E.R. S.I.D.: cross-department systems thinking','06']]],
-      ['Measurement & performance',[
-        ['Actionable KPI Architecture','/frameworks/post-at-lab/','POST AT LAB: performance measurement','04'],
-        ['SCALE','/frameworks/scale/','Yield targets by product mix','08'],
-        ['DIFT Downtime Index','/frameworks/dift-index/','Prioritize downtime and reliability losses','02']]],
-      ['Investment & implementation',[
+        ['DIFT Downtime Index','/frameworks/dift-index/','Prioritize downtime and reliability losses','02'],
         ['One-Page Gate Case','/frameworks/profit/','PROFIT: capital and gate decisions','03'],
-        ['G2 Readiness Filter','/frameworks/petrol/','PETROL: feasibility and operational readiness','05'],
-        ['4D Capital Revalidation Protocol','/frameworks/4d-approach/','Discover, Design, Decide, Deliver','07']]]
+        ['Actionable KPI Architecture','/frameworks/post-at-lab/','POST AT LAB: performance measurement','04']]]
     ]},
     hub: {overview:['Learning Hub','/learning-hub/','Explore all professional learning resources'], groups:[
       ['Learn',[
         ['Lean Sensei','/lean-sensei/','Twelve courses with worked arithmetic'],
         ['Six Sigma Sensei','/six-sigma-sensei/','Belt training and practice exams'],
-        ['Learning pathways','/learning-hub/#pathways','Find a professional objective or role-based starting point'],
-        ['Training resources','/learning-hub/#learn','Courses and professional development']]],
-      ['Apply & develop',[
-        ['Industry Toolkits','/consulting/','99 consulting frameworks, explained'],
+        ['Industry Toolkits','/consulting/','99 consulting frameworks, explained']]],
+      ['Use',[
         ['Templates and Tools','/library/templates/','Practical tools and downloadable forms'],
-        ['Self-Assessment','/assessment/','Assess operational excellence maturity'],
-        ['My Learning','/dashboard/','Resume your learning and track progress']]],
-      ['Reference',[
         ['Glossary','/library/glossary/','Lean terms and worked definitions'],
-        ['Industry Metrics','/library/industry-metrics/','Formulas, calculators and examples'],
-        ['Questions and Answers','/library/qa/','Practical Lean questions'],
-        ['Knowledge Library','/learning-hub/articles/','Find articles and professional perspectives'],
-        ['Simulator Help Guides','/simulators/guides/','Walkthroughs for all 35 applications']]]
+        ['Self-Assessment','/assessment/','Assess operational excellence maturity']]]
     ]},
     simulators:{overview:['All Simulations','/simulators/','Explore all 35 applications'], groups:[
-      ['Management',[
+      ['Start here',[
         ['Plant Manager Simulator','/lean-games/plant-manager/','Run a pipe mill'],
-        ['ReliabilityWorks','/reliabilityworks/','Manage maintenance and reliability']]],
-      ['Engineering',[
-        ['Engineering Lab','/learning-hub/engineering-lab/','11 engineering laboratories'],
-        ['Applied Statistics & Analytics Lab','/lean-games/statistical-engineering-lab/','Statistical engineering studies'],
-        ['SPC & Process Capability','/lean-games/spc-lab/','Study quality and process variation'],
-        ['Reliability Engineering','/lean-games/reliability-lab/','Study asset reliability']]],
-      ['Interactive learning',[
         ['Lean Games','/lean-games/','Ten interactive Lean games'],
-        ['Course Simulators','/simulators/#course-simulators','Twelve embedded course exercises'],
-        ['Simulator Help Guides','/simulators/guides/','All 35 guides'],
-        ['Engineering Lab guides','/learning-hub/engineering-lab/help.html','Laboratory walkthroughs'],
-        ['Lean Games guides','/lean-games/help.html','Gameplay and scoring'],
-        ['Course simulator guides','/simulators/guides/#course-guides','All twelve course guides']]]
+        ['Engineering Lab','/learning-hub/engineering-lab/','11 engineering laboratories']]]
     ]},
     insights:{overview:['Knowledge Library','/learning-hub/articles/','Search published insights and technical resources'], groups:[
-      ['Leadership & strategy',[
-        ['Executive leadership','/learning-hub/articles/?category=executive-leadership','Leadership essays and perspectives'],
-        ['Strategy execution','/learning-hub/articles/?category=strategy-execution','Strategy and deployment'],
-        ['Performance management','/learning-hub/articles/?category=performance-management','KPIs and measurement'],
-        ['Professional case studies','/learning-hub/articles/?category=professional-case-studies','Leadership evidence and operational results'],
+      ['Read',[
         ['Leadership case studies','/leadership-case-studies/','Read the three professional evidence portfolios'],
-        ['The Operating Brief','/#brief','Operational excellence newsletter']]],
-      ['Engineering & improvement',[
-        ['Operational excellence','/learning-hub/articles/?category=operational-excellence','Continuous improvement'],
-        ['Lean manufacturing','/learning-hub/articles/?category=lean-manufacturing','Lean principles and applications'],
-        ['Quality engineering','/learning-hub/articles/?category=quality-engineering','Statistical and quality resources'],
-        ['Reliability engineering','/learning-hub/articles/?category=reliability-engineering','Maintenance and reliability']]]
+        ['The Operating Brief','/#brief','Operational excellence newsletter']]]
     ]}
   };
   function link(entry,desktop) {
