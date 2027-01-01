@@ -1,0 +1,268 @@
+[
+  {
+    "file": "lean-games/statistical-engineering-lab/app.js",
+    "expected": "8a7234155db74f0e53931befcb42c8daf1df4c71cbcdd15870061a4c2bf29ba4",
+    "actual": "8a7234155db74f0e53931befcb42c8daf1df4c71cbcdd15870061a4c2bf29ba4",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/index.html",
+    "expected": "95535d87d44e7d3f25a9b75c0755f9d70db5c610a7334d9c1e78d037da8d8f1c",
+    "actual": "95535d87d44e7d3f25a9b75c0755f9d70db5c610a7334d9c1e78d037da8d8f1c",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/allReports.py",
+    "expected": "20e5a786d32d33ffce9a02ef0adeb8ac970de8af5111838574603dd6e0ccf82c",
+    "actual": "20e5a786d32d33ffce9a02ef0adeb8ac970de8af5111838574603dd6e0ccf82c",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/automation53.py",
+    "expected": "05855ae51f2259aca025c6978919c3bffb0e66c4b8504d47d9f4b464d3ebd292",
+    "actual": "05855ae51f2259aca025c6978919c3bffb0e66c4b8504d47d9f4b464d3ebd292",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/bands46.py",
+    "expected": "a9415242b7ce90a0d941905af02f1eaa5b12bfbc5a203753317ec2f3c47c1153",
+    "actual": "a9415242b7ce90a0d941905af02f1eaa5b12bfbc5a203753317ec2f3c47c1153",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/belts.py",
+    "expected": "dd7a20331e4526e60e88067784d018b608ce741988f21b22e573f49a4a86a401",
+    "actual": "dd7a20331e4526e60e88067784d018b608ce741988f21b22e573f49a4a86a401",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/capture56.py",
+    "expected": "4bede0274f2e94b9ab0c927b854804ffea50bebf3ff72b46c3f69642f3be0bb6",
+    "actual": "4bede0274f2e94b9ab0c927b854804ffea50bebf3ff72b46c3f69642f3be0bb6",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/course56.py",
+    "expected": "c89c11bf95380ec4320ac76bb4bab173514446f1c179b6e57ce727d28969cce0",
+    "actual": "c89c11bf95380ec4320ac76bb4bab173514446f1c179b6e57ce727d28969cce0",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/coverage56.py",
+    "expected": "27ec3ec11a76e70b1a413cd105876ea92e37185e0a1012839671b167ff1979d5",
+    "actual": "27ec3ec11a76e70b1a413cd105876ea92e37185e0a1012839671b167ff1979d5",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/desk42.py",
+    "expected": "7da025c9f37ff348a915f927fdabb0fde70cd53b345cb1017ea7e234841ee34d",
+    "actual": "7da025c9f37ff348a915f927fdabb0fde70cd53b345cb1017ea7e234841ee34d",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/doe44.py",
+    "expected": "2ad11ead5ce3cae9c955fe7117e9e5821ecdf3eacbdf034fe54c0727c097b75d",
+    "actual": "2ad11ead5ce3cae9c955fe7117e9e5821ecdf3eacbdf034fe54c0727c097b75d",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/edge56.py",
+    "expected": "fd55b8fe8a3231d416aa6dfeab0ed509887bcc8eb4714bb520110a24280d9307",
+    "actual": "fd55b8fe8a3231d416aa6dfeab0ed509887bcc8eb4714bb520110a24280d9307",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/evidence51.py",
+    "expected": "0b68d6c7d07efef0e6fe8ffbc858fa95dfb51c09d37bbeffa787e7daf26c9a9f",
+    "actual": "0b68d6c7d07efef0e6fe8ffbc858fa95dfb51c09d37bbeffa787e7daf26c9a9f",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/lessons46.py",
+    "expected": "e420945d9c6badfbdcbb17c3482dd205c1359ecafbc7c5079f33825a6c44f2bb",
+    "actual": "e420945d9c6badfbdcbb17c3482dd205c1359ecafbc7c5079f33825a6c44f2bb",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/life39.py",
+    "expected": "1c5cc402ffa01e97ecd4dd82b120bad6562e00a3e102203bd088bf4efda2109e",
+    "actual": "1c5cc402ffa01e97ecd4dd82b120bad6562e00a3e102203bd088bf4efda2109e",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/multi40.py",
+    "expected": "26b8385c66aaae51c5da99b3f15c2a79794d9c5e5724df405c84e00a7f62cc40",
+    "actual": "26b8385c66aaae51c5da99b3f15c2a79794d9c5e5724df405c84e00a7f62cc40",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/overview52.py",
+    "expected": "3b45e9120879f382058b81e3f390a36f5d3c123a2259dda85279476f3b8f2f50",
+    "actual": "3b45e9120879f382058b81e3f390a36f5d3c123a2259dda85279476f3b8f2f50",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/reference56.py",
+    "expected": "05b5dc86b8e41f392470d12ea1613f45365de5e227717bde4fe80e0f88cacc62",
+    "actual": "05b5dc86b8e41f392470d12ea1613f45365de5e227717bde4fe80e0f88cacc62",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/regression35.py",
+    "expected": "cd338ac3c0751fed8931244c22f18bd0d1a5e65e4344174a5985a6d2d4f773d8",
+    "actual": "cd338ac3c0751fed8931244c22f18bd0d1a5e65e4344174a5985a6d2d4f773d8",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/reports43.py",
+    "expected": "dba31e3c649840281385cf34b26d3e35e2994bd3bf8ebda5353af5eecb102b7d",
+    "actual": "dba31e3c649840281385cf34b26d3e35e2994bd3bf8ebda5353af5eecb102b7d",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/sampling45.py",
+    "expected": "deb750703fae7ab104290865f79b7b3282071117c9e1cbde697b1e31b3cb4378",
+    "actual": "deb750703fae7ab104290865f79b7b3282071117c9e1cbde697b1e31b3cb4378",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/scales48.py",
+    "expected": "e06849fb65ab18915601219f50e0e22cabcc2347c942f603ef20ea7b6e5d5426",
+    "actual": "e06849fb65ab18915601219f50e0e22cabcc2347c942f603ef20ea7b6e5d5426",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/spc36.py",
+    "expected": "060c20f660f0323505adeed70d6d768b30981001f10c5554aba5e195bf469136",
+    "actual": "060c20f660f0323505adeed70d6d768b30981001f10c5554aba5e195bf469136",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/split49.py",
+    "expected": "98253ac2965faad40c79ed4ceecfd3e587d1557676afad2edc6b5ee7a34fe9e9",
+    "actual": "98253ac2965faad40c79ed4ceecfd3e587d1557676afad2edc6b5ee7a34fe9e9",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/visibility47.py",
+    "expected": "fc6ede2af2334744bc21405cf5a19bb63cd2245d62f6bdeb8dd7a65a31ce9bb4",
+    "actual": "fc6ede2af2334744bc21405cf5a19bb63cd2245d62f6bdeb8dd7a65a31ce9bb4",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/tests/workflow_audit.py",
+    "expected": "4ef697f07906fb8e3c6bec8e98a517610e544d2e77770af5e14d03fc89723a40",
+    "actual": "4ef697f07906fb8e3c6bec8e98a517610e544d2e77770af5e14d03fc89723a40",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "nav.css",
+    "expected": "f89f6eed16852c17b4cb5b31e5560a1bd1dfd199c5f31c84c35a42acd08b920e",
+    "actual": "f89f6eed16852c17b4cb5b31e5560a1bd1dfd199c5f31c84c35a42acd08b920e",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "index.html",
+    "expected": "aefc63bc49ef1e4646937d081913eec2979afc3a9d8404358a92dfe20e03a0f2",
+    "actual": "aefc63bc49ef1e4646937d081913eec2979afc3a9d8404358a92dfe20e03a0f2",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "nav.js",
+    "expected": "8caa19d93f9de4b9447c07d953a196b02d02939a7649909e38c6286714754dfb",
+    "actual": "8caa19d93f9de4b9447c07d953a196b02d02939a7649909e38c6286714754dfb",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "simulators/catalog.json",
+    "expected": "4eace49c69c9bc01339d4b7fc80cb615fda4c6344f2f31cbcdd174d5d1e8e2dd",
+    "actual": "4eace49c69c9bc01339d4b7fc80cb615fda4c6344f2f31cbcdd174d5d1e8e2dd",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "learning-hub/index.html",
+    "expected": "88f31ac219cbf9106e6a07ce17b51091bf35ca2f6a8ce755445886f9702369d7",
+    "actual": "88f31ac219cbf9106e6a07ce17b51091bf35ca2f6a8ce755445886f9702369d7",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "dashboard/index.html",
+    "expected": "962b82c8d1c7e49a8fe9028710834c7eee49221170fd924ea4d1d315dd8263ff",
+    "actual": "962b82c8d1c7e49a8fe9028710834c7eee49221170fd924ea4d1d315dd8263ff",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "reliabilityworks/index.html",
+    "expected": "cff530edbfc0d2ba8d83038482141bc4151cda6d038a1da2bdbcbb2d82184ed6",
+    "actual": "cff530edbfc0d2ba8d83038482141bc4151cda6d038a1da2bdbcbb2d82184ed6",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/takt-time-challenge/index.html",
+    "expected": "e2c395aae572090c4846760d773f9f269698791ccef889da3d46909c32d388ed",
+    "actual": "e2c395aae572090c4846760d773f9f269698791ccef889da3d46909c32d388ed",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/plant-manager/index.html",
+    "expected": "6f5a784ce1fb716d5a3954b8b236e6862c5cfdfab430a63f003180935be5fb67",
+    "actual": "6f5a784ce1fb716d5a3954b8b236e6862c5cfdfab430a63f003180935be5fb67",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/methods.js",
+    "expected": "cc22186bb56c070445f5ffd196ae9de5bd485b51a070bf85d178ececdda04f58",
+    "actual": "cc22186bb56c070445f5ffd196ae9de5bd485b51a070bf85d178ececdda04f58",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/studies.js",
+    "expected": "510953498599668e6f4d64fc4e60b1aa1bba53baeef7c3695b5a4d4d4fa0b11f",
+    "actual": "510953498599668e6f4d64fc4e60b1aa1bba53baeef7c3695b5a4d4d4fa0b11f",
+    "pass": true,
+    "exit": 0
+  },
+  {
+    "file": "lean-games/statistical-engineering-lab/help.html",
+    "expected": "af6349391f0459de7bb0a76be6dd38e81fe2bdce0086cbbc776bbfb4f9fa6e1a",
+    "actual": "af6349391f0459de7bb0a76be6dd38e81fe2bdce0086cbbc776bbfb4f9fa6e1a",
+    "pass": true,
+    "exit": 0
+  }
+]
