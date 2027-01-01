@@ -30,7 +30,8 @@
 .profile-page .profile-reading .as-levels{font:400 .9375rem/1.5 var(--pk-font);width:100%;margin:12px 0 0;border-collapse:collapse;table-layout:fixed;color:var(--pk-editorial-text)}
 .profile-page .profile-reading .as-levels :is(th,td){text-align:left;vertical-align:top;border:1px solid var(--pk-editorial-line);background:transparent;color:var(--pk-editorial-text)!important;padding:9px;overflow-wrap:anywhere}
 .profile-page .profile-reading .as-levels th{font-weight:600}
-.profile-page .profile-reading .as-levels th:first-child{width:36%}
+.profile-page .profile-reading .as-levels :is(th,td){white-space:normal;hyphens:none;overflow-wrap:break-word}
+.profile-page .profile-reading .as-levels th:first-child{width:42%}
 .profile-page .profile-reading .pg-creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;margin:0 0 18px;padding:0}
 .profile-page .profile-reading .pg-creds li{display:flex;flex-direction:column;align-items:start;padding:12px;border:1px solid var(--pk-editorial-line);border-radius:6px;background:var(--pk-editorial-soft);min-width:0;gap:4px;margin:0}
 .profile-page .profile-reading .pg-creds b{color:var(--pk-editorial-gold);font:650 .9375rem/1.45 var(--pk-font)}
@@ -60,3 +61,4 @@
  .profile-page .profile-section{padding:16px 0}
  .profile-page .profile-detail{break-inside:avoid}
 }
+@media(max-width:420px){.profile-page .profile-reading .as-levels{font-size:.875rem}.profile-page .profile-reading .as-levels :is(th,td){padding:8px 7px}.profile-page .profile-reading .as-levels th:first-child{width:44%}}
