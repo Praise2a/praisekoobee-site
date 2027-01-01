@@ -282,7 +282,42 @@
     fetch('/learning-hub/ask-praise/host.json?v=1',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
       if(!c||c.status!=='active'||typeof c.url!=='string')return;
       window.__pkLeanCoachConfig=c;
-      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=clearance2';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
+      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=clearance2';s.defer=true;s.dataset.pkCoachLoader='1';
+      if(!document.getElementById('lab-list')){document.head.appendChild(s);return;}
+      // Keep the directory usable before downloading the chat interface.
+      var dock=document.createElement('div'),button=document.createElement('button');
+      dock.className='pk-coach lab-chat';dock.dataset.leanCoachRoot='1';
+      button.type='button';button.className='pk-coach-launch';
+      button.title='Ask Praise';button.setAttribute('aria-label','Ask Praise');
+      button.innerHTML='<span class="pk-coach-launch-icon" aria-hidden="true">✦</span><span class="pk-coach-launch-label">Ask Praise</span>';
+      dock.append(button);document.body.append(dock);
+      var controls=document.querySelector('.eng-controls');
+      function clearControls(){
+        if(!controls)return;
+        var r=controls.getBoundingClientRect(),a=dock.getBoundingClientRect();
+        var shift=r.top-a.bottom-10;
+        button.style.transform=r.width && r.right+8>a.left && r.bottom+8>a.top && shift<0 && a.top+shift>72?'translateY('+shift+'px)':'';
+      }
+      window.addEventListener('scroll',clearControls,{passive:true});
+      window.addEventListener('resize',clearControls);
+      requestAnimationFrame(clearControls);
+      button.onclick=function(){
+        button.disabled=true;button.setAttribute('aria-busy','true');
+        s.onload=s.onerror=function(){
+          window.removeEventListener('scroll',clearControls);
+          window.removeEventListener('resize',clearControls);
+          dock.remove();
+          var launcher=document.querySelector('.pk-coach-launch');
+          if(launcher)launcher.click();
+          else location.assign('/learning-hub/ask-praise/');
+        };
+        var style=document.createElement('link');
+        style.rel='stylesheet';style.href='/learning-hub/ask-praise/coach.css?v=transform-r6';
+        style.dataset.leanCoachStyle='1';
+        style.onload=function(){document.head.appendChild(s);};
+        style.onerror=function(){location.assign('/learning-hub/ask-praise/');};
+        document.head.appendChild(style);
+      };
     }).catch(function(){});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadCoach,{once:true});else loadCoach();

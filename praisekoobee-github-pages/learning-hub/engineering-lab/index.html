@@ -79,6 +79,18 @@ img{max-width:100%}
 <meta name="theme-color" content="#0c2433"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/learning-hub/engineering-lab/discovery.css?v=10">
 <link rel="stylesheet" href="/design-system.css?v=transform1"><link rel="stylesheet" href="/learning-hub/engineering-lab/compact.css?v=transform6">
 <link rel="stylesheet" href="/experience.css?v=2">
+<style>
+.lab-chat{position:fixed;z-index:7000;bottom:max(20px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}
+.lab-chat button{background:var(--gold-btn,#d1b676);color:#17120a;border:none;border-radius:24px;padding:0 16px;min-height:44px;font:700 14px var(--pk-font);cursor:pointer;box-shadow:0 7px 24px #0002}
+.lab-chat button:disabled{cursor:progress}
+.lab-chat .pk-coach-launch-label{margin-left:8px}
+@media(max-width:700px){
+ body{--body:var(--pk-font)}
+ footer{content-visibility:auto;contain-intrinsic-block-size:auto 800px}
+ .lab-chat button{width:44px;padding:0}
+ .lab-chat .pk-coach-launch-label{display:none}
+}
+</style>
 </head>
 <body data-route="lg-0">
 <style>
@@ -374,7 +386,7 @@ footer{padding:72px 0 40px}
       <button type="button" hidden class="lab-mode" aria-controls="lab-list">Switch layout</button>
       <div class="lg-grid" id="lab-list">
         <article class="eng-entry" data-eng-id="statistical-engineering-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card stat-card" href="/lean-games/statistical-engineering-lab/">
-          <img class="lg-thumb stat-cover" src="/img/simulators/statistical-engineering-lab.webp" width="840" height="525" alt="Applied Statistics &amp; Analytics Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb stat-cover" src="/img/simulators/statistical-engineering-lab.webp" srcset="thumbs/statistical-engineering-lab.webp 240w, /img/simulators/statistical-engineering-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Applied Statistics &amp; Analytics Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="stat-kicker"><span class="stat-dot"></span> Statistical analysis · Interactive workbook</div>
             <h3>Applied Statistics &amp; Analytics Lab</h3>
@@ -387,7 +399,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/statistical-engineering-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/statistical-engineering-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Basic data handling; knowledge varies by study</p><h4>Learning outcomes</h4><ul><li>Choose a study suited to the engineering question</li><li>Import or assemble a worksheet and run a statistical analysis</li><li>Interpret estimates, variation, graphs and uncertainty</li><li>Compare results on industrial example datasets</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="msa-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/msa-lab/">
-          <img class="lg-thumb" src="/img/simulators/msa-lab.webp" width="840" height="525" alt="Measurement System Analysis Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/msa-lab.webp" srcset="thumbs/msa-lab.webp 240w, /img/simulators/msa-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Measurement System Analysis Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Gage R&amp;R</span><span class="lg-chip">Quality</span></div>
             <h3>Measurement System Analysis Lab</h3>
@@ -396,7 +408,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/msa-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/msa-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Basic variation and measurement concepts</p><h4>Learning outcomes</h4><ul><li>Distinguish operator and equipment measurement variation</li><li>Evaluate Gage R&amp;R, bias, linearity and stability</li><li>Use fresh measurements to check a corrective action</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="spc-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/lean-games/spc-lab/">
-          <img class="lg-thumb" src="/img/simulators/spc-lab.webp" width="840" height="525" alt="SPC &amp; Process Capability Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/spc-lab.webp" srcset="thumbs/spc-lab.webp 240w, /img/simulators/spc-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="SPC &amp; Process Capability Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Process control</span><span class="lg-chip">Quality</span></div>
             <h3>SPC &amp; Process Capability Lab</h3>
@@ -405,7 +417,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/spc-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/spc-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Measurement variation and basic descriptive statistics</p><h4>Learning outcomes</h4><ul><li>Monitor process stability with control charts</li><li>Investigate abnormal process signals</li><li>Evaluate capability against specifications and consider the cost of decisions</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="inference-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/inference-lab/">
-          <img class="lg-thumb" src="/img/simulators/inference-lab.webp" width="840" height="525" alt="Hypothesis Testing &amp; Regression Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/inference-lab.webp" srcset="thumbs/inference-lab.webp 240w, /img/simulators/inference-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Hypothesis Testing &amp; Regression Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">6 missions</span><span class="lg-chip">ANOVA</span><span class="lg-chip">Regression</span></div>
             <h3>Hypothesis Testing &amp; Regression Lab</h3>
@@ -414,7 +426,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/inference-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/inference-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Descriptive statistics, distributions and variation</p><h4>Learning outcomes</h4><ul><li>Choose a hypothesis test for a mill question</li><li>Compare operating conditions and shifts with data</li><li>Interpret ANOVA and regression with practical uncertainty</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="doe-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/doe-lab/">
-          <img class="lg-thumb" src="/img/simulators/doe-lab.webp" width="840" height="525" alt="Design of Experiments (DOE) Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/doe-lab.webp" srcset="thumbs/doe-lab.webp 240w, /img/simulators/doe-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Design of Experiments (DOE) Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Design of experiments</span><span class="lg-chip">Quality</span></div>
             <h3>Design of Experiments (DOE) Lab</h3>
@@ -423,7 +435,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/doe-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/doe-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Measurement system analysis, variation and hypothesis testing</p><h4>Learning outcomes</h4><ul><li>Select a suitable experimental design</li><li>Run randomized trials and analyze measured effects</li><li>Confirm a recommendation within material and budget limits</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li><li><a href="/library/templates/fmea-template/">FMEA Template</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="precision-launch"><div class="eng-level">Suggested level: Advanced</div><a class="lg-card" href="/lean-games/precision-launch/">
-          <img class="lg-thumb" src="/img/simulators/precision-launch.webp" width="840" height="525" alt="Design of Experiments II — Precision Launch Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/precision-launch.webp" srcset="thumbs/precision-launch.webp 240w, /img/simulators/precision-launch.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Design of Experiments II — Precision Launch Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D experiment</span><span class="lg-chip">DOE</span><span class="lg-chip">Response surfaces</span></div>
             <h3>Design of Experiments II — Precision Launch Lab</h3>
@@ -433,7 +445,7 @@ footer{padding:72px 0 40px}
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/precision-launch/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/precision-launch/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Advanced</p><p><strong>Recommended background:</strong> Experimental design and regression fundamentals</p><h4>Learning outcomes</h4><ul><li>Test six launcher settings with simulated experimental runs</li><li>Model the response surface, predict the target setting and confirm</li><li>Consider repeatability and experimental budget</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/control-chart-template/">Control Chart Template</a></li></ul></details></div></article>
 
         <article class="eng-entry" data-eng-id="reliability-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/reliability-lab/">
-          <img class="lg-thumb" src="/img/simulators/reliability-lab.webp" width="840" height="525" alt="Reliability Engineering Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/reliability-lab.webp" srcset="thumbs/reliability-lab.webp 240w, /img/simulators/reliability-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Reliability Engineering Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">3D tube mill</span><span class="lg-chip">Weibull</span><span class="lg-chip">FMEA</span></div>
             <h3>Reliability Engineering Lab</h3>
@@ -442,7 +454,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/reliability-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/reliability-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Reliability terminology, distributions and basic maintenance concepts</p><h4>Learning outcomes</h4><ul><li>Investigate failures and estimate reliability from life data</li><li>Compare maintenance policies by downtime and cost</li><li>Evaluate FMEA, test plans and system risk</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/total-productive-maintenance/">Total Productive Maintenance, equipment that runs when it is needed.</a></li><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/fmea-template/">FMEA Template</a></li><li><a href="/library/templates/root-cause-analysis-workbook/">Root Cause Analysis Workbook: Fishbone and 5 Whys</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="supply-chain-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/supply-chain-lab/">
-          <img class="lg-thumb" src="/img/simulators/supply-chain-lab.webp" width="840" height="525" alt="Supply Chain &amp; Inventory Optimization Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/supply-chain-lab.webp" srcset="thumbs/supply-chain-lab.webp 240w, /img/simulators/supply-chain-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Supply Chain &amp; Inventory Optimization Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">Forecasting</span><span class="lg-chip">EOQ</span><span class="lg-chip">Service levels</span></div>
             <h3>Supply Chain &amp; Inventory Optimization Lab</h3>
@@ -451,7 +463,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/supply-chain-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/supply-chain-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate</p><p><strong>Recommended background:</strong> Basic demand, inventory and procurement concepts</p><h4>Learning outcomes</h4><ul><li>Evaluate demand, stock and customer service</li><li>Choose supply and replenishment policies</li><li>Compare forecasting and inventory costs under disruption</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/pull-kanban-and-heijunka/">Pull, kanban and heijunka, sized, levelled and simulated.</a></li><li><a href="/lean-sensei/theory-of-constraints/">Theory of Constraints, managing the system by its constraint.</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/economics-of-operational-excellence/">The Economics of Operational Excellence</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="monte-carlo-lab"><div class="eng-level">Suggested level: Intermediate to Advanced</div><a class="lg-card" href="/lean-games/monte-carlo-lab/">
-          <img class="lg-thumb" src="/img/simulators/monte-carlo-lab.webp" width="840" height="525" alt="Monte Carlo Simulation &amp; Risk Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/monte-carlo-lab.webp" srcset="thumbs/monte-carlo-lab.webp 240w, /img/simulators/monte-carlo-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Monte Carlo Simulation &amp; Risk Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">Monte Carlo</span><span class="lg-chip">Sensitivity</span><span class="lg-chip">Risk</span></div>
             <h3>Monte Carlo Simulation &amp; Risk Lab</h3>
@@ -461,7 +473,7 @@ footer{padding:72px 0 40px}
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/monte-carlo-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/monte-carlo-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Intermediate to Advanced</p><p><strong>Recommended background:</strong> Basic probability and uncertainty interpretation</p><h4>Learning outcomes</h4><ul><li>Choose uncertain input distributions for a risk model</li><li>Estimate losses and compare alternatives across simulated outcomes</li><li>Interpret sensitivity and risk limits before making an investment</li></ul><h4>Related training</h4><ul><li><a href="/six-sigma-sensei/">Six Sigma Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/green-belt/">Six Sigma Green Belt Training Online | Six Sigma Sensei</a></li><li><a href="/six-sigma-sensei/black-belt/">Black Belt | Six Sigma Sensei</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/pugh-matrix/">Pugh Matrix Template</a></li><li><a href="/library/templates/fmea-template/">FMEA Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/what-a-business-case-must-prove/">What a business case must prove before a project starts</a></li></ul></details></div></article>
 
         <article class="eng-entry" data-eng-id="oee-lab"><div class="eng-level">Suggested level: Introductory to Advanced</div><a class="lg-card" href="/lean-games/oee-lab/">
-          <img class="lg-thumb" src="/img/simulators/oee-lab.webp" width="840" height="525" alt="Production Effectiveness Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/oee-lab.webp" srcset="thumbs/oee-lab.webp 240w, /img/simulators/oee-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Production Effectiveness Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">OEE</span><span class="lg-chip">OOE</span><span class="lg-chip">TEEP</span></div>
             <h3>Production Effectiveness Lab</h3>
@@ -470,7 +482,7 @@ footer{padding:72px 0 40px}
           </div>
         </a><div class="eng-supplement"><a class="eng-guide" href="/lean-games/oee-lab/help.html">Open Help Guide</a> <a class="eng-brief-link" href="/lean-games/oee-lab/help.html#study-brief">Study brief</a><details><summary>Learning outcomes and related resources</summary><p><strong>Suggested level:</strong> Introductory to Advanced</p><p><strong>Recommended background:</strong> Production time, output, cycle time and quality concepts</p><h4>Learning outcomes</h4><ul><li>Separate availability, performance and quality losses</li><li>Interpret OEE, OOE and TEEP using the correct time bases</li><li>Compare production schedules and quantity-based performance</li></ul><h4>Related training</h4><ul><li><a href="/lean-sensei/oee-ooe-and-teep/">OEE, OOE and TEEP.</a></li><li><a href="/lean-sensei/eight-wastes-and-flow/">Muda, Mura, Muri and systemic flow.</a></li></ul><h4>Related templates</h4><ul><li><a href="/library/templates/a3-problem-solving-report/">A3 Problem-Solving Report Template</a></li></ul><h4>Related articles</h4><ul><li><a href="/learning-hub/articles/when-a-good-oee-hides-a-bad-week/">When a good OEE hides a bad week</a></li></ul></details></div></article>
         <article class="eng-entry" data-eng-id="rca-lab"><div class="eng-level">Suggested level: Intermediate</div><a class="lg-card" href="/lean-games/rca-lab/">
-          <img class="lg-thumb" src="/img/simulators/rca-lab.webp" width="840" height="525" alt="Root Cause Analysis &amp; Structured Problem Solving Lab application in actual baseline UI" loading="lazy" decoding="async">
+          <img class="lg-thumb" src="/img/simulators/rca-lab.webp" srcset="thumbs/rca-lab.webp 240w, /img/simulators/rca-lab.webp 840w" sizes="auto, 840px" width="840" height="525" alt="Root Cause Analysis &amp; Structured Problem Solving Lab application in actual baseline UI" loading="lazy" decoding="async">
           <div class="lg-body">
             <div class="lg-chips"><span class="lg-chip">8D</span><span class="lg-chip">A3</span></div>
             <h3>Root Cause Analysis &amp; Structured Problem Solving Lab</h3>
@@ -588,7 +600,7 @@ footer{padding:72px 0 40px}
   });
 })();
 </script>
-<script defer src="/nav.js?v=clearance2"></script>
-<script src="/theme.js"></script><script defer src="/library-nav.js"></script><script type="module" src="/learning-hub/engineering-lab/discovery.mjs?v=transform5"></script>
+<script defer src="/nav.js?v=lab3"></script>
+<script src="/theme.js"></script><script defer src="/library-nav.js"></script><script type="module" src="/learning-hub/engineering-lab/discovery.mjs?v=lab3"></script>
 <script src="/learning-hub/engineering-lab/layout.js"></script></body>
 </html>

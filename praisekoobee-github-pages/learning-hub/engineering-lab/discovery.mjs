@@ -13,9 +13,10 @@ if(root&&tools)try{
  if(quick){for(const [label,v] of [['All labs',''],['Quality','Quality engineering'],['Statistics','Statistical engineering'],['DOE','Design of Experiments'],['Reliability','Maintenance and reliability'],['Risk','Risk and decision analysis'],['Supply chain','Supply chain and inventory'],['Operations','Manufacturing operations'],['Problem-solving','Structured problem-solving']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.category=v;b.addEventListener('click',()=>{category.value=v;render()});quick.append(b);quickButtons.push(b)}}
  let pending=[];
  function render(){
-   const current=new Map(cleanRecents([...recent(),...pending],ids).map(r=>[r.id,r.at]));let hits=0;
-   const ordered=entries.slice().sort((a,b)=>view.value==='recent'?(current.get(b.dataset.engId)||0)-(current.get(a.dataset.engId)||0):entries.indexOf(a)-entries.indexOf(b));
-   for(const card of ordered){const e=byId.get(card.dataset.engId);card.hidden=!e||(category.value&&!e.categories.includes(category.value))||(level.value&&!levelsFor(e).includes(level.value))||(view.value==='recent'&&!current.has(e.id));if(!card.hidden)hits++;grid.append(card)}
+   const current=view.value==='recent'?new Map(cleanRecents([...recent(),...pending],ids).map(r=>[r.id,r.at])):null;let hits=0;
+   const ordered=current?entries.slice().sort((a,b)=>(current.get(b.dataset.engId)||0)-(current.get(a.dataset.engId)||0)):entries;
+   let cursor=grid.firstElementChild;
+   for(const card of ordered){const e=byId.get(card.dataset.engId);card.hidden=!e||(category.value&&!e.categories.includes(category.value))||(level.value&&!levelsFor(e).includes(level.value))||(view.value==='recent'&&!current.has(e.id));if(!card.hidden)hits++;if(card!==cursor)grid.insertBefore(card,cursor);cursor=card.nextElementSibling}
    quickButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category.value)));
    count.textContent=hits+' of '+labs.length+' laboratories'+(hits?'':' — try another category or clear filters.');
  }
