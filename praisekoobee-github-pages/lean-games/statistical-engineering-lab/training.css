@@ -1,0 +1,210 @@
+#mtOpen,
+#mtDialog .mt-run {
+  background: #075c57;
+  color: white;
+  border-color: #075c57;
+}
+#mtDialog {
+  box-sizing: border-box;
+  width: min(780px, 96vw);
+  max-width: 96vw;
+  height: min(850px, 92dvh);
+  max-height: 92dvh;
+  padding: 0 22px 20px;
+  background: #fffcf7;
+  color: #211f1b;
+  border: 1px solid #ac9876;
+  border-radius: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+  font-size: 15px;
+  color-scheme: light;
+}
+#mtDialog::backdrop {
+  background: #14130f99;
+}
+#mtDialog * {
+  box-sizing: border-box;
+}
+#mtDialog header,
+.mt-actions,
+#mtDialog .mt-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#mtDialog header {
+  color: #211f1b;
+  position: sticky;
+  top: 0;
+  background: #fffcf7;
+  border-bottom: 1px solid #baab92;
+  z-index: 2;
+  padding: 12px 0;
+}
+#mtDialog h2 {
+  font: 600 20px/1.2 system-ui;
+  margin: 0 auto 0 0;
+}
+#mtDialog h3 {
+  font: 600 20px/1.3 system-ui;
+  margin: 20px 0 10px;
+  scroll-margin-top: 105px;
+}
+#mtDialog h4 {
+  font-size: 16px;
+  margin: 18px 0 4px;
+}
+#mtDialog button,
+#mtDialog select,
+#mtDialog input,
+#mtDialog textarea {
+  min-height: 42px;
+  padding: 9px;
+  border-radius: 5px;
+  border: 1px solid #ae9d81;
+  font-size: 15px;
+  margin: 0;
+}
+#mtDialog button:not(.mt-run) {
+  background: #fff;
+  color: #302b23;
+}
+#mtDialog .mt-entry {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  margin: 5px 0;
+  padding: 11px 13px;
+}
+#mtDialog button:not(.mt-run):hover {
+  background: #ecf6f3;
+}
+#mtDialog small,
+#mtDialog a,
+.mt-path {
+  color: #065852;
+}
+#mtDialog :focus-visible {
+  outline: 3px solid #127768;
+  outline-offset: 2px;
+}
+#mtDialog label,
+#mtDialog legend {
+  font-weight: 600;
+  display: block;
+  min-width: 0;
+}
+#mtDialog input,
+#mtDialog select,
+#mtDialog textarea {
+  display: block;
+  width: 100%;
+  background: white;
+  color: #211f1b;
+  font-size: 16px;
+  margin-top: 5px;
+}
+#mtDialog fieldset {
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid #baab92;
+}
+.mt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.mt-note,
+.mt-value {
+  background: #f3eee4;
+  padding: 12px;
+  border-radius: 5px;
+}
+.mt-value strong {
+  display: block;
+  font-size: 21px;
+  color: #065852;
+}
+.mt-path,
+#mtDialog details {
+  margin-top: 18px;
+}
+#mtDialog figure {
+  margin: 16px 0;
+  color: #075c57;
+}
+#mtDialog svg {
+  display: block;
+  width: 100%;
+  font: 13px system-ui;
+}
+.mt-table {
+  overflow: auto;
+  max-height: 260px;
+  margin-bottom: 10px;
+}
+.mt-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mt-table :is(th, td) {
+  text-align: right;
+  padding: 6px;
+  border-bottom: 1px solid #d9cfbe;
+}
+.mt-table th {
+  position: sticky;
+  top: 0;
+  background: #eee6d8;
+  color: #211f1b;
+}
+#mtDialog [role="alert"] {
+  color: #962806;
+}
+@media (max-width: 530px) {
+  #mtDialog {
+    padding: 0 12px 12px;
+  }
+  #mtDialog h2 {
+    font-size: 16px;
+  }
+  #mtDialog #mtBack:not([hidden]) ~ h2 {
+    display: none;
+  }
+  #mtDialog .mt-entry small {
+    display: block;
+    width: 100%;
+  }
+}
+#mtProgress {
+  color: #075c57;
+  font-weight: 600;
+}
+#mtDialog svg polyline,
+#mtDialog svg path {
+  fill: none;
+}
+#mtDialog svg text {
+  font-size: 16px;
+  fill: currentColor;
+}
+#mtDialog details {
+  margin-bottom: 14px;
+}
+#mtDialog summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#mtDialog [hidden] {
+  display: none !important;
+}
+#mtDialog .mt-entry {
+  scroll-margin-top: 100px;
+}
+#mtClose {
+  margin-left: auto;
+}

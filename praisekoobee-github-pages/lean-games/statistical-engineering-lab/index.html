@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applied Statistics &amp; Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=gold1">
+<link rel="stylesheet" href="training.css">
 
 <meta name="description" content="Analyze real-world mill scenarios, explore statistical methods and interpret results. Use example worksheets or bring your own data.">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/statistical-engineering-lab/">
@@ -63,8 +64,14 @@
 <div class="tracks" inert role="group" aria-label="Training tracks">
 <button id="pathOpen" aria-pressed="false">Learning path <span id="pathCount"></span></button>
 <button id="labOpen" aria-pressed="true">Browser lab</button>
+<button id="mtOpen" aria-haspopup="dialog">Minitab Training</button>
 <button id="fieldOpen" aria-pressed="false">Minitab practice <span id="fieldCount"></span></button>
 <button id="projectOpen" aria-pressed="false">Applied projects <span id="portfolioCount"></span></button></div>
+<dialog id="mtDialog" aria-labelledby="mtHeading">
+<header><button id="mtBack" hidden>← Procedures</button><h2 id="mtHeading">Minitab Training</h2><button id="mtClose">Close</button></header>
+<div id="mtFilters"><p id="mtProgress"></p><p>Choose a Stat menu. Browser lab opens a guided study in your workbook. Practice sheets use separate simulated data. For desktop assignments, open Minitab practice.</p>
+<div class="mt-grid"><label>Stat menu<select id="mtGroup"><option value="">All menus</option></select></label><label>Find a procedure<input type="search" id="mtSearch" placeholder="Try ARIMA or power"></label></div></div>
+<div id="mtBody"></div><p class="mt-note">Independent training with selected models and options. Confirm production decisions in validated software. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/" target="_blank" rel="noopener">Minitab documentation ↗</a></p></dialog>
 <details id="assessments" inert><summary>Belt assessments &amp; certificates</summary><div id="examBody"></div></details>
 <section id="learning" hidden></section>
 <section id="fieldwork" hidden></section>
@@ -149,4 +156,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog id="catalogDialog" aria-labelledby="catalog-dialog-title"><div class="bar"><h2 id="catalog-dialog-title">Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods, exercises and projects" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=startup20270101"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=mt27"></script></html>

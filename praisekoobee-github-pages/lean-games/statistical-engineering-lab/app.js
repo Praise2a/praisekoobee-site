@@ -465,6 +465,7 @@ $('file').onchange=async e=>{
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
+import {install as installTraining} from './training.mjs'
 function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
@@ -489,6 +490,7 @@ try{
  academy(lessons,topics,download)
  document.querySelector('.tracks').inert=false
  $('assessments').inert=false
+ installTraining(lessons,selectLesson,download)
 }catch(e){
  const workspaceReady=$('analysisArea').getAttribute('aria-busy')==='false'
  $('msg').textContent=e.message
