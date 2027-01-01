@@ -233,10 +233,10 @@ footer .ft-band a.ft-btn::after{content:"";width:22px;height:1px;background:curr
 #dd-hub a.all::before,#dd-hub a.all::after{display:none}
 
 /* Transformation R1: compact, purpose-grouped dropdowns; editorial only. */
-.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped{width:min(920px,calc(100vw - 32px));min-width:0;left:-100px}
-.nav[data-pk-nav-enhanced] #dd-insights.pk-nav-grouped{width:min(660px,calc(100vw - 32px))}
-.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dp{display:block;max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
-.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .pk-nav-columns{display:grid;grid-template-columns:repeat(var(--pk-nav-columns,3),minmax(0,1fr));gap:12px;padding:12px 0 0}
+.nav[data-pk-nav-enhanced] :is(#dd-method,#dd-simulators,#dd-hub,#dd-insights).pk-nav-grouped{width:min(920px,calc(100vw - 32px));min-width:0;left:-100px}
+nav.nav[data-pk-nav-enhanced] #dd-insights.pk-nav-grouped{width:min(660px,calc(100vw - 32px))}
+.nav[data-pk-nav-enhanced] :is(#dd-method,#dd-simulators,#dd-hub,#dd-insights).pk-nav-grouped > .dp{display:block;max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .pk-nav-columns{display:grid;grid-template-columns:repeat(var(--pk-nav-columns,3),minmax(0,1fr));width:100%;gap:12px;padding:12px 0 0}
 .nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dcol{min-width:0;border:none;padding:0}
 .nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dh{margin:2px 3px 8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:none}
 .nav[data-pk-nav-enhanced] .drop.pk-nav-grouped a{display:block;min-height:0;grid-column:auto;padding:10px 12px 10px 38px;margin:0 0 6px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}

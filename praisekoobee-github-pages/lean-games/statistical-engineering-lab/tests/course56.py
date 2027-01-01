@@ -5,7 +5,7 @@ with sync_playwright() as pw:
  p=b.new_page(ignore_https_errors=True)
  p.on('pageerror',lambda e: print('ERR',str(e)[:160],flush=True))
  p.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8079/')
- p.wait_for_selector('#brief h2',timeout=8000)
+ p.wait_for_selector('.tracks:not([inert]) ~ #analysisArea[aria-busy="false"]:not([inert]) #steps button:not([disabled])',timeout=8000)
  print(p.locator('#method option').count(),flush=True)
  print(p.evaluate("""()=>{
  const $=id=>document.getElementById(id)
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
  $('pathOpen').click()
  return [$('totalPath').textContent,$('score').textContent,$('fieldCount').textContent,$('portfolioCount').textContent]
  }"""))
- p.reload();p.wait_for_selector('#brief h2')
+ p.reload();p.wait_for_selector('.tracks:not([inert]) ~ #analysisArea[aria-busy="false"]:not([inert]) #steps button:not([disabled])')
  p.click('#pathOpen')
  assert p.inner_text('#pathCount')=='236 / 236'
  with p.expect_download() as dl:p.click('#pathExport')

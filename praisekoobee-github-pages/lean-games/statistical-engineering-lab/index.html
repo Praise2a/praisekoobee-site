@@ -58,22 +58,23 @@
 <!-- pk-nav:end -->
 <script defer src="/nav.js"></script>
 <header><div class="bar"><a href="/learning-hub/engineering-lab/">← Engineering Lab</a><span>Independent Minitab training</span></div>
-<div class="bar"><h1>Applied Statistics &amp; Analytics Lab <small>— From Fundamentals to Master Black Belt</small></h1><div class="lab-guide-controls"><a class="lab-helper" href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab">Helper Guide ↗</a><button id="catalog">Curriculum <span id="score"></span> ↗</button></div></div></header>
+<div class="bar"><h1>Applied Statistics &amp; Analytics Lab <small>— From Fundamentals to Master Black Belt</small></h1><div class="lab-guide-controls"><a class="lab-helper" href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab">Helper Guide ↗</a><button id="catalog" disabled>Curriculum <span id="score"></span> ↗</button></div></div></header>
 <main id="main">
-<div class="tracks" role="group" aria-label="Training tracks">
+<div class="tracks" inert role="group" aria-label="Training tracks">
 <button id="pathOpen" aria-pressed="false">Learning path <span id="pathCount"></span></button>
 <button id="labOpen" aria-pressed="true">Browser lab</button>
 <button id="fieldOpen" aria-pressed="false">Minitab practice <span id="fieldCount"></span></button>
 <button id="projectOpen" aria-pressed="false">Applied projects <span id="portfolioCount"></span></button></div>
-<details id="assessments"><summary>Belt assessments &amp; certificates</summary><div id="examBody"></div></details>
+<details id="assessments" inert><summary>Belt assessments &amp; certificates</summary><div id="examBody"></div></details>
 <section id="learning" hidden></section>
 <section id="fieldwork" hidden></section>
-<div id="analysisArea">
-<div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size"></small></div><div><button id="restore">Load example</button> <button id="importBtn">Import CSV / Excel / MWX</button><input type="file" hidden id="file" accept=".csv,.xlsx,.mwx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
+<noscript><p role="status">Enable JavaScript to load the interactive worksheet and analysis. The example study brief and Helper Guide remain available.</p></noscript>
+<div id="analysisArea" aria-busy="true" inert>
+<div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size">15 rows × 5</small></div><div><button id="restore">Load example</button> <button id="importBtn">Import CSV / Excel / MWX</button><input type="file" hidden id="file" accept=".csv,.xlsx,.mwx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
 <section id="study">
-<div class="bar"><span class="tag" id="badge">Study brief</span><select id="mode" aria-label="Learning mode"><option>Guided Training</option><option>Assisted Practice</option><option>Master Black Belt Challenge</option></select></div>
-<div role="navigation" id="steps" aria-label="Study sections"></div>
-<div id="brief"></div>
+<div class="bar"><span class="tag" id="badge">Preparing example worksheets…</span><select id="mode" aria-label="Learning mode"><option>Guided Training</option><option>Assisted Practice</option><option>Master Black Belt Challenge</option></select></div>
+<div role="navigation" id="steps" aria-label="Study sections"><button disabled aria-pressed="false">Overview</button><button disabled aria-pressed="true">Problem Statement</button><button disabled aria-pressed="false">Theory</button><button disabled aria-pressed="false">Data Collection</button><button disabled aria-pressed="false">Minitab Procedure</button><button disabled aria-pressed="false">Analysis</button><button disabled aria-pressed="false">Graphs</button><button disabled aria-pressed="false">Interpretation</button><button disabled aria-pressed="false">Recommendations</button><button disabled aria-pressed="false">Assessment</button></div>
+<div id="brief"><h2>Which shift needs a setup review?</h2><p><b>Problem statement</b> <span>The mill makes 5.00 mm nominal pipe. Inspectors suspect that Shift B runs heavier than the other crews. A blanket roll adjustment could push another shift below its target.</span></p><p><b>Business impact</b> <span>If monthly scrap spending rose from $15,000 to $42,000, the annual increase would be $324,000. Those are scenario assumptions. The worksheet cannot attribute any spending to a shift.</span></p><p><b>Study objective</b> <span>Compare the three population means at 5% significance. Identify pairs worth investigating against a 0.05 mm engineering review threshold.</span></p><small>Synthetic ERW pipe mill case · Measurements in mm</small></div>
 <div id="challenge" hidden>
 <label>Investigation<select id="case"></select></label>
 <div id="prompt"></div>
@@ -85,7 +86,7 @@
 <p id="msg" role="alert"></p>
 <div class="layout">
 <aside>
-<section><h2>Analysis</h2><label>Method<select id="method"></select></label><label><span id="ylabel">Response (Y)</span><select id="response"></select></label><label id="by"><span id="xlabel">Factor (X)</span><select id="factor"></select></label>
+<section><h2>Analysis</h2><label>Method<select id="method"><option value="0">One-way ANOVA</option></select></label><label><span id="ylabel">Response (Y)</span><select id="response"><option value="0">Tube_ID</option><option value="1">Strip_mm</option><option value="2">Shift</option><option value="3" selected>Wall_mm</option><option value="4">Reference_mm</option></select></label><label id="by"><span id="xlabel">Factor (X)</span><select id="factor"><option value="0">Tube_ID</option><option value="1">Strip_mm</option><option value="2" selected>Shift</option><option value="3">Wall_mm</option><option value="4">Reference_mm</option></select></label>
 <div id="levels" hidden><label>First level<select id="first"></select></label><label>Second level<select id="second"></select></label></div>
 <label id="known" hidden>Known population σ<input id="sigma" type="number" step="any" min="0" placeholder="Required"></label>
 <label id="param" hidden><span id="nullLabel">Target mean</span><input type="number" step="any" id="target" value="5"></label>
@@ -148,4 +149,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog id="catalogDialog" aria-labelledby="catalog-dialog-title"><div class="bar"><h2 id="catalog-dialog-title">Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods, exercises and projects" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=checks56"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=startup20270101"></script></html>

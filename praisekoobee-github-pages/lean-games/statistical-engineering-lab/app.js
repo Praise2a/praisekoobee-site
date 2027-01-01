@@ -142,14 +142,14 @@ function showStep(i){
  Array.from($('steps').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
 }
 steps.forEach((name,i)=>{
- const b=document.createElement('button');b.textContent=name
+ const b=$('steps').children[i]||document.createElement('button');b.textContent=name;b.disabled=true
  b.onclick=()=>{
   showStep(i)
   if(i===5){$('method').focus();$('method').scrollIntoView({block:'center'})}
   if(i===6){if(!model)run();$(model?'plot':'msg').scrollIntoView({block:'center'})}
   if(i===9){$('lesson').hidden=false;$('lesson').scrollIntoView({block:'center'})}
  }
- $('steps').append(b)
+ if(!b.isConnected)$('steps').append(b)
 })
 $('case').innerHTML=studies.map((s,i)=>'<option value="'+i+'">'+esc(s.title)+'</option>').join('')
 $('choice').innerHTML='<option value="">Select a method</option>'+[...$('method').options].sort((a,b)=>a.text.localeCompare(b.text)).map(o=>o.outerHTML).join('')
@@ -469,17 +469,37 @@ function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
 try{
- await Promise.all(lessonsPlus.filter(a=>a.file).map(async a=>{
-  additionalSheets[a.key]=Papa.parse(await (await fetch(a.file[0])).text(),{skipEmptyLines:true}).data
- }))
- operations=Papa.parse(await (await fetch('Pipe-Operations.csv?v=graph29')).text(),{skipEmptyLines:true}).data
- gageData=await Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(async name=>Papa.parse(await (await fetch('Pipe-'+name+'.csv')).text(),{skipEmptyLines:true}).data))
- coating=Papa.parse(await (await fetch('Pipe-Coating.csv')).text(),{skipEmptyLines:true}).data
- inspections=Papa.parse(await (await fetch('Pipe-Inspection.csv')).text(),{skipEmptyLines:true}).data
- controlData=Papa.parse(await (await fetch('Pipe-Control.csv')).text(),{skipEmptyLines:true}).data
- example=Papa.parse(await (await fetch('Pipe-Shifts.csv?v=laney21')).text(),{skipEmptyLines:true}).data
+ // Independent example worksheets have no fetch-order dependency. Load in parallel.
+ const csv=async url=>{const res=await fetch(url);if(!res.ok)throw Error('Example worksheet failed to load: '+url.split('?')[0]);return Papa.parse(await res.text(),{skipEmptyLines:true}).data}
+ const [extras,ops,gages,coat,inspect,control,shift]=await Promise.all([
+  Promise.all(lessonsPlus.filter(a=>a.file).map(async a=>[a.key,await csv(a.file[0])])),
+  csv('Pipe-Operations.csv?v=graph29'),
+  Promise.all(['GRR','Bias','Linearity','Stability','Nested','Agreement'].map(name=>csv('Pipe-'+name+'.csv'))),
+  csv('Pipe-Coating.csv'),csv('Pipe-Inspection.csv'),csv('Pipe-Control.csv'),csv('Pipe-Shifts.csv?v=laney21')
+ ])
+ Object.assign(additionalSheets,Object.fromEntries(extras))
+ operations=ops;gageData=gages;coating=coat;inspections=inspect;controlData=control;example=shift
  load(example,'Pipe mill · Wall thickness')
+ for(const b of $('steps').children)b.disabled=false
+ $('analysisArea').inert=false
+ $('analysisArea').setAttribute('aria-busy','false')
+ $('catalog').disabled=false
  const topics=await (await fetch('topics.json')).json()
  refreshPath=training(lessons,done,selectLesson,download,operations,controlData,topics)
  academy(lessons,topics,download)
-}catch(e){$('msg').textContent=e.message}
+ document.querySelector('.tracks').inert=false
+ $('assessments').inert=false
+}catch(e){
+ const workspaceReady=$('analysisArea').getAttribute('aria-busy')==='false'
+ $('msg').textContent=e.message
+ if(!workspaceReady){
+  $('analysisArea').setAttribute('aria-busy','false')
+  $('analysisArea').inert=false
+  $('badge').textContent='Unable to prepare example'
+  // Keep controls inactive without data; reload recovers transient failures.
+  $('analysisArea').querySelectorAll('button,input,select,textarea').forEach(el=>el.disabled=true)
+ }else{
+  // Curriculum failure must not disable a working native browser lab.
+  $('msg').textContent='Learning tracks could not load. The browser lab is available. '+e.message
+ }
+}

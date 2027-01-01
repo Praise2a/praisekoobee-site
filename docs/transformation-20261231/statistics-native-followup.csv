@@ -1,0 +1,6 @@
+id,title,script,result,exit,seconds,log
+eng-statistical-engineering-lab-tests-bank56-cjs,Independent instructional numerical and invariants statistical-engineering-lab/tests/bank56.cjs,praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/bank56.cjs,PASS,0,0.32,logs/eng-statistical-engineering-lab-tests-bank56-cjs.txt
+statistics-allReports,Existing statistical lab reports/edge validation allReports.py,praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/allReports.py,PASS,0,10.04,logs/statistics-allReports.txt
+statistics-edge56,Existing statistical lab reports/edge validation edge56.py,praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/edge56.py,PASS,0,4.24,logs/statistics-edge56.txt
+statistics-numeric,Existing Applied Statistics independent numerical checks,praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/numeric_audit.py,PASS,0,1.54,logs/statistics-numeric.txt
+statistics-workflow,Existing statistical lab worksheet workflow and mobile,praisekoobee-github-pages/lean-games/statistical-engineering-lab/tests/workflow_audit.py,PASS,0,6.11,logs/statistics-workflow.txt
