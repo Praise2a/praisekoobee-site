@@ -282,3 +282,11 @@ body:has(.menu[data-pk-nav-enhanced]:not([hidden])) .pk-coach:not(.pk-coach-stan
 
 /* Phones: a stacked table keeps its caption at full width (2027-01-01). */
 @media (max-width:720px){table[data-stack] caption{display:block;width:100%;box-sizing:border-box}}
+
+/* Keep the eight framework links in reading order below the overview. */
+.nav #dd-method{width:min(850px,calc(100vw - 32px))}
+.nav #dd-method .dp{max-height:calc(100dvh - 105px);overflow-y:auto;overscroll-behavior:contain}
+.nav #dd-method .dp a,.menu #m-method a{white-space:normal;min-width:0;line-height:1.35}
+.nav #dd-method .dp a b,.menu #m-method a{font-size:14px}
+.nav #dd-method .dp a small,.menu #m-method a small{display:block;font-size:13px;line-height:1.4;margin-top:4px}
+.menu #m-method a{padding-block:12px}

@@ -13,10 +13,17 @@ CARET = '<svg viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3
 
 # (label, address, one line of description)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fw_names as _fw
-METHOD = [('Overview', '/frameworks/', 'How the eight frameworks work as one method')] + [
-    (_fw.NAMES[k]['name'], _fw.url(k), _fw.NAMES[k]['tag'] + (' (%s)' % _fw.NAMES[k]['legacy'].replace('The ','') if _fw.NAMES[k]['sub'] else ''))
-    for k in _fw.CORE_ORDER + _fw.SUPPORT_ORDER]
+METHOD = [
+    ('Method Overview', '/frameworks/', 'How the eight frameworks connect'),
+    ('Portfolio Governance (G-Framework)', '/frameworks/g-framework/', 'Stage-gate control from G0 to G5 with G3 WIP limits'),
+    ('Downtime Prioritization (DIFT)', '/frameworks/dift-index/', 'Rank equipment losses by operational impact'),
+    ('Gate & Capital Cases (PROFIT)', '/frameworks/profit/', 'One-page business cases for funding decisions'),
+    ('Feasibility Filter (PETROL)', '/frameworks/petrol/', 'Gate 2 readiness check before committing capital'),
+    ('KPI Architecture (POST AT LAB)', '/frameworks/post-at-lab/', 'Design metrics that drive shift-level action'),
+    ('Yield Targeting (SCALE)', '/frameworks/scale/', 'Set realistic yield goals across varying product mixes'),
+    ('Capital Revalidation (4D Approach)', '/frameworks/4d-approach/', 'Audit and validate capital program requirements'),
+    ('Plant Maturity Model (H.I.G.H.E.R. S.I.D.)', '/frameworks/higher-sid/', 'Align cross-departmental systems thinking'),
+]
 
 HUB = [
     ('Learn', [

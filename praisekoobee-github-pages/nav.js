@@ -27,13 +27,7 @@
   // One canonical information architecture for existing editorial headers.
   // Preserve the underlying page routes and standalone application chrome.
   var groups = {
-    method: {overview:['Method overview','/frameworks/','See how all eight frameworks work together'], groups:[
-      ['Core frameworks',[
-        ['Dual-Funnel Stage-Gate System','/frameworks/g-framework/','G-Framework: portfolio governance and G3 WIP limit','01'],
-        ['DIFT Downtime Index','/frameworks/dift-index/','Prioritize downtime and reliability losses','02'],
-        ['One-Page Gate Case','/frameworks/profit/','PROFIT: capital and gate decisions','03'],
-        ['Actionable KPI Architecture','/frameworks/post-at-lab/','POST AT LAB: performance measurement','04']]]
-    ]},
+    // Keep the complete Method menu from the shared HTML template.
     hub: {overview:['Learning Hub','/learning-hub/','Explore all professional learning resources'], groups:[
       ['Learn',[
         ['Lean Sensei','/lean-sensei/','Twelve courses with worked arithmetic'],
