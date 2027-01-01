@@ -1,3 +1,5 @@
+import {names as choices} from './identify.js'
+import {graphs} from './graphs.mjs'
 import {companion} from './companion.mjs'
 import {when} from './when.mjs'
 import {studyFor} from './teaching.js?v=life52'
@@ -11,7 +13,7 @@ import {countCap,countPlot} from './countCap.js?v=steps23'
 import {agreement,agreementPlot} from './agreement.js?v=laney21'
 import {msa,msaPlot} from './msa.js?v=msa32'
 let gageData=[]
-import {advanced,advancedPlot,advancedReport} from './advanced.js?v=laney21'
+import {advanced,advancedPlot,advancedReport} from './advanced.js?v=charts1'
 let coating
 const positiveStudy=i=>i>=35&&i<=37
 import {capability,capabilityReport,capabilityPlot} from './capability.js?v=laney21'
@@ -30,10 +32,10 @@ import {plan,planReport,planPlot} from './power.js?v=laney21'
 import {spreadPlot} from './report.js?v=laney21'
 const countStudy=i=>i===13||i===14
 import {rates,rateReport,ratePlot} from './rates.js?v=laney21'
-import {procedure as guide} from './procedures.js?v=laney21'
+import {procedure as guide} from './procedures.js?v=charts1'
 import {report} from './report.js?v=laney21'
 import {foundation} from './notation.js?v=laney21'
-import {studies} from './studies.js?v=laney21'
+import {studies} from './studies.js?v=charts1'
 import {analyze,lessons,fmt} from './methods.js?v=qa20261228'
 import {esc,plot} from './plot.js?v=fit46'
 const $=id=>document.getElementById(id),dialog=document.querySelector('dialog')
@@ -270,6 +272,7 @@ function method(unlocked=false){
  $('capSettings').hidden=![34,35,38].includes(k)
  $('nominal').parentElement.hidden=k===35
  $('lifeOptions').hidden=true
+ $('compareFits').hidden=k!==36
  $('dist').parentElement.hidden=k!==35
  $('lambda').parentElement.hidden=k!==37
  if(previous!==k||challenge()){
@@ -400,13 +403,19 @@ function renderPlot(){
  }
  $('plot').innerHTML=charts
 }
+graphs(()=>({rows,columns}))
+$('fitChoices').innerHTML=choices.map((name,i)=>'<label><input type="checkbox" value="'+i+'" '+([0,6,9,4].includes(i)?'checked':'')+'> '+name+'</label>').join('')
+$('compareFits').onchange=()=>{
+ $('fitChoices').hidden=$('fitMode').value!=='pick'
+ if(guided())run();else invalidate()
+}
 function run(){
  invalidate('')
  const y=+$('response').value,x=+$('factor').value
  try{
-  model=extra(k)?workshop(extra(k),rows,columns,[y,x,+$('gageExtra').value,+$('standardCol').value],$('target').valueAsNumber,['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),+$('level').value,$('lifeModel').value):k>=47?attributes(k,rows,y,x,selectedTests()):k>=45?countCap(k,rows,y,x):k===44?agreement(rows,y,x,+$('gageExtra').value,+$('standardCol').value):k>=39?msa(k,rows,y,x,+$('gageExtra').value,$('gageRef').valueAsNumber,$('gageWidth').valueAsNumber):k>=35?advanced(k,rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),$('dist').value,$('lambda').value):k===34?capability(rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
+  model=extra(k)?workshop(extra(k),rows,columns,[y,x,+$('gageExtra').value,+$('standardCol').value],$('target').valueAsNumber,['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),+$('level').value,$('lifeModel').value):k>=47?attributes(k,rows,y,x,selectedTests()):k>=45?countCap(k,rows,y,x):k===44?agreement(rows,y,x,+$('gageExtra').value,+$('standardCol').value):k>=39?msa(k,rows,y,x,+$('gageExtra').value,$('gageRef').valueAsNumber,$('gageWidth').valueAsNumber):k>=35?advanced(k,rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber),$('dist').value,$('lambda').value,k===36&&$('fitMode').value==='pick'?[...$('fitChoices').querySelectorAll('input:checked')].map(el=>+el.value):undefined):k===34?capability(rows,y,+$('subgroup').value,...['lsl','nominal','usl'].map(id=>$(id).valueAsNumber)):k>=30?attributes(k,rows,y,x,selectedTests()):k>=27?control(k,rows,y,+$('subgroup').value,selectedTests()):planning(k)?(k>=22?design:plan)($('solve').value,...[...'NDPSA'].map(id=>Number($('plan'+id).value)),k,+$('planG').value,$('planDir').value):countStudy(k)?rates(k,inputs(),k===13?$('p0').valueAsNumber:0,+$('level').value):analyze(k,rows,y,x,$('target').valueAsNumber,+$('level').value,{sigma:$('sigma').valueAsNumber,first:$('first').value,second:$('second').value})
   $('heading').textContent=planning(k)?lessons[k][0]:countStudy(k)?lessons[k][0]+' · Pipe rejection':lessons[k][0]+' · '+columns[y]+($('by').hidden?'':(k===11?' − ':' by ')+columns[x])
-  $('counts').textContent=k>=39?model.summary:positiveStudy(k)?rows.length+' positive measurements':k>=34?rows.length+' readings · Subgroup size '+model.n+' · '+model.method:k>=30?rows.length+' inspections in worksheet order':k>=27?rows.length+' readings · '+(k===27?'Moving range of 2':model.panels[0].values.length+' subgroups of '+model.n):k===26?model.spread:planning(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
+  $('counts').textContent=k>=39?model.summary:k===36?model.v.length+' measurements · '+model.models.length+' charts':positiveStudy(k)?rows.length+' positive measurements':k>=34?rows.length+' readings · Subgroup size '+model.n+' · '+model.method:k>=30?rows.length+' inspections in worksheet order':k>=27?rows.length+' readings · '+(k===27?'Moving range of 2':model.panels[0].values.length+' subgroups of '+model.n):k===26?model.spread:planning(k)?'Two-sided · '+model.spread:countStudy(k)?model.all.n+' trials · '+model.confidence+'% confidence':model.all.n+(k===11?' complete pairs · ':' observations · ')+(rows.length-model.all.n)+([10,16].includes(k)?' rows outside comparison or incomplete':' omitted')+($('confidence').hidden?'':' · '+$('level').value+'% confidence')
   $('result').innerHTML=(k>=39?model.html:k>=35?advancedReport(model):k===34?capabilityReport(model):k>=30?attributeReport(model):k>=27?controlReport(model):k>=22?designReport(model):planning(k)?planReport(model):countStudy(k)?rateReport(model):report(model,columns[y],columns[x],rows.length-model.all.n))+(model.note?'<p class="note">'+esc(model.note)+'</p>':'')
   $('saveTable').hidden=!model.tables||!extra(k);$('exportBox').hidden=k!==37;$('actions').hidden=false;draw();if(step===7)showStep(step)
   if(challenge()){

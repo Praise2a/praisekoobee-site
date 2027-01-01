@@ -1,3 +1,4 @@
+import {identify} from './identify.js'
 import {fmt,logPhi,analyze} from './methods.js?v=ext17'
 import {esc} from './plot.js?v=ci13'
 import {control} from './control.js?v=attr15'
@@ -49,7 +50,8 @@ function box(raw,chosen){
  return {grid,optimum,lambda,values,before,after,raw,minimum:objective(optimum),selected:objective(lambda),
   note:'Selected λ = '+fmt(lambda)+'. '+(after.pv<.05?'The transformed readings still show evidence against normality.':'The transformed readings pass this exploratory normality screen.')+' Selecting λ on the same data affects the p-value. Confirm on an independent run.'}
 }
-export function advanced(k,rows,y,n,l,t,u,dist,chosen){
+export function advanced(k,rows,y,n,l,t,u,dist,chosen,selected){
+ if(k===36)return identify(rows.map((r,i)=>{if(String(r[y]??"").trim()==="")throw Error("Missing value at row "+(i+1));return +r[y]}).sort((a,b)=>a-b),fits,selected)
  if(k===38){
   const m=capability(rows,y,n,l,t,u)
   const chart=control(n===1?27:n<=8?28:29,rows,y,n)
@@ -64,10 +66,6 @@ export function advanced(k,rows,y,n,l,t,u,dist,chosen){
  if(raw.length<8||Math.min(...raw)===Math.max(...raw))throw Error('Supply at least eight varying positive measurements.')
  if(k===37)return {k,...box(raw,chosen)}
  const v=raw.slice().sort((a,b)=>a-b),models=fits(v)
- if(k===36){
-  const best=models.reduce((a,b)=>a.aic<b.aic?a:b)
-  return {k,v,models,note:best.name+' has the lowest Akaike information criterion (AIC) among these three fits. Check both tails and process stability before choosing a distribution. A ranking cannot establish fit.'}
- }
  if(!(l>0&&l<u&&Number.isFinite(u)))throw Error('Enter positive lower and upper specifications in ascending order.')
  const f=models.find(q=>q.name===dist)
  const zl=-f.score(l),zu=f.score(u)
@@ -85,8 +83,9 @@ export function advancedReport(m){
  if(m.k===37)return table('Box-Cox Transformation',['Optimal λ','Selected λ','Minimum standardized σ','Selected σ'],[[m.optimum,m.lambda,m.minimum,m.selected]])+
  table('Anderson–Darling screen',['Scale','A²','Approx. P'],[['Original',m.before.ad,m.before.pv],['Transformed',m.after.ad,m.after.pv]])+
  '<details><summary>View transformed worksheet</summary>'+table('Row order preserved',['Row','Original','Transformed'],m.raw.map((x,i)=>[i+1,x,m.values[i]]))+'</details>'
+ if(m.k===36)return table('Distribution comparison',['Model','Fitted parameters','Raw A²','AIC'],m.models.map(f=>[f.name,f.param,f.ad,f.aic??'—']))+
+ '<p>Follow the diagonal and check both tails. Smaller raw Anderson–Darling A² means closer agreement on this sample. Flexible fits can overfit. No calibrated p-values are supplied.</p><details><summary>How the fits work</summary><p>AIC appears only for maximum likelihood Normal, Lognormal and Weibull fits on positive data. Other estimates use moments or log moments, with the minimum as the shifted exponential threshold. Shifted families search a grid below the minimum. Box-Cox searches λ from −2 to 2 in steps of 0.1. Johnson searches SL, SU and SB transforms. Grid searches minimize raw A². Both transformation plots use transformed units on both axes. These teaching estimates can differ from Minitab.</p></details>'
  const fit=table('Maximum likelihood estimates',['Distribution','Parameters','First','Second','Anderson–Darling A²','AIC'],(m.models||[m.f]).map(f=>[f.name,f.param,f.a,f.b,f.ad,f.aic]))
- if(m.k===36)return fit+'<p>Compare AIC on the same observations. Raw A² measures discrepancies from each fitted distribution. Distribution-specific p-values are omitted.</p>'
  return fit+table('Overall capability · Z-score method',['LSL','USL','Pp','PPL','PPU','Ppk'],[[m.l,m.u,m.pp,m.zl/3,m.zu/3,m.pk]])+
  table('Parts per million',['Measure','Observed','Expected'],['Below LSL','Above USL','Total'].map((label,i)=>[label,...[m.observed,m.expected].map(v=>1e6*(i===2?sum(v):v[i]))]))
 }
@@ -94,15 +93,16 @@ export function advancedReport(m){
 export function advancedPlot(m,title,color){
  const red='#b43227',green='#167452',blue='#23538b'
  const text=(x,y,s,size=12,anchor='middle',fill='#22384a')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'" fill="'+fill+'">'+esc(s)+'</text>'
- const height=m.k===38?850:m.k===35?370:620
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 '+height+'" role="img" aria-label="'+esc(title)+'" font-family="Arial"><rect width="900" height="'+height+'" fill="white"/>'+text(450,29,title.slice(0,74),20)
+ const cols=m.k===36&&(globalThis.innerWidth<760||m.models.length===1)?1:2,width=450*cols
+ const height=m.k===36?60+261*Math.ceil(m.models.length/cols):m.k===38?850:m.k===35?370:620
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+esc(title)+'" font-family="Arial"><rect width="900" height="'+height+'" fill="white"/>'+text(width/2,29,title.slice(0,cols*34),cols===1?13:20)
  const line=(x,y,u,v,c,dash='none')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="1.5" stroke-dasharray="'+dash+'"/>'
  const dot=(x,y,c,s)=>'<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="'+c+'"><title>'+esc(s)+'</title></circle>'
  const tick=x=>String(+x.toPrecision(4))
  function pane(i,name,xs,ys,xlabel,draw){
   const left=Math.min(...xs),right=Math.max(...xs),lo=Math.min(...ys),hi=Math.max(...ys)
   const X=x=>68+345*(x-left)/(right-left||1),Y=y=>195-149*(y-lo)/(hi-lo||1)
-  svg+='<g transform="translate('+((i%2)*445)+' '+(50+Math.floor(i/2)*261)+')">'+text(232,15,name,15)+'<rect x="60" y="36" width="362" height="169" fill="white" stroke="#8698aa"/>'
+  svg+='<g transform="translate('+((i%cols)*445)+' '+(50+Math.floor(i/cols)*261)+')">'+text(232,15,name,15)+'<rect x="60" y="36" width="362" height="169" fill="white" stroke="#8698aa"/>'
   for(let j=0;j<=3;j++){
    const v=lo+(hi-lo)*j/3,x=left+(right-left)*j/3
    svg+=line(61,Y(v),421,Y(v),'#e2e8ee')+text(55,Y(v)+4,tick(v),11,'end')+text(X(x),221,tick(x),11)
@@ -134,9 +134,7 @@ export function advancedPlot(m,title,color){
   histogram(0,m.v,[x=>Math.exp(m.f.logpdf(x))],[m.l,m.u]);qq(1,m.v,m.f)
   svg+=text(450,331,m.f.name+' fit · Pp '+fmt(m.pp)+' · Ppk '+fmt(m.pk)+' · Expected PPM '+fmt(1e6*sum(m.expected)),15)
  }else if(m.k===36){
-  m.models.forEach((f,i)=>qq(i,m.v,f))
-  svg+=text(673,347,'Fit comparison · lower AIC is better',15)
-  m.models.slice().sort((a,b)=>a.aic-b.aic).forEach((f,i)=>{svg+=text(673,397+i*44,f.name+'     '+fmt(f.aic),15)})
+  m.models.forEach((f,i)=>qq(i,f.values||m.v,f))
  }else if(m.k===37){
   pane(0,'Box-Cox profile',[-5,5],m.grid.map(p=>p[1]),'λ (x) · Standardized σ (y)',(X,Y)=>{
    svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2" points="'+m.grid.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>'+line(X(m.optimum),36,X(m.optimum),205,green,'5 4')+dot(X(m.lambda),Y(m.selected),red,'Selected λ')

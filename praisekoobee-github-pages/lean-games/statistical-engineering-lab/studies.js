@@ -265,10 +265,10 @@ studies.push({
  title:'Which distribution describes coating thickness?',
  problem:'The mill has 120 independent readings from a coating run. Engineers disagree about the model to use for estimating rare thin spots.',
  impact:'A model that fits the middle but misses the lower tail may underestimate corrosion risk.',
- aim:'Compare normal, lognormal and Weibull fits to the same measurements.',
- why:'Maximum likelihood estimates the parameters of each candidate. Anderson–Darling emphasizes tail discrepancies. AIC compares relative fit with a parameter penalty.',
+ aim:'Compare probability plots for all 16 candidates or specify up to four.',
+ why:'Fit methods vary by family. Anderson–Darling emphasizes tail discrepancies. AIC compares relative fit with a parameter penalty.',
  sample:'Use Coating_um. Verify positive uncensored measurements from one stable grade and a consistent inspection method.',
- read:'Look for departures from the diagonal at both ends. Compare AIC and the raw Anderson–Darling statistic. The lab uses maximum likelihood throughout and omits distribution-specific p-values.',
+ read:'Look for departures from the diagonal at both ends. Compare AIC and the raw Anderson–Darling statistic. Compare AIC only where shown. The lab omits distribution-specific p-values.',
  act:'Retain physically plausible candidates and check predictions against independent measurements before choosing a capability model.'
 },{
  title:'Can a power transformation stabilize coating readings?',

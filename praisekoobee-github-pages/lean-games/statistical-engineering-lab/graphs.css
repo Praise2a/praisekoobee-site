@@ -1,0 +1,74 @@
+#fitChoices label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  padding: 5px;
+}
+#fitChoices input {
+  width: auto;
+  margin: 0;
+}
+#plot svg:has(g) {
+  max-width: 100%;
+}
+@media (max-width: 759px) {
+  #plot svg[viewBox^="0 0 450 "] {
+    min-width: 0;
+  }
+}
+#builder {
+  padding: clamp(12px, 3vw, 32px);
+  border: 1px solid #b9a27b;
+  border-radius: 12px;
+  width: min(94vw, 1000px);
+  max-height: 92dvh;
+  color: #232d32;
+  background: #fffdf9;
+}
+#builder::backdrop {
+  background: #13212bb8;
+}
+#builder h2 {
+  font: 30px Georgia;
+  margin: 0 0 18px;
+}
+#builder header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  position: static;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+#builder .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 10px;
+}
+#builder select {
+  width: 100%;
+  min-height: 42px;
+  margin: 4px 0;
+}
+#builder label {
+  margin: 0;
+  min-width: 0;
+}
+#builder p {
+  line-height: 1.5;
+  font-size: 15px;
+}
+#builder pre {
+  overflow: auto;
+}
+#builder [hidden] {
+  display: none;
+}
+#builder .modebar a {
+  padding: 3px;
+}
+#builder .fields label:first-child {
+  grid-column: 1/-1;
+}
