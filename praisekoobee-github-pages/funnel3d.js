@@ -12,31 +12,24 @@
     return map.querySelector('.pk-fwrap') && map.querySelector('canvas.pk-f3d');
   });
   if (!maps.length) return;
-  var modulePromise = null, capable = null;
-  function supportsWebGL2() {
-    if (capable !== null) return capable;
-    try {
-      var probe = document.createElement('canvas').getContext('webgl2');
-      capable = !!probe;
-      if (probe) {
-        var lose = probe.getExtension('WEBGL_lose_context');
-        if (lose) lose.loseContext();
-      }
-    } catch(e) { capable = false; }
-    return capable;
-  }
+  var modulePromise = null;
   function enhance(map) {
     if (map.dataset.pkFunnelRequested) return;
     map.dataset.pkFunnelRequested = '1';
-    // Demand-driven: no heavy Three.js download at all when the browser
-    // cannot render this enhanced view. The original SVG remains usable.
-    if (!supportsWebGL2()) { fallBack(map); return; }
-    var giveUp = setTimeout(function() { if (!map.classList.contains('has3d')) fallBack(map); }, 12000);
+    // Demand-driven: the 3D library is only downloaded when the funnel is near the screen.
+    if (!window.WebGL2RenderingContext) { fallBack(map); return; }
+    var giveUp = setTimeout(function() { if (!map.classList.contains('has3d')) fallBack(map); }, 25000);
     if (!modulePromise) modulePromise = import('/lean-games/vendor/three/three.module.min.js');
     modulePromise.then(function(THREE) {
-      try { if (!init(map, THREE)) fallBack(map); else clearTimeout(giveUp); }
-      catch(e) { fallBack(map); }
-    }).catch(function() { fallBack(map); });
+      function start(retry) {
+        var ok = false;
+        try { ok = init(map, THREE); } catch (e) { ok = false; }
+        if (ok) { clearTimeout(giveUp); return; }
+        if (retry) { setTimeout(function() { start(false); }, 900); return; }   // a graphics context can be refused once and accepted a moment later
+        clearTimeout(giveUp); fallBack(map);
+      }
+      start(true);
+    }).catch(function() { clearTimeout(giveUp); fallBack(map); });
   }
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function(entries) {

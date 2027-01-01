@@ -118,6 +118,7 @@ img{max-width:100%}
 </script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/pk.css?v=engage1">
 <!-- pk-f3d-first-paint -->
+<script>(function(){try{if(window.WebGL2RenderingContext)document.documentElement.classList.add('js3d')}catch(e){}})()</script>
 <!-- /pk-f3d-first-paint -->
 
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css">
@@ -835,12 +836,7 @@ footer{padding:72px 0 40px}
       <p class="lede">Eight original frameworks developed from real steel and tubular operating problems. At the centre is the Dual-Funnel Stage-Gate System, which limits work in progress at G3. Drag the funnel to turn it. Each framework has its own page.</p>
     </div>
     <div class="pk-map ">
-  <div class="pk-fwrap"><svg class="pk-funnel" viewBox="0 0 1000 160" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 to G2 into the G3 neck, then a long deployment funnel widening through G4 to G5">
-  <rect class="neck" x="368" y="0" width="24" height="160"/>
-  <path class="shape" d="M0 12 L380 66 L990 6"/><path class="shape" d="M0 148 L380 94 L990 154"/>
-  <g class="gate"><line x1="40" y1="14" x2="40" y2="146"/><line x1="150" y1="30" x2="150" y2="130"/><line x1="265" y1="48" x2="265" y2="112"/><line x1="380" y1="66" x2="380" y2="94"/><line x1="600" y1="48" x2="600" y2="112"/><line x1="860" y1="12" x2="860" y2="148"/></g>
-  <g class="gl"><text x="40" y="82">G0</text><text x="150" y="82">G1</text><text x="265" y="82">G2</text><text x="380" y="154">G3 &middot; WIP LIMIT</text><text x="600" y="82">G4</text><text x="860" y="82">G5</text></g>
-</svg><canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Gold dots are projects: the next one enters G3 only after one has left it. Drag it sideways, or use the left and right arrow keys, to turn it."></canvas></div>
+  <div class="pk-fwrap"><svg class="pk-funnel" viewBox="0 0 1000 470" role="img" aria-label="Two opposing funnels: a short selection funnel narrowing from G0 Concept through G1 Initiation and G2 Planned into the G3 WIP limit neck, then a longer deployment funnel widening through G4 Transfer to G5 Sustainment"><polygon class="fbody" points="140,76.6 464,211 536,211 860,139 860,331 536,259 464,259 140,393.4"/><rect class="fneck" x="464" y="211" width="72" height="48"/><line class="fax" x1="140" y1="235" x2="860" y2="235"/><ellipse class="fring" cx="140" cy="235" rx="47.5" ry="158.4"/><ellipse class="fring" cx="262.4" cy="235" rx="32.3" ry="107.6"/><ellipse class="fring" cx="381.2" cy="235" rx="17.5" ry="58.3"/><ellipse class="fring fneckring" cx="464" cy="235" rx="7.2" ry="24"/><ellipse class="fring fneckring" cx="536" cy="235" rx="7.2" ry="24"/><ellipse class="fring" cx="680" cy="235" rx="16.8" ry="56"/><ellipse class="fring" cx="860" cy="235" rx="28.8" ry="96"/><line class="flead" x1="140" y1="76.6" x2="140" y2="66"/><text class="fid" x="140" y="30">G0</text><text class="fnm" x="140" y="56">Concept</text><line class="flead" x1="262.4" y1="342.6" x2="262.4" y2="408"/><text class="fid" x="262.4" y="430">G1</text><text class="fnm" x="262.4" y="456">Initiation</text><line class="flead" x1="381.2" y1="176.7" x2="381.2" y2="66"/><text class="fid" x="381.2" y="30">G2</text><text class="fnm" x="381.2" y="56">Planned</text><line class="flead" x1="500" y1="259" x2="500" y2="408"/><text class="fid" x="500" y="430">G3</text><text class="fnm" x="500" y="456">WIP limit</text><line class="flead" x1="680" y1="179" x2="680" y2="66"/><text class="fid" x="680" y="30">G4</text><text class="fnm" x="680" y="56">Transfer</text><line class="flead" x1="860" y1="331" x2="860" y2="408"/><text class="fid" x="860" y="430">G5</text><text class="fnm" x="860" y="456">Sustainment</text></svg><canvas class="pk-f3d" tabindex="0" role="img" aria-label="Three-dimensional Asymmetric Funnel with gates G0 to G5 and the WIP limit at G3. It lights the part of the funnel where the chosen framework acts. Gold dots are projects: the next one enters G3 only after one has left it. Drag it sideways, or use the left and right arrow keys, to turn it."></canvas></div>
   <ol class="pk-home-gates" aria-label="Six portfolio gates"><li>G0 <span>Concept</span></li><li>G1 <span>Initiation</span></li><li>G2 <span>Planned</span></li><li>G3 <span>WIP limit</span></li><li>G4 <span>Transfer</span></li><li>G5 <span>Sustainment</span></li></ol>
   <p class="pk-fcap"><i>Drag to turn.</i></p>
   </div>
@@ -1721,7 +1717,7 @@ footer{padding:72px 0 40px}
 </script>
 <script src="/nav.js?v=method27"></script>
 <script src="/pk.js"></script>
-<script src="/funnel3d.js?v=dual7" defer onerror="document.documentElement.classList.remove('js3d')"></script>
+<script src="/funnel3d.js?v=dual8" defer onerror="document.documentElement.classList.remove('js3d')"></script>
 <script src="/theme.js"></script><script src="/library-nav.js"></script><script defer src="/inquiry-preselect.js?v=focused3"></script>
 </body>
 </html>
