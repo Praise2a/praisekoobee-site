@@ -1,0 +1,28 @@
+stage,path,sample,utc,http_status,http_version,download_bytes,TTFB_seconds,total_seconds,content_type
+production-r7,/,1,2027-01-01T00:31:57.574313+00:00,200,2,44080,2.182790,2.230255,text/html; charset=utf-8
+production-r7,/,2,2027-01-01T00:31:57.575485+00:00,200,2,44080,2.225749,2.226798,text/html; charset=utf-8
+production-r7,/,3,2027-01-01T00:31:57.578247+00:00,200,2,44080,2.181712,2.229313,text/html; charset=utf-8
+production-r7,/learning-hub/,1,2027-01-01T00:31:59.655095+00:00,200,2,22459,1.993571,2.047113,text/html; charset=utf-8
+production-r7,/learning-hub/,2,2027-01-01T00:31:59.653316+00:00,200,2,22459,2.048505,2.049495,text/html; charset=utf-8
+production-r7,/learning-hub/,3,2027-01-01T00:31:59.650358+00:00,200,2,22459,2.049361,2.051003,text/html; charset=utf-8
+production-r7,/simulators/,1,2027-01-01T00:32:01.363609+00:00,200,2,28768,1.688175,1.688699,text/html; charset=utf-8
+production-r7,/simulators/,2,2027-01-01T00:32:01.364254+00:00,200,2,28768,1.683811,1.684327,text/html; charset=utf-8
+production-r7,/simulators/,3,2027-01-01T00:32:01.360461+00:00,200,2,28768,1.643518,1.686964,text/html; charset=utf-8
+production-r7,/search/?q=OEE,1,2027-01-01T00:32:03.390203+00:00,200,2,5391,2.018501,2.018702,text/html; charset=utf-8
+production-r7,/search/?q=OEE,2,2027-01-01T00:32:03.386935+00:00,200,2,5391,2.007382,2.007611,text/html; charset=utf-8
+production-r7,/search/?q=OEE,3,2027-01-01T00:32:03.389526+00:00,200,2,5391,2.009522,2.010274,text/html; charset=utf-8
+production-r7,/lean-games/statistical-engineering-lab/,1,2027-01-01T00:32:05.113348+00:00,200,2,6423,1.707104,1.707660,text/html; charset=utf-8
+production-r7,/lean-games/statistical-engineering-lab/,2,2027-01-01T00:32:05.115263+00:00,200,2,6423,1.706283,1.706908,text/html; charset=utf-8
+production-r7,/lean-games/statistical-engineering-lab/,3,2027-01-01T00:32:05.116395+00:00,200,2,6423,1.711072,1.711505,text/html; charset=utf-8
+production-r7,/reliabilityworks/,1,2027-01-01T00:32:06.954590+00:00,200,2,1910,1.822583,1.822918,text/html; charset=utf-8
+production-r7,/reliabilityworks/,2,2027-01-01T00:32:06.959893+00:00,200,2,1910,1.820871,1.823008,text/html; charset=utf-8
+production-r7,/reliabilityworks/,3,2027-01-01T00:32:06.960091+00:00,200,2,1910,1.824046,1.824425,text/html; charset=utf-8
+production-r7,/nav.js,1,2027-01-01T00:32:09.596152+00:00,200,2,6173,2.622799,2.623617,application/javascript; charset=utf-8
+production-r7,/nav.js,2,2027-01-01T00:32:09.636086+00:00,200,2,6173,2.664372,2.664611,application/javascript; charset=utf-8
+production-r7,/nav.js,3,2027-01-01T00:32:09.596475+00:00,200,2,6173,2.612359,2.612639,application/javascript; charset=utf-8
+production-r7,/search/search-index.json.gz,1,2027-01-01T00:32:11.980211+00:00,200,2,186260,2.299131,2.371788,application/gzip
+production-r7,/search/search-index.json.gz,2,2027-01-01T00:32:11.938503+00:00,200,2,186260,2.323081,2.330243,application/gzip
+production-r7,/search/search-index.json.gz,3,2027-01-01T00:32:11.980766+00:00,200,2,186260,2.258298,2.328331,application/gzip
+production-r7,/img/praise-koobee-portrait-3.jpg,1,2027-01-01T00:32:14.131734+00:00,200,2,80303,2.127895,2.177029,image/jpeg
+production-r7,/img/praise-koobee-portrait-3.jpg,2,2027-01-01T00:32:14.140059+00:00,200,2,80303,2.097718,2.141053,image/jpeg
+production-r7,/img/praise-koobee-portrait-3.jpg,3,2027-01-01T00:32:14.131609+00:00,200,2,80303,2.099725,2.140893,image/jpeg

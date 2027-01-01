@@ -1,0 +1,72 @@
+[
+  {
+    "route": "/",
+    "width": 390,
+    "theme": "light",
+    "elapsed_seconds": 4.68,
+    "result": "PASS"
+  },
+  {
+    "route": "/learning-hub/",
+    "width": 390,
+    "theme": "light",
+    "elapsed_seconds": 0.87,
+    "result": "PASS"
+  },
+  {
+    "route": "/simulators/",
+    "width": 390,
+    "theme": "light",
+    "elapsed_seconds": 0.78,
+    "result": "PASS"
+  },
+  {
+    "route": "/dashboard/",
+    "width": 390,
+    "theme": "light",
+    "elapsed_seconds": 0.67,
+    "result": "PASS"
+  },
+  {
+    "route": "/learning-hub/ask-praise/",
+    "width": 390,
+    "theme": "light",
+    "elapsed_seconds": 0.38,
+    "result": "PASS"
+  },
+  {
+    "route": "/",
+    "width": 1440,
+    "theme": "dark",
+    "elapsed_seconds": 4.41,
+    "result": "PASS"
+  },
+  {
+    "route": "/learning-hub/",
+    "width": 1440,
+    "theme": "dark",
+    "elapsed_seconds": 0.46,
+    "result": "PASS"
+  },
+  {
+    "route": "/simulators/",
+    "width": 1440,
+    "theme": "dark",
+    "elapsed_seconds": 0.44,
+    "result": "PASS"
+  },
+  {
+    "route": "/dashboard/",
+    "width": 1440,
+    "theme": "dark",
+    "elapsed_seconds": 0.41,
+    "result": "PASS"
+  },
+  {
+    "route": "/learning-hub/ask-praise/",
+    "width": 1440,
+    "theme": "dark",
+    "elapsed_seconds": 0.25,
+    "result": "PASS"
+  }
+]
