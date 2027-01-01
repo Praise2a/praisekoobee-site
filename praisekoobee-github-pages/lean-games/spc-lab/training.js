@@ -124,7 +124,7 @@ function chartPair(series){
  const [loc,spread]=series
  const x=loc.at(-1),r=spread.at(-1)
  const message=r.c==null?'Collect another reading.':r.tests.length?(x.tests.length?'Both location and spread signal. Investigate dispersion first.':'Spread signals independently. Check tooling, material and vibration.') :x.tests.length?'Location signals while spread has no current signal. Check for a shift affecting all tubes together.':'Neither chart signals on the latest sample. Review earlier signals before declaring stability.'
- return '<section class="labGuide"><h3>Live diagnostics · '+x.id+' · mm</h3><div class="scroll"><table><thead><tr><th>Chart</th><th>Latest</th><th>LCL</th><th>CL</th><th>UCL</th><th>Tests on</th><th>Current</th><th>Flagged / shift</th></tr></thead><tbody>'+diagnostics(loc,0)+diagnostics(spread,1)+'</tbody></table></div><p>'+message+'</p></section>'
+ return '<section class="labGuide"><h3>Live diagnostics · '+x.id+' · mm</h3><div class="scroll" tabindex="0" role="region" aria-label="Scrollable diagnostics table"><table><thead><tr><th>Chart</th><th>Latest</th><th>LCL</th><th>CL</th><th>UCL</th><th>Tests on</th><th>Current</th><th>Flagged / shift</th></tr></thead><tbody>'+diagnostics(loc,0)+diagnostics(spread,1)+'</tbody></table></div><p>'+message+'</p></section>'
 }
 function mathPanel(title,content){
  return '<details class="labGuide" data-math="'+title+'"><summary>Show calculations · '+title+'</summary>'+content+'</details>'

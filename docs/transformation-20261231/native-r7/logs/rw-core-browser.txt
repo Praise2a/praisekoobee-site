@@ -1,0 +1,1 @@
+Core acceptance browser: OEM/calibration import, live limit application, serialized SKU tagging, transfer, optimizer metrics, mobile no overflow PASS

@@ -235,3 +235,13 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .sw-ch-takt span{color:#ff9a78}.sw-ch-now span{color:#fff;top:-20px}
 @media (max-width:640px){.sw-ch-ov{left:92px}.sw-ch-plot{padding-left:92px}.sw-ch-name{left:-92px;width:86px;font-size:.7rem}.sw-ch-blk{font-size:.66rem}}
 .sw-f3 .sw-ch-blk em,.sw-f3 .sw-ch-blk u{color:#0b0b0b!important}
+
+/* R7: the wide native cell-results table scrolls inside its own named region. */
+#jd-main .sw-f3-res,#jd-main .sw-f3-res .jd-tablewrap{min-width:0;max-width:100%}
+#jd-main .sw-f3-res .jd-tablewrap{overflow-x:auto;overscroll-behavior-inline:contain}
+#jd-main .sw-f3-res .jd-tablewrap:focus-visible{outline:2px solid var(--accent,#C9A961);outline-offset:2px}
+/* R7: the post-cycle improvement selector must fit the same narrow result panel. */
+@media(max-width:640px){
+  #jd-main .sw-f3-fix .sw-f3-row label{min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere}
+  #jd-main .sw-f3-fix .sw-f3-row select[data-s="fix"]{min-width:0;max-width:100%;width:100%;text-overflow:ellipsis}
+}

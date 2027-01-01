@@ -1,0 +1,178 @@
+┌─────────┬────────────────┬──────┬───────────┬─────┬───────┬──────────────┐
+│ (index) │ challenge      │ h    │ status    │ met │ total │ verifiedJobs │
+├─────────┼────────────────┼──────┼───────────┼─────┼───────┼──────────────┤
+│ 0       │ 'breakdown'    │ 56   │ 'Passed'  │ 3   │ 3     │ 3            │
+│ 1       │ 'pm'           │ 272  │ 'Passed'  │ 4   │ 4     │ 11           │
+│ 2       │ 'spare'        │ 56   │ 'Passed'  │ 4   │ 4     │ 1            │
+│ 3       │ 'vibration'    │ 6    │ 'Passed'  │ 4   │ 4     │ 1            │
+│ 4       │ 'recurring'    │ 8    │ 'Active'  │ 3   │ 4     │ 1            │
+│ 5       │ 'budget'       │ 1080 │ 'Not met' │ 3   │ 4     │ 82           │
+│ 6       │ 'supplier'     │ 24   │ 'Passed'  │ 4   │ 4     │ 0            │
+│ 7       │ 'shutdown'     │ 72   │ 'Not met' │ 2   │ 6     │ 0            │
+│ 8       │ 'aging'        │ 103  │ 'Passed'  │ 4   │ 4     │ 5            │
+│ 9       │ 'predictive'   │ 6    │ 'Passed'  │ 5   │ 5     │ 1            │
+│ 10      │ 'understaffed' │ 0    │ 'Passed'  │ 4   │ 4     │ 0            │
+│ 11      │ 'bottleneck'   │ 104  │ 'Passed'  │ 4   │ 4     │ 1            │
+│ 12      │ 'safety'       │ 54   │ 'Passed'  │ 5   │ 5     │ 4            │
+│ 13      │ 'turnaround'   │ 248  │ 'Active'  │ 3   │ 5     │ 9            │
+│ 14      │ 'annual'       │ 8760 │ 'Not met' │ 7   │ 15    │ 90           │
+└─────────┴────────────────┴──────┴───────────┴─────┴───────┴──────────────┘
+[
+  {
+    "challenge": "breakdown",
+    "h": 56,
+    "status": "Passed",
+    "met": 3,
+    "total": 3,
+    "verifiedJobs": 3,
+    "unmet": []
+  },
+  {
+    "challenge": "pm",
+    "h": 272,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 11,
+    "unmet": []
+  },
+  {
+    "challenge": "spare",
+    "h": 56,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 1,
+    "unmet": []
+  },
+  {
+    "challenge": "vibration",
+    "h": 6,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 1,
+    "unmet": []
+  },
+  {
+    "challenge": "recurring",
+    "h": 8,
+    "status": "Active",
+    "met": 3,
+    "total": 4,
+    "verifiedJobs": 1,
+    "unmet": [
+      "Corrective action verified"
+    ]
+  },
+  {
+    "challenge": "budget",
+    "h": 1080,
+    "status": "Not met",
+    "met": 3,
+    "total": 4,
+    "verifiedJobs": 82,
+    "unmet": [
+      "Availability"
+    ]
+  },
+  {
+    "challenge": "supplier",
+    "h": 24,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 0,
+    "unmet": []
+  },
+  {
+    "challenge": "shutdown",
+    "h": 72,
+    "status": "Not met",
+    "met": 2,
+    "total": 6,
+    "verifiedJobs": 0,
+    "unmet": [
+      "Live verified CMMS activities",
+      "Live shutdown handback verified",
+      "Live shutdown within window (h)",
+      "Live shutdown direct cost within budget"
+    ]
+  },
+  {
+    "challenge": "aging",
+    "h": 103,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 5,
+    "unmet": []
+  },
+  {
+    "challenge": "predictive",
+    "h": 6,
+    "status": "Passed",
+    "met": 5,
+    "total": 5,
+    "verifiedJobs": 1,
+    "unmet": []
+  },
+  {
+    "challenge": "understaffed",
+    "h": 0,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 0,
+    "unmet": []
+  },
+  {
+    "challenge": "bottleneck",
+    "h": 104,
+    "status": "Passed",
+    "met": 4,
+    "total": 4,
+    "verifiedJobs": 1,
+    "unmet": []
+  },
+  {
+    "challenge": "safety",
+    "h": 54,
+    "status": "Passed",
+    "met": 5,
+    "total": 5,
+    "verifiedJobs": 4,
+    "unmet": []
+  },
+  {
+    "challenge": "turnaround",
+    "h": 248,
+    "status": "Active",
+    "met": 3,
+    "total": 5,
+    "verifiedJobs": 9,
+    "unmet": [
+      "Operational availability",
+      "Stopped assets cleared"
+    ]
+  },
+  {
+    "challenge": "annual",
+    "h": 8760,
+    "status": "Not met",
+    "met": 7,
+    "total": 15,
+    "verifiedJobs": 90,
+    "unmet": [
+      "Operational availability",
+      "Overall equipment effectiveness",
+      "PM compliance",
+      "Schedule compliance",
+      "Backlog (weeks)",
+      "Breakdown hours reduction",
+      "Good production to date",
+      "Overdue critical maintenance"
+    ]
+  }
+]
+PASS actual 15 challenge interventions and all 15 role authority/interview boundaries; outcomes are measured, not all passed.

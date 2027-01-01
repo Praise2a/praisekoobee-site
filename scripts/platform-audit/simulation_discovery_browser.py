@@ -19,7 +19,7 @@ def check_fit(p,theme,width,stage):
  assert p.locator('#sim-discovery input:visible,#sim-discovery select:visible,#sim-discovery button:visible').evaluate_all('(nodes)=>nodes.every(e=>{let r=e.getBoundingClientRect();return r.width>0&&r.height>=43&&r.left>=0&&r.right<=innerWidth+1})'),(theme,width,stage,'controls')
 def ready(p,url):
  res=p.goto(base+url,wait_until='domcontentloaded');assert res.ok
- p.wait_for_selector('#sim-discovery',state='visible');assert p.locator('[data-sim-id]').count()==len(catalog)
+ p.wait_for_selector('#sim-filter-form:not([inert])',state='visible');assert p.locator('[data-sim-id]').count()==len(catalog)
 def control(p,name,value):
  p.locator(name).select_option(value)
 def visible_ids(p):
@@ -51,7 +51,7 @@ with sync_playwright() as w:
    control(p,'#sim-level','Intermediate'); assert 'oee-lab' in visible_ids(p)
    p.locator('#oee-lab .sim-favorite').click(); assert p.locator('#oee-lab .sim-favorite').get_attribute('aria-pressed')=='true'
    control(p,'#sim-view','favorites'); assert visible_ids(p)==['oee-lab']
-   p.reload(wait_until='domcontentloaded');p.wait_for_selector('#sim-discovery',state='visible')
+   p.reload(wait_until='domcontentloaded');p.wait_for_selector('#sim-filter-form:not([inert])',state='visible')
    assert visible_ids(p)==['oee-lab'];assert p.locator('#sim-query').input_value()=='OEE'
    assert p.locator('#sim-type').input_value()=='Engineering Lab';assert p.locator('#sim-category').input_value()=='Operational performance'
    assert p.locator('#sim-level').input_value()=='Intermediate';assert p.locator('#sim-view').input_value()=='favorites'
@@ -105,7 +105,7 @@ with sync_playwright() as w:
  p.wait_for_url('**/lean-games/statistical-engineering-lab/')
  # Return to the center and verify actual recorded launch. Course progress seed
  # is restored at the directory before inspecting unrelated keys.
- p.go_back(wait_until='domcontentloaded');p.wait_for_selector('#sim-discovery',state='visible')
+ p.go_back(wait_until='domcontentloaded');p.wait_for_selector('#sim-filter-form:not([inert])',state='visible')
  control(p,'#sim-view','recent');assert visible_ids(p)[0]=='statistical-engineering-lab'
  assert p.evaluate('(keys)=>Object.fromEntries(Object.keys(keys).map(k=>[k,localStorage.getItem(k)]))',seed)==seed
  assert p.evaluate("JSON.parse(localStorage.getItem('pk.simCenter.favorites.v1'))").count('msa-lab')==1
@@ -123,7 +123,10 @@ with sync_playwright() as w:
   if mode=='fetch-failure':p.route('**/simulators/catalog.json*',lambda route:route.abort())
   p.goto(base+'/simulators/',wait_until='domcontentloaded');assert p.locator('.sim-group:visible').count()==4
   assert p.locator('.sim-launch:visible').count()==len(catalog)
-  assert not p.locator('#sim-discovery').is_visible()
+  if mode=='noscript':assert not p.locator('#sim-discovery').is_visible()
+  else:
+   p.wait_for_function("document.querySelector('#sim-results-status').textContent.includes('unavailable')")
+   assert p.locator('#sim-filter-form').get_attribute('inert') is not None
   assert p.locator('.sim-sequence').count()==5
   print(mode,'static fallback PASS',flush=True);c.close()
  b.close()

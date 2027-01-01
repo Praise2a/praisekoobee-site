@@ -1,0 +1,407 @@
+target,test,result
+/lean-sensei/5s-visual-management/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/5s-visual-management/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/eight-wastes-and-flow/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/eight-wastes-and-flow/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/jidoka/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/jidoka/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/jishuken/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/jishuken/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/kaizen-and-sustainment/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/kaizen-and-sustainment/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/line-balancing/#/lesson/1.1,native Line Balancing route (correct #lb-main selector),PASS
+/lean-sensei/line-balancing/#/sim,native Line Balancing route (correct #lb-main selector),PASS
+/lean-sensei/oee-ooe-and-teep/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/oee-ooe-and-teep/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/pull-kanban-and-heijunka/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/pull-kanban-and-heijunka/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/standard-work/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/standard-work/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/theory-of-constraints/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/theory-of-constraints/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/total-productive-maintenance/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/total-productive-maintenance/#/sim,native Lean first lesson or simulator route,PASS
+/lean-sensei/value-stream-mapping/#/lesson/1.1,native Lean first lesson or simulator route,PASS
+/lean-sensei/value-stream-mapping/#/sim,native Lean first lesson or simulator route,PASS
+/library/templates/standardized-work-toolkit/#capacity,native toolkit form route,PASS
+/library/templates/standardized-work-toolkit/#chart,native toolkit form route,PASS
+/library/templates/standardized-work-toolkit/#combination,native toolkit form route,PASS
+/library/templates/standardized-work-toolkit/#instruction,native toolkit form route,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/fault-trees-a3-five-whys-and-waste-analysis/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/fault-trees-a3-five-whys-and-waste-analysis/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/gap-root-cause-and-waste/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/gap-root-cause-and-waste/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/reliability-the-bathtub-curve-mtbf-availability-and-systems/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/additional-analysis-methods/reliability-the-bathtub-curve-mtbf-availability-and-systems/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/after-the-anova-multiple-comparisons-and-unequal-variances/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/after-the-anova-multiple-comparisons-and-unequal-variances/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/anova-and-chi-square/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/anova-and-chi-square/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/choose-the-analysis-eight-scenarios-from-question-to-decision/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/choose-the-analysis-eight-scenarios-from-question-to-decision/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/nonparametric-tests-when-the-data-are-not-normal/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/nonparametric-tests-when-the-data-are-not-normal/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/power-sample-size-and-intervals-for-individual-values/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/power-sample-size-and-intervals-for-individual-values/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/tests-for-means-and-proportions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/hypothesis-testing/tests-for-means-and-proportions/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/correlation-intervals-estimators-and-practical-significance/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/correlation-intervals-estimators-and-practical-significance/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multiple-and-logistic-regression/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multiple-and-logistic-regression/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multivariate-tools-and-types-of-risk/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multivariate-tools-and-types-of-risk/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/relationships-between-variables/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/relationships-between-variables/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/maintain-controls/measurement-reanalysis-and-control-plan/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/maintain-controls/measurement-reanalysis-and-control-plan/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/other-controls/tpm-and-visual-controls/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/other-controls/tpm-and-visual-controls/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/control/sustain-improvements/sustaining-the-gain/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/control/sustain-improvements/sustaining-the-gain/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/analytical-tools/management-and-planning-tools/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/analytical-tools/management-and-planning-tools/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/business-case/business-case-and-charter/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/business-case/business-case-and-charter/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/plan-the-project/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/plan-the-project/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/wbs-network-gantt-raci-toll-gates-and-planning-diagrams/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/project-management-pm-tools/wbs-network-gantt-raci-toll-gates-and-planning-diagrams/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/kano-model-worked-through/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/kano-model-worked-through/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/voice-of-the-customer/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/define/voice-of-the-customer/voice-of-the-customer/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/design-selection-tools-pugh-triz-and-tolerance-by-simulation/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/design-selection-tools-pugh-triz-and-tolerance-by-simulation/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/dfss-frameworks-and-qfd/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/dfss-frameworks-and-qfd/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/design-for-x-dfx/design-for-x/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/design-for-x-dfx/design-for-x/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/robust-designs/robust-design-and-tolerancing/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/robust-designs/robust-design-and-tolerancing/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/factorial-effects/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/factorial-effects/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/fractional-factorials/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/fractional-factorials/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/nested-designs-fixed-and-random-factors-and-the-doe-vocabulary/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/nested-designs-fixed-and-random-factors-and-the-doe-vocabulary/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/planning-experiments-and-one-factor-designs/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/planning-experiments-and-one-factor-designs/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/response-surface-methods-curvature-and-optimum-settings/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/response-surface-methods-curvature-and-optimum-settings/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/implementation/implementation-planning/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/implementation/implementation-planning/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/kaizen-blitz-and-smed/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/kaizen-blitz-and-smed/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/lean-flow-and-oee/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/lean-flow-and-oee/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/mistake-proofing-5s-and-managing-the-constraint-with-numbers/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/mistake-proofing-5s-and-managing-the-constraint-with-numbers/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/pull-kanban-levelling-and-cells-sized-and-balanced/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/improve/lean-methods/pull-kanban-levelling-and-cells-sized-and-balanced/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/basic-statistics/basic-statistics/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/basic-statistics/basic-statistics/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/check-sheets-and-the-data-collection-plan/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/check-sheets-and-the-data-collection-plan/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/data-collection-and-sampling/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/data-collection-and-sampling/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/data-types-scales-probability-plots-and-more-distributions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/data-collection/data-types-scales-probability-plots-and-more-distributions/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/measurement-systems/measurement-system-analysis/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/measurement-systems/measurement-system-analysis/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/measurement-systems/metrology-measurement-systems-capability-design-and-attribute-capability/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/measurement-systems/metrology-measurement-systems-capability-design-and-attribute-capability/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/probability/probability-and-distributions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/probability/probability-and-distributions/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/process-capability/non-normal-data-box-cox-transformations-and-capability/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/process-capability/non-normal-data-box-cox-transformations-and-capability/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/process-capability/process-capability-and-performance/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/process-capability/process-capability-and-performance/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-flow-and-yield/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/measure/process-characteristics/process-flow-and-yield/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/leadership/lead-and-sustain-change/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/leadership/lead-and-sustain-change/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/business-systems-swot-screening-and-continuity/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/business-systems-swot-screening-and-continuity/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/screen-and-select-projects/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/screen-and-select-projects/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/benchmarking/benchmarking/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/benchmarking/benchmarking/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/cost-of-poor-quality-the-balanced-scorecard-and-earned-value/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/cost-of-poor-quality-the-balanced-scorecard-and-earned-value/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/measures-and-financial-justification/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/measures-and-financial-justification/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/impact-on-stakeholders/stakeholder-impact/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/organizational-process-management-and-measures/impact-on-stakeholders/stakeholder-impact/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-dynamics/team-dynamics-and-conflict/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-dynamics/team-dynamics-and-conflict/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-facilitation/facilitate-the-team/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-facilitation/facilitate-the-team/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-formation/form-the-right-team/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-formation/form-the-right-team/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-formation/team-types-selection-leadership-meetings-and-decisions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-formation/team-types-selection-leadership-meetings-and-decisions/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-training/plan-and-evaluate-training/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-training/plan-and-evaluate-training/#try,native linked step control,PASS
+/six-sigma-sensei/black-belt/team-management/team-training/training-needs-delivery-and-evaluation-worked-through/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/black-belt/team-management/team-training/training-needs-delivery-and-evaluation-worked-through/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/#dom-iii,actual legacy breadcrumb click to Measure Phase first card,PASS
+/six-sigma-sensei/green-belt/analyze-phase/additional-analysis-methods/gap-analysis-and-root-cause/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/additional-analysis-methods/gap-analysis-and-root-cause/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/correlation-and-regression/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/correlation-and-regression/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/where-does-the-variation-come-from/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/where-does-the-variation-come-from/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/choose-the-test-and-read-the-output/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/choose-the-test-and-read-the-output/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/hypothesis-testing-basics/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/hypothesis-testing-basics/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/tests-for-means-variances-and-proportions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/tests-for-means-variances-and-proportions/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/control-phase/lean-tools-for-process-control/total-productive-maintenance-and-oee/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/control-phase/lean-tools-for-process-control/total-productive-maintenance-and-oee/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/charts-for-counts-and-proportions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/charts-for-counts-and-proportions/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/control-phase/sustain-improvements/make-the-gain-stick/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/control-phase/sustain-improvements/make-the-gain-stick/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/business-results-for-projects/process-performance-numbers/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/business-results-for-projects/process-performance-numbers/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/management-and-planning-tools/choose-the-planning-tool/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/management-and-planning-tools/choose-the-planning-tool/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/charter-metrics-and-risk/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/charter-metrics-and-risk/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/plan-with-a-critical-path/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/project-management-basics/plan-with-a-critical-path/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/decide-together/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/decide-together/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/team-roles-and-dynamics/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/team-roles-and-dynamics/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/define-phase/voice-of-the-customer-voc/from-customer-voice-to-requirements/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/define-phase/voice-of-the-customer-voc/from-customer-voice-to-requirements/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/improve-phase/design-of-experiments-doe/main-effects-and-interactions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/improve-phase/design-of-experiments-doe/main-effects-and-interactions/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/improve-phase/implementation-planning/pilot-before-rollout/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/improve-phase/implementation-planning/pilot-before-rollout/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/cut-the-changeover/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/cut-the-changeover/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/pull-systems-and-mistake-proofing/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/improve-phase/lean-tools/pull-systems-and-mistake-proofing/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/collecting-and-summarizing-data/collect-and-summarize-data/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/collecting-and-summarizing-data/collect-and-summarize-data/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/measurement-system-analysis-msa/can-the-gauge-be-trusted/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/measurement-system-analysis-msa/can-the-gauge-be-trusted/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/probability-and-statistics/probability-and-the-central-limit-theorem/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/probability-and-statistics/probability-and-the-central-limit-theorem/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/#check,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/process-and-performance-capability/capability-and-performance/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/process-and-performance-capability/capability-and-performance/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/measure-phase/statistical-distributions/choosing-and-using-a-distribution/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/measure-phase/statistical-distributions/choosing-and-using-a-distribution/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/design-for-six-sigma-dfss-methodologies/design-for-six-sigma/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/design-for-six-sigma-dfss-methodologies/design-for-six-sigma/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/lean-principles-in-the-organization/lean-principles-and-flow/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/lean-principles-in-the-organization/lean-principles-and-flow/#try,native linked step control,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/six-sigma-and-organizational-goals/six-sigma-and-organizational-goals/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/six-sigma-and-organizational-goals/six-sigma-and-organizational-goals/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-management-elements-and-predictive-methods/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-management-elements-and-predictive-methods/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-quality-and-a-tested-prediction/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-quality-and-a-tested-prediction/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/concept-generation-triz-morphology-and-axiomatic-design/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/concept-generation-triz-morphology-and-axiomatic-design/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/design-for-six-sigma-qfd-and-tolerances/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/design-for-six-sigma-qfd-and-tolerances/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/fractional-factorial-and-aliasing/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/fractional-factorial-and-aliasing/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/response-surface-and-other-design-structures/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/response-surface-and-other-design-structures/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/attribute-and-destructive-measurement-systems/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/attribute-and-destructive-measurement-systems/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/gage-rr-and-capability-with-intervals/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/gage-rr-and-capability-with-intervals/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/non-normal-capability-short-run-charts-and-apc/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/non-normal-capability-short-run-charts-and-apc/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/autocorrelation-time-series-and-arima-forecasting/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/autocorrelation-time-series-and-arima-forecasting/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/components-of-variation-and-nested-designs/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/components-of-variation-and-nested-designs/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/logistic-regression-binary-ordinal-and-nominal/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/logistic-regression-binary-ordinal-and-nominal/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/multiple-regression-and-collinearity/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/multiple-regression-and-collinearity/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/nonlinear-fits-and-general-linear-models/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/nonlinear-fits-and-general-linear-models/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/qualitative-analysis-affinity-and-force-field/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/qualitative-analysis-affinity-and-force-field/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/reliability-modelling-and-weibull-life-data/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/reliability-modelling-and-weibull-life-data/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/simulation-queuing-and-linear-programming/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/simulation-queuing-and-linear-programming/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/coach-executives-and-champions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/coach-executives-and-champions/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/scope-resource-and-review-with-champions/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/scope-resource-and-review-with-champions/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/coach-non-belt-participants/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/coach-non-belt-participants/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-a-statistical-report-five-checks/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-a-statistical-report-five-checks/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-projects-and-coach-belts/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-projects-and-coach-belts/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/choose-the-improvement-method/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/choose-the-improvement-method/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/dmadv-phase-gates-for-a-new-product/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/dmadv-phase-gates-for-a-new-product/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/pdca-theory-of-constraints-8d-and-process-management/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/pdca-theory-of-constraints-8d-and-process-management/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/resource-planning-and-multiphase-rollout/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/resource-planning-and-multiphase-rollout/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/size-the-improvement-infrastructure/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/size-the-improvement-infrastructure/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/engage-stakeholders-and-intervene/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/engage-stakeholders-and-intervene/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/identify-and-qualify-projects/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/identify-and-qualify-projects/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/project-identification-workshop/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/project-identification-workshop/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/build-and-manage-the-pipeline/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/build-and-manage-the-pipeline/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/risk-and-regulation-in-the-pipeline/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/risk-and-regulation-in-the-pipeline/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/deployment-goals-and-catchball/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/deployment-goals-and-catchball/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/line-of-sight-alignment/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/line-of-sight-alignment/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-and-the-x-matrix/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-and-the-x-matrix/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-tools-pestle-five-forces-ansoff/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-tools-pestle-five-forces-ansoff/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/executive-and-team-leadership-roles/size-leadership-roles/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/executive-and-team-leadership-roles/size-leadership-roles/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/resolve-conflict-with-an-agreed-measure/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/resolve-conflict-with-an-agreed-measure/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/situational-leadership-and-intervention-styles/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/situational-leadership-and-intervention-styles/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/commitment-gaps-and-change-models/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/commitment-gaps-and-change-models/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/communicate-up-and-change-the-culture/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/communicate-up-and-change-the-culture/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/deployment-structure-and-belt-ratios/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/deployment-structure-and-belt-ratios/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-culture-and-maturity/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-culture-and-maturity/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-queues-and-unintended-consequences/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-queues-and-unintended-consequences/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-feedback/voice-of-the-customer-and-the-process/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-feedback/voice-of-the-customer-and-the-process/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/financial-measures-and-cost-of-quality/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/financial-measures-and-cost-of-quality/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/revenue-growth-margin-market-share-and-opportunity-cost/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/revenue-growth-margin-market-share-and-opportunity-cost/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/scorecards-kpis-and-customer-loyalty/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/scorecards-kpis-and-customer-loyalty/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/plan-with-three-point-estimates/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/plan-with-three-point-estimates/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/project-management-principles-life-cycle-and-risk-reserve/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/project-management-principles-life-cycle-and-risk-reserve/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-financial-tools/hard-soft-dollars-and-activity-costing/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-financial-tools/hard-soft-dollars-and-activity-costing/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/monitor-with-earned-value-and-correct/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/monitor-with-earned-value-and-correct/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/overlap-and-prioritization/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/overlap-and-prioritization/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-performance-measures/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-performance-measures/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-under-a-capacity-limit/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-under-a-capacity-limit/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/supply-and-demand-for-belt-hours/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/supply-and-demand-for-belt-hours/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/align-training-with-strategy-and-existing-tools/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/align-training-with-strategy-and-existing-tools/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/make-or-buy-and-adult-learning/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/make-or-buy-and-adult-learning/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-needs-analysis/gap-analysis-for-the-whole-programme/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-needs-analysis/gap-analysis-for-the-whole-programme/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-plan-elements/build-the-training-plan/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-plan-elements/build-the-training-plan/#try,native linked step control,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-program-effectiveness/evaluate-training-from-test-to-roi/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/master-black-belt/training-design-and-delivery/training-program-effectiveness/evaluate-training-from-test-to-roi/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/corrective-action/corrective-action/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/corrective-action/corrective-action/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/correlation-and-regression/correlation-and-regression/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/correlation-and-regression/correlation-and-regression/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/distributions-and-kinds-of-variation/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/distributions-and-kinds-of-variation/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/from-question-to-chart-to-decision/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/from-question-to-chart-to-decision/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/hypothesis-testing/hypothesis-testing-words/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/hypothesis-testing/hypothesis-testing-words/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/preventive-action/preventive-action/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/preventive-action/preventive-action/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/root-cause-analysis/finding-the-root-cause/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/analyze-phase/root-cause-analysis/finding-the-root-cause/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/choosing-projects-and-people/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/choosing-projects-and-people/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/sipoc-and-the-supply-chain/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/sipoc-and-the-supply-chain/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/voice-of-the-customer-to-ctq/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-identification/voice-of-the-customer-to-ctq/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/planning-the-work/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/planning-the-work/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/control-tools-and-documentation/keeping-the-gain/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/control-tools-and-documentation/keeping-the-gain/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/improvement-techniques/improvement-techniques/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/improve-and-control-phases/improvement-techniques/improvement-techniques/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/basic-statistics/centre-and-spread/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/basic-statistics/centre-and-spread/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/data-collection/collecting-data-you-can-trust/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/data-collection/collecting-data-you-can-trust/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/defects-and-defective-units/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/defects-and-defective-units/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/six-sigma-metrics/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/six-sigma-metrics/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/the-seven-basic-quality-tools/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/the-seven-basic-quality-tools/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-roles-and-responsibilities/who-does-what/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-roles-and-responsibilities/who-does-what/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/deciding-together/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/deciding-together/#try,native linked step control,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/teams-and-how-they-develop/#example,direct native lesson deep link,PASS
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/teams-and-how-they-develop/#try,native linked step control,PASS

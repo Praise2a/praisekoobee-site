@@ -1,0 +1,1 @@
+PASS: exact treasury postings, funded/unfunded debt service, voluntary repayment, legacy migration, role limits, 732 paired shifts / monthly corporate finance reconciliation 1100000 53541 110000

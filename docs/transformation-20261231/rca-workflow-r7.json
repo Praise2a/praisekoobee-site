@@ -1,0 +1,39 @@
+{
+  "ref": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "cases": [
+    {
+      "width": 390,
+      "theme": "dark",
+      "baseline": 86,
+      "pilot_count_500": 5,
+      "misses_20": 0,
+      "verification_windows": [
+        8,
+        12,
+        7
+      ],
+      "combined_rate_percent": 0.9,
+      "containment_still_on_hold": true,
+      "unapproved_closure": false,
+      "json_export_bytes": 16567,
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "baseline": 86,
+      "pilot_count_500": 5,
+      "misses_20": 0,
+      "verification_windows": [
+        8,
+        12,
+        7
+      ],
+      "combined_rate_percent": 0.9,
+      "containment_still_on_hold": true,
+      "unapproved_closure": false,
+      "json_export_bytes": 16567,
+      "status": "PASS"
+    }
+  ]
+}

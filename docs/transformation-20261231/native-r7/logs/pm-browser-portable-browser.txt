@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "[disposable-snapshot]/praisekoobee-github-pages/lean-games/plant-manager/tests/portable-browser.py", line 5, in <module>
+    source=pathlib.Path(os.environ['PORTABLE_FIXTURE']);large=os.getenv('PORTABLE_LARGE')=='1'
+                        ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 715, in __getitem__
+KeyError: 'PORTABLE_FIXTURE'

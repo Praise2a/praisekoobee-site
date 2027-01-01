@@ -1,0 +1,1 @@
+PASS: 20 protocols, 2 horizons × 2 seeds × 3 arms × 12 replications; 28800 independent raw outcome comparisons, all summary and paired confidence intervals, selected recommendation, production/availability reconciliation.

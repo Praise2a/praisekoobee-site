@@ -1,0 +1,3 @@
+PASS: forecast purity, targeted PM, parts-ready dispatch, crew deferral, exact costs and receipts, opt-in and corporate scorecard
+PASS: interplant reserved stock exclusion, engineering booking and supersession, actual condition-triggered creation, no duplicates
+PASS: 732 paired shifts 1209 auto work orders 1106 actual CMMS PM jobs 148 blocked candidates 128 superseded 91 breakdowns; financials, MTBF and MTTR reconcile

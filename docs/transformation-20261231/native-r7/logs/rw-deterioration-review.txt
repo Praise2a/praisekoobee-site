@@ -1,0 +1,126 @@
+{
+  "seed": 247,
+  "inducedSeed": 1972,
+  "rows": [
+    {
+      "key": "Operating hours",
+      "lo": 0.0386339142894343,
+      "hi": 0.3390701595950034,
+      "unit": "wear points"
+    },
+    {
+      "key": "Installed calendar age",
+      "lo": 0.0364775650375897,
+      "hi": 0.046720592969009545,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Mechanical loading independent of speed",
+      "lo": 0.022626416228160195,
+      "hi": 0.05726427154266034,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Production speed",
+      "lo": 0.02092908358489609,
+      "hi": 0.0386339142894343,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Lubrication",
+      "lo": 0.0386339142894343,
+      "hi": 0.06645033257782629,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Contamination",
+      "lo": 0.0386339142894343,
+      "hi": 0.057178193148363476,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Temperature",
+      "lo": 0.0386339142894343,
+      "hi": 0.05070701250488341,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Moisture",
+      "lo": 0.03550994423220999,
+      "hi": 0.042611933078649855,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Misalignment",
+      "lo": 0.021009941036350455,
+      "hi": 0.03361590565816286,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Workmanship",
+      "lo": 0.0386339142894343,
+      "hi": 0.04867873200468864,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Installation/operator practice",
+      "lo": 0.0386339142894343,
+      "hi": 0.06181426286309488,
+      "unit": "wear pt/h"
+    },
+    {
+      "key": "Calendar environmental aging without production",
+      "lo": 0.0008062537218407329,
+      "hi": 0.0017898832624894112,
+      "unit": "wear pt/calendar h"
+    },
+    {
+      "key": "Minor repair remaining wear vs prior",
+      "lo": 55.61174448488578,
+      "hi": 70.00145125900943,
+      "unit": "wear points"
+    },
+    {
+      "key": "Overhaul vs minor remaining wear",
+      "lo": 18.517925769738937,
+      "hi": 55.61174448488578,
+      "unit": "wear points"
+    },
+    {
+      "key": "Complete equipment replacement",
+      "lo": 0,
+      "hi": 18.517925769738937,
+      "unit": "wear points"
+    },
+    {
+      "key": "Technician competency restoration",
+      "lo": 55.61174448488578,
+      "hi": 56.23341783595553,
+      "unit": "remaining wear"
+    },
+    {
+      "key": "Maintenance workmanship restoration",
+      "lo": 55.61174448488578,
+      "hi": 57.12737214347068,
+      "unit": "remaining wear"
+    },
+    {
+      "key": "Installed replacement component quality",
+      "lo": 0.03248924572943546,
+      "hi": 0.04331899430591395,
+      "unit": "matched wear pt/h"
+    },
+    {
+      "key": "Maintenance-induced failure",
+      "lo": 0,
+      "hi": 1,
+      "unit": "events"
+    },
+    {
+      "key": "Redundancy",
+      "lo": 0,
+      "hi": 1,
+      "unit": "lost line-hours"
+    }
+  ]
+}

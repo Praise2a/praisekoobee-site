@@ -272,3 +272,8 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 
 /* Wrap long citation URLs within the lesson column on narrow screens. */
 #jd-main a[href^="https://"],#jd-main a[href^="http://"]{overflow-wrap:anywhere}
+
+/* R7: Jishuken studio stays dark in light mode; keep selected tab and
+   panel headings on high-contrast stage text, not the outer page ink. */
+html:root[data-theme="light"] .jk-studio .jk-tabs .jk-tab.on,html:root[data-theme="light"] .jk-studio .jk-tabs .jk-tab[aria-selected=true]{color:#f2eee6!important;border-color:#d9b97a}
+html:root[data-theme="light"] :is(.jk-studio,.jk-panel) :is(h3,h4){color:#f2eee6!important}

@@ -1,0 +1,4 @@
+PASS: visitor camera movement stays within both marked corridors with every department reachable
+PASS: actual shift meeting, one record per plant/shift, after-financing result and portable archive history
+PASS: same shared day/night weather, actual reduced receipts, slot closure, supplier/transfer delay and charged yard preparation
+PASS: 732 paired shifts 184 snow 260 rain 92 carrier holds 144000 actual weather cost 74 posted meetings; balances reconcile

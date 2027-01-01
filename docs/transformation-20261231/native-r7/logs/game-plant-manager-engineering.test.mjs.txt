@@ -1,0 +1,1 @@
+PASS: scoped lab evidence, current-shift validation, budgeted model effects, durable records, independent safety restriction, CSV

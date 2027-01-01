@@ -1,0 +1,2 @@
+PASS exclusive tender win/loss, transfer, real dispatch invoice, committed board allocation, funded one-time expansion and metered savings
+PASS 750 shared shifts, recurring market competition, year rollover, actual cash/income/balance-sheet reconciliations

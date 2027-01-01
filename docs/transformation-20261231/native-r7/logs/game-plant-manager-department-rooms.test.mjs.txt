@@ -1,0 +1,1 @@
+PASS: actual closed batch, isolated plant inventory, correct shared shift, bounded visitor corridors and direct workflow mapping

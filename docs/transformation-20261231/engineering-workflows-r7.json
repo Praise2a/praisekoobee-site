@@ -1,0 +1,49 @@
+{
+  "ref": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "cases": [
+    {
+      "app": "reliability-lab",
+      "theme": "dark",
+      "width": 390,
+      "native_estimator": "Kaplan\u2013Meier",
+      "survival_percent": [
+        60,
+        30,
+        30
+      ],
+      "actual_export_rows": 47,
+      "status": "PASS"
+    },
+    {
+      "app": "monte-carlo-lab",
+      "theme": "dark",
+      "width": 390,
+      "native_paired_trials": 1000,
+      "mean_difference": 125235.6653458812,
+      "all_differences_reconcile": true,
+      "status": "PASS"
+    },
+    {
+      "app": "reliability-lab",
+      "theme": "light",
+      "width": 1440,
+      "native_estimator": "Kaplan\u2013Meier",
+      "survival_percent": [
+        60,
+        30,
+        30
+      ],
+      "actual_export_rows": 47,
+      "status": "PASS"
+    },
+    {
+      "app": "monte-carlo-lab",
+      "theme": "light",
+      "width": 1440,
+      "native_paired_trials": 1000,
+      "mean_difference": 125235.6653458812,
+      "all_differences_reconcile": true,
+      "status": "PASS"
+    }
+  ]
+}

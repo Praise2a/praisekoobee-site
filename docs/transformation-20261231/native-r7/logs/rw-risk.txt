@@ -1,0 +1,7 @@
+Risk, FMEA, RCM, permit gate, fault tree, CPM/resource scheduling, EVM and PERT passed {
+  cpm: 36,
+  leveled: 60,
+  cost: 262600,
+  actual: 65,
+  risk: { n: 30, p50: 67, p90: 69, onTime: 1 }
+}

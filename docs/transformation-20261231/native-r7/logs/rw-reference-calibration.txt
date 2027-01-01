@@ -1,0 +1,1 @@
+Reference comparison precision, incomplete/unit/data/metadata/confirmation guards, live-evidence calibration, independent calibrated study and asset binding passed.

@@ -1,0 +1,2 @@
+PASS: 36,000 forward tangent samples, one-way gate routes, directional road lanes, safe headway and blocked-lane yielding
+PASS: no activation for 3,920 passing-road positions, parked trucks, unauthorized vehicles or empty gates; both route crossings detected

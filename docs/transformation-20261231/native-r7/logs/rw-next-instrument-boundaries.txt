@@ -1,0 +1,1 @@
+PASS: equipment-specific threshold, invalid probe suppression, uncertainty overlap, sample geometry bounds, pulse/thermal and motor signature settings, no degrading and already-crossed RUL boundaries.

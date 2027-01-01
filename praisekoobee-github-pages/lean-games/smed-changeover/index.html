@@ -23,9 +23,9 @@
 <meta name="twitter:title" content="SMED changeover: cut the stop on a 3D press line. | Praise Koobee">
 <meta name="twitter:description" content="A 3D press cell where a die change takes 119 minutes. Move work outside the stop, shorten what is left, spend a budget, then watch two operators run it.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+<link href="/fonts/editorial-fonts.css?v=r7" rel="stylesheet">
 <style>
 #insights[hidden]{display:none!important}
 /* Layout idea: warm near-black editorial — champagne gold on charcoal, high-contrast serif display against a neutral sans, stacked bands over a centered 1180px column with one full-bleed hero panel. */
@@ -75,7 +75,7 @@ img{max-width:100%}
 @media (max-width:640px){.ac{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Praise Koobee","item":"https://praisekoobee.com/"},{"@type":"ListItem","position":2,"name":"Lean Games.","item":"https://praisekoobee.com/lean-games/"},{"@type":"ListItem","position":3,"name":"SMED changeover."}]}</script>
-<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa3"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/smed-changeover/sd.css?v=leanqa1"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/lean-games/lean-games.css?v=leanqa3"><link rel="stylesheet" href="/lean-games/one-piece-flow/of.css?v=leanqa1"><link rel="stylesheet" href="/lean-games/smed-changeover/sd.css?v=accessibility-r7"><script type="importmap">{"imports":{"three":"/lean-games/vendor/three/three.module.min.js","three/addons/":"/lean-games/vendor/three/addons/"}}</script>
 <meta name="theme-color" content="#131110"><script>(function(){try{var t=localStorage.getItem("pk-theme"),q=location.search.match(/[?&]theme=(light|dark)/);if(q){t=q[1];localStorage.setItem("pk-theme",t)}if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}})()</script><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css"><link rel="stylesheet" href="/lean-games/game-guide-links.css?v=guide3">
 <script type="application/ld+json" data-pk="seo-quality">{"@context":"https://schema.org","@type":"LearningResource","name":"SMED changeover","description":"A 3D press cell where a die change takes 119 minutes. Move work outside the stop, shorten what is left, spend a budget, then watch two operators run it.","url":"https://praisekoobee.com/lean-games/smed-changeover/","learningResourceType":"Interactive simulation","educationalUse":"Practice","inLanguage":"en-CA","isAccessibleForFree":true}</script><link rel="stylesheet" href="/lean-games/study-brief.css?v=transformation-r5">
 </head>
@@ -664,7 +664,7 @@ footer{padding:72px 0 40px}
 </div>
 <!-- pk-nav:end -->
 <main id="main">
-  <div class="lg-guidebar" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>For a 119-minute die change, the press is stopped for both necessary internal work and preparatory tasks that could occur outside the stop.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Identify internal and external activities, screen safe conversion opportunities and assess stop time versus budget.</dd></div><div><dt>Required background</dt><dd>Understand internal/external setup, dependencies, protected steps and safe maintenance practices.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Watch the original changeover, sort all 16 activities, check feedback, select an affordable plan, then run and compare the before/after timeline.</dd></div><div><dt>Data collection · results</dt><dd>Record stopped minutes, external preparation, implementation spend and first-year benefit; compare the shortest stop with the best first-year plan.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Select safe, feasible changes that reduce press downtime and validate setup quality. Never remove protection or assume speed justifies risk.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
+  <div class="lg-guidebar" role="group" aria-label="Player handbook"><details class="lg-study-brief"><summary>Study brief · Objectives</summary><dl><div><dt>Business problem</dt><dd>For a 119-minute die change, the press is stopped for both necessary internal work and preparatory tasks that could occur outside the stop.</dd></div><div><dt>Why this exercise · learning objectives</dt><dd>Identify internal and external activities, screen safe conversion opportunities and assess stop time versus budget.</dd></div><div><dt>Required background</dt><dd>Understand internal/external setup, dependencies, protected steps and safe maintenance practices.</dd></div><div><dt>Instructions · interactive workspace</dt><dd>Watch the original changeover, sort all 16 activities, check feedback, select an affordable plan, then run and compare the before/after timeline.</dd></div><div><dt>Data collection · results</dt><dd>Record stopped minutes, external preparation, implementation spend and first-year benefit; compare the shortest stop with the best first-year plan.</dd></div><div><dt>Interpretation · recommended action</dt><dd>Select safe, feasible changes that reduce press downtime and validate setup quality. Never remove protection or assume speed justifies risk.</dd></div><div><dt>Help and export</dt><dd>Open the adjacent Helper Guide for worked examples, detailed controls and limitations. Record the native results manually; no dedicated game-results export is provided. The handbook supports printing / Save PDF.</dd></div></dl></details><a href="help.html" target="_blank" rel="noopener" aria-label="Open Helper Guide in a new tab"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v14c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v14"/></svg>Helper Guide <span aria-hidden="true" style="color:inherit">&#x2197;</span></a></div>
 
 <article class="lf-page sd-page" id="view-lg-3">
   <section class="lf-app" id="sd-app" aria-label="SMED changeover, a 3D press cell">
@@ -682,7 +682,7 @@ footer{padding:72px 0 40px}
       <header><p class="lf-kick">Lean Games &middot; Simulation</p><h1>SMED changeover</h1><p class="lf-sub">Cut the time a press is stopped for a die change. Five short steps. Illustrative model.</p></header>
       <p class="sd-quick">Start with Watch, classify the 16 activities, then spend your budget and compare. Use the camera buttons or drag to orbit; wheel/pinch to zoom.</p>
       <ol class="sd-prog" id="sd-prog" aria-label="Steps of the game"></ol>
-      <div class="sd-action" id="sd-action" aria-label="Current activity"><span id="sd-action-name">Ready to watch the baseline.</span><small id="sd-action-progress"></small><div class="sd-action-bar" aria-hidden="true"><i id="sd-action-fill"></i></div><div class="lf-grp"><button type="button" class="lf-btn" id="sd-focus">Focus activity</button><button type="button" class="lf-btn" id="sd-advance">Next activity</button></div></div>
+      <div class="sd-action" id="sd-action" role="group" aria-label="Current activity"><span id="sd-action-name">Ready to watch the baseline.</span><small id="sd-action-progress"></small><div class="sd-action-bar" aria-hidden="true"><i id="sd-action-fill"></i></div><div class="lf-grp"><button type="button" class="lf-btn" id="sd-focus">Focus activity</button><button type="button" class="lf-btn" id="sd-advance">Next activity</button></div></div>
       <div class="sd-clocks"><div><span>Changeover clock</span><b id="sd-clock">0:00</b></div><div><span>Press stopped</span><b id="sd-stopped">0:00 of 119:00</b></div></div>
       <div class="lf-grp"><span>Speed</span><button class="lf-btn" data-speed="30" type="button" aria-pressed="false">30&times;</button><button class="lf-btn" data-speed="60" type="button" aria-pressed="true">60&times;</button><button class="lf-btn" data-speed="120" type="button" aria-pressed="false">120&times;</button><button class="lf-btn" data-speed="240" type="button" aria-pressed="false">240&times;</button></div>
       <p id="sd-motion" hidden>Your device asks for reduced motion, so nothing runs until you press a Run button.</p>
@@ -691,7 +691,7 @@ footer{padding:72px 0 40px}
         <h2 class="sd-h">1. Watch the changeover as it is</h2>
         <p class="sd-p">The crew changes the die the way many crews do. The press is stopped from the last good part to the first good part of the next die. Watch what they do and how long the press is down.</p>
         <div class="lf-grp"><button class="lf-btn pri" id="sd-run-base" type="button">Watch the changeover</button><button class="lf-btn" id="sd-skip" type="button">Skip to the end</button></div>
-        <div class="sd-done" id="sd-done1" hidden aria-label="Result of the baseline changeover"></div>
+        <div class="sd-done" id="sd-done1" hidden role="group" aria-label="Result of the baseline changeover"></div>
         <div class="sd-nav"><span></span><button class="lf-btn pri" id="sd-next1" type="button">Next: sort the activities</button></div>
       </section>
 
@@ -723,7 +723,7 @@ footer{padding:72px 0 40px}
 
       <section class="sd-sec" id="sd-s5" hidden>
         <h2 class="sd-h">5. Before and after</h2>
-        <div class="sd-done" id="sd-done" hidden aria-label="Result of your plan"></div>
+        <div class="sd-done" id="sd-done" hidden role="group" aria-label="Result of your plan"></div>
         <p class="sd-p">The Before and after tab on the right shows every activity that moved outside, got shorter or stayed put.</p>
         <div id="sd-best"><button class="lf-btn" id="sd-best-stop" type="button">Show the shortest stop</button><button class="lf-btn" id="sd-best-year" type="button">Show the best first year</button></div>
         <details class="sd-more"><summary>Try a different situation</summary><div id="sd-scen"></div></details>

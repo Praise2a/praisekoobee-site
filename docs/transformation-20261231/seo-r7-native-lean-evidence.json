@@ -1,0 +1,2910 @@
+{
+  "provenance": "Successful R7 native source VM extraction cross-checked with exact dashboard curriculum (595/595), preserved when rerun under concurrent CPU load timed out. All native lesson-content JS bytes match R6 baseline; interaction/visual accessibility JS is addressed by separate owner.",
+  "course_count": 12,
+  "lesson_count": 595,
+  "native_js_sha256": {
+    "lean-sensei/5s-visual-management/ls/content2.js": "978bc65d7de98474cfa933634c355f0b688a0b7c75a5c4d093b8338cb1b3120a",
+    "lean-sensei/5s-visual-management/ls/content3.js": "ad708bb89a46947c569acc1114ea64d0473896f876a2fdedeadb16525b49baf4",
+    "lean-sensei/5s-visual-management/ls/content1.js": "0ed6d48e1e9b55737eea362fa2e49cd5788ac2e5ff64a51d85fd9992386ee678",
+    "lean-sensei/eight-wastes-and-flow/ls/content2.js": "070b053ce56f385ad05fd0dfe75015debd935950c55e2346592916a0b4c72fc9",
+    "lean-sensei/eight-wastes-and-flow/ls/content3.js": "864791f9945213187f33a959b58fdae4005b03202def9e4dbf3cd2bfc008bc01",
+    "lean-sensei/eight-wastes-and-flow/ls/content1.js": "c8f4d4998df57fd317a8422a581a9f59de4e56b668aa0425274c911e4ff14b37",
+    "lean-sensei/jidoka/jd/jd-content1.js": "e328afe309bdb47ee85924f29e9665f754a6fd55f8bcd9dda78b2408e4159a8e",
+    "lean-sensei/jidoka/jd/jd-content3.js": "db9fec95017626447963ad86f51d6519f3546274a39f03cecd4aa35db5102615",
+    "lean-sensei/jidoka/jd/jd-content2.js": "d0239d53534431f4328f851abab664dc95579bd318d851caa744dce6ed82ef2b",
+    "lean-sensei/jishuken/ls/content4.js": "aafd270aa5b0ef12c108bc16dd35f2f901b2496444fe55d192f1508ed17fea40",
+    "lean-sensei/jishuken/ls/content2.js": "b927f607130db5dfa4b664882a1f0fde92dbf10f5c5be1727511aa40ce2fc5b1",
+    "lean-sensei/jishuken/ls/content3.js": "e980164f82a8376b7b0313188d16c9913d53170a8cac71d13cb2580526477899",
+    "lean-sensei/jishuken/ls/content1.js": "4e75660327ad2f344d10497ebf838199d679c5b9bf5819c368e1bf0523ea7b75",
+    "lean-sensei/kaizen-and-sustainment/ls/content2.js": "eafdf9e71e165759013a34e153a8df59f943d03f8ef3d9bd53b6fbedb6e59d0e",
+    "lean-sensei/kaizen-and-sustainment/ls/content3.js": "55882f9619f10ae2a6533af283c59ebb6b838229a35e4d645472c481c81a4b08",
+    "lean-sensei/kaizen-and-sustainment/ls/content1.js": "119ae2f1f4d6c26345dbdac1994aac145e5a1dc3b4228c6a0a8610163b8215a5",
+    "lean-sensei/line-balancing/lb/lb-content3.js": "8ec02e7da0f90bf0284a3b27c236e1df56bb9e3e37d8ca21bb91a85d6377c3a4",
+    "lean-sensei/line-balancing/lb/lb-content1.js": "da2f61c0ad6365041f9974b4334c47900269dd2f3bd02e6d68e9c5f00b3c5bb5",
+    "lean-sensei/line-balancing/lb/lb-content2.js": "47a5b8d9746989e24bb55e7922e2f6d8d12a7281c07e6e0d9db999e2f11a022c",
+    "lean-sensei/oee-ooe-and-teep/ls/content2.js": "513d516822e6c507cc36a1aee4bc6df9b58c5091e93cee695139a3242a04a992",
+    "lean-sensei/oee-ooe-and-teep/ls/content3.js": "57d695c9e6518393345dc689311345c1810807f8f0c6d319c36a08f825844122",
+    "lean-sensei/oee-ooe-and-teep/ls/content1.js": "6053c65353ea0c49c75ee55baf3c9757221bfd5b218a79bc30233cd3a8cf621c",
+    "lean-sensei/pull-kanban-and-heijunka/ls/content2.js": "6967fab2aad9c8da206933edc15da7f9268847bb6d0831760a3bfcd5e4596592",
+    "lean-sensei/pull-kanban-and-heijunka/ls/content3.js": "72149d0f5b6c75698e986215d2a17845d6dc95672edd327d35d106c6e08aafce",
+    "lean-sensei/pull-kanban-and-heijunka/ls/content1.js": "e9d66e78579524788075eae04f626c677d1e7402b19dc51479bc1496c58e7388",
+    "lean-sensei/standard-work/ls/content2.js": "e81f571d451b2e654cc95169ef2fb1966c43f3e5bf16d331c55d0ceef48b481c",
+    "lean-sensei/standard-work/ls/content3.js": "ecaafee650fdc5570460c880cb74ba05d48878b83eb8b997705b4839b0892c8c",
+    "lean-sensei/standard-work/ls/content1.js": "5579e31058f053ba5a76ad24703642bcc34e8546abf8d07904c08aab53546089",
+    "lean-sensei/theory-of-constraints/ls/tc-content4.js": "936cf402ee9da3ccd816a55b9636e9e89e90f335eb11c25f75b77a129e13c569",
+    "lean-sensei/theory-of-constraints/ls/tc-content1.js": "1cdfef6a7fab2a8f2ebeb9d3fd02f05f4ba49cd1257e4a0cc8e00f268e699ccc",
+    "lean-sensei/theory-of-constraints/ls/tc-content2.js": "bf3c3eb459d37d887c0cf8c17d9095dad2c03a01693ab09cd288e618dbf83bcf",
+    "lean-sensei/theory-of-constraints/ls/tc-content5.js": "d7878f27881f759e2d7eb80aaa5c92b5145c891f6d913a321a0915088015e349",
+    "lean-sensei/theory-of-constraints/ls/tc-content3.js": "a19a2f3bf4f19e82ca482e33f3c09448989e8af381014536350fd88e3e7d0987",
+    "lean-sensei/total-productive-maintenance/ls/tp-content4.js": "c540a44d33cd13828ac943e731c50c8d3c711a800f8ef2e45cf69dff1cbbf81a",
+    "lean-sensei/total-productive-maintenance/ls/tp-content2.js": "0a48a867953f7cb1eb3f8a40543a0fee7cc08767d3390d61e68ed0d051c113e6",
+    "lean-sensei/total-productive-maintenance/ls/tp-content3.js": "6717091f559dc3bbb38104a9187d0616631b98c22dd9ac02dcf00fe996bba003",
+    "lean-sensei/total-productive-maintenance/ls/tp-content5.js": "5a2c90cc5f90c9a997c39dd85a5ce3c234e51c67b57e630db77d2bad532d14f8",
+    "lean-sensei/total-productive-maintenance/ls/tp-content1.js": "962913e35fc31c10bc872b41bc95ac9d1f1637d4d6bd2766fcdf5326dbe2de10",
+    "lean-sensei/value-stream-mapping/ls/content2.js": "0defbf22c20ab5c22c15afa4ae3dcc42213aff7a71036792dcb16f9821b15031",
+    "lean-sensei/value-stream-mapping/ls/content3.js": "1f4d4a7987cb28a6e19bd1db78ead0ebc04156660378c05b3897a666ab117882",
+    "lean-sensei/value-stream-mapping/ls/content1.js": "137f8c6bb56830dbd5a8d6e9dc20d3522c8a11ee4af332a59500e09fb946cbcf"
+  },
+  "courses": [
+    {
+      "slug": "5s-visual-management",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is 5S?"
+            },
+            {
+              "id": "1.2",
+              "title": "The five pillars"
+            },
+            {
+              "id": "1.3",
+              "title": "Why 5S matters"
+            },
+            {
+              "id": "1.4",
+              "title": "5S and Lean waste"
+            },
+            {
+              "id": "1.5",
+              "title": "5S versus housekeeping"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Seiri: Sort"
+            },
+            {
+              "id": "2.2",
+              "title": "Seiton: Set in order"
+            },
+            {
+              "id": "2.3",
+              "title": "Seiso: Shine"
+            },
+            {
+              "id": "2.4",
+              "title": "Seiketsu: Standardize"
+            },
+            {
+              "id": "2.5",
+              "title": "Shitsuke: Sustain"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "What is visual management?"
+            },
+            {
+              "id": "3.2",
+              "title": "Visual management versus visual control"
+            },
+            {
+              "id": "3.3",
+              "title": "Types of visual management"
+            },
+            {
+              "id": "3.4",
+              "title": "Designing effective visual controls"
+            },
+            {
+              "id": "3.5",
+              "title": "Normal versus abnormal"
+            },
+            {
+              "id": "3.6",
+              "title": "Visual performance management"
+            },
+            {
+              "id": "3.7",
+              "title": "Visual management and daily management"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "A tour of the simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Sort and set in order in the simulator"
+            },
+            {
+              "id": "4.3",
+              "title": "Shine, standardize and sustain in the simulator"
+            },
+            {
+              "id": "4.4",
+              "title": "The 5S audit tool"
+            },
+            {
+              "id": "4.5",
+              "title": "The visual management design studio"
+            },
+            {
+              "id": "4.6",
+              "title": "Workplace efficiency calculators"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Case A: steel manufacturing"
+            },
+            {
+              "id": "5.2",
+              "title": "Case B: maintenance workshop"
+            },
+            {
+              "id": "5.3",
+              "title": "Case C: warehouse"
+            },
+            {
+              "id": "5.4",
+              "title": "Case D: packaging operations"
+            },
+            {
+              "id": "5.5",
+              "title": "Case E: production control"
+            },
+            {
+              "id": "5.6",
+              "title": "What the cases can and cannot tell you"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Deployment, leadership and engagement"
+            },
+            {
+              "id": "6.2",
+              "title": "Audit consistency, maturity and sustaining"
+            },
+            {
+              "id": "6.3",
+              "title": "Autonomous maintenance, daily management and culture"
+            },
+            {
+              "id": "6.4",
+              "title": "Ownership, change and priorities"
+            },
+            {
+              "id": "6.5",
+              "title": "5S and safety, quality, productivity, morale and environment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "eight-wastes-and-flow",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "The three Ms: muda, mura and muri"
+            },
+            {
+              "id": "1.2",
+              "title": "Overproduction: the waste that creates the others"
+            },
+            {
+              "id": "1.3",
+              "title": "The eight wastes and what each looks like"
+            },
+            {
+              "id": "1.4",
+              "title": "Transportation and motion are not the same thing"
+            },
+            {
+              "id": "1.5",
+              "title": "River and rocks: why you lower WIP in steps"
+            },
+            {
+              "id": "1.6",
+              "title": "Seeing waste at the gemba"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Little's Law"
+            },
+            {
+              "id": "2.2",
+              "title": "What a WIP cap does to lead time"
+            },
+            {
+              "id": "2.3",
+              "title": "WIP needed for a target lead time"
+            },
+            {
+              "id": "2.4",
+              "title": "Value-added ratio"
+            },
+            {
+              "id": "2.5",
+              "title": "What the removed WIP is worth"
+            },
+            {
+              "id": "2.6",
+              "title": "Takt, load and overburden"
+            },
+            {
+              "id": "2.7",
+              "title": "Batches and the growing pile"
+            },
+            {
+              "id": "2.8",
+              "title": "Unevenness and the shared crane"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "Finding each waste with evidence"
+            },
+            {
+              "id": "3.2",
+              "title": "What you measure creates what you get"
+            },
+            {
+              "id": "3.3",
+              "title": "Misclassified waste"
+            },
+            {
+              "id": "3.4",
+              "title": "Lowering WIP in steps, with a stop rule"
+            },
+            {
+              "id": "3.5",
+              "title": "What a waste walk cannot tell you"
+            },
+            {
+              "id": "3.6",
+              "title": "Turning lead time into money without overclaiming"
+            },
+            {
+              "id": "3.7",
+              "title": "Stabilize, simplify, then automate"
+            },
+            {
+              "id": "3.8",
+              "title": "Applications in heavy industry"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Using the flow simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Reading the result and the Little check"
+            },
+            {
+              "id": "4.3",
+              "title": "Finding where the cap starts to cost output"
+            },
+            {
+              "id": "4.4",
+              "title": "What the simulator cannot show"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "How to work a case"
+            },
+            {
+              "id": "5.2",
+              "title": "Case A: the cutoff line bonus"
+            },
+            {
+              "id": "5.3",
+              "title": "Case B: crane double handling"
+            },
+            {
+              "id": "5.4",
+              "title": "Case C: the caster waits for ladles"
+            },
+            {
+              "id": "5.5",
+              "title": "Case D: tribal knowledge and sensors"
+            },
+            {
+              "id": "5.6",
+              "title": "Case E: gemba challenge, load and polish"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Definitions and boundaries"
+            },
+            {
+              "id": "6.2",
+              "title": "Variability and queues"
+            },
+            {
+              "id": "6.3",
+              "title": "Links to the other chapters"
+            },
+            {
+              "id": "6.4",
+              "title": "Measurement, decisions and limits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jidoka",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is Jidoka?"
+            },
+            {
+              "id": "1.2",
+              "title": "History and development"
+            },
+            {
+              "id": "1.3",
+              "title": "The two pillars of TPS"
+            },
+            {
+              "id": "1.4",
+              "title": "The four practical elements of Jidoka"
+            },
+            {
+              "id": "1.5",
+              "title": "Jidoka versus automation"
+            },
+            {
+              "id": "1.6",
+              "title": "Jidoka and Lean thinking"
+            },
+            {
+              "id": "1.7",
+              "title": "Practice: reading manufacturing situations"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Understanding abnormalities"
+            },
+            {
+              "id": "2.2",
+              "title": "Normal versus abnormal conditions"
+            },
+            {
+              "id": "2.3",
+              "title": "Detection at the source"
+            },
+            {
+              "id": "2.4",
+              "title": "Poka-Yoke"
+            },
+            {
+              "id": "2.5",
+              "title": "Quality at the source"
+            },
+            {
+              "id": "2.6",
+              "title": "Automated abnormality detection"
+            },
+            {
+              "id": "2.7",
+              "title": "Exercise: plan detection for a process"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "What is Andon?"
+            },
+            {
+              "id": "3.2",
+              "title": "Andon system components"
+            },
+            {
+              "id": "3.3",
+              "title": "Andon signal interpretation"
+            },
+            {
+              "id": "3.4",
+              "title": "Stop-the-line principles"
+            },
+            {
+              "id": "3.5",
+              "title": "The abnormality response process"
+            },
+            {
+              "id": "3.6",
+              "title": "Response time and escalation"
+            },
+            {
+              "id": "3.7",
+              "title": "Andon performance metrics"
+            },
+            {
+              "id": "3.8",
+              "title": "Andon response simulation"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "The Jidoka simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Reading the results: experiments to run"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Root-cause analysis workshop"
+            },
+            {
+              "id": "5.2",
+              "title": "Case A: Steel pipe, a welding-quality abnormality"
+            },
+            {
+              "id": "5.3",
+              "title": "Case B: Automotive assembly"
+            },
+            {
+              "id": "5.4",
+              "title": "Case C: Packaging operations"
+            },
+            {
+              "id": "5.5",
+              "title": "Case D: Steel processing"
+            },
+            {
+              "id": "5.6",
+              "title": "Case E: Automated manufacturing"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Designing Jidoka into production systems"
+            },
+            {
+              "id": "6.2",
+              "title": "Detection technology and its limits"
+            },
+            {
+              "id": "6.3",
+              "title": "Information systems: digital Andon, MES and traceability"
+            },
+            {
+              "id": "6.4",
+              "title": "Statistical monitoring, capability and error-proofing effectiveness"
+            },
+            {
+              "id": "6.5",
+              "title": "Jidoka and the numbers: TPM, OEE, FPY and cost of poor quality"
+            },
+            {
+              "id": "6.6",
+              "title": "Jidoka and the production system"
+            },
+            {
+              "id": "6.7",
+              "title": "Risk-based response and sustainable corrective action"
+            },
+            {
+              "id": "6.8",
+              "title": "Practice: metrics and system design"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "jishuken",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is Jishuken?"
+            },
+            {
+              "id": "1.2",
+              "title": "History: what is documented and what is not"
+            },
+            {
+              "id": "1.3",
+              "title": "Why Jishuken exists"
+            },
+            {
+              "id": "1.4",
+              "title": "Jishuken and kaizen"
+            },
+            {
+              "id": "1.5",
+              "title": "Jishuken and Toyota Kata"
+            },
+            {
+              "id": "1.6",
+              "title": "The Jishuken mindset"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "TPS philosophy"
+            },
+            {
+              "id": "2.2",
+              "title": "Just-in-Time"
+            },
+            {
+              "id": "2.3",
+              "title": "Jidoka"
+            },
+            {
+              "id": "2.4",
+              "title": "Standardized work"
+            },
+            {
+              "id": "2.5",
+              "title": "Takt time"
+            },
+            {
+              "id": "2.6",
+              "title": "Continuous flow"
+            },
+            {
+              "id": "2.7",
+              "title": "Pull systems"
+            },
+            {
+              "id": "2.8",
+              "title": "Kanban"
+            },
+            {
+              "id": "2.9",
+              "title": "Heijunka"
+            },
+            {
+              "id": "2.10",
+              "title": "Muda, mura and muri"
+            },
+            {
+              "id": "2.11",
+              "title": "Quality at the source"
+            },
+            {
+              "id": "2.12",
+              "title": "Respect for people"
+            },
+            {
+              "id": "2.13",
+              "title": "Visual management"
+            },
+            {
+              "id": "2.14",
+              "title": "Process stability"
+            },
+            {
+              "id": "2.15",
+              "title": "Continuous improvement"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "What is gemba?"
+            },
+            {
+              "id": "3.2",
+              "title": "Learning to see"
+            },
+            {
+              "id": "3.3",
+              "title": "Observation versus assumption"
+            },
+            {
+              "id": "3.4",
+              "title": "Standard versus actual"
+            },
+            {
+              "id": "3.5",
+              "title": "Process observation methods"
+            },
+            {
+              "id": "3.6",
+              "title": "Observation questions"
+            },
+            {
+              "id": "3.7",
+              "title": "Observation ethics and safety"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Understanding the problem"
+            },
+            {
+              "id": "4.2",
+              "title": "Problem breakdown"
+            },
+            {
+              "id": "4.3",
+              "title": "Root cause analysis"
+            },
+            {
+              "id": "4.4",
+              "title": "Scientific thinking"
+            },
+            {
+              "id": "4.5",
+              "title": "PDCA"
+            },
+            {
+              "id": "4.6",
+              "title": "A3 problem-solving"
+            },
+            {
+              "id": "4.7",
+              "title": "Experiment design"
+            },
+            {
+              "id": "4.8",
+              "title": "Countermeasure evaluation"
+            },
+            {
+              "id": "4.9",
+              "title": "Hansei: honest reflection"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Selecting a study theme"
+            },
+            {
+              "id": "5.2",
+              "title": "Defining the current condition"
+            },
+            {
+              "id": "5.3",
+              "title": "Establishing targets"
+            },
+            {
+              "id": "5.4",
+              "title": "Team formation"
+            },
+            {
+              "id": "5.5",
+              "title": "The study charter"
+            },
+            {
+              "id": "5.6",
+              "title": "Facilitator responsibilities"
+            },
+            {
+              "id": "5.7",
+              "title": "Participant responsibilities"
+            },
+            {
+              "id": "5.8",
+              "title": "Study execution: an illustrative sequence"
+            },
+            {
+              "id": "5.9",
+              "title": "Follow-up and repeated study"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "How the studio works"
+            },
+            {
+              "id": "6.2",
+              "title": "Observe and understand"
+            },
+            {
+              "id": "6.3",
+              "title": "Investigate and experiment"
+            },
+            {
+              "id": "6.4",
+              "title": "Evaluate, reflect and repeat"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "lessons": [
+            {
+              "id": "7.1",
+              "title": "Case 1: Steel pipe mill downtime"
+            },
+            {
+              "id": "7.2",
+              "title": "Case 2: Steel manufacturing scrap"
+            },
+            {
+              "id": "7.3",
+              "title": "Case 3: Alloy consumption optimisation"
+            },
+            {
+              "id": "7.4",
+              "title": "Case 4: Automotive assembly flow"
+            },
+            {
+              "id": "7.5",
+              "title": "Case 5: Packaging changeover reduction"
+            },
+            {
+              "id": "7.6",
+              "title": "Case 6: Maintenance reliability"
+            },
+            {
+              "id": "7.7",
+              "title": "Case 7: Warehouse material flow"
+            },
+            {
+              "id": "7.8",
+              "title": "Case 8: Production scheduling stability"
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "lessons": [
+            {
+              "id": "8.1",
+              "title": "Leadership participation and coaching"
+            },
+            {
+              "id": "8.2",
+              "title": "Questioning and respect"
+            },
+            {
+              "id": "8.3",
+              "title": "Independence and experimentation"
+            },
+            {
+              "id": "8.4",
+              "title": "Psychological safety and failed tests"
+            },
+            {
+              "id": "8.5",
+              "title": "Assumptions and capability"
+            },
+            {
+              "id": "8.6",
+              "title": "Reflection and Hansei"
+            },
+            {
+              "id": "8.7",
+              "title": "Toyota Kata and the Coaching Kata"
+            },
+            {
+              "id": "8.8",
+              "title": "Improvement Kata and leader standard work"
+            },
+            {
+              "id": "8.9",
+              "title": "Gemba leadership and team learning"
+            },
+            {
+              "id": "8.10",
+              "title": "Knowledge sharing and developing facilitators"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "lessons": [
+            {
+              "id": "9.1",
+              "title": "Cross-functional and cross-department learning"
+            },
+            {
+              "id": "9.2",
+              "title": "Suppliers and cross-company study groups"
+            },
+            {
+              "id": "9.3",
+              "title": "Complex systems and multi-process improvement"
+            },
+            {
+              "id": "9.4",
+              "title": "Flow and capacity constraints"
+            },
+            {
+              "id": "9.5",
+              "title": "Variability and mixed-model production"
+            },
+            {
+              "id": "9.6",
+              "title": "Equipment reliability and quality improvement"
+            },
+            {
+              "id": "9.7",
+              "title": "Standardized work and system waste"
+            },
+            {
+              "id": "9.8",
+              "title": "Knowledge transfer and yokoten"
+            },
+            {
+              "id": "9.9",
+              "title": "Advanced coaching and repeated cycles"
+            },
+            {
+              "id": "9.10",
+              "title": "Learning maturity and organizational capability"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "lessons": [
+            {
+              "id": "10.1",
+              "title": "Starting a program"
+            },
+            {
+              "id": "10.2",
+              "title": "Facilitators, themes and objectives"
+            },
+            {
+              "id": "10.3",
+              "title": "Governance, schedule and access"
+            },
+            {
+              "id": "10.4",
+              "title": "Safety, resources and measurement"
+            },
+            {
+              "id": "10.5",
+              "title": "Assessment, reflection and follow-up"
+            },
+            {
+              "id": "10.6",
+              "title": "Sharing, standardising and sustaining"
+            },
+            {
+              "id": "10.7",
+              "title": "Organizational learning, maturity and Kaizen"
+            },
+            {
+              "id": "10.8",
+              "title": "Daily management, strategy and coaches"
+            },
+            {
+              "id": "10.9",
+              "title": "Continuous improvement culture"
+            },
+            {
+              "id": "10.10",
+              "title": "Measuring learning and results, apart"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kaizen-and-sustainment",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What a kaizen event is and is not"
+            },
+            {
+              "id": "1.2",
+              "title": "The charter"
+            },
+            {
+              "id": "1.3",
+              "title": "The baseline from the system, and what an average hides"
+            },
+            {
+              "id": "1.4",
+              "title": "Video and the team"
+            },
+            {
+              "id": "1.5",
+              "title": "Pre-staged materials and weeks minus three to minus one"
+            },
+            {
+              "id": "1.6",
+              "title": "The five days"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Internal and external elements"
+            },
+            {
+              "id": "2.2",
+              "title": "Building the element list and finding the big elements"
+            },
+            {
+              "id": "2.3",
+              "title": "Convert internal to external"
+            },
+            {
+              "id": "2.4",
+              "title": "Streamline what remains internal"
+            },
+            {
+              "id": "2.5",
+              "title": "Parallelise with standard work"
+            },
+            {
+              "id": "2.6",
+              "title": "Trystorming, safety, and what the method does not touch"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "Changeover reduction"
+            },
+            {
+              "id": "3.2",
+              "title": "Capacity gained per year"
+            },
+            {
+              "id": "3.3",
+              "title": "Availability lift"
+            },
+            {
+              "id": "3.4",
+              "title": "Payback: constrained and unconstrained"
+            },
+            {
+              "id": "3.5",
+              "title": "Four kinds of benefit"
+            },
+            {
+              "id": "3.6",
+              "title": "What the numbers leave out"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Tour and rules of the studio"
+            },
+            {
+              "id": "4.2",
+              "title": "SMED conversion in the studio"
+            },
+            {
+              "id": "4.3",
+              "title": "Economics, both ways"
+            },
+            {
+              "id": "4.4",
+              "title": "Event week and the 85% rule"
+            },
+            {
+              "id": "4.5",
+              "title": "Sustainment over 26 weeks"
+            },
+            {
+              "id": "4.6",
+              "title": "Scenarios, export and what the model leaves out"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Case A: rolling mill stand 4 roll change"
+            },
+            {
+              "id": "5.2",
+              "title": "Case B: slitting line arbor and knife change"
+            },
+            {
+              "id": "5.3",
+              "title": "Case C: press line die change"
+            },
+            {
+              "id": "5.4",
+              "title": "Case D: packaging line format change"
+            },
+            {
+              "id": "5.5",
+              "title": "Case E: pipe mill size change"
+            },
+            {
+              "id": "5.6",
+              "title": "What the cases can and cannot tell you"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "The 30-60-90 day sustainment system"
+            },
+            {
+              "id": "6.2",
+              "title": "Sponsors, portfolios and report-outs"
+            },
+            {
+              "id": "6.3",
+              "title": "SMED and the other methods"
+            },
+            {
+              "id": "6.4",
+              "title": "People and safety"
+            },
+            {
+              "id": "6.5",
+              "title": "Keeping it: audits, tickets, standards and drift"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "line-balancing",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "Introduction to line balancing"
+            },
+            {
+              "id": "1.2",
+              "title": "Understanding production lines"
+            },
+            {
+              "id": "1.3",
+              "title": "Fundamental time concepts"
+            },
+            {
+              "id": "1.4",
+              "title": "Production constraints"
+            },
+            {
+              "id": "1.5",
+              "title": "Understanding workload imbalance"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Takt time"
+            },
+            {
+              "id": "2.2",
+              "title": "Total work content"
+            },
+            {
+              "id": "2.3",
+              "title": "Theoretical minimum number of workstations"
+            },
+            {
+              "id": "2.4",
+              "title": "Line efficiency"
+            },
+            {
+              "id": "2.5",
+              "title": "Balance delay"
+            },
+            {
+              "id": "2.6",
+              "title": "Workstation idle time"
+            },
+            {
+              "id": "2.7",
+              "title": "Total line idle time"
+            },
+            {
+              "id": "2.8",
+              "title": "Workstation utilization"
+            },
+            {
+              "id": "2.9",
+              "title": "Throughput"
+            },
+            {
+              "id": "2.10",
+              "title": "Smoothness index"
+            },
+            {
+              "id": "2.11",
+              "title": "Balance loss"
+            },
+            {
+              "id": "2.12",
+              "title": "Production capacity"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "Heuristic, feasible and optimal"
+            },
+            {
+              "id": "3.2",
+              "title": "Method 1: Largest Candidate Rule"
+            },
+            {
+              "id": "3.3",
+              "title": "Method 2: Ranked Positional Weight"
+            },
+            {
+              "id": "3.4",
+              "title": "Method 3: Kilbridge and Wester"
+            },
+            {
+              "id": "3.5",
+              "title": "Methods 4 and 5: Shortest and Longest Processing Time"
+            },
+            {
+              "id": "3.6",
+              "title": "Method 6: Trial and error"
+            },
+            {
+              "id": "3.7",
+              "title": "Method 7: Mathematical optimisation"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "The line balancing simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Twelve activities"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Case A: steel pipe manufacturing"
+            },
+            {
+              "id": "5.2",
+              "title": "Case B: automotive assembly"
+            },
+            {
+              "id": "5.3",
+              "title": "Case C: packaging line"
+            },
+            {
+              "id": "5.4",
+              "title": "Case D: steel processing operations"
+            },
+            {
+              "id": "5.5",
+              "title": "Case E: manual assembly line"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Mixed-model and multi-model lines"
+            },
+            {
+              "id": "6.2",
+              "title": "U-shaped assembly lines"
+            },
+            {
+              "id": "6.3",
+              "title": "Parallel stations and parallel lines"
+            },
+            {
+              "id": "6.4",
+              "title": "Operators: allocation, cross-training, sharing, splitting"
+            },
+            {
+              "id": "6.5",
+              "title": "Equipment, zoning, ergonomic and quality constraints"
+            },
+            {
+              "id": "6.6",
+              "title": "Changeover and variability"
+            },
+            {
+              "id": "6.7",
+              "title": "Bottleneck migration and the Theory of Constraints"
+            },
+            {
+              "id": "6.8",
+              "title": "Demand variability and dynamic balancing"
+            },
+            {
+              "id": "6.9",
+              "title": "Relationships to OEE, scheduling, standard work and improvement"
+            },
+            {
+              "id": "6.10",
+              "title": "Productivity, efficiency and cost"
+            },
+            {
+              "id": "6.11",
+              "title": "Simulation-based optimisation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "oee-ooe-and-teep",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What the three metrics are for"
+            },
+            {
+              "id": "1.2",
+              "title": "The time waterfall and the three denominators"
+            },
+            {
+              "id": "1.3",
+              "title": "Availability, performance and quality"
+            },
+            {
+              "id": "1.4",
+              "title": "The six big losses"
+            },
+            {
+              "id": "1.5",
+              "title": "Defect-free means first pass"
+            },
+            {
+              "id": "1.6",
+              "title": "Reading a quoted OEE figure"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Availability"
+            },
+            {
+              "id": "2.2",
+              "title": "Performance"
+            },
+            {
+              "id": "2.3",
+              "title": "Quality"
+            },
+            {
+              "id": "2.4",
+              "title": "OEE, two ways, and the proof they agree"
+            },
+            {
+              "id": "2.5",
+              "title": "OOE, utilization and TEEP"
+            },
+            {
+              "id": "2.6",
+              "title": "The full waterfall from a log"
+            },
+            {
+              "id": "2.7",
+              "title": "Availability from MTBF and MTTR, and OEE needed for demand"
+            },
+            {
+              "id": "2.8",
+              "title": "Averaging across machines, and the mistakes that catch people"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "Capturing loss data so every hour lands once"
+            },
+            {
+              "id": "3.2",
+              "title": "Minor stops and speed loss"
+            },
+            {
+              "id": "3.3",
+              "title": "The ideal rate and what happens when it is wrong"
+            },
+            {
+              "id": "3.4",
+              "title": "Quality loss and the first-pass rule at work"
+            },
+            {
+              "id": "3.5",
+              "title": "Ranking losses by hours"
+            },
+            {
+              "id": "3.6",
+              "title": "Gaming and the three-metric gap"
+            },
+            {
+              "id": "3.7",
+              "title": "Which metric for whom"
+            },
+            {
+              "id": "3.8",
+              "title": "Where OEE matters most in a flow"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Using the week simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Reading the waterfall and the check line"
+            },
+            {
+              "id": "4.3",
+              "title": "Experiments with levers"
+            },
+            {
+              "id": "4.4",
+              "title": "Randomness and what the simulator cannot show"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "How to work a case"
+            },
+            {
+              "id": "5.2",
+              "title": "Case A: the weekly baseline"
+            },
+            {
+              "id": "5.3",
+              "title": "Case B: the high-OEE, low-TEEP trap"
+            },
+            {
+              "id": "5.4",
+              "title": "Case C: sequence length and changeover time"
+            },
+            {
+              "id": "5.5",
+              "title": "Case D: a packaging line with hidden minor stops"
+            },
+            {
+              "id": "5.6",
+              "title": "Case E: gemba coaching challenge and the capital question"
+            },
+            {
+              "id": "5.7",
+              "title": "Setting the ideal rate when every job is different"
+            },
+            {
+              "id": "5.8",
+              "title": "Case F: a high-mix, low-volume machining cell"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Definitions and boundaries"
+            },
+            {
+              "id": "6.2",
+              "title": "OEE and other methods"
+            },
+            {
+              "id": "6.3",
+              "title": "Capacity and capital decisions"
+            },
+            {
+              "id": "6.4",
+              "title": "Measurement systems and behaviour"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pull-kanban-and-heijunka",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "Push and pull by what triggers production"
+            },
+            {
+              "id": "1.2",
+              "title": "Supermarkets and FIFO lanes"
+            },
+            {
+              "id": "1.3",
+              "title": "What pull does not do"
+            },
+            {
+              "id": "1.4",
+              "title": "WIP, lead time and throughput"
+            },
+            {
+              "id": "1.5",
+              "title": "Stock hides problems"
+            },
+            {
+              "id": "1.6",
+              "title": "Reading an idle machine"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Withdrawal and production kanban"
+            },
+            {
+              "id": "2.2",
+              "title": "Signal kanban"
+            },
+            {
+              "id": "2.3",
+              "title": "Two-bin and signals without cards"
+            },
+            {
+              "id": "2.4",
+              "title": "The six rules"
+            },
+            {
+              "id": "2.5",
+              "title": "Rule six: taking cards out"
+            },
+            {
+              "id": "2.6",
+              "title": "The water spider and the milk run"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "The sizing formula, derived"
+            },
+            {
+              "id": "3.2",
+              "title": "What moves the loop: lead time, container size and the rounding trap"
+            },
+            {
+              "id": "3.3",
+              "title": "Signal kanban and two-bin sizing"
+            },
+            {
+              "id": "3.4",
+              "title": "Pitch and the heijunka box"
+            },
+            {
+              "id": "3.5",
+              "title": "Levelled sequences and why SMED comes first"
+            },
+            {
+              "id": "3.6",
+              "title": "EPEI, FIFO lanes and days of cover"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Tour and rules of the simulator"
+            },
+            {
+              "id": "4.2",
+              "title": "Size a loop and test it"
+            },
+            {
+              "id": "4.3",
+              "title": "Push against pull"
+            },
+            {
+              "id": "4.4",
+              "title": "Tighten the loop"
+            },
+            {
+              "id": "4.5",
+              "title": "Heijunka and the changeover budget"
+            },
+            {
+              "id": "4.6",
+              "title": "Scenarios, export and what the model leaves out"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Case A: coil slitting supermarket"
+            },
+            {
+              "id": "5.2",
+              "title": "Case B: pipe coupling replenishment loops"
+            },
+            {
+              "id": "5.3",
+              "title": "Case C: high-mix switchgear assembly"
+            },
+            {
+              "id": "5.4",
+              "title": "Case D: multi-bay milk run"
+            },
+            {
+              "id": "5.5",
+              "title": "Case E: heijunka at a threading line"
+            },
+            {
+              "id": "5.6",
+              "title": "What the cases can and cannot tell you"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Deploying pull"
+            },
+            {
+              "id": "6.2",
+              "title": "Signals and systems"
+            },
+            {
+              "id": "6.3",
+              "title": "Connected methods, part one"
+            },
+            {
+              "id": "6.4",
+              "title": "Connected methods, part two"
+            },
+            {
+              "id": "6.5",
+              "title": "Keeping loops honest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "standard-work",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is standardized work?"
+            },
+            {
+              "id": "1.2",
+              "title": "Standardized work versus standard work"
+            },
+            {
+              "id": "1.3",
+              "title": "Standardized work, SOPs and the rest"
+            },
+            {
+              "id": "1.4",
+              "title": "The three elements of standardized work"
+            },
+            {
+              "id": "1.5",
+              "title": "Why standardized work matters"
+            },
+            {
+              "id": "1.6",
+              "title": "Standardized work and kaizen"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Work elements"
+            },
+            {
+              "id": "2.2",
+              "title": "Takt time"
+            },
+            {
+              "id": "2.3",
+              "title": "Cycle time"
+            },
+            {
+              "id": "2.4",
+              "title": "Time study methods"
+            },
+            {
+              "id": "2.5",
+              "title": "Time study analysis"
+            },
+            {
+              "id": "2.6",
+              "title": "Standard time"
+            },
+            {
+              "id": "2.7",
+              "title": "Operator work content"
+            },
+            {
+              "id": "2.8",
+              "title": "Machine and manual time"
+            },
+            {
+              "id": "2.9",
+              "title": "Workload balancing"
+            },
+            {
+              "id": "2.10",
+              "title": "Standard work-in-process"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "The production capacity sheet"
+            },
+            {
+              "id": "3.2",
+              "title": "The standardized work combination table"
+            },
+            {
+              "id": "3.3",
+              "title": "The standardized work chart"
+            },
+            {
+              "id": "3.4",
+              "title": "Job instruction and supporting documents"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "Studio tour and rules"
+            },
+            {
+              "id": "4.2",
+              "title": "Build a process and record a time study"
+            },
+            {
+              "id": "4.3",
+              "title": "Combination table and operator balance in the studio"
+            },
+            {
+              "id": "4.4",
+              "title": "Work chart and capacity sheet in the studio"
+            },
+            {
+              "id": "4.5",
+              "title": "Standard WIP, job instruction and documents"
+            },
+            {
+              "id": "4.6",
+              "title": "Compare methods, scenarios and improve a standard"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Case A: steel pipe manufacturing"
+            },
+            {
+              "id": "5.2",
+              "title": "Case B: maintenance workshop"
+            },
+            {
+              "id": "5.3",
+              "title": "Case C: automotive assembly"
+            },
+            {
+              "id": "5.4",
+              "title": "Case D: packaging line"
+            },
+            {
+              "id": "5.5",
+              "title": "Case E: steel processing"
+            },
+            {
+              "id": "5.6",
+              "title": "What the cases can and cannot tell you"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Production types"
+            },
+            {
+              "id": "6.2",
+              "title": "Machines and people"
+            },
+            {
+              "id": "6.3",
+              "title": "Method design: sequence, ergonomics, safety and quality"
+            },
+            {
+              "id": "6.4",
+              "title": "Links to jidoka, OEE, line balancing and 5S"
+            },
+            {
+              "id": "6.5",
+              "title": "Links to visual management, kaizen, TPM and TWI"
+            },
+            {
+              "id": "6.6",
+              "title": "The management system around the standard"
+            },
+            {
+              "id": "6.7",
+              "title": "Sustaining, digital tools, people and variable demand"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "theory-of-constraints",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is the Theory of Constraints?"
+            },
+            {
+              "id": "1.2",
+              "title": "History of TOC"
+            },
+            {
+              "id": "1.3",
+              "title": "The central principle"
+            },
+            {
+              "id": "1.4",
+              "title": "Types of constraints"
+            },
+            {
+              "id": "1.5",
+              "title": "Constraint versus bottleneck"
+            },
+            {
+              "id": "1.6",
+              "title": "Local versus global optimization"
+            },
+            {
+              "id": "1.7",
+              "title": "TOC and Lean manufacturing"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Understanding dependent events"
+            },
+            {
+              "id": "2.2",
+              "title": "Statistical fluctuations"
+            },
+            {
+              "id": "2.3",
+              "title": "Bottleneck identification"
+            },
+            {
+              "id": "2.4",
+              "title": "Capacity-constrained resources"
+            },
+            {
+              "id": "2.5",
+              "title": "Bottleneck migration"
+            },
+            {
+              "id": "2.6",
+              "title": "Capacity versus demand"
+            },
+            {
+              "id": "2.7",
+              "title": "Process variability"
+            },
+            {
+              "id": "2.8",
+              "title": "Little\u2019s law"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "The Five Focusing Steps"
+            },
+            {
+              "id": "3.2",
+              "title": "Step 1: Identify the constraint"
+            },
+            {
+              "id": "3.3",
+              "title": "Step 2: Exploit the constraint"
+            },
+            {
+              "id": "3.4",
+              "title": "Step 3: Subordinate everything else"
+            },
+            {
+              "id": "3.5",
+              "title": "Step 4: Elevate the constraint"
+            },
+            {
+              "id": "3.6",
+              "title": "Step 5: Repeat, and do not let inertia become the constraint"
+            },
+            {
+              "id": "3.7",
+              "title": "Five Focusing Steps game"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "What is Drum-Buffer-Rope?"
+            },
+            {
+              "id": "4.2",
+              "title": "Drum scheduling"
+            },
+            {
+              "id": "4.3",
+              "title": "Buffer design"
+            },
+            {
+              "id": "4.4",
+              "title": "The rope mechanism"
+            },
+            {
+              "id": "4.5",
+              "title": "Buffer management"
+            },
+            {
+              "id": "4.6",
+              "title": "Simplified Drum-Buffer-Rope"
+            },
+            {
+              "id": "4.7",
+              "title": "DBR versus kanban"
+            },
+            {
+              "id": "4.8",
+              "title": "DBR versus CONWIP"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.0",
+              "title": "Throughput, investment and operating expense"
+            },
+            {
+              "id": "5.1",
+              "title": "Throughput per constraint minute"
+            },
+            {
+              "id": "5.2",
+              "title": "Product mix optimization"
+            },
+            {
+              "id": "5.3",
+              "title": "Net profit"
+            },
+            {
+              "id": "5.4",
+              "title": "Return on investment"
+            },
+            {
+              "id": "5.5",
+              "title": "Cost accounting versus throughput accounting"
+            },
+            {
+              "id": "5.6",
+              "title": "Capital investment decisions"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Understanding systemic problems"
+            },
+            {
+              "id": "6.2",
+              "title": "Current Reality Tree"
+            },
+            {
+              "id": "6.3",
+              "title": "Evaporating Cloud"
+            },
+            {
+              "id": "6.4",
+              "title": "Future Reality Tree"
+            },
+            {
+              "id": "6.5",
+              "title": "Prerequisite Tree"
+            },
+            {
+              "id": "6.6",
+              "title": "Transition Tree"
+            },
+            {
+              "id": "6.7",
+              "title": "Negative branch reservations"
+            },
+            {
+              "id": "6.8",
+              "title": "TOC logical thinking"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "lessons": [
+            {
+              "id": "7.1",
+              "title": "The steel cell and the model"
+            },
+            {
+              "id": "7.2",
+              "title": "Mode A: uncontrolled production"
+            },
+            {
+              "id": "7.3",
+              "title": "Mode B: identify the constraint"
+            },
+            {
+              "id": "7.4",
+              "title": "Mode C: exploit the constraint"
+            },
+            {
+              "id": "7.5",
+              "title": "Mode D: subordinate the non-constraints"
+            },
+            {
+              "id": "7.6",
+              "title": "Mode E: Drum-Buffer-Rope"
+            },
+            {
+              "id": "7.7",
+              "title": "Mode F: elevate the constraint"
+            },
+            {
+              "id": "7.8",
+              "title": "Mode G: constraint migration"
+            },
+            {
+              "id": "7.9",
+              "title": "Mode H: compare strategies"
+            },
+            {
+              "id": "7.10",
+              "title": "The dashboard and your own data"
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "lessons": [
+            {
+              "id": "8.1",
+              "title": "Case 1: Steel pipe mill bottleneck"
+            },
+            {
+              "id": "8.2",
+              "title": "Case 2: Steel rolling mill capacity"
+            },
+            {
+              "id": "8.3",
+              "title": "Case 3: Steel processing and cutting"
+            },
+            {
+              "id": "8.4",
+              "title": "Case 4: Automotive assembly"
+            },
+            {
+              "id": "8.5",
+              "title": "Case 5: Packaging operations"
+            },
+            {
+              "id": "8.6",
+              "title": "Case 6: Maintenance resource constraints"
+            },
+            {
+              "id": "8.7",
+              "title": "Case 7: Warehouse and distribution"
+            },
+            {
+              "id": "8.8",
+              "title": "Case 8: Production scheduling"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "lessons": [
+            {
+              "id": "9.1",
+              "title": "Several constraints and moving constraints"
+            },
+            {
+              "id": "9.2",
+              "title": "Plant structures and environments"
+            },
+            {
+              "id": "9.3",
+              "title": "Supply chains, markets and policies"
+            },
+            {
+              "id": "9.4",
+              "title": "Projects and Critical Chain"
+            },
+            {
+              "id": "9.5",
+              "title": "Planning, demand and resilience"
+            },
+            {
+              "id": "9.6",
+              "title": "Beyond the factory"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "lessons": [
+            {
+              "id": "10.1",
+              "title": "TOC and the Lean toolkit"
+            },
+            {
+              "id": "10.2",
+              "title": "Daily management and constraint-focused improvement"
+            },
+            {
+              "id": "10.3",
+              "title": "Leadership, alignment and measures"
+            },
+            {
+              "id": "10.4",
+              "title": "Validation, dashboards and sustainability"
+            },
+            {
+              "id": "10.5",
+              "title": "Strategy and portfolio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "total-productive-maintenance",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is Total Productive Maintenance?"
+            },
+            {
+              "id": "1.2",
+              "title": "History of TPM"
+            },
+            {
+              "id": "1.3",
+              "title": "TPM philosophy"
+            },
+            {
+              "id": "1.4",
+              "title": "TPM versus traditional maintenance"
+            },
+            {
+              "id": "1.5",
+              "title": "TPM and the Toyota Production System"
+            },
+            {
+              "id": "1.6",
+              "title": "TPM and the equipment lifecycle"
+            },
+            {
+              "id": "1.7",
+              "title": "Activity: TPM in practice"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Understanding equipment losses"
+            },
+            {
+              "id": "2.2",
+              "title": "The Six Big Losses"
+            },
+            {
+              "id": "2.3",
+              "title": "Overall Equipment Effectiveness"
+            },
+            {
+              "id": "2.4",
+              "title": "OEE versus OOE versus TEEP"
+            },
+            {
+              "id": "2.5",
+              "title": "Mean time between failures"
+            },
+            {
+              "id": "2.6",
+              "title": "Mean time to repair"
+            },
+            {
+              "id": "2.7",
+              "title": "Failure rate"
+            },
+            {
+              "id": "2.8",
+              "title": "Equipment availability"
+            },
+            {
+              "id": "2.9",
+              "title": "Maintenance performance metrics"
+            },
+            {
+              "id": "2.10",
+              "title": "Calculator workshop"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "What is autonomous maintenance?"
+            },
+            {
+              "id": "3.2",
+              "title": "The seven steps of autonomous maintenance"
+            },
+            {
+              "id": "3.3",
+              "title": "Cleaning as inspection"
+            },
+            {
+              "id": "3.4",
+              "title": "Clean, inspect, lubricate, tighten (CILT)"
+            },
+            {
+              "id": "3.5",
+              "title": "Abnormality tagging"
+            },
+            {
+              "id": "3.6",
+              "title": "Operator inspection standards"
+            },
+            {
+              "id": "3.7",
+              "title": "Autonomous maintenance audits"
+            },
+            {
+              "id": "3.8",
+              "title": "Virtual machine: inspection and autonomous maintenance"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "What is planned maintenance?"
+            },
+            {
+              "id": "4.2",
+              "title": "Preventive maintenance"
+            },
+            {
+              "id": "4.3",
+              "title": "Predictive maintenance"
+            },
+            {
+              "id": "4.4",
+              "title": "Condition-based maintenance"
+            },
+            {
+              "id": "4.5",
+              "title": "Corrective maintenance"
+            },
+            {
+              "id": "4.6",
+              "title": "Run to failure as a deliberate strategy"
+            },
+            {
+              "id": "4.7",
+              "title": "Maintenance criticality analysis"
+            },
+            {
+              "id": "4.8",
+              "title": "Failure modes and effects analysis (FMEA)"
+            },
+            {
+              "id": "4.9",
+              "title": "Reliability-centred maintenance (RCM)"
+            },
+            {
+              "id": "4.10",
+              "title": "Maintenance planning"
+            },
+            {
+              "id": "4.11",
+              "title": "Maintenance scheduling"
+            },
+            {
+              "id": "4.12",
+              "title": "Spare parts management"
+            },
+            {
+              "id": "4.13",
+              "title": "Maintenance Planning Studio"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.0",
+              "title": "The TPM house"
+            },
+            {
+              "id": "5.1",
+              "title": "Pillar 1: Focused improvement"
+            },
+            {
+              "id": "5.2",
+              "title": "Pillar 2: Autonomous maintenance"
+            },
+            {
+              "id": "5.3",
+              "title": "Pillar 3: Planned maintenance"
+            },
+            {
+              "id": "5.4",
+              "title": "Pillar 4: Quality maintenance"
+            },
+            {
+              "id": "5.5",
+              "title": "Pillar 5: Early equipment management"
+            },
+            {
+              "id": "5.6",
+              "title": "Pillar 6: Education and training"
+            },
+            {
+              "id": "5.7",
+              "title": "Pillar 7: Safety, health and environment"
+            },
+            {
+              "id": "5.8",
+              "title": "Pillar 8: Office TPM"
+            },
+            {
+              "id": "5.9",
+              "title": "Activity: match the problem to the pillar"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Equipment loss analysis"
+            },
+            {
+              "id": "6.2",
+              "title": "Pareto analysis"
+            },
+            {
+              "id": "6.3",
+              "title": "5 whys"
+            },
+            {
+              "id": "6.4",
+              "title": "Fishbone (cause and effect) diagram"
+            },
+            {
+              "id": "6.5",
+              "title": "Root cause failure analysis (RCFA)"
+            },
+            {
+              "id": "6.6",
+              "title": "FMEA in focused improvement"
+            },
+            {
+              "id": "6.7",
+              "title": "Chronic versus sporadic losses"
+            },
+            {
+              "id": "6.8",
+              "title": "Bad actor equipment"
+            },
+            {
+              "id": "6.9",
+              "title": "Repeat failure elimination"
+            },
+            {
+              "id": "6.10",
+              "title": "Countermeasure validation"
+            },
+            {
+              "id": "6.11",
+              "title": "Standardization"
+            },
+            {
+              "id": "6.12",
+              "title": "Sustainability"
+            },
+            {
+              "id": "6.13",
+              "title": "Failure Investigation Studio"
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "lessons": [
+            {
+              "id": "7.1",
+              "title": "Tube Mill 2 and the model"
+            },
+            {
+              "id": "7.2",
+              "title": "Mode A: baseline operation"
+            },
+            {
+              "id": "7.3",
+              "title": "Mode B: equipment inspection"
+            },
+            {
+              "id": "7.4",
+              "title": "Mode C: autonomous maintenance"
+            },
+            {
+              "id": "7.5",
+              "title": "Mode D: planned maintenance"
+            },
+            {
+              "id": "7.6",
+              "title": "Mode E: failure analysis"
+            },
+            {
+              "id": "7.7",
+              "title": "Mode F: maintenance strategy"
+            },
+            {
+              "id": "7.8",
+              "title": "Mode G: performance comparison"
+            },
+            {
+              "id": "7.9",
+              "title": "Difficulty, saving and accessibility"
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "lessons": [
+            {
+              "id": "8.1",
+              "title": "Case 1: Steel pipe mill equipment reliability"
+            },
+            {
+              "id": "8.2",
+              "title": "Case 2: Steel rolling mill downtime"
+            },
+            {
+              "id": "8.3",
+              "title": "Case 3: Industrial gearbox failures"
+            },
+            {
+              "id": "8.4",
+              "title": "Case 4: Hydraulic system reliability"
+            },
+            {
+              "id": "8.5",
+              "title": "Case 5: Automotive assembly equipment"
+            },
+            {
+              "id": "8.6",
+              "title": "Case 6: Packaging line maintenance"
+            },
+            {
+              "id": "8.7",
+              "title": "Case 7: Warehouse conveyor reliability"
+            },
+            {
+              "id": "8.8",
+              "title": "Case 8: Industrial motor maintenance"
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "lessons": [
+            {
+              "id": "9.1",
+              "title": "Strategy selection and condition monitoring"
+            },
+            {
+              "id": "9.2",
+              "title": "Optimization and planning"
+            },
+            {
+              "id": "9.3",
+              "title": "Digital maintenance and governance"
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "lessons": [
+            {
+              "id": "10.1",
+              "title": "Strategy and leadership"
+            },
+            {
+              "id": "10.2",
+              "title": "Ownership and governance"
+            },
+            {
+              "id": "10.3",
+              "title": "Baseline, targets and rollout"
+            },
+            {
+              "id": "10.4",
+              "title": "Improvement, audits and benefits"
+            },
+            {
+              "id": "10.5",
+              "title": "Standardize, sustain and spread"
+            },
+            {
+              "id": "10.6",
+              "title": "TPM Deployment Planner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "value-stream-mapping",
+      "levels": [
+        {
+          "level": 1,
+          "lessons": [
+            {
+              "id": "1.1",
+              "title": "What is value stream mapping?"
+            },
+            {
+              "id": "1.2",
+              "title": "Understanding value"
+            },
+            {
+              "id": "1.3",
+              "title": "The eight wastes"
+            },
+            {
+              "id": "1.4",
+              "title": "Understanding value streams"
+            },
+            {
+              "id": "1.5",
+              "title": "Product family selection"
+            },
+            {
+              "id": "1.6",
+              "title": "VSM against other lean tools"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "lessons": [
+            {
+              "id": "2.1",
+              "title": "Standard VSM symbols"
+            },
+            {
+              "id": "2.2",
+              "title": "Data collection"
+            },
+            {
+              "id": "2.3",
+              "title": "Takt time"
+            },
+            {
+              "id": "2.4",
+              "title": "Cycle time"
+            },
+            {
+              "id": "2.5",
+              "title": "Inventory days"
+            },
+            {
+              "id": "2.6",
+              "title": "Production lead time"
+            },
+            {
+              "id": "2.7",
+              "title": "Total processing time"
+            },
+            {
+              "id": "2.8",
+              "title": "Process cycle efficiency"
+            },
+            {
+              "id": "2.9",
+              "title": "Capacity and bottlenecks"
+            },
+            {
+              "id": "2.10",
+              "title": "Flow performance and Little's Law"
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "lessons": [
+            {
+              "id": "3.1",
+              "title": "Selecting the value stream"
+            },
+            {
+              "id": "3.2",
+              "title": "Gemba observation"
+            },
+            {
+              "id": "3.3",
+              "title": "Customer and supplier information"
+            },
+            {
+              "id": "3.4",
+              "title": "Mapping material flow"
+            },
+            {
+              "id": "3.5",
+              "title": "Mapping information flow"
+            },
+            {
+              "id": "3.6",
+              "title": "Process data boxes"
+            },
+            {
+              "id": "3.7",
+              "title": "Constructing the timeline"
+            },
+            {
+              "id": "3.8",
+              "title": "Identifying problems"
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "lessons": [
+            {
+              "id": "4.1",
+              "title": "A tour of the studio"
+            },
+            {
+              "id": "4.2",
+              "title": "Building a current-state map in the studio"
+            },
+            {
+              "id": "4.3",
+              "title": "Checks, measured values and calculated estimates"
+            },
+            {
+              "id": "4.4",
+              "title": "Future-state versions and comparison"
+            },
+            {
+              "id": "4.5",
+              "title": "Simulation: what it does and what it cannot tell you"
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "lessons": [
+            {
+              "id": "5.1",
+              "title": "Understanding future-state mapping"
+            },
+            {
+              "id": "5.2",
+              "title": "Producing to takt time"
+            },
+            {
+              "id": "5.3",
+              "title": "Continuous flow"
+            },
+            {
+              "id": "5.4",
+              "title": "Supermarket pull systems"
+            },
+            {
+              "id": "5.5",
+              "title": "FIFO lanes"
+            },
+            {
+              "id": "5.6",
+              "title": "The pacemaker process"
+            },
+            {
+              "id": "5.7",
+              "title": "Production levelling"
+            },
+            {
+              "id": "5.8",
+              "title": "Kaizen bursts"
+            },
+            {
+              "id": "5.9",
+              "title": "Case A: steel pipe manufacturing"
+            },
+            {
+              "id": "5.10",
+              "title": "Case B: automotive assembly"
+            },
+            {
+              "id": "5.11",
+              "title": "Case C: packaging operations"
+            },
+            {
+              "id": "5.12",
+              "title": "Case D: steel processing"
+            },
+            {
+              "id": "5.13",
+              "title": "Case E: warehouse and distribution"
+            },
+            {
+              "id": "5.14",
+              "title": "From the future-state map to a plan"
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "lessons": [
+            {
+              "id": "6.1",
+              "title": "Product and demand environments"
+            },
+            {
+              "id": "6.2",
+              "title": "Order environments and supply"
+            },
+            {
+              "id": "6.3",
+              "title": "Constraints, inventory and pull design"
+            },
+            {
+              "id": "6.4",
+              "title": "Levelling, changeovers and stability"
+            },
+            {
+              "id": "6.5",
+              "title": "Simulation, cost and governance"
+            },
+            {
+              "id": "6.6",
+              "title": "VSM and the other lean methods"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

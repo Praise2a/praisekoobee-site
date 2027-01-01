@@ -1,0 +1,1 @@
+PASS: all 45 challenge x difficulty configurations deterministic, advance actual engine 12 hours, valid scoring and budget-failure terminal adjudication.

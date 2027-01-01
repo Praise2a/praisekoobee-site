@@ -1,0 +1,1 @@
+24 methods matched independent references; zero-effect F tests and invalid-input/zero-variance guards passed.

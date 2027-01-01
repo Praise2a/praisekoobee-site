@@ -206,3 +206,7 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .wf-b3-fb{min-height:1.4em;margin:6px 0}
 .wf-b3-leg i{display:inline-block;width:12px;height:12px;margin:0 4px 0 12px;vertical-align:-1px;border:1px solid #0006}.wf-b3-leg i:first-child{margin-left:0}
 @media (max-width:560px){.wf-b3-view{aspect-ratio:4/3;min-height:240px}}
+
+/* R7: the 3D inset is a dark surface in both themes; its fallback message
+   must remain readable when the surrounding course is light. */
+html:root .wf-b3-view>.jd-sub{color:#e8e2d6}

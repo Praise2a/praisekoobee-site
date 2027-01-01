@@ -195,3 +195,6 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (max-width:640px){
   #lb-main .lb-l3-chart .ls3d-bline span{left:auto;right:0;transform:none;text-align:right}
 }
+
+/* R7: fallback message sits on a dark 3D panel in either theme. */
+html:root .lb-l3-view>.lb-sub{color:#e8e2d6}

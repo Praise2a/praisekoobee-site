@@ -1,0 +1,5 @@
+Current 25/26 + actual mark -> unlocked; 1800×1200 PNG and print image generated; exam records byte-identical; existing legacy answers, grades, history preserved (normal visit updates timestamp/lab draft).
+Actual unmark -> certificate locked, current zero retained.
+Late legacy restore migrated missing 26 entries once; explicit unmark remains zero across reload despite retained completed legacy evidence; re-mark restores certificate.
+Undated legacy completion remains earned; sentinel 1 preserves completion without fabricating date.
+All four independent belt eligibility counts confirmed in synthetic current stores; each unlocks alone with released lesson marks.

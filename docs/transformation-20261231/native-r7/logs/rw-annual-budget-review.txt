@@ -1,0 +1,2 @@
+Annual renewals, late approval, year-boundary attribution, historical month shares, overrun, transfer amendments, financial balancing and legacy migration PASS
+Accounting period income, opening/closing cash continuity, no double counting, balance/trial reconciliation and coverage PASS

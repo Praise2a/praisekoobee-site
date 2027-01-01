@@ -78,6 +78,6 @@ with sync_playwright() as p:
  page.goto(base+'/lean-games/takt-time-challenge/',wait_until='domcontentloaded')
  assert page.locator('.pk-nav-grouped').count()==0
  ctx.close();browser.close()
-with (ROOT/'docs/transformation-20261231/navigation-r6.csv').open('w',newline='') as f:
+with Path(__import__('os').environ.get('PK_NAV_RESULT_PATH',str(ROOT/'docs/transformation-20261231/navigation-r6.csv'))).open('w',newline='') as f:
  w=csv.writer(f,lineterminator='\n');w.writerow(['theme','width','route','compact','content-overflow','nav-fit']);w.writerows(results)
 print(len(results),'responsive nav checks verified')

@@ -1,0 +1,84 @@
+id,url,rendered_heading,result
+gl:visual-management,/library/glossary/#/term/visual-management,Visual Management,pass
+gl:daily-management-system,/library/glossary/#/term/daily-management-system,Daily Management System,pass
+gl:5s,/library/glossary/#/term/5s,5S,pass
+gl:material-flow,/library/glossary/#/term/material-flow,Material Flow,pass
+gl:kaizen-sustainability-audits,/library/glossary/#/term/kaizen-sustainability-audits,Kaizen Sustainability Audits,pass
+gl:autonomous-maintenance,/library/glossary/#/term/autonomous-maintenance,Autonomous Maintenance,pass
+gl:eight-wastes,/library/glossary/#/term/eight-wastes,Eight Wastes,pass
+gl:littles-law,/library/glossary/#/term/littles-law,Little's Law,pass
+gl:pce,/library/glossary/#/term/pce,Process Cycle Efficiency,pass
+gl:continuous-flow,/library/glossary/#/term/continuous-flow,Continuous Flow,pass
+gl:check-sheets,/library/glossary/#/term/check-sheets,Check Sheets,pass
+gl:jidoka,/library/glossary/#/term/jidoka,Jidoka,pass
+gl:toyota-production-system,/library/glossary/#/term/toyota-production-system,Toyota Production System,pass
+gl:jit,/library/glossary/#/term/jit,Just-in-Time,pass
+gl:poka-yoke,/library/glossary/#/term/poka-yoke,Poka-Yoke,pass
+gl:root-cause-analysis,/library/glossary/#/term/root-cause-analysis,Root Cause Analysis,pass
+gl:oee,/library/glossary/#/term/oee,Overall Equipment Effectiveness,pass
+gl:jishuken,/library/glossary/#/term/jishuken,Jishuken,pass
+gl:toyota-kata,/library/glossary/#/term/toyota-kata,Toyota Kata,pass
+gl:hansei,/library/glossary/#/term/hansei,Hansei,pass
+gl:standardized-work,/library/glossary/#/term/standardized-work,Standardized Work,pass
+gl:takt-time,/library/glossary/#/term/takt-time,Takt Time,pass
+gl:pull-production,/library/glossary/#/term/pull-production,Pull Production,pass
+gl:kanban,/library/glossary/#/term/kanban,Kanban,pass
+gl:heijunka,/library/glossary/#/term/heijunka,Heijunka,pass
+gl:kaizen-events,/library/glossary/#/term/kaizen-events,Kaizen Events,pass
+gl:pdca,/library/glossary/#/term/pdca,PDCA,pass
+gl:a3-problem-solving,/library/glossary/#/term/a3-problem-solving,A3 Problem-Solving,pass
+gl:smed,/library/glossary/#/term/smed,Single-Minute Exchange of Die (SMED),pass
+gl:coaching-kata,/library/glossary/#/term/coaching-kata,Coaching Kata,pass
+gl:root-cause-verification,/library/glossary/#/term/root-cause-verification,Root Cause Verification,pass
+gl:gemba-coaching,/library/glossary/#/term/gemba-coaching,Gemba Coaching,pass
+gl:organizational-learning,/library/glossary/#/term/organizational-learning,Organizational Learning,pass
+gl:cross-functional-teams,/library/glossary/#/term/cross-functional-teams,Cross-Functional Teams,pass
+gl:lean-maturity-assessment,/library/glossary/#/term/lean-maturity-assessment,Lean Maturity Assessment,pass
+gl:line-balancing,/library/glossary/#/term/line-balancing,Line Balancing,pass
+gl:time-studies,/library/glossary/#/term/time-studies,Time Studies,pass
+gl:cycle-time,/library/glossary/#/term/cycle-time,Cycle Time,pass
+gl:bottleneck-analysis,/library/glossary/#/term/bottleneck-analysis,Bottleneck Analysis,pass
+gl:six-big-losses,/library/glossary/#/term/six-big-losses,Six Big Losses,pass
+gl:fpy,/library/glossary/#/term/fpy,First-Pass Yield (FPY),pass
+gl:fifo-lanes,/library/glossary/#/term/fifo-lanes,FIFO Lanes,pass
+gl:pitch,/library/glossary/#/term/pitch,Production Pitch,pass
+gl:epei,/library/glossary/#/term/epei,EPEI (Every Part Every Interval),pass
+gl:production-capacity-sheet,/library/glossary/#/term/production-capacity-sheet,Production Capacity Sheet,pass
+gl:combination-table,/library/glossary/#/term/combination-table,Standardized Work Combination Table,pass
+gl:standardized-work-chart,/library/glossary/#/term/standardized-work-chart,Standardized Work Chart,pass
+gl:twi-job-instruction,/library/glossary/#/term/twi-job-instruction,TWI Job Instruction,pass
+gl:toc,/library/glossary/#/term/toc,Theory of Constraints,pass
+gl:drum-buffer-rope,/library/glossary/#/term/drum-buffer-rope,Drum-Buffer-Rope,pass
+gl:conwip,/library/glossary/#/term/conwip,CONWIP,pass
+gl:tpm,/library/glossary/#/term/tpm,Total Productive Maintenance (TPM),pass
+gl:mtbf,/library/glossary/#/term/mtbf,Mean Time Between Failures (MTBF),pass
+gl:mttr,/library/glossary/#/term/mttr,Mean Time to Repair (MTTR),pass
+gl:equipment-condition-monitoring,/library/glossary/#/term/equipment-condition-monitoring,Equipment Condition Monitoring,pass
+gl:value-stream-mapping,/library/glossary/#/term/value-stream-mapping,Value Stream Mapping,pass
+gl:pacemaker-process,/library/glossary/#/term/pacemaker-process,Pacemaker Process,pass
+metric:5s-audit-score,/library/industry-metrics/#/kpi/5s-audit-score,5S Audit Score,pass
+metric:inventory-turnover,/library/industry-metrics/#/kpi/inventory-turnover,Inventory Turnover,pass
+metric:wip,/library/industry-metrics/#/kpi/wip,Work in Process (WIP),pass
+metric:process-cycle-efficiency,/library/industry-metrics/#/kpi/process-cycle-efficiency,Process Cycle Efficiency (PCE),pass
+metric:lead-time,/library/industry-metrics/#/kpi/lead-time,Lead Time,pass
+metric:scrap-rate,/library/industry-metrics/#/kpi/scrap-rate,Scrap Rate,pass
+metric:oee,/library/industry-metrics/#/kpi/oee,Overall Equipment Effectiveness (OEE),pass
+metric:takt-time,/library/industry-metrics/#/kpi/takt-time,Takt Time,pass
+metric:changeover-time,/library/industry-metrics/#/kpi/changeover-time,Changeover Time,pass
+metric:throughput,/library/industry-metrics/#/kpi/throughput,Throughput,pass
+metric:capacity-utilization,/library/industry-metrics/#/kpi/capacity-utilization,Capacity Utilization,pass
+metric:equipment-availability,/library/industry-metrics/#/kpi/equipment-availability,Equipment Availability,pass
+metric:payback-period,/library/industry-metrics/#/kpi/payback-period,Payback Period,pass
+metric:roi,/library/industry-metrics/#/kpi/roi,Return on Investment (ROI),pass
+metric:line-balance-efficiency,/library/industry-metrics/#/kpi/line-balance-efficiency,Line Balance Efficiency,pass
+metric:cycle-time,/library/industry-metrics/#/kpi/cycle-time,Cycle Time,pass
+metric:bottleneck-utilization,/library/industry-metrics/#/kpi/bottleneck-utilization,Bottleneck Utilization,pass
+metric:schedule-adherence,/library/industry-metrics/#/kpi/schedule-adherence,Schedule Adherence,pass
+metric:labour-productivity,/library/industry-metrics/#/kpi/labour-productivity,Labour Productivity,pass
+metric:ooe,/library/industry-metrics/#/kpi/ooe,Overall Operations Effectiveness (OOE),pass
+metric:teep,/library/industry-metrics/#/kpi/teep,Total Effective Equipment Performance (TEEP),pass
+metric:first-pass-yield,/library/industry-metrics/#/kpi/first-pass-yield,First Pass Yield (FPY),pass
+metric:mtbf,/library/industry-metrics/#/kpi/mtbf,Mean Time Between Failures (MTBF),pass
+metric:mttr,/library/industry-metrics/#/kpi/mttr,Mean Time to Repair (MTTR),pass
+metric:inherent-availability,/library/industry-metrics/#/kpi/inherent-availability,Inherent Availability (Ai),pass
+metric:maintenance-schedule-compliance,/library/industry-metrics/#/kpi/maintenance-schedule-compliance,Maintenance Schedule Compliance,pass

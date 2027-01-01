@@ -1,0 +1,1 @@
+Full reading round trip, event archive, exact opening benchmark and noncumulative annual appraisals passed

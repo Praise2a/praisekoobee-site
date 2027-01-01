@@ -1,0 +1,4 @@
+role,file,width,height,bytes,sha256
+original,praise-koobee-portrait-3.jpg,720,901,80303,8d8007aaa385426c9edef22f8946fa3fb5295ce23d210cb8c806d49b661d1cb2
+resize-only derivative,praise-koobee-portrait-3-240.jpg,240,300,13077,b413c17ff20105def41541672a99537dd1d28fc548ec9168fdae0025918630fd
+resize-only derivative,praise-koobee-portrait-3-480.jpg,480,601,43687,e22ebb4245560a14a3538ec950c2636121979db2c4cd909c9ed049e36e1541ff

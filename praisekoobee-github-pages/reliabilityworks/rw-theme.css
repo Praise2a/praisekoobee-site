@@ -199,3 +199,7 @@ html body.rw-app .rw-loading-nav{display:block;min-height:37px;padding:8px 10px;
 @media(max-width:480px){
  html body.rw-app main>header #clock{flex-basis:100%}
 }
+
+/* R7: facility condition is on a deliberately dark stage in both modes.
+   Preserve the existing FAILED state red indicator. */
+html body.rw-app #plant .facility-condition:not([data-status="FAILED"]) b{color:var(--rw-stage-accent,#e0c786)}

@@ -1,0 +1,99 @@
+lesson_id,check,recomputed,published_or_reference,tolerance,status,source
+yellow.iii-a.centre-and-spread,product 1 mean,41.63571428571429,41.6,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iii-a.centre-and-spread,product 2 mean,31.12142857142857,31.1,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iii-a.centre-and-spread,product 1 sample SD,1.4840729522070444,1.5,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iii-a.centre-and-spread,product 2 sample SD,3.3377050087260143,3.3,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iii-a.centre-and-spread,pooled mean,36.378571428571426,36.4,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iii-a.centre-and-spread,pooled sample SD,5.923297201344006,5.9,0.051,PASS,Mill speed workbook 14 values per product
+yellow.iv-f.correlation-and-regression,OLS slope,0.10196196384538023,0.102,0.0005,PASS,yellow-speed-rejects.csv
+yellow.iv-f.correlation-and-regression,OLS intercept,-2.103065550289319,-2.1,0.005,PASS,yellow-speed-rejects.csv
+yellow.iv-f.correlation-and-regression,coefficient of determination,0.531855081374937,0.53,0.005,PASS,yellow-speed-rejects.csv
+green.iv-a.correlation-and-regression,OLS slope,0.06070085294419894,0.061,0.0005,PASS,green-speed-rejects.csv
+green.iv-a.correlation-and-regression,OLS intercept,-2.908957969376219,-2.91,0.005,PASS,green-speed-rejects.csv
+green.iv-a.correlation-and-regression,coefficient of determination,0.657599500714296,0.66,0.005,PASS,green-speed-rejects.csv
+green.iv-a.correlation-and-regression,prediction at 90 m/min,2.554118795601686,2.55,0.005,PASS,green-speed-rejects.csv; note unrounded calculation
+black.vi-a.relationships-between-variables,OLS slope,0.01089314936430379,0.0109,5e-05,PASS,black-speed-thickness.csv
+black.vi-a.relationships-between-variables,OLS intercept,2.086890284110308,2.087,0.0005,PASS,black-speed-thickness.csv
+black.vi-a.relationships-between-variables,coefficient of determination,0.9395663282029764,0.94,0.005,PASS,black-speed-thickness.csv
+black.vi-a.relationships-between-variables,prediction at speed 75,2.9038764864330924,2.904,0.001,PASS,black-speed-thickness.csv
+black.vi-a.relationships-between-variables,95% mean interval half width,0.019730915380208085,0.0197,0.0002,PASS,black-speed-thickness.csv
+black.vi-a.relationships-between-variables,95% individual prediction interval half width,0.10573915125482417,0.1057,0.0002,PASS,black-speed-thickness.csv
+green.vi-a.build-and-read-a-control-chart,grand mean,499.8359999999999,499.84,0.006,PASS,"first 20 of 25 raw subgroups, n=5"
+green.vi-a.build-and-read-a-control-chart,mean range,4.315000000000003,4.32,0.006,PASS,"first 20 of 25 raw subgroups, n=5"
+green.vi-a.build-and-read-a-control-chart,Xbar LCL,497.3462449999999,497.35,0.006,PASS,"first 20 of 25 raw subgroups, n=5"
+green.vi-a.build-and-read-a-control-chart,Xbar UCL,502.3257549999999,502.33,0.006,PASS,"first 20 of 25 raw subgroups, n=5"
+green.vi-a.build-and-read-a-control-chart,R UCL,9.121910000000005,9.12,0.006,PASS,"first 20 of 25 raw subgroups, n=5"
+green.vi-a.build-and-read-a-control-chart,out-of-baseline-limit subgroups,3.0,3.0,0,PASS,fixed 20-row baseline
+green.vi-a.charts-for-counts-and-proportions,pooled p-bar,0.05382224984462399,0.054,0.0005,PASS,20 raw workbook count pairs
+green.vi-a.charts-for-counts-and-proportions,day14 reject proportion,0.0989010989010989,0.099,0.0005,PASS,45 of 455
+green.vi-a.charts-for-counts-and-proportions,out-of-limit high day (one-based),14.0,14.0,0,PASS,variable denominators
+green.iii-e.can-the-gauge-be-trusted,repeatability variance,0.019283333333329898,0.0193,6e-05,PASS,balanced crossed 10 parts × 3 appraisers × 2 trials
+green.iii-e.can-the-gauge-be-trusted,reproducibility variance,0.019713333333350055,0.0197,6e-05,PASS,balanced crossed 10 parts × 3 appraisers × 2 trials
+green.iii-e.can-the-gauge-be-trusted,total gage variance,0.038996666666679954,0.039,6e-05,PASS,balanced crossed 10 parts × 3 appraisers × 2 trials
+green.iii-e.can-the-gauge-be-trusted,part to part variance,1.0659323148148243,1.0659,6e-05,PASS,balanced crossed 10 parts × 3 appraisers × 2 trials
+green.iii-e.can-the-gauge-be-trusted,gage % study variation,18.78652958000754,18.8,0.051,PASS,balanced crossed 10 parts × 3 appraisers × 2 trials
+black.vii.interaction,entry method F,36.90944881889763,36.91,0.006,PASS,24 balanced pilot runs from displayed table
+black.vii.interaction,shift F,119.58661417322831,119.59,0.006,PASS,24 balanced pilot runs from displayed table
+black.vii.interaction,interaction F,13.287401574803162,13.29,0.006,PASS,24 balanced pilot runs from displayed table
+black.vii.interaction,interaction p,0.0016100376176112713,0.0016,6e-05,PASS,"F(1,20)"
+yellow.i-c.who-does-what,team cost,17550.0,17550.0,0.001,PASS,Step 1 role-hours evidence
+yellow.i-c.who-does-what,overtime value,71136.0,71136.0,0.001,PASS,"13 Saturdays; 12 people; 8h, $38, 1.5x"
+yellow.i-d.teams-and-how-they-develop,meeting cost,780.0,780.0,0,PASS,"8 people, 1.5h, $65"
+yellow.i-d.teams-and-how-they-develop,4 wasted meetings,3120.0,3120.0,0,PASS,4 meetings
+yellow.i-d.deciding-together,top idea vote share,21.875,21.9,0.051,PASS,7 of 32 votes
+yellow.ii-a.choosing-projects-and-people,weighted project 1,8.450000000000001,8.45,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-a.choosing-projects-and-people,weighted project 2,7.55,7.55,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-a.choosing-projects-and-people,weighted project 3,6.199999999999999,6.2,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-a.choosing-projects-and-people,weighted project 4,6.75,6.75,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-a.choosing-projects-and-people,weighted project 5,3.8499999999999996,3.85,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-a.choosing-projects-and-people,weighted project 6,3.3,3.3,0.001,PASS,Lesson candidate scoring matrix
+yellow.ii-b.the-project-charter,late percentage,15.0,15.0,0,PASS,baseline 18 of 120
+yellow.ii-b.the-project-charter,relative late reduction,66.66666666666666,66.7,0.051,PASS,goal 6 of 120
+green.ii-d.choose-the-planning-tool,weighted option 1,4.6,4.6,0.001,PASS,Lesson option criteria
+green.ii-d.choose-the-planning-tool,weighted option 2,2.9000000000000004,2.9,0.001,PASS,Lesson option criteria
+green.ii-d.choose-the-planning-tool,weighted option 3,3.1500000000000004,3.15,0.001,PASS,Lesson option criteria
+green.ii-d.choose-the-planning-tool,weighted option 4,3.75,3.75,0.001,PASS,Lesson option criteria
+green.ii-f.decide-together,rank total 1,10.0,10.0,0,PASS,Lesson ranked vote table
+green.ii-f.decide-together,rank total 2,12.0,12.0,0,PASS,Lesson ranked vote table
+green.ii-f.decide-together,rank total 3,16.0,16.0,0,PASS,Lesson ranked vote table
+green.ii-f.decide-together,rank total 4,23.0,23.0,0,PASS,Lesson ranked vote table
+green.ii-f.decide-together,rank total 5,29.0,29.0,0,PASS,Lesson ranked vote table
+black.iv-a.segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews,on-time gain points,7.0,7.0,0,PASS,88 to 95%
+black.iv-a.segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews,late rate reduction,58.333333333333336,58.0,0.5,PASS,12 to 5%
+black.vii-b.kaizen-blitz-and-smed,annual capacity value,351000.0,351000.0,0,PASS,45 min × 520 × $900/hour; gross capacity value
+black.vii-b.pull-kanban-levelling-and-cells-sized-and-balanced,takt,50.0,50.0,0,PASS,27k seconds / 540
+black.vii-b.pull-kanban-levelling-and-cells-sized-and-balanced,pitch,600.0,600.0,0,PASS,50 seconds x 12
+black.vii-b.pull-kanban-levelling-and-cells-sized-and-balanced,Little law WIP,144.0,144.0,0,PASS,90/h x 1.6h
+black.vii-b.pull-kanban-levelling-and-cells-sized-and-balanced,balance efficiency,75.83333333333333,76.0,0.5,PASS,182 seconds over 4 x 60s
+master.i-f.risk-and-regulation-in-the-pipeline,"best feasible expected value, $k",676.0,676.0,0.001,PASS,enumerated all 32 subsets under $640k
+master.i-f.risk-and-regulation-in-the-pipeline,"best cost, $k",630.0,630.0,0,PASS,"A,D,E"
+master.ii-a.systems-thinking-culture-and-maturity,max leadership-frontline gap,1.6999999999999997,1.7,0.001,PASS,five dimension scores
+master.ii-d.commitment-gaps-and-change-models,total gap,8.0,8.0,0,PASS,six stakeholders
+master.ii-d.deployment-structure-and-belt-ratios,Black belts,42.0,42.0,0,PASS,ratio
+master.ii-d.deployment-structure-and-belt-ratios,Green belts,105.0,105.0,0,PASS,ratio
+master.ii-d.deployment-structure-and-belt-ratios,Master Black belts,3.0,3.0,0,PASS,"ratio, round up"
+master.ii-f.revenue-growth-margin-market-share-and-opportunity-cost,revenue growth,8.92857142857142,8.9,0.051,PASS,source revenue
+master.ii-f.revenue-growth-margin-market-share-and-opportunity-cost,market share,14.296875,14.3,0.051,PASS,source market
+master.ii-f.revenue-growth-margin-market-share-and-opportunity-cost,gross margin w savings,29.72677595628415,29.7,0.051,PASS,source COGS
+master.ii-f.revenue-growth-margin-market-share-and-opportunity-cost,six-month opportunity cost in millions,0.3499999999999999,0.35,0.001,PASS,annual savings
+master.ii-f.revenue-growth-margin-market-share-and-opportunity-cost,break-even volume loss,14.28571428571429,14.3,0.051,PASS,unit gross profit 30 -> 35
+master.iii-b.overlap-and-prioritization,Jaccard overlap,66.66666666666666,66.7,0.051,PASS,"intersection two, union three"
+master.iii-b.overlap-and-prioritization,duplicated design saving,17850.0,17850.0,0,PASS,"600h, 35%, $85/h"
+master.iii-b.supply-and-demand-for-belt-hours,annual-window utilization,99.30555555555556,99.3,0.051,PASS,six-month table
+master.iii-b.supply-and-demand-for-belt-hours,April max backlog,250.0,250.0,0,PASS,cumulative backlog with floor zero
+master.iii-b.supply-and-demand-for-belt-hours,June backlog,80.0,80.0,0,PASS,carryover
+master.iii-c.hard-soft-dollars-and-activity-costing,hard-dollar share,60.0,60.0,0,PASS,"hard, soft and avoidance categories"
+master.iv-b.build-the-training-plan,training direct cost,176100.0,176100.0,0,PASS,Plan workbook rates and per-group seat fees
+master.iv-b.build-the-training-plan,trainer days,75.0,75.0,0,PASS,rounded-up class count
+master.iv-b.build-the-training-plan,person-days away,1112.0,1112.0,0,PASS,people × class days
+master.iv-b.build-the-training-plan,trainer spare days,115.0,115.0,0,PASS,two half-time trainers 38 weeks
+master.v-a.scope-resource-and-review-with-champions,available pool,1125.0,1125.0,0,PASS,three Black Belts half-year 75%
+master.v-a.scope-resource-and-review-with-champions,selected project hours,830.0,830.0,0,PASS,ranking and cap 500h
+master.v-a.scope-resource-and-review-with-champions,remaining hours,295.0,295.0,0,PASS,1125-830
+master.v-b.coach-non-belt-participants,qualified Green Belts,9.0,9.0,0.001,PASS,60 non-belt trainees × 15%
+master.v-b.coach-non-belt-participants,cost per new Green Belt,7333.333333333333,7333.0,1,PASS,programme cost 66000
+master.v-a.coach-executives-and-champions,Fisher exact p-value,0.021300907853606735,0.0213,0.0001,PASS,published 2x2 counts
+master.vi-b.logistic-regression-binary-ordinal-and-nominal,delay odds ratio,1.6652911949458864,1.66,0.006,PASS,published rounded coefficient
+master.vi-b.logistic-regression-binary-ordinal-and-nominal,premium odds ratio,0.33287108369807955,0.33,0.006,PASS,published rounded coefficient
+master.vi-b.logistic-regression-binary-ordinal-and-nominal,cost at 0.5 cutoff,63.0,63.0,0,PASS,false negatives x4 + false positive
+master.vi-b.logistic-regression-binary-ordinal-and-nominal,cost at 0.2 cutoff,54.0,54.0,0,PASS,false negatives x4 + false positive

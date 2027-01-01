@@ -1,0 +1,2 @@
+light 1440 38-screen directory, all 37 external navigation routes, search, filter, expand/collapse, reference tables, no elapsed time mutation and no horizontal overflow passed
+dark 390 38-screen directory, all 37 external navigation routes, search, filter, expand/collapse, reference tables, no elapsed time mutation and no horizontal overflow passed

@@ -1,0 +1,1 @@
+PASS: minute deadlines, actual load/fault decisions, exactly-once execution, independent pauses, daily snapshot

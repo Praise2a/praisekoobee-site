@@ -1,0 +1,466 @@
+{
+  "baseline": "7c45456",
+  "catalog_byte_identical": true,
+  "all_35_original_card_content_byte_identical": true,
+  "all_35_guide_controls_pointers": true,
+  "all_35_screenshot_hashes_match": true,
+  "all_35_deep_links": [
+    "statistical-engineering-lab",
+    "msa-lab",
+    "spc-lab",
+    "inference-lab",
+    "doe-lab",
+    "precision-launch",
+    "reliabilityworks",
+    "reliability-lab",
+    "supply-chain-lab",
+    "monte-carlo-lab",
+    "plant-manager",
+    "oee-lab",
+    "rca-lab",
+    "lean-factory-floor",
+    "one-piece-flow",
+    "smed-changeover",
+    "jidoka-andon",
+    "value-stream-map",
+    "5s-workplace",
+    "run-the-funnel",
+    "heijunka-production-leveling",
+    "poka-yoke",
+    "takt-time-challenge",
+    "embedded-eight-wastes-and-flow",
+    "embedded-value-stream-mapping",
+    "embedded-5s-visual-management",
+    "embedded-standard-work",
+    "embedded-pull-kanban-and-heijunka",
+    "embedded-kaizen-and-sustainment",
+    "embedded-oee-ooe-and-teep",
+    "embedded-line-balancing",
+    "embedded-jidoka",
+    "embedded-jishuken",
+    "embedded-theory-of-constraints",
+    "embedded-total-productive-maintenance"
+  ],
+  "launch_and_guide_http": [
+    {
+      "id": "statistical-engineering-lab",
+      "url": "/lean-games/statistical-engineering-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "msa-lab",
+      "url": "/lean-games/msa-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "spc-lab",
+      "url": "/lean-games/spc-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "inference-lab",
+      "url": "/lean-games/inference-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "doe-lab",
+      "url": "/lean-games/doe-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "precision-launch",
+      "url": "/lean-games/precision-launch/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "reliabilityworks",
+      "url": "/reliabilityworks/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "reliability-lab",
+      "url": "/lean-games/reliability-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "supply-chain-lab",
+      "url": "/lean-games/supply-chain-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "monte-carlo-lab",
+      "url": "/lean-games/monte-carlo-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "plant-manager",
+      "url": "/lean-games/plant-manager/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "oee-lab",
+      "url": "/lean-games/oee-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "rca-lab",
+      "url": "/lean-games/rca-lab/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "lean-factory-floor",
+      "url": "/lean-games/lean-factory-floor/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "one-piece-flow",
+      "url": "/lean-games/one-piece-flow/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "smed-changeover",
+      "url": "/lean-games/smed-changeover/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "jidoka-andon",
+      "url": "/lean-games/jidoka-andon/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "value-stream-map",
+      "url": "/lean-games/value-stream-map/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "5s-workplace",
+      "url": "/lean-games/5s-workplace/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "run-the-funnel",
+      "url": "/lean-games/run-the-funnel/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "heijunka-production-leveling",
+      "url": "/lean-games/heijunka-production-leveling/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "poka-yoke",
+      "url": "/lean-games/poka-yoke/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "takt-time-challenge",
+      "url": "/lean-games/takt-time-challenge/",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-eight-wastes-and-flow",
+      "url": "/lean-sensei/eight-wastes-and-flow/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-value-stream-mapping",
+      "url": "/lean-sensei/value-stream-mapping/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-5s-visual-management",
+      "url": "/lean-sensei/5s-visual-management/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-standard-work",
+      "url": "/lean-sensei/standard-work/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-pull-kanban-and-heijunka",
+      "url": "/lean-sensei/pull-kanban-and-heijunka/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-kaizen-and-sustainment",
+      "url": "/lean-sensei/kaizen-and-sustainment/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-oee-ooe-and-teep",
+      "url": "/lean-sensei/oee-ooe-and-teep/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-line-balancing",
+      "url": "/lean-sensei/line-balancing/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-jidoka",
+      "url": "/lean-sensei/jidoka/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-jishuken",
+      "url": "/lean-sensei/jishuken/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-theory-of-constraints",
+      "url": "/lean-sensei/theory-of-constraints/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    },
+    {
+      "id": "embedded-total-productive-maintenance",
+      "url": "/lean-sensei/total-productive-maintenance/#/sim",
+      "launch_status": 200,
+      "guide_status": 200
+    }
+  ],
+  "no_js_35_cards_visible": true,
+  "responsive": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 850,
+      "initial_document_height": 5540,
+      "screens": 6.52,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "height": 850,
+      "initial_document_height": 5315,
+      "screens": 6.25,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 850,
+      "initial_document_height": 5114,
+      "screens": 6.02,
+      "category_controls_tested": 4,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 850,
+      "initial_document_height": 5036,
+      "screens": 5.92,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 850,
+      "initial_document_height": 3928,
+      "screens": 4.62,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 850,
+      "initial_document_height": 3567,
+      "screens": 4.2,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "height": 850,
+      "initial_document_height": 2984,
+      "screens": 3.51,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 850,
+      "initial_document_height": 3002,
+      "screens": 3.53,
+      "category_controls_tested": 4,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 850,
+      "initial_document_height": 3215,
+      "screens": 3.78,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 850,
+      "initial_document_height": 5500,
+      "screens": 6.47,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "height": 850,
+      "initial_document_height": 5275,
+      "screens": 6.21,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 850,
+      "initial_document_height": 5074,
+      "screens": 5.97,
+      "category_controls_tested": 4,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 850,
+      "initial_document_height": 4996,
+      "screens": 5.88,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 850,
+      "initial_document_height": 3892,
+      "screens": 4.58,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 850,
+      "initial_document_height": 3531,
+      "screens": 4.15,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "height": 850,
+      "initial_document_height": 2948,
+      "screens": 3.47,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 850,
+      "initial_document_height": 2966,
+      "screens": 3.49,
+      "category_controls_tested": 4,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 850,
+      "initial_document_height": 3179,
+      "screens": 3.74,
+      "category_controls_tested": 1,
+      "explicit_all": 35,
+      "overflow": false,
+      "errors": []
+    }
+  ],
+  "storage": [
+    {
+      "saved_campaign_refs": 2,
+      "recent_ref": 1,
+      "favorite_toggle": true,
+      "actual_lab_launch_recorded": true,
+      "native_campaign_stores_unchanged": true
+    }
+  ]
+}

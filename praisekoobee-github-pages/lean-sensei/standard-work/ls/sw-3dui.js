@@ -30,7 +30,7 @@
     var A0 = S.analyze(st.p);
     if (!A0.ok) { host.innerHTML = '<p class="fs-err">Fix the errors on the Process tab first.</p>'; return; }
     var view = null, raf = 0, lastT = 0, tm = 0, playing = false, cur = null, failed = false, fixes = S.cell3dFixes(st, A0); if (!ui.fix || !fixes.some(function (x) { return x[0] === ui.fix; })) ui.fix = fixes[0][0];
-    host.innerHTML = '<section class="jd-box sw-f3"><h4>3D cell</h4><p class="jd-sub sw-f3-q"></p><div class="sw-f3-chart" aria-label="Time chart of one cycle: one row per operator"></div><div class="sw-f3-view"></div>' +
+    host.innerHTML = '<section class="jd-box sw-f3"><h4>3D cell</h4><p class="jd-sub sw-f3-q"></p><div class="sw-f3-chart" role="group" aria-label="Time chart of one cycle: one row per operator"></div><div class="sw-f3-view"></div>' +
       '<div class="sw-f3-row" role="group" aria-label="Camera"><button type="button" class="jd-btn" data-c="overview">Overview</button><button type="button" class="jd-btn" data-c="operator">First operator</button><button type="button" class="jd-btn" data-c="top">Top</button><button type="button" class="jd-btn" data-n="l" aria-label="Rotate left">\u21b6</button><button type="button" class="jd-btn" data-n="r" aria-label="Rotate right">\u21b7</button></div>' +
       '<div class="sw-f3-row"><label>Your guess: which operator sets the cell cycle? <select data-s="guess"><option value="">choose an operator</option>' + opt(st.p.ops.map(function (o) { return [o, o]; }), ui.guess) + '</select></label></div>' +
       '<div class="sw-f3-row"><button type="button" class="jd-btn solid sw-f3-run" data-a="runA">Watch one cycle</button><label>Speed <select data-s="speed">' + opt(SPEEDS.map(function (s) { return [s[1], s[0]]; }), ui.speed) + '</select></label></div>' +
@@ -64,7 +64,7 @@
     function show(which) { var r = which === 'B' ? ui.B : (ui.A || { p: st.p, an: A0 }); ui.which = which; cur = r; if (view) view.setProcess(r.p, r.an); chart(r.an, r.p); }
     function mk() {
       if (view || failed || !host.isConnected) return; if (!g.SW3D) { g.addEventListener('sw3d-ready', mk, { once: true }); return; }
-      view = g.SW3D.create($('.sw-f3-view'), {}); if (!view) { failed = true; $('.sw-f3-view').hidden = true; root.querySelector('[role=group]').hidden = true; $('.sw-f3-fb').textContent = '3D is not available in this browser. The results below still use the same model.'; return; }
+      view = g.SW3D.create($('.sw-f3-view'), {}); if (!view) { failed = true; $('.sw-f3-view').hidden = true; root.querySelector('[role=group][aria-label="Camera"]').hidden = true; $('.sw-f3-fb').textContent = '3D is not available in this browser. The results below still use the same model.'; return; }
       view.setProcess(st.p, A0); cur = { p: st.p, an: A0 };
     }
     function frame(ts) { raf = 0; if (!host.isConnected) { if (view) view.dispose(); view = null; return; } var dt = lastT ? Math.min(0.1, (ts - lastT) / 1000) : 0.016; lastT = ts;
@@ -81,7 +81,7 @@
         var a = ui.A.an; $('.sw-f3-fb').textContent = 'With ' + ui.B.note + ' the cell cycle goes from ' + f2(a.cell) + ' to ' + f2(an.cell) + ' min and the constraint is now ' + an.constraint + '. Look at who waits now, and at what the change costs in walking, handling or quality checks that the model does not show.'; $('.sw-f3-keep').hidden = false;
       }
       var A = ui.A.an, B = ui.B ? ui.B.an : null, wt = function (x) { return C.sum(x.ops.map(function (o) { return o.waiting; })); };
-      var h = '<div class="jd-tablewrap"><table class="jd-table"><caption>Cell results (estimates from the timeline)</caption><thead><tr><th scope="col"></th><th scope="col">Before</th>' + (B ? '<th scope="col">After the change</th>' : '') + '</tr></thead><tbody>';
+      var h = '<div class="jd-tablewrap" role="region" tabindex="0" aria-label="Cell results table; scroll horizontally if needed"><table class="jd-table"><caption>Cell results (estimates from the timeline)</caption><thead><tr><th scope="col"></th><th scope="col">Before</th>' + (B ? '<th scope="col">After the change</th>' : '') + '</tr></thead><tbody>';
       h += row('Takt (min)', A.takt, B ? B.takt : null, f2) + row('Cell cycle (min)', A.cell, B ? B.cell : null, f2) + row('Constraint', A.constraint, B ? B.constraint : null, String) + row('Capacity in the available time (units)', A.capacity, B ? B.capacity : null, function (x) { return String(C.round(x, 0)); }) + row('Waiting, all operators (min per cycle)', wt(A), B ? wt(B) : null, f2) + row('Meets takt', A.meets ? 'yes' : 'no', B ? (B.meets ? 'yes' : 'no') : null, String);
       $('.sw-f3-res').innerHTML = h + '</tbody></table></div>'; q();
     }

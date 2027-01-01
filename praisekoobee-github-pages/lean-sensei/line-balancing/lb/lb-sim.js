@@ -118,7 +118,7 @@
       var maxTask = Math.max.apply(null, st.tasks.map(function (t) { return t.time; }).concat([0]));
       if (st.cycle > 0 && maxTask > st.cycle) vl += '<li class="warn"><b>! Task longer than the cycle</b> The longest task (' + maxTask + ') exceeds the cycle time. No assignment can fit it in one station: split it or use parallel stations.</li>';
       if (!vl) vl = '<li class="ok"><b>✓ Feasible.</b> Every task is assigned once, precedence is respected, restrictions are met and no station is over the target.</li>';
-      vbox.appendChild(h('ul', { class: 'lb-checks', role: v.errors.length || v.warnings.length ? 'alert' : 'status' }, vl));
+      vbox.appendChild(h('ul', { class: 'lb-checks', 'aria-live': v.errors.length || v.warnings.length ? 'assertive' : 'polite' }, vl));
       root.appendChild(vbox);
 
       /* 5. metrics and charts */

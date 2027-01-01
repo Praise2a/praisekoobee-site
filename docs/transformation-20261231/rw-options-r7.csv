@@ -1,0 +1,7 @@
+width,theme,initial_clock,after_one_minute,after_fifteen_more,checks,result
+320,light,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS
+320,dark,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS
+390,light,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS
+390,dark,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS
+1440,light,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS
+1440,dark,2026-01-05 07:00 · H0,2026-01-05 07:01 · H0:01,2026-01-05 07:16 · H0:16,"11/11 exact native options, actual 1m/15m advance, 6 metrics, native Help Guide, no horizontal overflow",PASS

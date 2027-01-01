@@ -47,7 +47,7 @@
     var ub = $("lf-util"), flow = $("lf-flow");
     P.names.forEach(function (n, i) {
       var b = el("button", "", (i+1) + " " + ["Weld","Paint","Motor","Pump","Test"][i]); b.type = "button"; b.id = "lf-flow-" + i; b.addEventListener("click", function(){ selectCamera(["fab","paint","motor","pump","test"][i]); }); flow.appendChild(b);
-      var r = el("div", "lf-urow"); r.appendChild(el("span", "lf-un", (i + 1) + "  " + n));
+      var r = el("div", "lf-urow"); r.setAttribute("role","img"); r.appendChild(el("span", "lf-un", (i + 1) + "  " + n));
       var bar = el("span", "lf-ubar"); ["busy", "blocked", "starved"].forEach(function (k) { var s = el("span", "lf-u-" + k); s.id = "lf-u" + i + k; bar.appendChild(s); });
       r.appendChild(bar); var pv = el("span", "lf-up", ""); pv.id = "lf-up" + i; r.appendChild(pv); ub.appendChild(r);
     });

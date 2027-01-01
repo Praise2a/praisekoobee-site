@@ -165,7 +165,7 @@ async function start(){
   featured.hidden=!browse;continuation.hidden=!browse;
   if(browse){
    box.hidden=true;empty.hidden=true;
-   for(const id of featuredIDs){const info=cards.get(id);placeCard(info,featuredGrid);info.card.querySelector('.sim-shot').loading='eager';}
+   for(const id of featuredIDs){const info=cards.get(id);placeCard(info,featuredGrid);} // Keep authored, viewport-aware lazy image loading.
    renderContinue();
    status.textContent=catalog.length+' launch destinations across four collections. Select a category or browse all.';
   }else{
@@ -257,14 +257,14 @@ async function start(){
  window.addEventListener('pageshow',e=>{
   if(e.persisted&&!memoryOnly){favorites=loadStored(FAVORITES_KEY,cleanF);recent=loadStored(RECENTS_KEY,cleanR);for(const id of allowed)syncFavorite(id);render();}
  });
- syncForm();render();controls.hidden=false;
+ syncForm();render();form.inert=false;controls.hidden=false;
  if(hasFilters(state)||state.view!=='browse')document.querySelector('.sim-filter-disclosure').open=true;
  showHash();loadCampaigns();
 }
 start().catch(()=>{
  // Progressive enhancement: the complete static directory and learning paths
  // remain readable and launchable when the catalog or a JS feature is unavailable.
- if(controls)controls.hidden=true;
+ if(controls){controls.hidden=false;if(form)form.inert=true;if(status)status.textContent="Search and filters are unavailable. Browse all original applications below.";}
  if(box)box.hidden=true;
  if(featured)featured.hidden=true;if(continuation)continuation.hidden=true;
  const staticHosts=new Map([

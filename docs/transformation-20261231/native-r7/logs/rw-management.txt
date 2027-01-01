@@ -1,0 +1,2 @@
+Management: 15 challenges, 15 roles, 12 objectives, approval, 24 reports, portfolio and native exports passed
+Matched whole-campaign replay and all 24 guided checkpoints passed

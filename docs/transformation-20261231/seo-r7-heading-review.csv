@@ -1,0 +1,46 @@
+route,preceding_level,next_level,heading
+/consulting/change/,1,3,Kotter's 8-step process for leading change
+/consulting/digital/,1,3,Disruptive innovation
+/consulting/execution/,1,3,Balanced Scorecard
+/consulting/finance/,1,3,Value driver tree and ROIC tree
+/consulting/growth/,1,3,BCG growth-share matrix
+/consulting/marketing/,1,3,"Segmentation, targeting, positioning and the marketing mix"
+/consulting/operations/,1,3,Lean thinking and the Toyota Production System
+/consulting/organization/,1,3,McKinsey 7-S
+/consulting/people/,1,3,Nine-box talent grid
+/consulting/problem-solving/,1,3,Seven-step problem solving
+/consulting/risk/,1,3,COSO Enterprise Risk Management (2017)
+/consulting/strategy/,1,3,Porter's Five Forces
+/frameworks/post-at-lab/,2,4,POST · define it
+/,2,4,The Operating Brief
+/lean-games/,1,3,Lean Factory Floor
+/lean-games/spc-lab/,1,3,Inspection evidence
+/lean-sensei/,1,3,Eight wastes and flow
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/articles/capex-gate-deliverables/,2,4,Construction: packing line and building extension
+/learning-hub/case-studies/operational-readiness/,2,4,"What the snapshot says, and what is done about it"
+/library/industry-metrics/,1,3,3
+/library/templates/5s-audit-workbook/,1,3,What is inside
+/library/templates/a3-problem-solving-report/,1,3,What is inside
+/library/templates/control-chart-template/,1,3,Which chart do I use?
+/library/templates/fmea-template/,1,3,What is inside
+/library/templates/pugh-matrix/,1,3,What is inside
+/library/templates/root-cause-analysis-workbook/,1,3,What is inside
+/library/templates/swot-analysis/,1,3,What is inside
+/six-sigma-sensei/black-belt/project/,1,3,The brief
+/six-sigma-sensei/black-belt/reference/,1,3,Formulas
+/six-sigma-sensei/black-belt/start-here/,1,3,Before you start
+/six-sigma-sensei/green-belt/project/,1,3,The brief
+/six-sigma-sensei/green-belt/reference/,1,3,Formulas
+/six-sigma-sensei/green-belt/start-here/,1,3,Before you start
+/six-sigma-sensei/master-black-belt/project/,1,3,Task 1: Plan an enterprise deployment
+/six-sigma-sensei/master-black-belt/reference/,1,3,Formulas
+/six-sigma-sensei/master-black-belt/start-here/,1,3,Before you start
+/six-sigma-sensei/yellow-belt/project/,1,3,The brief
+/six-sigma-sensei/yellow-belt/reference/,1,3,Formulas
+/six-sigma-sensei/yellow-belt/start-here/,1,3,"Prior knowledge check (optional, about 5 minutes)"

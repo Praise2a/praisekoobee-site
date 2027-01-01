@@ -32,7 +32,7 @@
     var tr = el("div", "jg-fault", "The four steps of Jidoka"); host.appendChild(tr);
     var ol = el("ol", "jg-steps"); refs.steps = []; for (var k = 0; k < 4; k++) { var li = el("li"); li.appendChild(el("b", null, String(k + 1))); li.appendChild(el("span", null, TERMS[k])); ol.appendChild(li); refs.steps.push(li); } host.appendChild(ol);
     refs.now = el("p", "jg-now"); host.appendChild(refs.now);
-    refs.clock = el("div", "jg-clock"); refs.clock.setAttribute("aria-label", "Plant clock"); host.appendChild(refs.clock);
+    refs.clock = el("div", "jg-clock"); refs.clock.setAttribute("role","group"); refs.clock.setAttribute("aria-label", "Plant clock"); host.appendChild(refs.clock);
     var tp = el("div", "jg-tport"); var play = el("button", "lf-btn pri", "Play"); play.type = "button"; play.addEventListener("click", function () { if (t >= 480) t = 0; playing = !playing; play.textContent = playing ? "Pause" : "Play"; V.set({visualPaused:!playing}); last = performance.now(); if (!playing) drawNow(false); }); refs.play = play;
     var rs = el("button", "lf-btn", "Restart"); rs.type = "button"; rs.addEventListener("click", function () { t = 0; lastPhase = ""; V.reset(); drawNow(true); });
     var nx = el("button", "lf-btn", "Next event"); nx.type = "button"; nx.addEventListener("click", function () { playing = false; refs.play.textContent = "Play"; var evs = []; (watch === "on" ? tlOn : tlOff).ev.forEach(function (e) { [e.on, e.tDet, e.tFix0, e.fixEnd, e.extraStart, e.secondDownStart, e.restart, e.invEnd].forEach(function (x) { if (x > t + 0.01 && x <= 480) evs.push(x); }); }); evs.sort(function (a, b) { return a - b; }); t = evs.length ? evs[0] : 480; drawNow(true); });

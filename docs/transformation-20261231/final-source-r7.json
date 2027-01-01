@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "9fd5cfec3ee81636ee89b26ffae5f98a8e9c697d",
+  "prior_release_commit": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "original_public_paths": 1671,
+  "original_public_paths_retained": 1671,
+  "prior_public_paths_retained": 1700,
+  "current_public_files": 1729,
+  "current_html_routes": 369,
+  "applications": 35,
+  "exact_catalog": true,
+  "exact_original_capture_hashes": 35,
+  "exact_frozen_takt": true,
+  "lean_lessons": 595,
+  "six_sigma_lessons": 188,
+  "search_routes": 1962,
+  "frameworks": 8,
+  "learner_models_and_host_preserved": true,
+  "metrics": 638,
+  "glossary_terms": 353
+}

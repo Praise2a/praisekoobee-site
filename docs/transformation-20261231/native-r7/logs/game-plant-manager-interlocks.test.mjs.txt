@@ -1,0 +1,3 @@
+PASS: actual power event latch, no acknowledgment bypass, career authority, deferred absent supervisor, paid verification and recorded release
+PASS: independent actual UT fault trips dispatch, manual hold blocks check, restoration keeps separate constraints
+PASS: 750 paired shifts 218 actual trips 218 verified releases 84 held shifts 40220 actual recovery expense; corporate balances reconcile

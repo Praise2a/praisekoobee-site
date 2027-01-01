@@ -1,0 +1,42 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "svg_group_role": true,
+    "keyboard_selected_symbol": true,
+    "checkbox_width": 24,
+    "checkbox_height": 24,
+    "auto_connect_off_new_symbol_no_link": true,
+    "page_errors": []
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "svg_group_role": true,
+    "keyboard_selected_symbol": true,
+    "checkbox_width": 24,
+    "checkbox_height": 24,
+    "auto_connect_off_new_symbol_no_link": true,
+    "page_errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "svg_group_role": true,
+    "keyboard_selected_symbol": true,
+    "checkbox_width": 24,
+    "checkbox_height": 24,
+    "auto_connect_off_new_symbol_no_link": true,
+    "page_errors": []
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "svg_group_role": true,
+    "keyboard_selected_symbol": true,
+    "checkbox_width": 24,
+    "checkbox_height": 24,
+    "auto_connect_off_new_symbol_no_link": true,
+    "page_errors": []
+  }
+]

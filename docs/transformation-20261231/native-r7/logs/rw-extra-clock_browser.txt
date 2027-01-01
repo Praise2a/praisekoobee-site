@@ -1,0 +1,1 @@
+PASS minute action and exact cross-site minute synchronization, independent interruption, daily/final reports, mobile at 320px.

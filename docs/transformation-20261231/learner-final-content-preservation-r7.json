@@ -1,0 +1,1400 @@
+{
+  "base": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "scopes": {
+    "lean-sensei": {
+      "total": 323,
+      "byte_identical": 289,
+      "changed": 34,
+      "unexpected": [],
+      "records": [
+        {
+          "file": "lean-sensei/5s-visual-management/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/5s-visual-management/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/eight-wastes-and-flow/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/eight-wastes-and-flow/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/eight-wastes-and-flow/ls/ls.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/jidoka/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/jidoka/jd/jd-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/jishuken/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/jishuken/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/jishuken/ls/ls.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/kaizen-and-sustainment/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/kaizen-and-sustainment/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/line-balancing/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/line-balancing/lb/lb-sim.js",
+          "change": "validation accessibility live announcement only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/line-balancing/lb/lb.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/oee-ooe-and-teep/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/oee-ooe-and-teep/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/oee-ooe-and-teep/ls/ls.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/pull-kanban-and-heijunka/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/pull-kanban-and-heijunka/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/standard-work/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/standard-work/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/standard-work/ls/ls.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/standard-work/ls/sw-3dui.js",
+          "change": "named chart group, precise Camera hide selector on WebGL fallback, and named keyboard-focusable result table scroll region",
+          "original_simulation_scoring_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/theory-of-constraints/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/theory-of-constraints/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/total-productive-maintenance/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/total-productive-maintenance/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/total-productive-maintenance/ls/tp-simui.js",
+          "change": "schematic keyboard focus only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/value-stream-mapping/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "lean-sensei/value-stream-mapping/ls/ls-viz.js",
+          "change": "existing SVG title/description exposed as accessible name only",
+          "original_logic_exact": true
+        },
+        {
+          "file": "lean-sensei/value-stream-mapping/ls/ls.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "lean-sensei/value-stream-mapping/ls/vm-viz.js",
+          "change": "interactive SVG role only",
+          "original_logic_exact": true
+        }
+      ]
+    },
+    "six-sigma-sensei": {
+      "total": 293,
+      "byte_identical": 72,
+      "changed": 221,
+      "unexpected": [],
+      "records": [
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/additional-analysis-methods/fault-trees-a3-five-whys-and-waste-analysis/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/additional-analysis-methods/gap-root-cause-and-waste/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/additional-analysis-methods/reliability-the-bathtub-curve-mtbf-availability-and-systems/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/after-the-anova-multiple-comparisons-and-unequal-variances/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/anova-and-chi-square/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/choose-the-analysis-eight-scenarios-from-question-to-decision/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/nonparametric-tests-when-the-data-are-not-normal/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/power-sample-size-and-intervals-for-individual-values/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/hypothesis-testing/tests-for-means-and-proportions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/correlation-intervals-estimators-and-practical-significance/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multiple-and-logistic-regression/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/multivariate-tools-and-types-of-risk/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/measuring-and-modeling-relationships-between-variables/relationships-between-variables/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/analyze/risk-analysis-and-management/risk-analysis-and-fmea/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/maintain-controls/measurement-reanalysis-and-control-plan/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/other-controls/tpm-and-visual-controls/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/attribute-charts-and-chart-choice/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/choose-the-chart-select-variables-and-read-rules/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/ewma-cusum-and-short-run-charts/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/p-np-c-and-u-charts-with-changing-sample-size/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/the-eight-tests-for-special-causes/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-r-chart-and-signals/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/statistical-process-control-spc/xbar-s-and-individuals-charts/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/control/sustain-improvements/sustaining-the-gain/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/analytical-tools/management-and-planning-tools/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/business-case/business-case-and-charter/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/project-management-pm-tools/plan-the-project/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/project-management-pm-tools/wbs-network-gantt-raci-toll-gates-and-planning-diagrams/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/voice-of-the-customer/kano-model-worked-through/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/voice-of-the-customer/segmentation-sipoc-ctq-trees-smart-goals-and-charter-reviews/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/define/voice-of-the-customer/voice-of-the-customer/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/design-selection-tools-pugh-triz-and-tolerance-by-simulation/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/common-dfss-methodologies/dfss-frameworks-and-qfd/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/design-for-x-dfx/design-for-x/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/design-for-six-sigma-framework-and-methodologies/robust-designs/robust-design-and-tolerancing/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/facilitator-guide/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/factorial-effects/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/fractional-factorials/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/nested-designs-fixed-and-random-factors-and-the-doe-vocabulary/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/planning-experiments-and-one-factor-designs/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/response-surface-methods-curvature-and-optimum-settings/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/design-of-experiments-doe/when-an-average-hides-a-risk/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/implementation/implementation-planning/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/lean-methods/kaizen-blitz-and-smed/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/lean-methods/lean-flow-and-oee/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/lean-methods/mistake-proofing-5s-and-managing-the-constraint-with-numbers/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/improve/lean-methods/pull-kanban-levelling-and-cells-sized-and-balanced/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/manual/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/basic-statistics/basic-statistics/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/data-collection/check-sheets-and-the-data-collection-plan/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/data-collection/data-collection-and-sampling/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/data-collection/data-types-scales-probability-plots-and-more-distributions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/measurement-systems/measurement-system-analysis/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/measurement-systems/metrology-measurement-systems-capability-design-and-attribute-capability/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/probability/probability-and-distributions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/process-capability/non-normal-data-box-cox-transformations-and-capability/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/process-capability/process-capability-and-performance/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/process-characteristics/process-analysis-tools-vsm-spaghetti-gemba-and-the-hidden-factory/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/measure/process-characteristics/process-flow-and-yield/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/leadership/lead-and-sustain-change/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/business-systems-swot-screening-and-continuity/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organization-wide-planning-and-deployment/organization-wide-considerations/screen-and-select-projects/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organizational-process-management-and-measures/benchmarking/benchmarking/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/cost-of-poor-quality-the-balanced-scorecard-and-earned-value/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organizational-process-management-and-measures/business-measures/measures-and-financial-justification/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/organizational-process-management-and-measures/impact-on-stakeholders/stakeholder-impact/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/practice/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/project/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/reference/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/start-here/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-dynamics/team-dynamics-and-conflict/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-facilitation/facilitate-the-team/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-formation/form-the-right-team/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-formation/team-types-selection-leadership-meetings-and-decisions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-training/plan-and-evaluate-training/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/team-management/team-training/training-needs-delivery-and-evaluation-worked-through/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/black-belt/workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/additional-analysis-methods/gap-analysis-and-root-cause/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/correlation-and-regression/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/exploratory-data-analysis/where-does-the-variation-come-from/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/choose-the-test-and-read-the-output/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/hypothesis-testing-basics/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/analyze-phase/hypothesis-testing/tests-for-means-variances-and-proportions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/control-phase/lean-tools-for-process-control/total-productive-maintenance-and-oee/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/build-and-read-a-control-chart/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/control-phase/statistical-process-control-spc/charts-for-counts-and-proportions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/control-phase/sustain-improvements/make-the-gain-stick/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/business-results-for-projects/process-performance-numbers/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/management-and-planning-tools/choose-the-planning-tool/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/project-identification/select-a-project-and-set-its-boundary/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/project-management-basics/charter-metrics-and-risk/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/project-management-basics/plan-with-a-critical-path/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/decide-together/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/team-dynamics-and-performance/team-roles-and-dynamics/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/define-phase/voice-of-the-customer-voc/from-customer-voice-to-requirements/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/facilitator-guide/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/improve-phase/design-of-experiments-doe/main-effects-and-interactions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/improve-phase/implementation-planning/pilot-before-rollout/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/improve-phase/lean-tools/cut-the-changeover/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/improve-phase/lean-tools/pull-systems-and-mistake-proofing/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/manual/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/collecting-and-summarizing-data/collect-and-summarize-data/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/measurement-system-analysis-msa/can-the-gauge-be-trusted/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/probability-and-statistics/probability-and-the-central-limit-theorem/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/process-analysis-and-documentation/map-the-release-process/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/process-and-performance-capability/capability-and-performance/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/measure-phase/statistical-distributions/choosing-and-using-a-distribution/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/design-for-six-sigma-dfss-methodologies/design-for-six-sigma/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/lean-principles-in-the-organization/lean-principles-and-flow/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/overview-six-sigma-and-the-organization/six-sigma-and-organizational-goals/six-sigma-and-organizational-goals/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/practice/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/project/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/reference/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/start-here/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/green-belt/workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-management-elements-and-predictive-methods/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/data-management-and-analytics/data-quality-and-a-tested-prediction/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/concept-generation-triz-morphology-and-axiomatic-design/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-for-six-sigma-dfss/design-for-six-sigma-qfd-and-tolerances/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/fractional-factorial-and-aliasing/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/design-of-experiments-doe/response-surface-and-other-design-structures/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/attribute-and-destructive-measurement-systems/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/gage-rr-and-capability-with-intervals/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measurement-systems-analysis-process-capability-and-control/non-normal-capability-short-run-charts-and-apc/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/autocorrelation-time-series-and-arima-forecasting/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/components-of-variation-and-nested-designs/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/logistic-regression-binary-ordinal-and-nominal/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/multiple-regression-and-collinearity/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/nonlinear-fits-and-general-linear-models/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/qualitative-analysis-affinity-and-force-field/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/reliability-modelling-and-weibull-life-data/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/advanced-data-management-and-analytic-methods/measuring-and-modeling-relationships-between-variables/simulation-queuing-and-linear-programming/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/coach-executives-and-champions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/executives-and-champions/scope-resource-and-review-with-champions/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/coach-non-belt-participants/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-a-statistical-report-five-checks/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/coaching-and-mentoring-responsibilities/teams-and-individuals/review-projects-and-coach-belts/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/choose-the-improvement-method/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/dmadv-phase-gates-for-a-new-product/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/improvement-methodologies/pdca-theory-of-constraints-8d-and-process-management/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/resource-planning-and-multiphase-rollout/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/infrastructure-elements-of-improvement-systems/size-the-improvement-infrastructure/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/engage-stakeholders-and-intervene/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/identify-and-qualify-projects/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/opportunities-for-improvement/project-identification-workshop/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/build-and-manage-the-pipeline/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/pipeline-management/risk-and-regulation-in-the-pipeline/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/deployment-goals-and-catchball/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-alignment/line-of-sight-alignment/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-and-the-x-matrix/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/enterprise-wide-planning/strategic-plan-development/strategic-planning-tools-pestle-five-forces-ansoff/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/facilitator-guide/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/manual/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/executive-and-team-leadership-roles/size-leadership-roles/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/resolve-conflict-with-an-agreed-measure/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-challenges/situational-leadership-and-intervention-styles/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/commitment-gaps-and-change-models/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/communicate-up-and-change-the-culture/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-change-management/deployment-structure-and-belt-ratios/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-culture-and-maturity/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-design/systems-thinking-queues-and-unintended-consequences/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-feedback/voice-of-the-customer-and-the-process/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/financial-measures-and-cost-of-quality/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/revenue-growth-margin-market-share-and-opportunity-cost/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/organizational-competencies-for-deployment/organizational-performance-metrics/scorecards-kpis-and-customer-loyalty/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/practice/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/plan-with-three-point-estimates/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-management-principles-and-life-cycle/project-management-principles-life-cycle-and-risk-reserve/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-financial-tools/hard-soft-dollars-and-activity-costing/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/monitor-with-earned-value-and-correct/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/overlap-and-prioritization/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-performance-measures/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/portfolio-under-a-capacity-limit/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/project-portfolio-management/project-portfolio-infrastructure-and-management/supply-and-demand-for-belt-hours/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/reference/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/start-here/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/align-training-with-strategy-and-existing-tools/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/training-design-and-delivery/training-materials-and-curriculum-development/make-or-buy-and-adult-learning/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/training-design-and-delivery/training-needs-analysis/gap-analysis-for-the-whole-programme/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/training-design-and-delivery/training-plan-elements/build-the-training-plan/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/training-design-and-delivery/training-program-effectiveness/evaluate-training-from-test-to-roi/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/master-black-belt/workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/corrective-action/corrective-action/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/correlation-and-regression/correlation-and-regression/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/distributions-and-kinds-of-variation/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/data-analysis/from-question-to-chart-to-decision/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/hypothesis-testing/hypothesis-testing-words/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/preventive-action/preventive-action/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/process-analysis-tools/finding-waste-and-failure-risk/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/analyze-phase/root-cause-analysis/finding-the-root-cause/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/define-phase/project-identification/choosing-projects-and-people/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/define-phase/project-identification/sipoc-and-the-supply-chain/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/define-phase/project-identification/voice-of-the-customer-to-ctq/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/define-phase/project-management-basics/planning-the-work/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/define-phase/project-management-basics/the-project-charter/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/facilitator-guide/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/improve-and-control-phases/control-tools-and-documentation/keeping-the-gain/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/improve-and-control-phases/improvement-techniques/improvement-techniques/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/manual/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/measure-phase/basic-statistics/centre-and-spread/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/measure-phase/data-collection/collecting-data-you-can-trust/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/practice/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/project/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/reference/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/lean-foundations-and-principles/waste-and-flow/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/defects-and-defective-units/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/six-sigma-metrics/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/quality-tools-and-six-sigma-metrics/the-seven-basic-quality-tools/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-roles-and-responsibilities/who-does-what/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/deciding-together/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/six-sigma-fundamentals/team-basics/teams-and-how-they-develop/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/start-here/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "six-sigma-sensei/yellow-belt/workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        }
+      ]
+    },
+    "library": {
+      "total": 71,
+      "byte_identical": 58,
+      "changed": 13,
+      "unexpected": [],
+      "records": [
+        {
+          "file": "library/glossary/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/industry-metrics/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/qa/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/5s-audit-workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/a3-problem-solving-report/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/control-chart-template/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/fmea-template/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/pugh-matrix/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/root-cause-analysis-workbook/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/standardized-work-toolkit/help.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/standardized-work-toolkit/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        },
+        {
+          "file": "library/templates/swot-analysis/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        }
+      ]
+    },
+    "portfolio": {
+      "total": 4,
+      "byte_identical": 3,
+      "changed": 1,
+      "unexpected": [],
+      "records": [
+        {
+          "file": "portfolio/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        }
+      ]
+    },
+    "dashboard": {
+      "total": 7,
+      "byte_identical": 5,
+      "changed": 2,
+      "unexpected": [],
+      "records": [
+        {
+          "file": "dashboard/dashboard.css",
+          "change": "appended scoped accessibility CSS",
+          "original_rules_exact": true
+        },
+        {
+          "file": "dashboard/index.html",
+          "change": "head-only/font/metadata or approved ARIA/anchor/cache",
+          "body_exact_after_approved_normalization": true
+        }
+      ]
+    }
+  }
+}

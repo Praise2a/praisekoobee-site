@@ -1,0 +1,1 @@
+PASS: corporate and plant statements, shared closed shifts, plant budget scope, consolidated budget and reconciled cash

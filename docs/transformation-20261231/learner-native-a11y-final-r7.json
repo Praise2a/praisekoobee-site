@@ -1,0 +1,190 @@
+{
+  "native_courses": [
+    {
+      "course": "5s-visual-management",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "eight-wastes-and-flow",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "jidoka",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 1,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "jishuken",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 1,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "kaizen-and-sustainment",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "line-balancing",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "validation list remains real list with live feedback",
+      "page_errors": []
+    },
+    {
+      "course": "line-balancing",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "validation list remains real list with live feedback",
+      "page_errors": []
+    },
+    {
+      "course": "oee-ooe-and-teep",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "pull-kanban-and-heijunka",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "standard-work",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "named visible standard-work chart group; unavailable-WebGL Camera controls hidden, chart intact",
+      "page_errors": []
+    },
+    {
+      "course": "standard-work",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 0,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "named visible standard-work chart group; unavailable-WebGL Camera controls hidden, chart intact",
+      "page_errors": []
+    },
+    {
+      "course": "theory-of-constraints",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 2,
+      "simulator_named_svg": 4,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "original simulator launch",
+      "page_errors": []
+    },
+    {
+      "course": "total-productive-maintenance",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 1,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "fallback schematic keyboard focus",
+      "page_errors": []
+    },
+    {
+      "course": "total-productive-maintenance",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 1,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "fallback schematic keyboard focus",
+      "page_errors": []
+    },
+    {
+      "course": "value-stream-mapping",
+      "theme": "light",
+      "width": 390,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "interactive SVG named group",
+      "page_errors": []
+    },
+    {
+      "course": "value-stream-mapping",
+      "theme": "dark",
+      "width": 1440,
+      "lesson_named_svg": 1,
+      "simulator_named_svg": 0,
+      "invalid_generic_svg_reference_absent": true,
+      "native": "interactive SVG named group",
+      "page_errors": []
+    }
+  ],
+  "dashboard": [
+    {
+      "theme": "light",
+      "width": 390,
+      "actual_refresh_button_contrast": 12.64,
+      "read_only": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "actual_refresh_button_contrast": 14.17,
+      "read_only": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "actual_refresh_button_contrast": 13.36,
+      "read_only": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "actual_refresh_button_contrast": 13.34,
+      "read_only": true
+    }
+  ]
+}

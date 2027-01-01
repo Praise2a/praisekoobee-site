@@ -1,0 +1,2 @@
+PASS: pure shift projection, stable IDs, hold rules, opening-stock honesty, managed receipts, 732 paired shifts of reconciled coil and pipe ancestry, shipment lineage, year rollover
+PASS: randomized 2192 paired shifts across three years with rush orders, transfers, supply delays and inspection holds

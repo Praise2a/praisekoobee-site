@@ -77,3 +77,7 @@
 #sd-app button:disabled{opacity:.55;cursor:default}
 @media(max-width:900px){#sd-app .lf-chip,#sd-app .lf-mbtn,#sd-app .sd-sbtn button,#sd-app .lf-btn,#sd-app .sd-prog button{min-height:44px}#sd-app .sd-item{padding:12px 2px}#sd-app .sd-item input{width:22px;height:22px}}
 .sd-steptab .sd-lock{color:#ffd68a!important}.sd-prog button:disabled{opacity:.85}
+
+/* R7: retain internal/external distinctions with >4.5:1 white label contrast. */
+.sd-int,.sd-sbtn .sd-int-b[aria-pressed=true]{background:#b63d2c;border-color:#b63d2c}
+.sd-ext,.sd-sbtn .sd-ext-b[aria-pressed=true]{background:#237544;border-color:#237544}

@@ -174,7 +174,7 @@ function wallStages(){
 }
 function wallControls(stages){
  const note=byStage?'Each stage uses its own observations. Estimates and chart signals update as samples arrive. Short stages are preliminary. Live alarms and the inspection record still use '+refName()+'.':refName()+' · Lines connect across stage dividers. Tests restart at shift start and after each intervention.'
- const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
+ const summary=byStage?'<details><summary>Stage estimates · mm</summary><div class="scroll" tabindex="0" role="region" aria-label="Scrollable stage estimates table"><table><thead><tr><th>Samples</th><th>Count</th><th>Location CL</th><th>Spread CL</th></tr></thead><tbody>'+stages.map(({start,samples,bounds,pending})=>'<tr><td>'+code(start)+'–'+code(start+samples.length-1)+'</td><td>'+samples.length+'</td>'+bounds.map(b=>'<td>'+(pending?'Pending':fmt(b[1],5))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':''
  return '<div class="wallSettings"><label><input id="showGates" type="checkbox" '+(showGates?'checked':'')+'> Show stage dividers</label><label>Center line and limits <select id="wallLimits">'+referenceControls()+'</select></label></div><div id="refEditor"></div><p>'+note+(stages.at(-1).pending?' I–MR estimates need a second observation in this stage.':'')+'</p>'+summary
 }
 function chart(key,j,title,stages,series){
@@ -224,7 +224,7 @@ function histogram(a,fit){
   g+='<path d="M'+x+' 48V222" stroke="'+c+'" stroke-dasharray="6 3" stroke-width="1.7"/>'+text(i===1?x:i===0?Math.min(x,X(target)-50):Math.max(x,X(target)+50),39,['LSL','Target','USL'][i],c)
  })
  for(let i=0;i<=6;i++)g+=text(42+i*518/6,242,fmt(lo+i*(hi-lo)/6))
- return '<div class="statFrame"><svg viewBox="0 0 602 280" role="img" aria-label="Wall thickness histogram and specification limits">'+g+text(301,268,'Wall thickness (mm)')+'</svg></div>'
+ return '<div class="statFrame" tabindex="0" role="region" aria-label="Scrollable histogram"><svg viewBox="0 0 602 280" role="img" aria-label="Wall thickness histogram and specification limits">'+g+text(301,268,'Wall thickness (mm)')+'</svg></div>'
 }
 function capabilityReport(f){
  const {data,m,within,overall,values:[cp,cpk,pp,ppk,cpm]}=f
@@ -310,7 +310,7 @@ function view(){
  if(tab===1||tab===5)$('scope').onchange=e=>{reportScope=e.target.value;view()}
  if(tab===2){
  const [head,...data]=records()
- root.innerHTML='<h2>Inspection record</h2><p>Most recent first. B marks the baseline and S marks shift production. Dimensions in millimetres.</p><div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.reverse().map(r=>'<tr class="'+(r.at(-1)?'signal':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ root.innerHTML='<h2>Inspection record</h2><p>Most recent first. B marks the baseline and S marks shift production. Dimensions in millimetres.</p><div class="scroll" tabindex="0" role="region" aria-label="Scrollable inspection record"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+data.reverse().map(r=>'<tr class="'+(r.at(-1)?'signal':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
  }
 }
 function render(){
@@ -334,7 +334,7 @@ function render(){
  $('adjust').disabled=done||!shift()||!!timer||held
  $('release').disabled=!held
  $('log').innerHTML=events.slice(0,4).map(t=>'<p>'+t+'</p>').join('')
- document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.setAttribute('aria-selected',i===tab))
+ document.querySelectorAll('nav:not(.nav) button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab))
  view()
 }
 $('run').onclick=()=>{if(timer){pause();notice='Paused. Review the last sample.'}else{if(shift()===shiftLength())reset();crossing=performance.now();timer=setInterval(step,1200);if(![0,3,4,6].includes(tab))tab=0;notice='Monitoring the line. Sampling every 10 simulated minutes.'}render()}

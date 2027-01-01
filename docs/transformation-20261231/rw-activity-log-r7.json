@@ -1,0 +1,80 @@
+{
+  "candidate_files": {
+    "app.mjs": "f7aade016bab430a881e9d8954aedee979783bcb437330ed135c41675228f18d",
+    "index.html": "f2679d852b878b8c203a14aa690c6d039e5bb7a0eb02b1c055f6e120200ac2d4"
+  },
+  "cases": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "region_label": "Scrollable activity log",
+      "headers": [
+        "Time",
+        "Activity"
+      ],
+      "guest_campaign_unchanged": true,
+      "keyboard_focus": true,
+      "status": "PASS"
+    }
+  ]
+}

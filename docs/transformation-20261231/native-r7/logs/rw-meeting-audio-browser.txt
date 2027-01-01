@@ -1,0 +1,2 @@
+light 1440 52 speaker turns, ten report voices, audio decoding, pause/resume/stop, individual discussion and next shift passed
+dark 390 52 speaker turns, ten report voices, audio decoding, pause/resume/stop, individual discussion and next shift passed

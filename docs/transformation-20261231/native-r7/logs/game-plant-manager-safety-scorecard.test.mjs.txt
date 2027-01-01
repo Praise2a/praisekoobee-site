@@ -1,0 +1,3 @@
+PASS: actual classified cases, exposure, corporate weighted RIFR, SIF subset, near miss/pSIF, pending, exclusion, targets, fiscal rollover and CSV
+PASS: 732 paired shifts: 62 recordables, 31 SIF, 78 near misses, 36 pSIF, 243408 person-hours, no duplicate incidents
+PASS: corrective completion by actual posted work, monthly historical cohort, overdue and corporate weighted percentage

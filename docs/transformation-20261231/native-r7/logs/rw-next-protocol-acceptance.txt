@@ -1,0 +1,20 @@
+PASS 1 Reactive versus preventive maintenance randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 2 Lubrication frequency randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 3 Bearing replacement interval randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 4 Equipment loading randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 5 Inspection frequency randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 6 Maintenance quality randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 7 Technician skill randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 8 Spare parts availability randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 9 Equipment redundancy randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 10 Maintenance staffing randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 11 Predictive monitoring randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 12 Component quality randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 13 Maintenance backlog randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 14 Equipment replacement randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 15 Shutdown optimization randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 16 Maintenance budget randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 17 Failure distribution randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 18 Maintenance-induced failures randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 19 Autonomous maintenance randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring
+PASS 20 Reliability improvement randomized paired replication | one changed factor | costs reconciled | independent non-overwritten confirmation | interpretation scoring

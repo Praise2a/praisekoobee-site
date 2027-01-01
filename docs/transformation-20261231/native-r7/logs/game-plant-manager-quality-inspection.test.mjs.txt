@@ -1,0 +1,1 @@
+PASS: deterministic process samples, batch-specific quarantine and paid segregation verification, independent holds, staffing, 732 paired shifts, 2107 measured groups, 90 quarantines, 134 verifications

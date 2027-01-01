@@ -1,0 +1,1 @@
+PASS: help at opening, setup and active campaign, ten chapters, nine labs, mobile, no campaign state change, PDF print

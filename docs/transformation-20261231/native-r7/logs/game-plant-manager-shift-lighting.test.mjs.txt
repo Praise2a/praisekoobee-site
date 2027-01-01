@@ -1,0 +1,1 @@
+PASS: shared clock wrap, bright day, dark night, smooth dawn/dusk, weather, interior work lights and labels

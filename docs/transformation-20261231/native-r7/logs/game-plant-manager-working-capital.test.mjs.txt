@@ -1,0 +1,4 @@
+PASS: baseline, opening one-shift receivable migration and pure forecasts
+PASS: actual dispatch invoice, immutable terms, overdue aging, paid collection, funded/partial supplier payments, statements
+PASS: full-month actual pretax basis, tax assessed once, funded tax payment, monthly balance sheet and indirect cash reconciliation
+PASS: 732 paired shifts 272032230 invoices 266490240 receipts 209675876 trade bills 84564490 supplier payments 22500 collection costs 0 tax assessed 0 tax paid; monthly and consolidated statements reconcile

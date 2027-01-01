@@ -1,0 +1,1 @@
+PASS: 19 equipment tags, three modeled parent asset conditions and two linked component tags, time-series, actual holds, alarm acknowledgment history, atomic shifts and separate inspection restrictions

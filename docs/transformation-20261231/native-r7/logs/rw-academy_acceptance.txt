@@ -1,0 +1,1 @@
+PASS: all 70 live rubric definitions, unavailable/evidence gate, frozen grading, instructor acceptance/safety veto and local standards verification with SHA-256

@@ -1,0 +1,26 @@
+[
+  {
+    "width": 390,
+    "start": "dark",
+    "end": "light",
+    "keyboard_label_and_persistence": true
+  },
+  {
+    "width": 390,
+    "start": "light",
+    "end": "dark",
+    "keyboard_label_and_persistence": true
+  },
+  {
+    "width": 1440,
+    "start": "dark",
+    "end": "light",
+    "keyboard_label_and_persistence": true
+  },
+  {
+    "width": 1440,
+    "start": "light",
+    "end": "dark",
+    "keyboard_label_and_persistence": true
+  }
+]

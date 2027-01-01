@@ -33,3 +33,9 @@ nav.nav .bname{display:block}
 nav.nav{padding-left:max(24px,calc((100vw - 1180px)/2));padding-right:max(24px,calc((100vw - 1180px)/2));background:#161513}
 nav.nav a.cta,nav.nav .nav-cta,nav.nav a[href*="contact"]:last-child{background:linear-gradient(135deg,#937D59,#EFE3C6 50%,#D6C5A4);color:#161513!important;border-radius:999px;padding:12px 24px;text-decoration:none;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem}
 nav.nav a.navcta{background:linear-gradient(135deg,#937D59,#EFE3C6 50%,#D6C5A4);color:#161513!important;border:0;border-radius:999px;padding:13px 26px;text-decoration:none;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;box-shadow:none}
+
+/* R7: return actions have independent non-overlapping touch areas. */
+@media screen{
+ p:has(>.button[href="./"]):has(>a[href="../help.html"]){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+ p:has(>.button[href="./"]):has(>a[href="../help.html"])>a{display:inline-flex;align-items:center;min-height:40px}
+}

@@ -1,0 +1,61 @@
+{
+  "groups": {
+    "editorial": {
+      "snapshots": 56,
+      "http_200": 54,
+      "violations": 4,
+      "incomplete": 573
+    },
+    "apps": {
+      "snapshots": 70,
+      "http_200": 70,
+      "violations": 112,
+      "incomplete": 2056
+    },
+    "guides": {
+      "snapshots": 70,
+      "http_200": 70,
+      "violations": 10,
+      "incomplete": 398
+    },
+    "fixes1": {
+      "snapshots": 12,
+      "http_200": 12,
+      "violations": 6,
+      "incomplete": 220
+    },
+    "recheck": {
+      "snapshots": 66,
+      "http_200": 66,
+      "violations": 2,
+      "incomplete": 1307
+    },
+    "course-recheck": {
+      "snapshots": 24,
+      "http_200": 24,
+      "violations": 0,
+      "incomplete": 779
+    },
+    "final-targets": {
+      "snapshots": 16,
+      "http_200": 16,
+      "violations": 2,
+      "incomplete": 337
+    },
+    "rw-final": {
+      "snapshots": 2,
+      "http_200": 2,
+      "violations": 0,
+      "incomplete": 76
+    }
+  },
+  "latest_unique_valid_snapshots": 208,
+  "latest_violation_instances": 0,
+  "latest_incomplete_node_instances": 3166,
+  "latest_incomplete_rule_counts": {
+    "color-contrast": 3164,
+    "link-in-text-block": 2
+  },
+  "remaining_confirmed_violations": [],
+  "latest_js_errors": 0
+}

@@ -1,0 +1,3 @@
+PASS: supplier authority, fixed contract terms, priced consigned receipts without billing, preserved terms on physical transfer, actual priced consumption and supplier invoice
+PASS: actual contractual unbooked volume shortfall is charged once at expiration
+PASS: 750 paired shifts 156702990 actual steel expense 802790 price variance 176 contract consumption shifts 102 supplier delays 67 physical transfers 25920 actual shortfall expense; finances reconcile

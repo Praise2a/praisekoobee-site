@@ -1,0 +1,10 @@
+initial 2028-02-01 · 07:00
+3d: ⛶ Full screen
+🔇 Yard sound off
+🚶 Walk the facility canvas 1
+closed both 2028-02-01 · 19:00
+download corporate-2028-02.csv
+custom range CSV mill-2028-02-01-to-2028-02-01.csv
+reload preserved
+PAGE ERRORS []
+mobile legacy migration verified

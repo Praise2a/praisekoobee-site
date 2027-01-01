@@ -1,0 +1,1 @@
+PASS: invalid/cancelled import leaves data untouched, explicit restore, previous browser recovery, compressed export, independent mobile profile import, 240 paired shifts

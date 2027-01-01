@@ -201,3 +201,6 @@
 
 /* Lab look: teal action buttons instead of gold */
 :root[data-theme=light] .doe button.main{background:#3a342e;border-color:#3a342e;color:#fff}
+
+/* R7: step numbers are supporting content, not decorative low contrast. */
+:root[data-theme="light"] .doe #track span{opacity:1}

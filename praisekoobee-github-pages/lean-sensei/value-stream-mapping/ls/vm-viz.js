@@ -242,7 +242,7 @@
   V.mapSVG0 = function (m, o) {
     o = o || {}; var W = V.mapW(m), H = V.mapH(m), body = V.mapBody(m, o), A = o.A || M.analyze(m);
     var desc = (m.state === 'future' ? 'Future-state target map. ' : 'Current-state map. ') + A.steps + ' processes; takt ' + f2(A.takt) + ' minutes; estimated lead time ' + f2(A.leadDays) + ' days; process cycle efficiency ' + f2(A.pce) + ' percent.';
-    return '<svg class="jd-svg vm-map' + (o.cls ? ' ' + o.cls : '') + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(m.name) + '" xmlns="http://www.w3.org/2000/svg"' + (o.id ? ' id="' + o.id + '"' : '') + ' font-family="Helvetica, Arial, sans-serif"><title>' + esc(m.name) + '</title><desc>' + esc(desc) + '</desc>' + MARK + body + '</svg>';
+    return '<svg class="jd-svg vm-map' + (o.cls ? ' ' + o.cls : '') + '" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="' + (o.interactive ? 'group' : 'img') + '" aria-label="' + esc(m.name) + '" xmlns="http://www.w3.org/2000/svg"' + (o.id ? ' id="' + o.id + '"' : '') + ' font-family="Helvetica, Arial, sans-serif"><title>' + esc(m.name) + '</title><desc>' + esc(desc) + '</desc>' + MARK + body + '</svg>';
   };
   /* Standalone export: includes a background so it stays readable on a white page */
   V.exportSVG = function (m) { return uniq(V.exportSVG0(m)); };

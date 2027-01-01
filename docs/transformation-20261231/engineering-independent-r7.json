@@ -1,0 +1,22 @@
+{
+  "ref": "b8490657298b0174f9fd9cfd6817f9141a334520",
+  "cases": [
+    "Monte Carlo mission 0 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 0 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 1 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 1 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 2 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 2 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 3 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 3 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 4 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 4 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 5 binary event 0 / 24 exact paired fixed-input trials",
+    "Monte Carlo mission 5 binary event 1 / 24 exact paired fixed-input trials",
+    "Monte Carlo independent sample mean/SD, tail, exceedance, percentile and interval boundary",
+    "Reliability Weibull and exponential survival/quantiles, lognormal median, censored exposure MLE, tied failures Kaplan–Meier, exact zero-failure sample size",
+    "RCA method/8D and A3 schema, CAPA effectiveness, control-plan restart authority, Finance reviewer, distinct case IDs and clean evidence state"
+  ],
+  "checks": 15,
+  "status": "PASS"
+}

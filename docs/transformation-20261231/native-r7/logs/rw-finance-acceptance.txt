@@ -1,0 +1,3 @@
+Actual month: 12186.87 good t, 113.43 non-prime t, $40194.80 maintenance spending, 24 shipments; accounting and restore pass
+Actual quarter: 17025.64 good t, 249.20 non-prime t, $40594.80 maintenance spending, 24 shipments; accounting and restore pass
+15 financial factor families: actual allocation, inventory, contractor, losses, transfers, capitalization, depreciation, NPV, IRR, ROI, payback, LCC/TCO, replacement economics and statement reconciliation PASS
