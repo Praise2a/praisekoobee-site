@@ -279,3 +279,6 @@ html:root body nav.nav[data-pk-nav-enhanced] .drop.pk-nav-grouped .dh,html:root 
 html:root body .menu[data-pk-nav-enhanced] a.m{font-size:16px;letter-spacing:.01em;text-transform:none}
 /* Navigation has priority over a floating chat while the compact menu is open. */
 body:has(.menu[data-pk-nav-enhanced]:not([hidden])) .pk-coach:not(.pk-coach-standalone){display:none!important}
+
+/* Phones: a stacked table keeps its caption at full width (2027-01-01). */
+@media (max-width:720px){table[data-stack] caption{display:block;width:100%;box-sizing:border-box}}
