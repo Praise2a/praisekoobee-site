@@ -1,0 +1,13 @@
+theme,route,launcher width,launcher height,touch behavior,result
+light,framework page scrolled,44,44,"actual tap open/close, menu suppression",PASS
+light,/lean-games/plant-manager/,0,0,no floating overlay,PASS
+light,/lean-games/spc-lab/,0,0,no floating overlay,PASS
+light,/lean-games/poka-yoke/,0,0,no floating overlay,PASS
+light,/reliabilityworks/,0,0,no floating overlay,PASS
+light,/lean-sensei/standard-work/#/sim,0,0,no floating overlay,PASS
+dark,framework page scrolled,44,44,"actual tap open/close, menu suppression",PASS
+dark,/lean-games/plant-manager/,0,0,no floating overlay,PASS
+dark,/lean-games/spc-lab/,0,0,no floating overlay,PASS
+dark,/lean-games/poka-yoke/,0,0,no floating overlay,PASS
+dark,/reliabilityworks/,0,0,no floating overlay,PASS
+dark,/lean-sensei/standard-work/#/sim,0,0,no floating overlay,PASS

@@ -329,3 +329,25 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 @media (prefers-reduced-motion:reduce){.tc-view canvas{scroll-behavior:auto}}
 
 #jd-main .jk-tab.on,#jd-main .jk-tab[aria-selected=true]{background:#2a2418;color:#F2EDE6;border-color:#D9B97A}
+
+/* R6: let the native station table fit the narrow single-column 3D stage.
+   Keep all station names and readings visible; allow normal wrapping. */
+@media (max-width:900px){
+  #jd-main .tc-stage{grid-template-columns:minmax(0,1fr)}
+  #jd-main .tc-view,#jd-main .tc-side{min-width:0;max-width:100%;box-sizing:border-box}
+}
+@media (max-width:430px){
+  #jd-main .tc-side .jd-table{width:100%;table-layout:fixed}
+  #jd-main .tc-side .jd-table th,#jd-main .tc-side .jd-table td{overflow-wrap:anywhere;padding:5px 4px;white-space:normal}
+}
+
+/* R6: in full-screen the actual camera/exit controls must remain reachable,
+   particularly where they wrap into multiple rows on a phone. */
+#jd-main .tc-stage:fullscreen{overflow:auto;box-sizing:border-box;max-width:100%;align-content:start}
+@media (max-width:900px){
+  #jd-main .tc-stage:fullscreen{grid-template-columns:minmax(0,1fr);grid-template-areas:"cam" "view" "side";grid-template-rows:auto auto auto}
+  #jd-main .tc-stage:fullscreen .tc-cam{position:sticky;top:0;z-index:2;background:#151413;padding:6px 0}
+  #jd-main .tc-stage:fullscreen .tc-view{height:60vh;min-height:180px;max-height:480px;aspect-ratio:auto}
+  #jd-main .tc-cam button{min-height:44px;min-width:44px}
+  #jd-main .tc-side{min-width:0;max-width:100%;overflow-x:auto}
+}

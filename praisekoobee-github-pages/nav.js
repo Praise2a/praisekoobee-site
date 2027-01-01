@@ -302,7 +302,7 @@
     fetch('/learning-hub/ask-praise/host.json?v=1',{cache:'no-store',credentials:'same-origin'}).then(function(r){return r.ok?r.json():null;}).then(function(c){
       if(!c||c.status!=='active'||typeof c.url!=='string')return;
       window.__pkLeanCoachConfig=c;
-      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=3';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
+      var s=document.createElement('script');s.src='/learning-hub/ask-praise/widget.js?v=transform-r6';s.defer=true;s.dataset.pkCoachLoader='1';document.head.appendChild(s);
     }).catch(function(){});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadCoach,{once:true});else loadCoach();

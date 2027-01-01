@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/dark-shop.css">
 
 
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=compact2">
+<link rel="stylesheet" href="/design-system.css?v=transform1"><link rel="stylesheet" href="/dashboard/dashboard.css?v=transformation-r6">
 </head>
 <body data-route="dashboard">
 <!-- pk-nav:start -->
@@ -105,45 +105,70 @@
       <section class="dash-section" aria-labelledby="continue-title" id="continue">
         <div class="dash-heading"><div><p class="eyebrow">Learning at a glance</p><h2 id="continue-title">Your progress</h2></div><button class="btn btn-ghost" id="refresh" type="button">Refresh local records</button></div>
         <div id="summary" class="dash-grid summary-grid"></div>
+        <p class="dash-read-note" id="dash-read-note" role="status"></p>
+        <h3 class="dash-subtitle">Continue learning</h3>
         <div id="continue-list" class="dash-grid continue-grid"></div>
+        <section class="dash-quick" aria-labelledby="dash-quick-title">
+          <div class="dash-heading"><div><p class="eyebrow">Saved practice</p><h3 id="dash-quick-title">Resume simulation activity</h3><p class="dash-caption">Native applications restore their own records. A launch or favorite is not completion evidence.</p></div></div>
+          <div id="dash-quick-list" class="dash-grid quick-grid"></div>
+          <div class="dash-quick-links"><a href="#practice">Suggested activities &amp; all simulator records</a><a href="#campaigns">All saved campaign references</a><a href="/simulators/?view=favorites">Manage favorites</a></div>
+        </section>
       </section>
       <section class="dash-section" id="courses" aria-labelledby="courses-title">
-        <div class="dash-heading"><div><p class="eyebrow">Structured learning</p><h2 id="courses-title">Courses and next lessons</h2><p class="dash-caption">Lean progress includes assessed levels and capstone. Six Sigma shows completion marks, separate from reviewed work and certificate eligibility.</p></div>
-        <label class="dash-control">Filter courses <select id="coursefilter"><option value="all">All courses</option><option value="started">Started</option><option value="lean">Lean Sensei</option><option value="six">Six Sigma Sensei</option></select></label></div>
-        <div id="course-list" class="dash-grid course-grid"></div>
+        <div class="dash-heading"><div><p class="eyebrow">Structured learning</p><h2 id="courses-title">Courses and next lessons</h2><p class="dash-caption">Lean progress includes assessed levels and capstone. Six Sigma shows completion marks, separate from reviewed work and certificate eligibility.</p></div></div>
+        <details class="dash-fold" open data-fold="courses"><summary>Browse course catalog <span data-fold-count="courses"></span></summary>
+        <label class="dash-control">Filter courses <select id="coursefilter"><option value="all">All courses</option><option value="started">Started</option><option value="lean">Lean Sensei</option><option value="six">Six Sigma Sensei</option></select></label>
+        <div id="course-list" class="dash-grid course-grid"></div></details>
       </section>
       <section class="dash-section" id="lessons" aria-labelledby="lessons-title">
         <div class="dash-heading"><div><p class="eyebrow">Lesson records</p><h2 id="lessons-title">Recent and completed lessons</h2><p class="dash-caption">Recent means an observed dashboard launch, saved workspace update, or recorded lesson completion. It is not a complete browsing history.</p></div></div>
+        <details class="dash-fold" open data-fold="lessons"><summary>Recent and completed lesson records <span data-fold-count="lessons"></span></summary>
         <div class="dash-grid two-grid"><article class="dash-panel"><h3>Recent lesson evidence</h3><div id="lesson-recent"></div></article><article class="dash-panel"><h3>Completed lessons</h3><label class="dash-control">Find a recorded lesson<input id="lesson-query" type="search" placeholder="Search lesson or course"></label><div id="completed-lesson-list"></div></article></div>
+</details>
       </section>
       <section class="dash-section" id="assessment-records" aria-labelledby="scores-title">
         <div class="dash-heading"><div><p class="eyebrow">Recorded evidence</p><h2 id="scores-title">Assessment scores</h2><p class="dash-caption">Native assessment results, not scores inferred from visits or ungraded exercises. Multiple attempts in the same course remain distinct.</p></div></div>
+        <details class="dash-fold" open data-fold="assessment-records"><summary>View recorded assessment scores <span data-fold-count="assessment-records"></span></summary>
         <div class="dash-panel" id="scores"></div>
+</details>
       </section>
       <section class="dash-section" id="competency" aria-labelledby="competency-title">
         <div class="dash-heading"><div><p class="eyebrow">Development evidence</p><h2 id="competency-title">Competency indicators</h2><p class="dash-caption">Recorded lesson checks, reviewed work, native mastery and practice activity. This is training evidence, not external professional qualification.</p></div></div>
+        <details class="dash-fold" open data-fold="competency"><summary>View competency indicators <span data-fold-count="competency"></span></summary>
         <div class="dash-grid two-grid"><article class="dash-panel"><h3>Course and lab evidence</h3><div id="skills"></div></article><article class="dash-panel"><h3>Lesson-level assessment evidence</h3><div id="mastery"></div></article></div>
+</details>
       </section>
       <section class="dash-section" id="projects" aria-labelledby="projects-title">
         <div class="dash-heading"><div><p class="eyebrow">Apply your learning</p><h2 id="projects-title">Projects and completed work</h2><p class="dash-caption">Recorded capstones and graded or closed lab work. A project brief without a saved native completion remains a suggested exercise.</p></div></div>
-        <div class="dash-grid two-grid"><article class="dash-panel"><h3>Completed records</h3><div id="project-done"></div></article><article class="dash-panel"><h3>Workspaces and next projects</h3><div id="project-open"></div><section id="professional-portfolio-link" class="dash-panel" aria-labelledby="professional-portfolio-title"><h4 id="professional-portfolio-title">Professional learning portfolio</h4><p class="dash-caption">Document your own simulated learning or self-reported project evidence. This is separate from native course and lab assessment records.</p><a class="btn btn-ghost" href="/portfolio/">Open your learning portfolio →</a></section></article></div>
+        <details class="dash-fold" open data-fold="projects"><summary>View project and workspace records <span data-fold-count="projects"></span></summary>
+        <div class="dash-grid two-grid"><article class="dash-panel"><h3>Completed records</h3><div id="project-done"></div></article><article class="dash-panel"><h3>Workspaces and next projects</h3><div id="project-open"></div></article></div>
+</details>
+        <section id="professional-portfolio-link" class="dash-panel" aria-labelledby="professional-portfolio-title"><h4 id="professional-portfolio-title">Professional learning portfolio</h4><p class="dash-caption">Document your own simulated learning or self-reported project evidence. This is separate from native course and lab assessment records.</p><a class="btn btn-ghost" href="/portfolio/">Open your learning portfolio →</a></section>
       </section>
       <section class="dash-section" id="certificates" aria-labelledby="certificates-title">
         <div class="dash-heading"><div><p class="eyebrow">Recognition</p><h2 id="certificates-title">Certificates</h2><p class="dash-caption">Open the native certificate screen to download eligible certificates. Eligibility follows the native lesson-completion rule. Reviewed work and lesson marks are shown separately. Certificates of completion do not confer external accreditation.</p></div></div>
+        <details class="dash-fold" open data-fold="certificates"><summary>View native certificate eligibility <span data-fold-count="certificates"></span></summary>
         <div id="certificate-list" class="dash-grid certificate-grid"></div>
+</details>
       </section>
       <section class="dash-section" id="practice" aria-labelledby="practice-title">
         <div class="dash-heading"><div><p class="eyebrow">Practical experience</p><h2 id="practice-title">Practice and simulations</h2><p class="dash-caption">Use the existing tools to practise. Recent launch evidence begins when a supported launch control is clicked; other visits may not be recorded.</p></div><a class="btn btn-ghost" href="/simulators/">Browse simulation center</a></div>
+        <details class="dash-fold" open data-fold="practice"><summary>Suggested activities, favorites and recent launches <span data-fold-count="practice"></span></summary>
         <div id="recommendations" class="dash-grid continue-grid"></div>
         <div class="dash-grid two-grid"><article class="dash-panel"><h3>Recorded simulator progress</h3><div id="sim-progress"></div></article><article class="dash-panel"><h3>Recent launches</h3><div id="sim-recent"></div></article><article class="dash-panel"><h3>Favorite simulations</h3><div id="favorites"></div><a href="/simulators/?view=favorites">Manage favorites in the Simulation Center</a></article></div>
+</details>
       </section>
       <section class="dash-section" id="campaigns" aria-labelledby="campaigns-title">
         <div class="dash-heading"><div><p class="eyebrow">Campaigns</p><h2 id="campaigns-title">Saved campaign references</h2><p class="dash-caption">A lightweight reference to native simulator saves. The dashboard never copies or restores large campaign datasets or reads classroom submissions.</p></div></div>
+        <details class="dash-fold" open data-fold="campaigns"><summary>Review supported campaign references <span data-fold-count="campaigns"></span></summary>
         <div class="dash-panel"><div id="campaign-list"></div><p class="dash-caption" id="archive-note" role="status">Checking local archive counts without retrieving records…</p><div class="dash-hero-actions"><a class="btn btn-ghost" href="/reliabilityworks/">ReliabilityWorks campaign tools</a><a class="btn btn-ghost" href="/lean-games/plant-manager/">Plant Manager campaign tools</a></div></div>
+</details>
       </section>
       <section class="dash-section" id="history" aria-labelledby="history-title">
         <div class="dash-heading"><div><p class="eyebrow">Timeline</p><h2 id="history-title">Learning activity history</h2><p class="dash-caption">Only dated evidence and supported launch records appear here. Older undocumented visits cannot be reconstructed.</p></div></div>
+        <details class="dash-fold" open data-fold="history"><summary>View dated learning history <span data-fold-count="history"></span></summary>
         <div class="dash-panel" id="activity-history"></div>
+</details>
       </section>
       <section class="dash-section" id="backup" aria-labelledby="backup-title">
         <div class="dash-heading"><div><p class="eyebrow">Your data stays yours</p><h2 id="backup-title">Backup and restore</h2><p class="dash-caption">Save a compact local file before switching devices or browsers. Files stay on your device. This is not synchronized storage.</p></div><button class="btn btn-ghost" id="export-summary" type="button">Export evidence summary (JSON)</button></div>
@@ -171,8 +196,8 @@
   </div>
 </footer>
 <!-- pk-footer:end -->
-<script src="/nav.js?v=guides20261231"></script>
+<script src="/nav.js?v=transformation-r1"></script>
 <script src="/theme.js"></script>
-<script type="module" src="/dashboard/dashboard.mjs?v=games35r"></script>
+<script type="module" src="/dashboard/dashboard.mjs?v=transformation-r6"></script>
 </body>
 </html>

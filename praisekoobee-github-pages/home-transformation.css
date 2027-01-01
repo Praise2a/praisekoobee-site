@@ -137,3 +137,6 @@
 /* Keep the second portrait intrinsic ratio instead of shrinking its width only. */
 #view-home.pk-home-transform .pk-home-bio-portrait img{width:100%;height:auto;object-fit:cover}
 body[data-route="home"]:has(#view-home.pk-home-transform) footer .ft-band{display:none}
+
+/* Phase 13: allow the interactive framework title link to reflow at enlarged text. */
+#method .pk-detail .pk-link{white-space:normal;max-width:100%;overflow-wrap:anywhere}

@@ -95,3 +95,9 @@
 :root[data-theme="light"] .cs-gk b,:root[data-theme="light"] .cs-ph{color:var(--atext,#74551F)}
 @media(max-width:760px){.cs-map{grid-template-columns:1fr}.cs-mp.d1,.cs-mp.d2,.cs-mp.d3,.cs-mp.d4,.cs-mg{grid-column:1/-1;grid-row:auto}.cs-mg{grid-template-columns:repeat(2,1fr)}.cs-mg i{grid-column:auto!important}}
 @media print{.cs-detail.js .cs-panel{display:block!important}.cs-tabs{display:none}}
+/* Phase 13: preserve the phase/gate map while allowing narrow enlarged-text cells to wrap. */
+@media(max-width:760px){
+ .cs-body .cs-map{grid-template-columns:minmax(0,1fr)}
+ .cs-body .cs-mg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cs-body :is(.cs-mp,.cs-mg i){min-width:0;overflow-wrap:anywhere}
+}

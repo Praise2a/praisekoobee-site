@@ -1,0 +1,77 @@
+route,theme,case,overflow,result,detail
+/,dark,200% root text size,0,PASS,
+/,dark,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/,light,200% root text size,0,PASS,
+/,light,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/about/,dark,200% root text size,0,PASS,
+/about/,dark,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/about/,light,200% root text size,0,PASS,
+/about/,light,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/advisory/,dark,200% root text size,0,PASS,
+/advisory/,dark,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/advisory/,light,200% root text size,0,PASS,
+/advisory/,light,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/frameworks/,dark,200% root text size,0,PASS,
+/frameworks/,dark,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '2px', 'none']"
+/frameworks/,light,200% root text size,0,PASS,
+/frameworks/,light,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '3px', 'none']"
+/frameworks/4d-approach/,dark,200% root text size,0,PASS,
+/frameworks/4d-approach/,light,200% root text size,0,PASS,
+/frameworks/dift-index/,dark,200% root text size,0,PASS,
+/frameworks/dift-index/,light,200% root text size,0,PASS,
+/frameworks/g-framework/,dark,200% root text size,0,PASS,
+/frameworks/g-framework/,dark,canvas touch drag,0,PASS,Canvas2D chart visual changed
+/frameworks/g-framework/,light,200% root text size,0,PASS,
+/frameworks/g-framework/,light,canvas touch drag,0,PASS,Canvas2D chart visual changed
+/frameworks/higher-sid/,dark,200% root text size,0,PASS,
+/frameworks/higher-sid/,light,200% root text size,0,PASS,
+/frameworks/petrol/,dark,200% root text size,0,PASS,
+/frameworks/petrol/,light,200% root text size,0,PASS,
+/frameworks/post-at-lab/,dark,200% root text size,0,PASS,
+/frameworks/post-at-lab/,dark,chart selector touch tap,0,PASS,Week 2 actual published example
+/frameworks/post-at-lab/,light,200% root text size,0,PASS,
+/frameworks/post-at-lab/,light,chart selector touch tap,0,PASS,Week 2 actual published example
+/frameworks/profit/,dark,200% root text size,0,PASS,
+/frameworks/profit/,light,200% root text size,0,PASS,
+/frameworks/scale/,dark,200% root text size,0,PASS,
+/frameworks/scale/,light,200% root text size,0,PASS,
+/leadership-case-studies/,dark,200% root text size,0,PASS,
+/leadership-case-studies/,light,200% root text size,0,PASS,
+/leadership-case-studies/portfolio-management/,dark,200% root text size,0,PASS,
+/leadership-case-studies/portfolio-management/,light,200% root text size,0,PASS,
+/leadership-case-studies/strategy-deployment/,dark,200% root text size,0,PASS,
+/leadership-case-studies/strategy-deployment/,light,200% root text size,0,PASS,
+/leadership-case-studies/team-development/,dark,200% root text size,0,PASS,
+/leadership-case-studies/team-development/,light,200% root text size,0,PASS,
+/learning-hub/,dark,200% root text size,0,PASS,
+/learning-hub/,dark,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '2px', 'none']"
+/learning-hub/,light,200% root text size,0,PASS,
+/learning-hub/,light,touch tap / keyboard focus / unobscured target,0,PASS,"['solid', '2px', 'none']"
+/learning-hub/articles/,dark,200% root text size,0,PASS,
+/learning-hub/articles/,light,200% root text size,0,PASS,
+/learning-hub/articles/capex-gate-deliverables/,dark,200% root text size,0,PASS,
+/learning-hub/articles/capex-gate-deliverables/,light,200% root text size,0,PASS,
+/learning-hub/articles/economics-of-operational-excellence/,dark,200% root text size,0,PASS,
+/learning-hub/articles/economics-of-operational-excellence/,light,200% root text size,0,PASS,
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,200% root text size,0,PASS,
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,200% root text size,0,PASS,
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,200% root text size,0,PASS,
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,200% root text size,0,PASS,
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,200% root text size,0,PASS,
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,200% root text size,0,PASS,
+/learning-hub/articles/what-a-business-case-must-prove/,dark,200% root text size,0,PASS,
+/learning-hub/articles/what-a-business-case-must-prove/,light,200% root text size,0,PASS,
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,200% root text size,0,PASS,
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,200% root text size,0,PASS,
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,200% root text size,0,PASS,
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,200% root text size,0,PASS,
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,200% root text size,0,PASS,
+/learning-hub/articles/why-improvement-teams-lose-support/,light,200% root text size,0,PASS,
+/learning-hub/articles/why-improvements-slip-back/,dark,200% root text size,0,PASS,
+/learning-hub/articles/why-improvements-slip-back/,light,200% root text size,0,PASS,
+/learning-hub/articles/why-strategy-execution-fails/,dark,200% root text size,0,PASS,
+/learning-hub/articles/why-strategy-execution-fails/,light,200% root text size,0,PASS,
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,200% root text size,0,PASS,
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,200% root text size,0,PASS,
+/learning-hub/case-studies/operational-readiness/,dark,200% root text size,0,PASS,
+/learning-hub/case-studies/operational-readiness/,light,200% root text size,0,PASS,

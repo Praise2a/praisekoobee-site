@@ -1,0 +1,621 @@
+route,theme,width,height,orientation,result,document_height,main_height,screens,overflow,pageerrors,detail
+/,dark,320,850,portrait,pass,9175,7871,10.79,0,,"homepage disclosures, method focus, primary action"
+/,dark,375,850,portrait,pass,8330,7083,9.8,0,,"homepage disclosures, method focus, primary action"
+/,dark,390,850,portrait,pass,8197,7061,9.64,0,,"homepage disclosures, method focus, primary action"
+/,dark,430,850,portrait,pass,7925,6827,9.32,0,,"homepage disclosures, method focus, primary action"
+/,dark,768,850,portrait,pass,7540,6418,8.87,0,,"homepage disclosures, method focus, primary action"
+/,dark,844,390,landscape,pass,7089,5967,18.18,0,,"homepage disclosures, method focus, primary action"
+/,dark,1024,900,portrait,pass,5912,5267,6.57,0,,"homepage disclosures, method focus, primary action"
+/,dark,1366,900,portrait,pass,6146,5505,6.83,0,,"homepage disclosures, method focus, primary action"
+/,dark,1440,900,portrait,pass,6205,5559,6.89,0,,"homepage disclosures, method focus, primary action"
+/,dark,1920,900,portrait,pass,6347,5621,7.05,0,,"homepage disclosures, method focus, primary action"
+/,light,320,850,portrait,pass,9177,7871,10.8,0,,"homepage disclosures, method focus, primary action"
+/,light,375,850,portrait,pass,8332,7083,9.8,0,,"homepage disclosures, method focus, primary action"
+/,light,390,850,portrait,pass,8199,7061,9.65,0,,"homepage disclosures, method focus, primary action"
+/,light,430,850,portrait,pass,7955,6827,9.36,0,,"homepage disclosures, method focus, primary action"
+/,light,768,850,portrait,pass,7542,6418,8.87,0,,"homepage disclosures, method focus, primary action"
+/,light,844,390,landscape,pass,7091,5967,18.18,0,,"homepage disclosures, method focus, primary action"
+/,light,1024,900,portrait,pass,5858,5211,6.51,0,,"homepage disclosures, method focus, primary action"
+/,light,1366,900,portrait,pass,6148,5505,6.83,0,,"homepage disclosures, method focus, primary action"
+/,light,1440,900,portrait,pass,6207,5559,6.9,0,,"homepage disclosures, method focus, primary action"
+/,light,1920,900,portrait,pass,6349,5621,7.05,0,,"homepage disclosures, method focus, primary action"
+/about/,dark,320,850,portrait,pass,5783,4214,6.8,0,,credential and professional evidence disclosures
+/about/,dark,375,850,portrait,pass,5203,3690,6.12,0,,credential and professional evidence disclosures
+/about/,dark,390,850,portrait,pass,5046,3674,5.94,0,,credential and professional evidence disclosures
+/about/,dark,430,850,portrait,pass,4816,3481,5.67,0,,credential and professional evidence disclosures
+/about/,dark,768,850,portrait,pass,4066,2804,4.78,0,,credential and professional evidence disclosures
+/about/,dark,844,390,landscape,pass,4071,2809,10.44,0,,credential and professional evidence disclosures
+/about/,dark,1024,900,portrait,pass,3627,2841,4.03,0,,credential and professional evidence disclosures
+/about/,dark,1366,900,portrait,pass,3845,3054,4.27,0,,credential and professional evidence disclosures
+/about/,dark,1440,900,portrait,pass,3936,3141,4.37,0,,credential and professional evidence disclosures
+/about/,dark,1920,900,portrait,pass,4328,3443,4.81,0,,credential and professional evidence disclosures
+/about/,light,320,850,portrait,pass,5785,4214,6.81,0,,credential and professional evidence disclosures
+/about/,light,375,850,portrait,pass,5205,3690,6.12,0,,credential and professional evidence disclosures
+/about/,light,390,850,portrait,pass,5076,3674,5.97,0,,credential and professional evidence disclosures
+/about/,light,430,850,portrait,pass,4818,3481,5.67,0,,credential and professional evidence disclosures
+/about/,light,768,850,portrait,pass,4068,2804,4.79,0,,credential and professional evidence disclosures
+/about/,light,844,390,landscape,pass,4073,2809,10.44,0,,credential and professional evidence disclosures
+/about/,light,1024,900,portrait,pass,3629,2841,4.03,0,,credential and professional evidence disclosures
+/about/,light,1366,900,portrait,pass,3847,3054,4.27,0,,credential and professional evidence disclosures
+/about/,light,1440,900,portrait,pass,3938,3141,4.38,0,,credential and professional evidence disclosures
+/about/,light,1920,900,portrait,pass,4330,3443,4.81,0,,credential and professional evidence disclosures
+/advisory/,dark,320,850,portrait,pass,8775,7207,10.32,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,375,850,portrait,pass,8064,6551,9.49,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,390,850,portrait,pass,7690,6318,9.05,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,430,850,portrait,pass,7340,6006,8.64,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,768,850,portrait,pass,7568,6306,8.9,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,844,390,landscape,pass,7493,6232,19.21,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,1024,900,portrait,pass,5499,4714,6.11,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,1366,900,portrait,pass,5527,4736,6.14,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,1440,900,portrait,pass,5639,4844,6.27,0,,challenge/service disclosures; inquiry category
+/advisory/,dark,1920,900,portrait,pass,6252,5367,6.95,0,,challenge/service disclosures; inquiry category
+/advisory/,light,320,850,portrait,pass,8777,7207,10.33,0,,challenge/service disclosures; inquiry category
+/advisory/,light,375,850,portrait,pass,8066,6551,9.49,0,,challenge/service disclosures; inquiry category
+/advisory/,light,390,850,portrait,pass,7692,6318,9.05,0,,challenge/service disclosures; inquiry category
+/advisory/,light,430,850,portrait,pass,7370,6006,8.67,0,,challenge/service disclosures; inquiry category
+/advisory/,light,768,850,portrait,pass,7570,6306,8.91,0,,challenge/service disclosures; inquiry category
+/advisory/,light,844,390,landscape,pass,7495,6232,19.22,0,,challenge/service disclosures; inquiry category
+/advisory/,light,1024,900,portrait,pass,5501,4714,6.11,0,,challenge/service disclosures; inquiry category
+/advisory/,light,1366,900,portrait,pass,5529,4736,6.14,0,,challenge/service disclosures; inquiry category
+/advisory/,light,1440,900,portrait,pass,5641,4844,6.27,0,,challenge/service disclosures; inquiry category
+/advisory/,light,1920,900,portrait,pass,6254,5367,6.95,0,,challenge/service disclosures; inquiry category
+/frameworks/,dark,320,850,portrait,pass,7583,6014,8.92,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,375,850,portrait,pass,7026,5513,8.27,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,390,850,portrait,pass,6803,5431,8.0,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,430,850,portrait,pass,6536,5201,7.69,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,768,850,portrait,pass,7008,5746,8.24,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,844,390,landscape,pass,6873,5611,17.62,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,1024,900,portrait,pass,6221,5436,6.91,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,1366,900,portrait,pass,6046,5256,6.72,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,1440,900,portrait,pass,6074,5279,6.75,0,,support group and core/supporting framework decision disclosure
+/frameworks/,dark,1920,900,portrait,pass,6476,5559,7.2,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,320,850,portrait,pass,7585,6014,8.92,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,375,850,portrait,pass,7056,5513,8.3,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,390,850,portrait,pass,6833,5431,8.04,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,430,850,portrait,pass,6538,5201,7.69,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,768,850,portrait,pass,7010,5746,8.25,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,844,390,landscape,pass,6903,5611,17.7,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,1024,900,portrait,pass,6223,5436,6.91,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,1366,900,portrait,pass,6048,5256,6.72,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,1440,900,portrait,pass,6076,5279,6.75,0,,support group and core/supporting framework decision disclosure
+/frameworks/,light,1920,900,portrait,pass,6446,5559,7.16,0,,support group and core/supporting framework decision disclosure
+/frameworks/4d-approach/,dark,320,850,portrait,pass,19199,17630,22.59,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,375,850,portrait,pass,16436,14924,19.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,390,850,portrait,pass,15703,14331,18.47,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,430,850,portrait,pass,14378,13043,16.92,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,768,850,portrait,pass,10637,9375,12.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,844,390,landscape,pass,10365,9075,26.58,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,1024,900,portrait,pass,9369,8555,10.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,1366,900,portrait,pass,8937,8146,9.93,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,1440,900,portrait,pass,9009,8213,10.01,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,dark,1920,900,portrait,pass,9904,9019,11.0,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,320,850,portrait,pass,19228,17629,22.62,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,375,850,portrait,pass,16437,14923,19.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,390,850,portrait,pass,15732,14330,18.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,430,850,portrait,pass,14379,13042,16.92,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,768,850,portrait,pass,10666,9374,12.55,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,844,390,landscape,pass,10338,9074,26.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,1024,900,portrait,pass,9342,8554,10.38,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,1366,900,portrait,pass,8938,8145,9.93,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,1440,900,portrait,pass,9010,8212,10.01,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/4d-approach/,light,1920,900,portrait,pass,9905,9018,11.01,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,320,850,portrait,pass,30099,28530,35.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,375,850,portrait,pass,27204,25664,32.0,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,390,850,portrait,pass,26349,24977,31.0,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,430,850,portrait,pass,24475,23113,28.79,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,768,850,portrait,pass,14989,13727,17.63,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,844,390,landscape,pass,14646,13384,37.55,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,1024,900,portrait,pass,13876,13090,15.42,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,1366,900,portrait,pass,13223,12432,14.69,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,1440,900,portrait,pass,13333,12538,14.81,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,dark,1920,900,portrait,pass,14655,13770,16.28,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,320,850,portrait,pass,30100,28529,35.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,375,850,portrait,pass,27205,25663,32.01,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,390,850,portrait,pass,26350,24976,31.0,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,430,850,portrait,pass,24448,23112,28.76,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,768,850,portrait,pass,14990,13726,17.64,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,844,390,landscape,pass,14647,13383,37.56,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,1024,900,portrait,pass,13905,13089,15.45,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,1366,900,portrait,pass,13224,12431,14.69,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,1440,900,portrait,pass,13334,12537,14.82,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/dift-index/,light,1920,900,portrait,pass,14656,13769,16.28,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,320,850,portrait,pass,27644,26076,32.52,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,375,850,portrait,pass,23770,22258,27.96,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,390,850,portrait,pass,22890,21518,26.93,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,430,850,portrait,pass,20914,19580,24.6,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,768,850,portrait,pass,15250,13988,17.94,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,844,390,landscape,pass,15003,13741,38.47,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,1024,900,portrait,pass,13368,12582,14.85,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,1366,900,portrait,pass,12903,12112,14.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,1440,900,portrait,pass,13035,12211,14.48,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,dark,1920,900,portrait,pass,14274,13389,15.86,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,320,850,portrait,pass,27645,26075,32.52,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,375,850,portrait,pass,23771,22257,27.97,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,390,850,portrait,pass,22891,21517,26.93,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,430,850,portrait,pass,20915,19579,24.61,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,768,850,portrait,pass,15251,13987,17.94,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,844,390,landscape,pass,15004,13740,38.47,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,1024,900,portrait,pass,13369,12581,14.85,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,1366,900,portrait,pass,12904,12111,14.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,1440,900,portrait,pass,13007,12210,14.45,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/g-framework/,light,1920,900,portrait,pass,14275,13388,15.86,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,320,850,portrait,pass,20086,18518,23.63,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,375,850,portrait,pass,17101,15589,20.12,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,390,850,portrait,pass,16389,14989,19.28,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,430,850,portrait,pass,15142,13807,17.81,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,768,850,portrait,pass,10827,9565,12.74,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,844,390,landscape,pass,10567,9305,27.09,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,1024,900,portrait,pass,9817,9003,10.91,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,1366,900,portrait,pass,9324,8505,10.36,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,1440,900,portrait,pass,9368,8573,10.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,dark,1920,900,portrait,pass,10392,9507,11.55,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,320,850,portrait,pass,20087,18517,23.63,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,375,850,portrait,pass,17102,15588,20.12,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,390,850,portrait,pass,16390,14988,19.28,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,430,850,portrait,pass,15143,13806,17.82,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,768,850,portrait,pass,10828,9564,12.74,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,844,390,landscape,pass,10596,9304,27.17,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,1024,900,portrait,pass,9790,9002,10.88,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,1366,900,portrait,pass,9325,8504,10.36,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,1440,900,portrait,pass,9369,8572,10.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/higher-sid/,light,1920,900,portrait,pass,10393,9506,11.55,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,320,850,portrait,pass,26070,24473,30.67,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,375,850,portrait,pass,23081,21568,27.15,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,390,850,portrait,pass,22015,20643,25.9,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,430,850,portrait,pass,20499,19136,24.12,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,768,850,portrait,pass,14108,12846,16.6,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,844,390,landscape,pass,13776,12486,35.32,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,1024,900,portrait,pass,12560,11774,13.96,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,1366,900,portrait,pass,11911,11121,13.23,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,1440,900,portrait,pass,11995,11200,13.33,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,dark,1920,900,portrait,pass,13056,12171,14.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,320,850,portrait,pass,26043,24472,30.64,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,375,850,portrait,pass,23110,21567,27.19,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,390,850,portrait,pass,22016,20642,25.9,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,430,850,portrait,pass,20472,19135,24.08,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,768,850,portrait,pass,14109,12845,16.6,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,844,390,landscape,pass,13749,12485,35.25,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,1024,900,portrait,pass,12561,11773,13.96,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,1366,900,portrait,pass,11912,11120,13.24,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,1440,900,portrait,pass,11996,11199,13.33,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/petrol/,light,1920,900,portrait,pass,13057,12170,14.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,320,850,portrait,pass,19150,17582,22.53,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,375,850,portrait,pass,16785,15272,19.75,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,390,850,portrait,pass,16245,14873,19.11,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,430,850,portrait,pass,15244,13909,17.93,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,768,850,portrait,pass,11750,10488,13.82,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,844,390,landscape,pass,11467,10205,29.4,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,1024,900,portrait,pass,9954,9168,11.06,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,1366,900,portrait,pass,9743,8953,10.83,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,1440,900,portrait,pass,9754,8959,10.84,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,dark,1920,900,portrait,pass,10389,9504,11.54,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,320,850,portrait,pass,19179,17581,22.56,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,375,850,portrait,pass,16786,15271,19.75,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,390,850,portrait,pass,16246,14872,19.11,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,430,850,portrait,pass,15245,13908,17.94,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,768,850,portrait,pass,11751,10487,13.82,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,844,390,landscape,pass,11468,10204,29.41,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,1024,900,portrait,pass,9955,9167,11.06,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,1366,900,portrait,pass,9744,8952,10.83,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,1440,900,portrait,pass,9784,8958,10.87,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/post-at-lab/,light,1920,900,portrait,pass,10390,9503,11.54,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,320,850,portrait,pass,19961,18392,23.48,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,375,850,portrait,pass,17422,15909,20.5,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,390,850,portrait,pass,16890,15518,19.87,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,430,850,portrait,pass,15707,14373,18.48,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,768,850,portrait,pass,11446,10184,13.47,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,844,390,landscape,pass,11193,9903,28.7,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,1024,900,portrait,pass,9802,9016,10.89,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,1366,900,portrait,pass,9407,8616,10.45,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,1440,900,portrait,pass,9473,8677,10.53,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,dark,1920,900,portrait,pass,10356,9470,11.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,320,850,portrait,pass,19990,18391,23.52,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,375,850,portrait,pass,17423,15908,20.5,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,390,850,portrait,pass,16891,15517,19.87,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,430,850,portrait,pass,15708,14372,18.48,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,768,850,portrait,pass,11447,10183,13.47,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,844,390,landscape,pass,11166,9902,28.63,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,1024,900,portrait,pass,9803,9015,10.89,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,1366,900,portrait,pass,9408,8615,10.45,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,1440,900,portrait,pass,9474,8676,10.53,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/profit/,light,1920,900,portrait,pass,10357,9469,11.51,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,320,850,portrait,pass,24961,23393,29.37,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,375,850,portrait,pass,21887,20347,25.75,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,390,850,portrait,pass,21056,19684,24.77,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,430,850,portrait,pass,19408,18074,22.83,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,768,850,portrait,pass,13551,12289,15.94,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,844,390,landscape,pass,13118,11856,33.64,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,1024,900,portrait,pass,12141,11355,13.49,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,1366,900,portrait,pass,11618,10827,12.91,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,1440,900,portrait,pass,11721,10898,13.02,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,dark,1920,900,portrait,pass,12904,12019,14.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,320,850,portrait,pass,24962,23392,29.37,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,375,850,portrait,pass,21861,20346,25.72,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,390,850,portrait,pass,21057,19683,24.77,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,430,850,portrait,pass,19409,18073,22.83,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,768,850,portrait,pass,13552,12288,15.94,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,844,390,landscape,pass,13119,11855,33.64,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,1024,900,portrait,pass,12142,11354,13.49,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,1366,900,portrait,pass,11619,10826,12.91,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,1440,900,portrait,pass,11694,10897,12.99,0,,technical guide; original framework disclosure and reference control at 390/1440
+/frameworks/scale/,light,1920,900,portrait,pass,12905,12018,14.34,0,,technical guide; original framework disclosure and reference control at 390/1440
+/leadership-case-studies/,dark,320,850,portrait,pass,3437,1841,4.04,0,,three case cards
+/leadership-case-studies/,dark,375,850,portrait,pass,3242,1701,3.81,0,,three case cards
+/leadership-case-studies/,dark,390,850,portrait,pass,3050,1650,3.59,0,,three case cards
+/leadership-case-studies/,dark,430,850,portrait,pass,2989,1626,3.52,0,,three case cards
+/leadership-case-studies/,dark,768,850,portrait,pass,2278,988,2.68,0,,three case cards
+/leadership-case-studies/,dark,844,390,landscape,pass,2217,927,5.68,0,,three case cards
+/leadership-case-studies/,dark,1024,900,portrait,pass,1685,900,1.87,0,,three case cards
+/leadership-case-studies/,dark,1366,900,portrait,pass,1729,910,1.92,0,,three case cards
+/leadership-case-studies/,dark,1440,900,portrait,pass,1744,920,1.94,0,,three case cards
+/leadership-case-studies/,dark,1920,900,portrait,pass,1942,1024,2.16,0,,three case cards
+/leadership-case-studies/,light,320,850,portrait,pass,3411,1841,4.01,0,,three case cards
+/leadership-case-studies/,light,375,850,portrait,pass,3216,1701,3.78,0,,three case cards
+/leadership-case-studies/,light,390,850,portrait,pass,3024,1650,3.56,0,,three case cards
+/leadership-case-studies/,light,430,850,portrait,pass,2963,1626,3.49,0,,three case cards
+/leadership-case-studies/,light,768,850,portrait,pass,2252,988,2.65,0,,three case cards
+/leadership-case-studies/,light,844,390,landscape,pass,2191,927,5.62,0,,three case cards
+/leadership-case-studies/,light,1024,900,portrait,pass,1715,900,1.91,0,,three case cards
+/leadership-case-studies/,light,1366,900,portrait,pass,1731,910,1.92,0,,three case cards
+/leadership-case-studies/,light,1440,900,portrait,pass,1717,920,1.91,0,,three case cards
+/leadership-case-studies/,light,1920,900,portrait,pass,1912,1024,2.12,0,,three case cards
+/leadership-case-studies/portfolio-management/,dark,320,850,portrait,pass,11932,10363,14.04,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,375,850,portrait,pass,10582,9069,12.45,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,390,850,portrait,pass,10079,8707,11.86,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,430,850,portrait,pass,9448,8085,11.12,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,768,850,portrait,pass,6715,5453,7.9,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,844,390,landscape,pass,6633,5371,17.01,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,1024,900,portrait,pass,6158,5373,6.84,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,1366,900,portrait,pass,6213,5422,6.9,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,1440,900,portrait,pass,6328,5504,7.03,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,dark,1920,900,portrait,pass,7008,6090,7.79,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,320,850,portrait,pass,11962,10363,14.07,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,375,850,portrait,pass,10584,9069,12.45,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,390,850,portrait,pass,10081,8707,11.86,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,430,850,portrait,pass,9450,8085,11.12,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,768,850,portrait,pass,6745,5453,7.94,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,844,390,landscape,pass,6635,5371,17.01,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,1024,900,portrait,pass,6160,5373,6.84,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,1366,900,portrait,pass,6215,5422,6.91,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,1440,900,portrait,pass,6330,5504,7.03,0,,case keyboard contents anchor
+/leadership-case-studies/portfolio-management/,light,1920,900,portrait,pass,6978,6090,7.75,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,320,850,portrait,pass,13542,11973,15.93,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,375,850,portrait,pass,11833,10321,13.92,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,390,850,portrait,pass,11343,9943,13.34,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,430,850,portrait,pass,10567,9233,12.43,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,768,850,portrait,pass,7617,6355,8.96,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,844,390,landscape,pass,7522,6260,19.29,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,1024,900,portrait,pass,7002,6216,7.78,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,1366,900,portrait,pass,7053,6262,7.84,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,1440,900,portrait,pass,7151,6327,7.95,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,dark,1920,900,portrait,pass,7948,7030,8.83,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,320,850,portrait,pass,13544,11973,15.93,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,375,850,portrait,pass,11863,10321,13.96,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,390,850,portrait,pass,11317,9943,13.31,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,430,850,portrait,pass,10569,9233,12.43,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,768,850,portrait,pass,7619,6355,8.96,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,844,390,landscape,pass,7524,6260,19.29,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,1024,900,portrait,pass,7032,6216,7.81,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,1366,900,portrait,pass,7055,6262,7.84,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,1440,900,portrait,pass,7125,6327,7.92,0,,case keyboard contents anchor
+/leadership-case-studies/strategy-deployment/,light,1920,900,portrait,pass,7917,7030,8.8,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,320,850,portrait,pass,12609,11041,14.83,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,375,850,portrait,pass,10937,9424,12.87,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,390,850,portrait,pass,10556,9184,12.42,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,430,850,portrait,pass,9820,8486,11.55,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,768,850,portrait,pass,6972,5710,8.2,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,844,390,landscape,pass,6910,5648,17.72,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,1024,900,portrait,pass,6397,5611,7.11,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,1366,900,portrait,pass,6435,5644,7.15,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,1440,900,portrait,pass,6581,5757,7.31,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,dark,1920,900,portrait,pass,7332,6447,8.15,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,320,850,portrait,pass,12611,11041,14.84,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,375,850,portrait,pass,10939,9424,12.87,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,390,850,portrait,pass,10558,9184,12.42,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,430,850,portrait,pass,9822,8486,11.56,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,768,850,portrait,pass,6974,5710,8.2,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,844,390,landscape,pass,6912,5648,17.72,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,1024,900,portrait,pass,6399,5611,7.11,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,1366,900,portrait,pass,6437,5644,7.15,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,1440,900,portrait,pass,6583,5757,7.31,0,,case keyboard contents anchor
+/leadership-case-studies/team-development/,light,1920,900,portrait,pass,7334,6447,8.15,0,,case keyboard contents anchor
+/learning-hub/,dark,320,850,portrait,pass,8040,6687,9.46,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,375,850,portrait,pass,7859,6319,9.25,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,390,850,portrait,pass,7521,6121,8.85,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,430,850,portrait,pass,7175,5841,8.44,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,768,850,portrait,pass,6540,5250,7.69,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,844,390,landscape,pass,6491,5230,16.64,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,1024,900,portrait,pass,5801,5016,6.45,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,1366,900,portrait,pass,5681,4891,6.31,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,1440,900,portrait,pass,6012,5188,6.68,0,,objective and legacy pathway disclosures
+/learning-hub/,dark,1920,900,portrait,pass,6550,5665,7.28,0,,objective and legacy pathway disclosures
+/learning-hub/,light,320,850,portrait,pass,8278,6707,9.74,0,,objective and legacy pathway disclosures
+/learning-hub/,light,375,850,portrait,pass,7656,6357,9.01,0,,objective and legacy pathway disclosures
+/learning-hub/,light,390,850,portrait,pass,7533,6159,8.86,0,,objective and legacy pathway disclosures
+/learning-hub/,light,430,850,portrait,pass,7215,5879,8.49,0,,objective and legacy pathway disclosures
+/learning-hub/,light,768,850,portrait,pass,6568,5276,7.73,0,,objective and legacy pathway disclosures
+/learning-hub/,light,844,390,landscape,pass,6519,5256,16.72,0,,objective and legacy pathway disclosures
+/learning-hub/,light,1024,900,portrait,pass,5829,5042,6.48,0,,objective and legacy pathway disclosures
+/learning-hub/,light,1366,900,portrait,pass,5970,5178,6.63,0,,objective and legacy pathway disclosures
+/learning-hub/,light,1440,900,portrait,pass,6011,5214,6.68,0,,objective and legacy pathway disclosures
+/learning-hub/,light,1920,900,portrait,pass,6301,5691,7.0,0,,objective and legacy pathway disclosures
+/learning-hub/articles/,dark,320,850,portrait,pass,10661,9064,12.54,0,,"category, search, clear"
+/learning-hub/articles/,dark,375,850,portrait,pass,9256,7743,10.89,0,,"category, search, clear"
+/learning-hub/articles/,dark,390,850,portrait,pass,8983,7611,10.57,0,,"category, search, clear"
+/learning-hub/articles/,dark,430,850,portrait,pass,8488,7154,9.99,0,,"category, search, clear"
+/learning-hub/articles/,dark,768,850,portrait,pass,5744,4454,6.76,0,,"category, search, clear"
+/learning-hub/articles/,dark,844,390,landscape,pass,5548,4286,14.23,0,,"category, search, clear"
+/learning-hub/articles/,dark,1024,900,portrait,pass,4146,3361,4.61,0,,"category, search, clear"
+/learning-hub/articles/,dark,1366,900,portrait,pass,4085,3294,4.54,0,,"category, search, clear"
+/learning-hub/articles/,dark,1440,900,portrait,pass,4142,3346,4.6,0,,"category, search, clear"
+/learning-hub/articles/,dark,1920,900,portrait,pass,4683,3798,5.2,0,,"category, search, clear"
+/learning-hub/articles/,light,320,850,portrait,pass,10635,9064,12.51,0,,"category, search, clear"
+/learning-hub/articles/,light,375,850,portrait,pass,9258,7743,10.89,0,,"category, search, clear"
+/learning-hub/articles/,light,390,850,portrait,pass,8985,7611,10.57,0,,"category, search, clear"
+/learning-hub/articles/,light,430,850,portrait,pass,8490,7154,9.99,0,,"category, search, clear"
+/learning-hub/articles/,light,768,850,portrait,pass,5746,4454,6.76,0,,"category, search, clear"
+/learning-hub/articles/,light,844,390,landscape,pass,5550,4286,14.23,0,,"category, search, clear"
+/learning-hub/articles/,light,1024,900,portrait,pass,4148,3361,4.61,0,,"category, search, clear"
+/learning-hub/articles/,light,1366,900,portrait,pass,4087,3294,4.54,0,,"category, search, clear"
+/learning-hub/articles/,light,1440,900,portrait,pass,4144,3346,4.6,0,,"category, search, clear"
+/learning-hub/articles/,light,1920,900,portrait,pass,4685,3798,5.21,0,,"category, search, clear"
+/learning-hub/articles/capex-gate-deliverables/,dark,320,850,portrait,pass,23301,21732,27.41,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,375,850,portrait,pass,20146,18633,23.7,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,390,850,portrait,pass,19574,18202,23.03,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,430,850,portrait,pass,18289,16955,21.52,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,768,850,portrait,pass,13128,11838,15.44,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,844,390,landscape,pass,13108,11846,33.61,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,1024,900,portrait,pass,12738,11924,14.15,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,1366,900,portrait,pass,12864,12073,14.29,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,1440,900,portrait,pass,13264,12469,14.74,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,dark,1920,900,portrait,pass,16453,15568,18.28,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,320,850,portrait,pass,23303,21732,27.42,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,375,850,portrait,pass,20176,18633,23.74,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,390,850,portrait,pass,19576,18202,23.03,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,430,850,portrait,pass,18291,16955,21.52,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,768,850,portrait,pass,13102,11838,15.41,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,844,390,landscape,pass,13110,11846,33.62,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,1024,900,portrait,pass,12740,11924,14.16,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,1366,900,portrait,pass,12866,12073,14.3,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,1440,900,portrait,pass,13266,12469,14.74,0,,article contents anchor
+/learning-hub/articles/capex-gate-deliverables/,light,1920,900,portrait,pass,16488,15568,18.32,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,320,850,portrait,pass,6695,5128,7.88,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,375,850,portrait,pass,5910,4398,6.95,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,390,850,portrait,pass,5632,4233,6.63,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,430,850,portrait,pass,5316,3955,6.25,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,768,850,portrait,pass,4270,3009,5.02,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,844,390,landscape,pass,4305,3016,11.04,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,1024,900,portrait,pass,3836,3052,4.26,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,1366,900,portrait,pass,3899,3110,4.33,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,1440,900,portrait,pass,3964,3141,4.4,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,dark,1920,900,portrait,pass,4710,3825,5.23,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,320,850,portrait,pass,6698,5128,7.88,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,375,850,portrait,pass,5913,4398,6.96,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,390,850,portrait,pass,5635,4233,6.63,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,430,850,portrait,pass,5291,3955,6.22,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,768,850,portrait,pass,4273,3009,5.03,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,844,390,landscape,pass,4308,3016,11.05,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,1024,900,portrait,pass,3839,3052,4.27,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,1366,900,portrait,pass,3930,3110,4.37,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,1440,900,portrait,pass,3967,3141,4.41,0,,article contents anchor
+/learning-hub/articles/economics-of-operational-excellence/,light,1920,900,portrait,pass,4745,3825,5.27,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,320,850,portrait,pass,7099,5503,8.35,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,375,850,portrait,pass,6354,4814,7.48,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,390,850,portrait,pass,5986,4587,7.04,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,430,850,portrait,pass,5675,4342,6.68,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,768,850,portrait,pass,4550,3290,5.35,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,844,390,landscape,pass,4558,3297,11.69,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,1024,900,portrait,pass,4121,3336,4.58,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,1366,900,portrait,pass,4190,3400,4.66,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,1440,900,portrait,pass,4314,3519,4.79,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,dark,1920,900,portrait,pass,5134,4218,5.7,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,320,850,portrait,pass,7074,5503,8.32,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,375,850,portrait,pass,6329,4814,7.45,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,390,850,portrait,pass,5961,4587,7.01,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,430,850,portrait,pass,5706,4342,6.71,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,768,850,portrait,pass,4581,3290,5.39,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,844,390,landscape,pass,4561,3297,11.69,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,1024,900,portrait,pass,4124,3336,4.58,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,1366,900,portrait,pass,4220,3400,4.69,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,1440,900,portrait,pass,4317,3519,4.8,0,,article contents anchor
+/learning-hub/articles/enterprise-business-system-that-lasts/,light,1920,900,portrait,pass,5105,4218,5.67,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,320,850,portrait,pass,24255,22658,28.54,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,375,850,portrait,pass,21125,19584,24.85,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,390,850,portrait,pass,20468,19068,24.08,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,430,850,portrait,pass,18894,17559,22.23,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,768,850,portrait,pass,13047,11785,15.35,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,844,390,landscape,pass,13054,11792,33.47,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,1024,900,portrait,pass,12685,11899,14.09,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,1366,900,portrait,pass,12867,12049,14.3,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,1440,900,portrait,pass,13083,12260,14.54,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,dark,1920,900,portrait,pass,16533,15648,18.37,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,320,850,portrait,pass,24257,22658,28.54,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,375,850,portrait,pass,21099,19584,24.82,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,390,850,portrait,pass,20442,19068,24.05,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,430,850,portrait,pass,18923,17559,22.26,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,768,850,portrait,pass,13049,11785,15.35,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,844,390,landscape,pass,13056,11792,33.48,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,1024,900,portrait,pass,12687,11899,14.1,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,1366,900,portrait,pass,12841,12049,14.27,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,1440,900,portrait,pass,13057,12260,14.51,0,,article contents anchor
+/learning-hub/articles/front-end-loading-and-the-asymmetric-funnel/,light,1920,900,portrait,pass,16535,15648,18.37,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,320,850,portrait,pass,6115,4547,7.19,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,375,850,portrait,pass,5520,4008,6.49,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,390,850,portrait,pass,5267,3868,6.2,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,430,850,portrait,pass,4869,3536,5.73,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,768,850,portrait,pass,4110,2849,4.84,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,844,390,landscape,pass,4118,2857,10.56,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,1024,900,portrait,pass,3677,2892,4.09,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,1366,900,portrait,pass,3740,2951,4.16,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,1440,900,portrait,pass,3774,2980,4.19,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,dark,1920,900,portrait,pass,4587,3670,5.1,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,320,850,portrait,pass,6146,4547,7.23,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,375,850,portrait,pass,5523,4008,6.5,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,390,850,portrait,pass,5270,3868,6.2,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,430,850,portrait,pass,4872,3536,5.73,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,768,850,portrait,pass,4113,2849,4.84,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,844,390,landscape,pass,4121,2857,10.57,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,1024,900,portrait,pass,3680,2892,4.09,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,1366,900,portrait,pass,3743,2951,4.16,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,1440,900,portrait,pass,3806,2980,4.23,0,,article contents anchor
+/learning-hub/articles/hidden-cost-of-too-many-projects/,light,1920,900,portrait,pass,4557,3670,5.06,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,320,850,portrait,pass,14086,12517,16.57,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,375,850,portrait,pass,12207,10695,14.36,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,390,850,portrait,pass,11765,10393,13.84,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,430,850,portrait,pass,11067,9732,13.02,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,768,850,portrait,pass,8186,6924,9.63,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,844,390,landscape,pass,8222,6932,21.08,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,1024,900,portrait,pass,7777,6992,8.64,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,1366,900,portrait,pass,7901,7111,8.78,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,1440,900,portrait,pass,8009,7214,8.9,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,dark,1920,900,portrait,pass,10081,9164,11.2,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,320,850,portrait,pass,14088,12517,16.57,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,375,850,portrait,pass,12209,10695,14.36,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,390,850,portrait,pass,11795,10393,13.88,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,430,850,portrait,pass,11069,9732,13.02,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,768,850,portrait,pass,8188,6924,9.63,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,844,390,landscape,pass,8196,6932,21.02,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,1024,900,portrait,pass,7779,6992,8.64,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,1366,900,portrait,pass,7903,7111,8.78,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,1440,900,portrait,pass,8040,7214,8.93,0,,article contents anchor
+/learning-hub/articles/what-a-business-case-must-prove/,light,1920,900,portrait,pass,10051,9164,11.17,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,320,850,portrait,pass,14842,13273,17.46,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,375,850,portrait,pass,13109,11568,15.42,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,390,850,portrait,pass,12568,11168,14.79,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,430,850,portrait,pass,11664,10302,13.72,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,768,850,portrait,pass,8829,7567,10.39,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,844,390,landscape,pass,8837,7575,22.66,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,1024,900,portrait,pass,8464,7679,9.4,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,1366,900,portrait,pass,8607,7817,9.56,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,1440,900,portrait,pass,8833,8038,9.81,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,dark,1920,900,portrait,pass,10847,9961,12.05,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,320,850,portrait,pass,14844,13273,17.46,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,375,850,portrait,pass,13083,11568,15.39,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,390,850,portrait,pass,12542,11168,14.76,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,430,850,portrait,pass,11638,10302,13.69,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,768,850,portrait,pass,8831,7567,10.39,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,844,390,landscape,pass,8839,7575,22.66,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,1024,900,portrait,pass,8466,7679,9.41,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,1366,900,portrait,pass,8609,7817,9.57,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,1440,900,portrait,pass,8835,8038,9.82,0,,article contents anchor
+/learning-hub/articles/when-a-good-oee-hides-a-bad-week/,light,1920,900,portrait,pass,10849,9961,12.05,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,320,850,portrait,pass,6619,5052,7.79,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,375,850,portrait,pass,5960,4421,7.01,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,390,850,portrait,pass,5695,4324,6.7,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,430,850,portrait,pass,5207,3874,6.13,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,768,850,portrait,pass,4256,2995,5.01,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,844,390,landscape,pass,4263,3003,10.93,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,1024,900,portrait,pass,3854,3042,4.28,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,1366,900,portrait,pass,3923,3105,4.36,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,1440,900,portrait,pass,4024,3201,4.47,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,dark,1920,900,portrait,pass,4863,3979,5.4,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,320,850,portrait,pass,6622,5052,7.79,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,375,850,portrait,pass,5936,4421,6.98,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,390,850,portrait,pass,5726,4324,6.74,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,430,850,portrait,pass,5210,3874,6.13,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,768,850,portrait,pass,4259,2995,5.01,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,844,390,landscape,pass,4294,3003,11.01,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,1024,900,portrait,pass,3829,3042,4.25,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,1366,900,portrait,pass,3898,3105,4.33,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,1440,900,portrait,pass,3999,3201,4.44,0,,article contents anchor
+/learning-hub/articles/when-kpi-reporting-becomes-a-liability/,light,1920,900,portrait,pass,4898,3979,5.44,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,320,850,portrait,pass,6589,5021,7.75,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,375,850,portrait,pass,5933,4421,6.98,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,390,850,portrait,pass,5681,4310,6.68,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,430,850,portrait,pass,5311,3977,6.25,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,768,850,portrait,pass,4403,3143,5.18,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,844,390,landscape,pass,4413,3153,11.32,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,1024,900,portrait,pass,3982,3197,4.42,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,1366,900,portrait,pass,4061,3271,4.51,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,1440,900,portrait,pass,4100,3305,4.56,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,dark,1920,900,portrait,pass,4838,3954,5.38,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,320,850,portrait,pass,6620,5021,7.79,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,375,850,portrait,pass,5936,4421,6.98,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,390,850,portrait,pass,5684,4310,6.69,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,430,850,portrait,pass,5314,3977,6.25,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,768,850,portrait,pass,4434,3143,5.22,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,844,390,landscape,pass,4416,3153,11.32,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,1024,900,portrait,pass,3985,3197,4.43,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,1366,900,portrait,pass,4064,3271,4.52,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,1440,900,portrait,pass,4131,3305,4.59,0,,article contents anchor
+/learning-hub/articles/why-improvement-teams-lose-support/,light,1920,900,portrait,pass,4874,3954,5.42,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,320,850,portrait,pass,14089,12493,16.58,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,375,850,portrait,pass,12367,10826,14.55,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,390,850,portrait,pass,11892,10520,13.99,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,430,850,portrait,pass,11112,9750,13.07,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,768,850,portrait,pass,8183,6921,9.63,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,844,390,landscape,pass,8191,6929,21.0,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,1024,900,portrait,pass,7807,7022,8.67,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,1366,900,portrait,pass,7899,7109,8.78,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,1440,900,portrait,pass,8067,7272,8.96,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,dark,1920,900,portrait,pass,10025,9140,11.14,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,320,850,portrait,pass,14063,12493,16.54,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,375,850,portrait,pass,12341,10826,14.52,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,390,850,portrait,pass,11894,10520,13.99,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,430,850,portrait,pass,11086,9750,13.04,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,768,850,portrait,pass,8185,6921,9.63,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,844,390,landscape,pass,8193,6929,21.01,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,1024,900,portrait,pass,7809,7022,8.68,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,1366,900,portrait,pass,7929,7109,8.81,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,1440,900,portrait,pass,8069,7272,8.97,0,,article contents anchor
+/learning-hub/articles/why-improvements-slip-back/,light,1920,900,portrait,pass,10027,9140,11.14,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,320,850,portrait,pass,8825,7257,10.38,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,375,850,portrait,pass,7883,6371,9.27,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,390,850,portrait,pass,7543,6172,8.87,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,430,850,portrait,pass,6922,5589,8.14,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,768,850,portrait,pass,5419,4158,6.38,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,844,390,landscape,pass,5454,4165,13.98,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,1024,900,portrait,pass,5012,4227,5.57,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,1366,900,portrait,pass,5141,4352,5.71,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,1440,900,portrait,pass,5317,4494,5.91,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,dark,1920,900,portrait,pass,6455,5571,7.17,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,320,850,portrait,pass,8828,7257,10.39,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,375,850,portrait,pass,7886,6371,9.28,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,390,850,portrait,pass,7546,6172,8.88,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,430,850,portrait,pass,6925,5589,8.15,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,768,850,portrait,pass,5422,4158,6.38,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,844,390,landscape,pass,5429,4165,13.92,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,1024,900,portrait,pass,5015,4227,5.57,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,1366,900,portrait,pass,5144,4352,5.72,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,1440,900,portrait,pass,5292,4494,5.88,0,,article contents anchor
+/learning-hub/articles/why-strategy-execution-fails/,light,1920,900,portrait,pass,6458,5571,7.18,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,320,850,portrait,pass,13746,12149,16.17,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,375,850,portrait,pass,11913,10373,14.02,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,390,850,portrait,pass,11410,10010,13.42,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,430,850,portrait,pass,10562,9200,12.43,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,768,850,portrait,pass,7809,6519,9.19,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,844,390,landscape,pass,7789,6527,19.97,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,1024,900,portrait,pass,7438,6624,8.26,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,1366,900,portrait,pass,7539,6748,8.38,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,1440,900,portrait,pass,7671,6876,8.52,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,dark,1920,900,portrait,pass,9448,8563,10.5,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,320,850,portrait,pass,13720,12149,16.14,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,375,850,portrait,pass,11888,10373,13.99,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,390,850,portrait,pass,11384,10010,13.39,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,430,850,portrait,pass,10536,9200,12.4,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,768,850,portrait,pass,7783,6519,9.16,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,844,390,landscape,pass,7791,6527,19.98,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,1024,900,portrait,pass,7412,6624,8.24,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,1366,900,portrait,pass,7541,6748,8.38,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,1440,900,portrait,pass,7673,6876,8.53,0,,article contents anchor
+/learning-hub/articles/why-your-project-list-never-gets-shorter/,light,1920,900,portrait,pass,9450,8563,10.5,0,,article contents anchor
+/learning-hub/case-studies/operational-readiness/,dark,320,850,portrait,pass,17228,15631,20.27,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,375,850,portrait,pass,15237,13696,17.93,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,390,850,portrait,pass,14693,13321,17.29,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,430,850,portrait,pass,13765,12402,16.19,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,768,850,portrait,pass,9668,8406,11.37,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,844,390,landscape,pass,9497,8235,24.35,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,1024,900,portrait,pass,8358,7572,9.29,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,1366,900,portrait,pass,8440,7622,9.38,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,1440,900,portrait,pass,8518,7722,9.46,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,dark,1920,900,portrait,pass,10120,9235,11.24,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,320,850,portrait,pass,17202,15631,20.24,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,375,850,portrait,pass,15239,13696,17.93,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,390,850,portrait,pass,14695,13321,17.29,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,430,850,portrait,pass,13739,12402,16.16,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,768,850,portrait,pass,9670,8406,11.38,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,844,390,landscape,pass,9499,8235,24.36,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,1024,900,portrait,pass,8360,7572,9.29,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,1366,900,portrait,pass,8442,7622,9.38,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,1440,900,portrait,pass,8520,7722,9.47,0,,original illustrative case render
+/learning-hub/case-studies/operational-readiness/,light,1920,900,portrait,pass,10155,9235,11.28,0,,original illustrative case render

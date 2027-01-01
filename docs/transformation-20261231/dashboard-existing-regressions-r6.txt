@@ -1,0 +1,45 @@
+Existing dashboard model/backup unit regression
+PASS metadata 12 canonical Lean courses / 595 lessons and 4 belts / 188 lessons
+PASS empty dashboard has no invented evidence or writes
+PASS one completed lesson useful across sixteen courses and counts exact known IDs
+PASS fixture sources parsed, raw records remain byte-identical
+PASS legacy pending native migration reflected without mutation; zero current mark remains zero after migration
+PASS R9 certificate eligibility follows current completion with legacy evidence only for absent IDs
+PASS native unknown-date sentinel remains complete without displaying fabricated epoch date
+PASS malformed and blocked storage does not create or erase progress
+PASS large/stale active campaign not parsed when marker selected
+PASS only known direct lesson/sim launch URLs enter dashboard-owned recent key
+PASS compatible backup excludes private names/assessment names/campaigns and unrelated keys
+PASS backup preview read-only, restore to empty preserving unrelated data and exact raw strings
+PASS existing keys including invalid values never overwritten; restore skips them
+PASS invalid envelope, unknown key, duplicate, oversize, prototype, markup, invalid timestamp rejected before writes
+PASS quota failure rolls back new writes only and leaves unrelated existing key bytes
+PASS unfinished practice excluded instead of reconstructing answer history
+PASS IDB does not open absent databases
+PASS unsupported IDB is explicit
+18 unit checks passed
+
+Existing dashboard browser regression (output path only redirected)
+PASS 9 widths light
+PASS 9 widths dark
+PASS course filters, recorded lesson search, summary and compact backup exports; no source writes
+PASS archive counted without retrieving payload or creating nonexistent database
+PASS launch preserves source keys and records only new dashboard visit
+PASS validate/preview/skip-existing/restore/malicious rejection
+PASS all browser checks; 18 viewport/theme combinations, zero page errors
+
+Existing native certificate eligibility parity
+PASS all explicit current marks × 4 belts
+PASS all legacy-only completed, migrated true but IDs absent × 4 belts
+PASS explicit unmark overrides legacy × 4 belts
+PASS unknown-date sentinel 1 remains eligible × 4 belts
+16 native/dashboard eligibility checks passed; dashboard did not write any original key.
+
+Compact native Continue button regression
+PASS 26 responsive cases: exact titles, equal 44px+ compact controls, native routes, source progress preserved; actual lesson navigation.
+
+Existing portfolio linkage regression
+dark 390 Dashboard → Portfolio → Dashboard PASS
+dark 1440 Dashboard → Portfolio → Dashboard PASS
+light 390 Dashboard → Portfolio → Dashboard PASS
+light 1440 Dashboard → Portfolio → Dashboard PASS

@@ -1,0 +1,162 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 389,
+    "errors": 0
+  },
+  {
+    "game": "lean-factory-floor",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 849,
+    "errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 672,
+    "errors": 0
+  },
+  {
+    "game": "one-piece-flow",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 967,
+    "errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 390,
+    "errors": 0
+  },
+  {
+    "game": "smed-changeover",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 563,
+    "errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 522,
+    "errors": 0
+  },
+  {
+    "game": "jidoka-andon",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 734,
+    "errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "width": 390,
+    "height": 844,
+    "state": "full map/restore plant",
+    "draws": 492,
+    "errors": 0
+  },
+  {
+    "game": "value-stream-map",
+    "width": 844,
+    "height": 390,
+    "state": "full map/restore plant",
+    "draws": 1012,
+    "errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 166,
+    "errors": 0
+  },
+  {
+    "game": "5s-workplace",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 264,
+    "errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 683,
+    "errors": 0
+  },
+  {
+    "game": "run-the-funnel",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 905,
+    "errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "width": 390,
+    "height": 844,
+    "state": "hide/restore panels",
+    "draws": 520,
+    "errors": 0
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "width": 844,
+    "height": 390,
+    "state": "hide/restore panels",
+    "draws": 2088,
+    "errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "width": 390,
+    "height": 844,
+    "state": "full screen/exit",
+    "draws": 6768,
+    "errors": 0
+  },
+  {
+    "game": "poka-yoke",
+    "width": 844,
+    "height": 390,
+    "state": "full screen/exit",
+    "draws": 10488,
+    "errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "width": 390,
+    "height": 844,
+    "state": "frozen Takt help dialog/exit",
+    "draws": 531,
+    "errors": 0
+  },
+  {
+    "game": "takt-time-challenge",
+    "width": 844,
+    "height": 390,
+    "state": "frozen Takt help dialog/exit",
+    "draws": 1075,
+    "errors": 0
+  }
+]

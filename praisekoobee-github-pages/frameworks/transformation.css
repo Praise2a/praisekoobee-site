@@ -66,3 +66,33 @@ body[data-route="frameworks"] #how-they-fit .pk-support{grid-template-columns:re
 .pk-fw-support-name{display:block;color:var(--pk-editorial-muted);font:400 13px/1.4 var(--pk-font);margin-top:3px}
 .pk-fw-support-details>summary:focus-visible{outline:2px solid var(--pk-editorial-focus);outline-offset:3px}
 @media(max-width:700px){.pk-fw-support-details{padding:10px;margin-top:8px}}
+
+/* Phase 13: narrow framework directory rhythm; original content, links and cards remain. */
+@media(max-width:700px){
+ body[data-route="frameworks"] main .wrap{padding-inline:16px}
+ body[data-route="frameworks"] main .pk-page{padding-block:30px 20px}
+ body[data-route="frameworks"] :is(#how-they-fit,#frameworks,#applications,.method-overview-links){padding-block:20px}
+ body[data-route="frameworks"] main .pk-head{margin-bottom:12px}
+ body[data-route="frameworks"] #how-they-fit .pk-tier{margin-top:10px}
+ body[data-route="frameworks"] #how-they-fit .pk-fw{min-height:50px;padding:6px 8px}
+ body[data-route="frameworks"] #frameworks .pk-fw-directory-grid{gap:6px;margin-block:6px 12px}
+ body[data-route="frameworks"] #frameworks .pk-fw-directory-grid>li.pk-fw-directory-card{padding:10px;gap:4px}
+ body[data-route="frameworks"] .pk-fw-directory-heading h3{margin:2px 0}
+ body[data-route="frameworks"] .pk-fw-card-facts{gap:3px}
+ body[data-route="frameworks"] #applications .pk-rows>li{padding-block:11px;gap:4px}
+ body[data-route="frameworks"] #applications .pk-link{min-height:36px;display:inline-flex;align-items:center}
+ body[data-route="frameworks"] #applications .pk-note{margin-top:12px}
+ body[data-route="frameworks"] .method-overview-links .method-context-grid{gap:8px;margin-top:10px}
+ body[data-route="frameworks"] .method-overview-links .method-context-grid article{padding:10px 12px}
+ body[data-route="frameworks"] .method-overview-links .method-context-grid article h3{margin-top:0!important;margin-bottom:4px!important}
+ body[data-route="frameworks"] .method-overview-links .method-context-grid article p{margin:2px 0 4px!important}
+}
+@media(max-width:700px){
+ body[data-route="frameworks"] main .pk-page{padding-block:24px 16px}
+ body[data-route="frameworks"] :is(#how-they-fit,#frameworks,#applications,.method-overview-links){padding-block:15px}
+ body[data-route="frameworks"] #applications .pk-rows>li{padding-block:8px}
+ body[data-route="frameworks"] .method-overview-links .method-context-grid{gap:6px}
+}
+/* Phase 13: legacy long element headings must reflow at enlarged text sizes. */
+:is(#view-profit,#view-higher-sid) .sc-stages .sc-card{min-width:0}
+:is(#view-profit,#view-higher-sid) .sc-stages .sc-name{overflow-wrap:anywhere}

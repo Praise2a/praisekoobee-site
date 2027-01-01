@@ -1,0 +1,74 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "baseline_files": 8,
+    "changed": [],
+    "unchanged": 8
+  },
+  {
+    "game": "one-piece-flow",
+    "baseline_files": 9,
+    "changed": [],
+    "unchanged": 9
+  },
+  {
+    "game": "smed-changeover",
+    "baseline_files": 9,
+    "changed": [],
+    "unchanged": 9
+  },
+  {
+    "game": "jidoka-andon",
+    "baseline_files": 11,
+    "changed": [],
+    "unchanged": 11
+  },
+  {
+    "game": "value-stream-map",
+    "baseline_files": 10,
+    "changed": [
+      "praisekoobee-github-pages/lean-games/value-stream-map/index.html",
+      "praisekoobee-github-pages/lean-games/value-stream-map/vm.css"
+    ],
+    "unchanged": 8
+  },
+  {
+    "game": "5s-workplace",
+    "baseline_files": 15,
+    "changed": [
+      "praisekoobee-github-pages/lean-games/5s-workplace/fs.css",
+      "praisekoobee-github-pages/lean-games/5s-workplace/index.html"
+    ],
+    "unchanged": 13
+  },
+  {
+    "game": "run-the-funnel",
+    "baseline_files": 10,
+    "changed": [
+      "praisekoobee-github-pages/lean-games/run-the-funnel/index.html",
+      "praisekoobee-github-pages/lean-games/run-the-funnel/rf.css"
+    ],
+    "unchanged": 8
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "baseline_files": 11,
+    "changed": [
+      "praisekoobee-github-pages/lean-games/heijunka-production-leveling/hj.css",
+      "praisekoobee-github-pages/lean-games/heijunka-production-leveling/index.html"
+    ],
+    "unchanged": 9
+  },
+  {
+    "game": "poka-yoke",
+    "baseline_files": 12,
+    "changed": [],
+    "unchanged": 12
+  },
+  {
+    "game": "takt-time-challenge",
+    "baseline_files": 9,
+    "changed": [],
+    "unchanged": 9
+  }
+]

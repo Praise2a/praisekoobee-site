@@ -1,0 +1,6000 @@
+[
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 156,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 156,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 156,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      },
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 210,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 210,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 210,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-stage",
+        "delta": 172,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 128,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 163,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 163,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 163,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 183,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 183,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 183,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 352,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 352,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 352,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 390,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 390,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 390,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#jg-stage",
+        "delta": 488,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 365,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 295,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#lf-combos",
+        "delta": 255,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "lean-factory-floor",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 333,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 333,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 263,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 263,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#of-grid1",
+        "delta": 223,
+        "overflow": "auto"
+      },
+      {
+        "element": "#of-grid2",
+        "delta": 223,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "one-piece-flow",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "smed-changeover",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "jidoka-andon",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 598,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "full map",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 598,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "return plant",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 532,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "full map",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 528,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "return plant",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 492,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "full map",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 488,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "return plant",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 154,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "full map",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 150,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "return plant",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 78,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "full map",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 74,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "return plant",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "full map",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "return plant",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "full map",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "return plant",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 598,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "full map",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 598,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "return plant",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 532,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "full map",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 528,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "return plant",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 492,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "full map",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 488,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "return plant",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 154,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "full map",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 150,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "return plant",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 78,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "full map",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#vm-svgwrap",
+        "delta": 74,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "return plant",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "full map",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "return plant",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "full map",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "value-stream-map",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "return plant",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "run-the-funnel",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "expanded comparison",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "expanded comparison",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "expanded comparison",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "expanded comparison",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "expanded comparison",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "expanded comparison",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "expanded comparison",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "expanded comparison",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "expanded comparison",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "expanded comparison",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "expanded comparison",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "expanded comparison",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "expanded comparison",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "5s-workplace",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "expanded comparison",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 136,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 136,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 136,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "comparison dialog",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 136,
+        "overflow": "hidden"
+      },
+      {
+        "element": "div.hj-dlgi",
+        "delta": 32,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 307,
+        "height": 632,
+        "scroll": 630,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 171,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 171,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 171,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "comparison dialog",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 171,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 374,
+        "height": 762,
+        "scroll": 760,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 191,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 191,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 191,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "comparison dialog",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 191,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 413,
+        "height": 841,
+        "scroll": 839,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 360,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 360,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 360,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "comparison dialog",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 360,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 737,
+        "height": 924,
+        "scroll": 922,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 398,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 398,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 398,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "comparison dialog",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 398,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 810,
+        "height": 353,
+        "scroll": 351,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 488,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "comparison dialog",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "#hj-main",
+        "delta": 488,
+        "overflow": "hidden"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 983,
+        "height": 693,
+        "scroll": 691,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "comparison dialog",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 1100,
+        "height": 812,
+        "scroll": 810,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 298,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "full screen",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 288,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 228,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "full screen",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 218,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 188,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "full screen",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 158,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "full screen",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "full screen",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "full screen",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "full screen",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 320,
+    "height": 700,
+    "state": "help dialog",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 301,
+        "height": 661,
+        "scroll": 933,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "state": "help dialog",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 367,
+        "height": 805,
+        "scroll": 827,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 430,
+    "height": 932,
+    "state": "help dialog",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 404,
+        "height": 750,
+        "scroll": 748,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 768,
+    "height": 1024,
+    "state": "help dialog",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 844,
+    "height": 390,
+    "state": "help dialog",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 351,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1024,
+    "height": 768,
+    "state": "help dialog",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "state": "help dialog",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "left panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "right panel",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "comparison dialog",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.hj-dlgi",
+        "delta": 32,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 307,
+        "height": 632,
+        "scroll": 630,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "left panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "right panel",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "comparison dialog",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 374,
+        "height": 762,
+        "scroll": 760,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "left panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "right panel",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "comparison dialog",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 413,
+        "height": 841,
+        "scroll": 839,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "left panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "right panel",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "comparison dialog",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 737,
+        "height": 924,
+        "scroll": 922,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "left panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "right panel",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "comparison dialog",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 810,
+        "height": 353,
+        "scroll": 351,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "comparison dialog",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 983,
+        "height": 693,
+        "scroll": 691,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "heijunka-production-leveling",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "comparison dialog",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hj-cmp",
+        "width": 1100,
+        "height": 812,
+        "scroll": 810,
+        "elements": 3
+      }
+    ]
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 298,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "full screen",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 288,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 228,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "full screen",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 218,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 188,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "full screen",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [
+      {
+        "element": "div.pcx-tb",
+        "delta": 178,
+        "overflow": "auto"
+      }
+    ],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "full screen",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "full screen",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "full screen",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "poka-yoke",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "full screen",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": true,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "result",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 320,
+    "height": 700,
+    "state": "help dialog",
+    "doc": 320,
+    "viewport": 320,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 301,
+        "height": 661,
+        "scroll": 933,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "result",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "state": "help dialog",
+    "doc": 390,
+    "viewport": 390,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 367,
+        "height": 805,
+        "scroll": 827,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "result",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 430,
+    "height": 932,
+    "state": "help dialog",
+    "doc": 430,
+    "viewport": 430,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 404,
+        "height": 750,
+        "scroll": 748,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "result",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 768,
+    "height": 1024,
+    "state": "help dialog",
+    "doc": 768,
+    "viewport": 768,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "result",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 844,
+    "height": 390,
+    "state": "help dialog",
+    "doc": 844,
+    "viewport": 844,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 351,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "result",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1024,
+    "height": 768,
+    "state": "help dialog",
+    "doc": 1024,
+    "viewport": 1024,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "result",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": []
+  },
+  {
+    "game": "takt-time-challenge",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "state": "help dialog",
+    "doc": 1440,
+    "viewport": 1440,
+    "clipped": [],
+    "wide": [],
+    "internal": [],
+    "fullscreen": false,
+    "dialogs": [
+      {
+        "id": "hk-helpd",
+        "width": 640,
+        "height": 539,
+        "scroll": 537,
+        "elements": 1
+      }
+    ]
+  }
+]

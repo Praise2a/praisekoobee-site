@@ -50,3 +50,6 @@
 .pk-insights-index :focus-visible,.pk-insight-article :is(.pk-insight-toc,.pk-insight-next,.pk-insight-tags) :focus-visible{outline:2px solid var(--pk-editorial-focus);outline-offset:3px}
 @media(max-width:900px){.pk-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pk-insight-grid{grid-template-columns:1fr;gap:9px}.pk-insight-card{padding:13px;gap:5px}.pk-insight-controls{padding:11px}.pk-insight-categories a,.pk-insight-tags a{min-height:36px;padding:6px 8px}.pk-insight-article .ar-col{padding-inline:16px}}
+/* Phase 13: long DOI references and citation tokens can wrap without changing citations. */
+.pk-insight-article .ar-refs{overflow-wrap:anywhere}
+.pk-insight-article .ar-refs a{white-space:normal;overflow-wrap:anywhere}

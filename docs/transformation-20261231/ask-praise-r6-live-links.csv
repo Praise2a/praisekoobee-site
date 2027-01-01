@@ -1,0 +1,42 @@
+exact destination,canonical title,production HTTP status (fragment verified locally),curl exit
+/lean-sensei/eight-wastes-and-flow/,"The eight wastes and flow, trained and simulated",200,0
+/lean-sensei/5s-visual-management/,"5S and visual management, assessed, redesigned and sustained",200,0
+/lean-sensei/standard-work/,"Standard work, measured, documented and improved",200,0
+/library/templates/standardized-work-toolkit/,Standardized Work Toolkit,200,0
+/lean-sensei/line-balancing/,"Line balancing, trained and simulated",200,0
+/lean-sensei/oee-ooe-and-teep/,"OEE, OOE and TEEP, trained and simulated",200,0
+/lean-sensei/value-stream-mapping/,"Value stream mapping, drawn, calculated and simulated",200,0
+/lean-sensei/pull-kanban-and-heijunka/,"Pull, kanban and heijunka, sized, levelled and simulated",200,0
+/lean-sensei/kaizen-and-sustainment/,"Kaizen events and sustainment, designed, counted and kept",200,0
+/lean-sensei/jidoka/,"Jidoka, trained and simulated",200,0
+/lean-sensei/jishuken/,"Jishuken, learning to see, test and teach",200,0
+/lean-sensei/theory-of-constraints/,"Theory of Constraints, managing the system by its constraint",200,0
+/lean-sensei/total-productive-maintenance/,"Total Productive Maintenance, equipment that runs when it is needed",200,0
+/six-sigma-sensei/,Six Sigma Training Online | Six Sigma Sensei,200,0
+/lean-games/statistical-engineering-lab/,Applied Statistics & Analytics Lab,200,0
+/lean-games/poka-yoke/,Poka-Yoke: Prevent the Mistake,200,0
+/lean-games/plant-manager/,Plant Manager Simulator,200,0
+/reliabilityworks/,ReliabilityWorks,200,0
+/learning-hub/engineering-lab/,Engineering Lab,200,0
+/simulators/,Industrial Simulation Center,200,0
+/simulators/guides/,Simulator Help Guides,200,0
+/library/templates/,"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh",200,0
+/library/glossary/,Lean Glossary,200,0
+/library/industry-metrics/,Industry Metrics,200,0
+/lean-games/spc-lab/,SPC & Process Capability Lab,200,0
+/lean-games/spc-lab/help.html,SPC & Process Capability Lab Helper Guide,200,0
+/six-sigma-sensei/yellow-belt/,Six Sigma Yellow Belt,200,0
+/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/,Variation and the customer — Yellow Belt lesson,200,0
+/learning-hub/#pathways,Learning pathways,200,0
+/frameworks/dift-index/,DIFT Downtime Index,200,0
+/frameworks/dift-index/#technical-workbench,DIFT interactive technical workbench,200,0
+/lean-games/msa-lab/,Measurement System Analysis Lab,200,0
+/lean-games/msa-lab/help.html,Measurement System Analysis Lab Helper Guide,200,0
+/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/,Can you trust the gauge? — Yellow Belt lesson,200,0
+/learning-hub/articles/why-strategy-execution-fails/,Why Strategy Execution Fails Despite Good Planning,200,0
+/frameworks/g-framework/,Dual-Funnel Stage-Gate System (G-Framework),200,0
+/leadership-case-studies/strategy-deployment/,Standardizing KPI reporting across eight mills — case study,200,0
+/lean-sensei/total-productive-maintenance/#/sim,TPM equipment reliability simulator,200,0
+/simulators/guides/total-productive-maintenance/,TPM simulator Helper Guide,200,0
+/lean-games/reliability-lab/,Reliability Engineering Lab,200,0
+/search/,Search PraiseKoobee.com resources,200,0
