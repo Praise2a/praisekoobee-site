@@ -1,4 +1,4 @@
-import {buildDashboard,validResourceUrl,recordVisit,dataSummary,pct,at,integer,createRegistry} from './model.mjs';
+import {buildDashboard,validResourceUrl,recordVisit,dataSummary,pct,at,integer,createRegistry,VISITS} from './model.mjs';
 import {prepareBackup,inspectBackup,restoreBackup,registry,LIMIT} from './backup.mjs';
 import {campaignCounts} from './archives.mjs';
 const $=id=>document.getElementById(id);
@@ -78,8 +78,8 @@ function renderCompleted(){
   const list=model.completed.filter(x=>(x.label+' '+x.detail).toLocaleLowerCase().includes(q));
   limited('completed-lesson-list',list,evidenceRow,'No matching completed lesson records.',6,24);
 }
-function cardRecommendation(label,detail,url,cta){
-  return append(node('article','dash-panel dash-recommendation-card'),node('span','dash-label','Suggested next step'),node('h3',null,label),node('p',null,detail),lessonPreview(cta),compactAction(url,cta,'btn btn-ghost'));
+function cardRecommendation(label,detail,url,cta,source='Suggested next step'){
+  return append(node('article','dash-panel dash-recommendation-card'),node('span','dash-label',source),node('h3',null,label),node('p',null,detail),lessonPreview(cta),compactAction(url,cta,'btn btn-ghost'));
 }
 function recommendations(){
   const out=[],started=model.courses.filter(c=>c.started).sort((a,b)=>b.latest-a.latest);
@@ -93,7 +93,60 @@ function recommendations(){
     if(out.length>=3)break;
   }
   if(!out.length){add('Lean Factory Floor','Start with production flow and improvement decisions.','/lean-games/lean-factory-floor/','Play');add('Applied Statistics & Analytics Lab','Practise with industrial statistical methods.','/lean-games/statistical-engineering-lab/','Launch lab');add('Learning pathways','Choose a route appropriate to your role.','/learning-hub/#pathways','Explore pathways')}
-  $('recommendations').replaceChildren(...out.slice(0,3).map(x=>cardRecommendation(x.label,x.detail,x.url,x.cta)));
+  const selected=out.slice(0,3);
+  $('recommendations').replaceChildren(...selected.map(x=>cardRecommendation(x.label,x.detail,x.url,x.cta)));return selected;
+}
+// A lightweight overview of the same existing native evidence, not a second
+// record store. A saved campaign marker or recent launch never implies mastery.
+function renderQuick(nextActivities){
+  const rows=[],used=new Set();
+  const add=(title,detail,url,cta,source)=>{
+    if(!validResourceUrl(url)||used.has(url)||rows.length>=3)return;
+    used.add(url);rows.push({title,detail,url,cta,source});
+  };
+  const campaign=model.campaigns.find(x=>validResourceUrl(x.url));
+  if(campaign)add(campaign.label,campaign.detail,campaign.url,'Open native campaign','Saved campaign reference');
+  const recent=model.recentSim.find(x=>!used.has(x.url));
+  if(recent)add(recent.title,'Launch recorded'+(at(recent.at)?' · '+formatDate(recent.at):'')+'. Saved state is managed by the original app.',recent.url,'Open simulation','Recently launched');
+  const favorite=model.favorites.find(x=>!used.has(x.url));
+  if(favorite)add(favorite.title,favorite.type||'Saved favorite in this browser.',favorite.url,'Open favorite','Favorite simulator');
+  const progress=model.simulations.find(x=>!used.has(x.url));
+  if(progress)add(progress.title,progress.detail,progress.url,'Review native record','Recorded practical evidence');
+  if(!rows.length&&nextActivities.length){const x=nextActivities[0];add(x.label,x.detail,x.url,x.cta,'Suggested practical activity');}
+  if(!rows.length)add('Industrial Simulation Center','Browse the 35 available applications and their helper guides.','/simulators/','Explore simulators','Suggested practical activity');
+  $('dash-quick-list').replaceChildren(...rows.map(x=>cardRecommendation(x.title,x.detail,x.url,x.cta,x.source)));
+  const quantities={
+    courses:model.courses.length+' courses · '+model.summary.started+' started',
+    lessons:model.completed.length+' completion records',
+    'assessment-records':model.scores.length+' score records',
+    competency:model.skills.length+' course/lab · '+model.mastery.length+' lesson-level',
+    projects:model.projects.filter(x=>x.completed).length+' completed records',
+    certificates:model.certificates.filter(x=>x.available&&x.eligible).length+' eligible belts',
+    practice:model.recentSim.length+' launches · '+model.favorites.length+' favorites',
+    campaigns:model.campaigns.length+' references',
+    history:model.activity.filter(x=>x.at).length+' dated records'
+  };
+  document.querySelectorAll('[data-fold-count]').forEach(e=>e.textContent=quantities[e.dataset.foldCount]||'');
+  $('dash-read-note').textContent=model.summary.knownProgress
+    ?'Supported course evidence is read locally. Select any course or practice activity; no records are changed by viewing this dashboard.'
+    :'Some course records could not be read. Existing records remain unchanged; review the native course or compatibility details in Backup.';
+}
+// Small-screen sections are folded on initial entry; direct legacy hash
+// navigation and keyboard activation expose every original record and control.
+function revealSection(id,scroll=false){
+  const target=document.getElementById(id);if(!target||!target.closest('.dash'))return;
+  let opened=false;
+  const own=target.querySelector(':scope > .dash-fold');
+  if(own&&!own.open){own.open=true;opened=true;}
+  for(let el=target.parentElement;el;el=el.parentElement)
+    if(el instanceof HTMLDetailsElement&&!el.open){el.open=true;opened=true;}
+  if(opened&&scroll)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+function revealHash(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}if(id)revealSection(id,true);}
+function initDisclosures(){
+  if(matchMedia('(max-width:600px)').matches)for(const d of document.querySelectorAll('.dash-fold'))d.open=false;
+  window.addEventListener('hashchange',revealHash);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)revealSection(a.getAttribute('href').slice(1));});
 }
 async function refresh(){
   const run=++generation;model=buildDashboard(storage,meta,catalog);
@@ -111,7 +164,7 @@ async function refresh(){
     cardRecommendation('Learn Lean fundamentals','Start with the course-based learning pathway, or browse all Lean Sensei courses.','/lean-sensei/','Browse Lean courses'),
     cardRecommendation('Choose a Six Sigma belt','Explore the four existing belt courses and their practical learning requirements.','/six-sigma-sensei/','Browse Six Sigma'),
     cardRecommendation('Practice on a model factory floor','Try an existing simulator. Course credit is not inferred from a launch.','/simulators/','Explore simulators'));
-  else $('continue-list').replaceChildren(...selected.map(c=>cardRecommendation(c.title,c.done+' of '+c.total+' lessons recorded · '+c.progress+'% progress',c.next.url,c.next.label)));
+  else $('continue-list').replaceChildren(...selected.map(c=>cardRecommendation(c.title,c.done+' of '+c.total+' lessons recorded · '+c.progress+'% '+(c.kind==='Lean Sensei'?'course progress':'lesson completion')+(c.latest>1000?' · Last recorded '+formatDate(c.latest):''),c.next.url,c.next.label,'Continue recorded course')));
   courseFilter();
   renderCompleted();
   limited('lesson-recent',model.recentLessons,evidenceRow,'No recent lesson evidence recorded. Open a course or launch a lesson from here.',6,18);
@@ -130,7 +183,7 @@ async function refresh(){
       c.available&&c.done!==c.certDone?node('p','dash-caption','Eligibility follows native lesson completion. Reviewed-work evidence is a separate record; dashboard does not change either.'):null,
       link(c.url,'Open certificate screen','btn btn-ghost'));return e;
   }));
-  recommendations();
+  const nextActivities=recommendations();renderQuick(nextActivities);
   limited('sim-progress',model.simulations.map(x=>({...x,label:x.title})),evidenceRow,'No supported saved game/lab progress on this browser.',6,24);
   limited('sim-recent',model.recentSim.map(x=>({...x,label:x.title,detail:'Recorded simulator launch'})),evidenceRow,'Launch a simulation from the Simulation Center or dashboard to see it here.',6,24);
   limited('favorites',model.favorites.map(x=>({...x,label:x.title,detail:x.type||'Saved favorite'})),evidenceRow,'No simulation favorites saved. Add favorites from the Simulation Center.',6,24);
@@ -138,7 +191,8 @@ async function refresh(){
   limited('activity-history',model.activity.filter(x=>x.at),evidenceRow,'No dated evidence or supported launch activity recorded yet.',10,30);
   $('compatibility').replaceChildren(...(model.issues.length?[node('p',null,'These stored values were not changed. Some records could not be fully summarized:'),...model.issues.map(x=>node('p','dash-caption',x.key+' · '+x.status))]:[node('p',null,'No inaccessible or unsupported records were reported during this read.')]));
   renderBackupChoices();
-  $('dash-loading').hidden=true;$('dash-content').hidden=false;
+  const firstReveal=$('dash-content').hidden;
+  $('dash-loading').hidden=true;$('dash-content').hidden=false;if(firstReveal)revealHash();
   $('archive-note').textContent='Checking local archive counts without retrieving records…';
   try{
     const counts=await campaignCounts(window.indexedDB);if(run!==generation)return;
@@ -186,7 +240,7 @@ async function boot(){
     if(!m.ok||!c.ok)throw Error('Could not load verified curriculum or catalog.');
     meta=await m.json();catalog=await c.json();
     if(meta.schemaVersion!==1||!Array.isArray(meta.lean)||!Array.isArray(meta.sixSigma)||!Array.isArray(catalog.entries))throw Error('Unexpected metadata format.');
-    resources=createRegistry(meta,catalog).resourceByUrl;
+    resources=createRegistry(meta,catalog).resourceByUrl;initDisclosures();
     $('coursefilter').addEventListener('change',courseFilter);
     $('lesson-query').addEventListener('input',renderCompleted);
     $('refresh').addEventListener('click',refresh);

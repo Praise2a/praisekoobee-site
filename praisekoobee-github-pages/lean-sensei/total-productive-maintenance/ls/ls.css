@@ -359,3 +359,14 @@ textarea{width:100%;background:var(--c-1a1715,#1A1715);border:1px solid var(--c-
 .tp-sim .tc-cam{flex-wrap:wrap}
 .tp-sim{max-width:100%;overflow-x:hidden;overflow-x:clip}
 
+
+/* R6: in full-screen the actual camera/exit controls must remain reachable,
+   particularly where they wrap into multiple rows on a phone. */
+#jd-main .tc-stage:fullscreen{overflow:auto;box-sizing:border-box;max-width:100%;align-content:start}
+@media (max-width:900px){
+  #jd-main .tc-stage:fullscreen{grid-template-columns:minmax(0,1fr);grid-template-areas:"cam" "view" "side";grid-template-rows:auto auto auto}
+  #jd-main .tc-stage:fullscreen .tc-cam{position:sticky;top:0;z-index:2;background:#151413;padding:6px 0}
+  #jd-main .tc-stage:fullscreen .tc-view{height:60vh;min-height:180px;max-height:480px;aspect-ratio:auto}
+  #jd-main .tc-cam button{min-height:44px;min-width:44px}
+  #jd-main .tc-side{min-width:0;max-width:100%;overflow-x:auto}
+}

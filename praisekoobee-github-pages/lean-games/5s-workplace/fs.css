@@ -141,3 +141,16 @@
 @media(pointer:coarse){.fs-camera-tools button,.fs-views button,.fs-btn,.fs-row,.fs-act,.fs-opt,.fs-tabs button,.fs-cmpv button,.fs-tbtn button{min-height:44px}.fs-camera-tools button{min-width:44px}}
 .fs-modal h1,.fs-modal h2,.fs-modal h3,.fs-modal h4{color:#f2eee6;font-family:"IBM Plex Sans",system-ui,sans-serif}.fs-stage:disabled,.fs-stage[aria-disabled=true]{opacity:.85}
 :root[data-theme] .fs-modal :is(h1,h2,h3,h4){color:#f2eee6!important}
+
+/* R6: narrow-screen stage tracker must fit all five labeled stages without
+   forcing a page-level horizontal scroll. Keep full labels in native buttons. */
+@media(max-width:480px){
+ .fs-stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .fs-stages li,.fs-stages button{min-width:0}
+ .fs-stages button{padding-inline:3px;min-height:44px}
+ .fs-stages button span{font-size:.68rem;letter-spacing:.02em;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+ .fs-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .fs-stages button span{font-size:.78rem}
+}

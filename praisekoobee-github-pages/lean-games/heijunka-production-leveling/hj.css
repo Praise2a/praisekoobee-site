@@ -117,3 +117,11 @@
 }
 
 :root[data-theme="light"] .hj-t .hj-title{color:#f2eee6}
+
+/* R6: the desktop flex sheet overrode the common mobile hidden state.
+   Only an explicitly opened mobile decision sheet should be visible. */
+@media(max-width:900px){
+ .hj-main .hj-left:not(.open){display:none}
+ .hj-main .hj-left.open{display:flex;min-height:0}
+ #hj-app.nopanels .hj-left.open{display:none}
+}

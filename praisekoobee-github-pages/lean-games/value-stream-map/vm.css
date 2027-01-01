@@ -143,3 +143,23 @@
  .vm-fbx input,.vm-fbx select{min-height:40px}
  .vm-name.vm-focus{padding:8px 10px}
 }
+
+/* R6: full-map mode must not put the wrapping camera toolbar or WebGL
+   fallback notice over its own map/return controls. Plant-only controls
+   return immediately when Plant or Split is selected. The wide SVG remains
+   intentionally pannable inside its own map container. */
+#vm-app.mapfull #vm-nogl{visibility:hidden}
+@media(max-width:1100px){
+ #vm-app.mapfull{display:flex;flex-direction:column;gap:6px;padding:8px}
+ #vm-app.mapfull .lf-topbar.vm-top{position:relative;inset:auto;flex:none;z-index:3}
+ #vm-app.mapfull .lf-topbar.vm-top :is([data-cam],#vm-motion,.vm-state){display:none}
+ #vm-app.mapfull .vm-dock{position:relative;inset:auto;flex:1 1 auto;min-height:0;height:auto;width:100%;z-index:2}
+ #vm-app.mapfull.phide .lf-topbar.vm-top{margin-left:142px}
+}
+@media(max-width:900px){
+ #vm-app.mapfull.phide .lf-topbar.vm-top{margin-left:0}
+}
+@media(max-width:900px),(pointer:coarse){
+ #vm-app.mapfull .vm-dockbar :is(button,.lf-tab){min-height:40px}
+ #vm-app.mapfull #vm-open-left{min-height:40px}
+}

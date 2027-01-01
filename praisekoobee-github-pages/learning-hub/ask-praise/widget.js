@@ -10,7 +10,39 @@
  const el=(tag,cl,text)=>{const x=document.createElement(tag);if(cl)x.className=cl;if(text!==undefined)x.textContent=text;return x;};
  const createButton=(cl,text)=>{const x=el('button',cl,text);x.type='button';return x;};
  const route=base;
- const options=['Explain a difficult concept','Help me write a professional email','Help me solve a workplace problem','Explain OEE with an example'];
+ const options=['Explain a difficult concept','Help me write a professional email','Help me solve a workplace problem','Which simulator can I use to understand process variation?'];
+ // Verified local destinations. Keep the worker's existing published resource
+ // paths as an exact allowlist and add the roadmap's source-checked links.
+ // The general-purpose model and its messages are not altered by this panel.
+ const resourceTitles=Object.freeze({"/lean-sensei/eight-wastes-and-flow/":"The eight wastes and flow, trained and simulated","/lean-sensei/5s-visual-management/":"5S and visual management, assessed, redesigned and sustained","/lean-sensei/standard-work/":"Standard work, measured, documented and improved","/library/templates/standardized-work-toolkit/":"Standardized Work Toolkit","/lean-sensei/line-balancing/":"Line balancing, trained and simulated","/lean-sensei/oee-ooe-and-teep/":"OEE, OOE and TEEP, trained and simulated","/lean-sensei/value-stream-mapping/":"Value stream mapping, drawn, calculated and simulated","/lean-sensei/pull-kanban-and-heijunka/":"Pull, kanban and heijunka, sized, levelled and simulated","/lean-sensei/kaizen-and-sustainment/":"Kaizen events and sustainment, designed, counted and kept","/lean-sensei/jidoka/":"Jidoka, trained and simulated","/lean-sensei/jishuken/":"Jishuken, learning to see, test and teach","/lean-sensei/theory-of-constraints/":"Theory of Constraints, managing the system by its constraint","/lean-sensei/total-productive-maintenance/":"Total Productive Maintenance, equipment that runs when it is needed","/six-sigma-sensei/":"Six Sigma Training Online | Six Sigma Sensei","/lean-games/statistical-engineering-lab/":"Applied Statistics & Analytics Lab","/lean-games/poka-yoke/":"Poka-Yoke: Prevent the Mistake","/lean-games/plant-manager/":"Plant Manager Simulator","/reliabilityworks/":"ReliabilityWorks","/learning-hub/engineering-lab/":"Engineering Lab","/simulators/":"Industrial Simulation Center","/simulators/guides/":"Simulator Help Guides","/library/templates/":"Free Lean Manufacturing Templates | Audit, A3, RCA, Pugh","/library/glossary/":"Lean Glossary","/library/industry-metrics/":"Industry Metrics","/lean-games/spc-lab/":"SPC & Process Capability Lab","/lean-games/spc-lab/help.html":"SPC & Process Capability Lab Helper Guide","/six-sigma-sensei/yellow-belt/":"Six Sigma Yellow Belt","/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/":"Variation and the customer — Yellow Belt lesson","/learning-hub/#pathways":"Learning pathways","/frameworks/dift-index/":"DIFT Downtime Index","/frameworks/dift-index/#technical-workbench":"DIFT interactive technical workbench","/lean-games/msa-lab/":"Measurement System Analysis Lab","/lean-games/msa-lab/help.html":"Measurement System Analysis Lab Helper Guide","/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/":"Can you trust the gauge? — Yellow Belt lesson","/learning-hub/articles/why-strategy-execution-fails/":"Why Strategy Execution Fails Despite Good Planning","/frameworks/g-framework/":"Dual-Funnel Stage-Gate System (G-Framework)","/leadership-case-studies/strategy-deployment/":"Standardizing KPI reporting across eight mills — case study","/lean-sensei/total-productive-maintenance/#/sim":"TPM equipment reliability simulator","/simulators/guides/total-productive-maintenance/":"TPM simulator Helper Guide","/lean-games/reliability-lab/":"Reliability Engineering Lab","/search/":"Search PraiseKoobee.com resources"});
+ const explicitSite=/praisekoobee(?:\.com)?|(?:this|your) (?:web)?site|(?:resources|courses|labs|simulators|templates|training) (?:on|from) the (?:web)?site|your (?:courses?|labs?|simulators?|templates?|training|resources?)|learning hub|on-site resources/i;
+  function validResource(r){
+   if(!r||typeof r.url!=='string'||!Object.prototype.hasOwnProperty.call(resourceTitles,r.url))return false;
+   try{return new URL(r.url,location.origin).origin===location.origin;}catch{return false;}
+  }
+ function siteResources(question,offered){
+   const q=String(question||'').toLowerCase().replace(/[–—]/g,'-');
+   const discovery=/\b(?:which|where|find|show|recommend|start|begin|learn|study|practice|practise|train|training|simulat(?:or|ion)|course|lab|framework|apply|application|tool|guide|resource)\b/;
+   let paths=[];
+   if(/\b(?:process variation|process variability|variation in (?:a |the )?process|spc|statistical process control)\b/.test(q)&&discovery.test(q))
+     paths=['/lean-games/spc-lab/','/lean-games/spc-lab/help.html','/lean-games/statistical-engineering-lab/','/six-sigma-sensei/yellow-belt/six-sigma-fundamentals/six-sigma-foundations-and-principles/variation-and-the-customer/'];
+   else if(/\bsix[ -]?sigma\b/.test(q)&&/\b(?:start|begin|first|new|beginner|learn|training|courses?|pathway|where)\b/.test(q))
+     paths=['/six-sigma-sensei/','/six-sigma-sensei/yellow-belt/','/learning-hub/#pathways'];
+   else if(/\b(?:downtime|equipment stops?|equipment failures?)\b/.test(q)&&/\b(?:prioriti[sz](?:e|ing|ation)|rank|framework|dift)\b/.test(q))
+     paths=['/frameworks/dift-index/','/frameworks/dift-index/#technical-workbench'];
+   else if(/\b(?:measurement systems? analysis|msa|gage r\s*&\s*r|gauge r\s*&\s*r)\b/.test(q)&&(discovery.test(q)||/\b(?:how|conduct|perform)\b/.test(q)))
+     paths=['/lean-games/msa-lab/','/lean-games/msa-lab/help.html','/six-sigma-sensei/yellow-belt/measure-phase/measurement-system-analysis/can-you-trust-the-gauge/'];
+   else if(/\bstrateg(?:y|ic) planning\b/.test(q)&&/\b(?:strategy )?deployment\b/.test(q))
+     paths=['/learning-hub/articles/why-strategy-execution-fails/','/frameworks/g-framework/','/leadership-case-studies/strategy-deployment/'];
+   else if(/\b(?:preventive|preventative|planned) maintenance\b/.test(q)&&/\b(?:apply|application|practise|practice|learn|simulator|lab|where|how)\b/.test(q))
+     paths=['/lean-sensei/total-productive-maintenance/#/sim','/simulators/guides/total-productive-maintenance/','/lean-games/reliability-lab/','/reliabilityworks/'];
+   else if(explicitSite.test(q)){
+     // Only explicit site discovery may use pre-existing known worker links.
+     paths=Array.isArray(offered)?offered.filter(validResource).map(r=>r.url):[];
+     if(!paths.length)paths=['/search/'];
+   }
+   return [...new Set(paths)].slice(0,4).map(url=>({url,title:resourceTitles[url]}));
+ }
  const key='pk.leanCoach.session.v1';
  let messages=[],busy=false,api=null,ready=false,lastRequest=null,controller=null;
  function load(){try{const x=JSON.parse(sessionStorage.getItem(key)||'[]');if(Array.isArray(x)&&x.length<=12&&x.every((m,i)=>m&&m.role===(i%2?'assistant':'user')&&typeof m.content==='string'&&m.content.length<=6500))messages=x.slice(0,12);}catch{}}
@@ -35,11 +67,11 @@
     document.querySelectorAll('[data-lean-coach-feature]').forEach(x=>x.hidden=false);
   }
   if(!document.querySelector('link[data-lean-coach-style]')){
-   const style=el('link');style.rel='stylesheet';style.href=route+'coach.css?v=2';style.dataset.leanCoachStyle='1';document.head.append(style);
+   const style=el('link');style.rel='stylesheet';style.href=route+'coach.css?v=transform-r6';style.dataset.leanCoachStyle='1';document.head.append(style);
   }
   const wrap=el('div','pk-coach'+(standalone?' pk-coach-standalone':''));wrap.dataset.leanCoachRoot='1';
   const panel=el('section','pk-coach-panel');panel.id='pk-coach-panel';panel.setAttribute('aria-label','Ask Praise AI chat');panel.hidden=!standalone;
-  const launcher=createButton('pk-coach-launch','✦  Ask Praise');launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls',panel.id);
+  const launcher=createButton('pk-coach-launch');const launcherIcon=el('span','pk-coach-launch-icon','✦');launcherIcon.setAttribute('aria-hidden','true');launcher.append(launcherIcon,el('span','pk-coach-launch-label','Ask Praise'));launcher.setAttribute('aria-label','Ask Praise');launcher.title='Ask Praise';launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls',panel.id);
   const top=el('div','pk-coach-top');const titleBlock=el('div');titleBlock.append(el('div','pk-coach-eyebrow','PRAISE KOOBEE · AI ASSISTANT'),el('strong','pk-coach-title','Ask Praise'));
   const state=el('span','pk-coach-state',ready?'AI assistant · not Praise personally':'Activation pending');titleBlock.append(state);top.append(titleBlock);
   const controls=el('div','pk-coach-controls');const clear=createButton('pk-coach-quiet','New chat');clear.title='Clear this conversation';controls.append(clear);
@@ -62,15 +94,11 @@
    // Text nodes only. Model content cannot inject HTML or executable links.
    for(const para of content.split(/\n{2,}/)){const p=el('p');p.textContent=para;container.append(p)}
   }
-  function validResource(r){
-   if(!r||typeof r.title!=='string'||typeof r.url!=='string'||!r.url.startsWith('/')||r.url.startsWith('//')||r.url.includes('\\'))return false;
-   try{return new URL(r.url,location.origin).origin===location.origin;}catch{return false;}
-  }
   function addMessage(m){
    const bubble=el('article','pk-coach-msg pk-coach-'+m.role);bubble.append(el('span','pk-coach-speaker',m.role==='user'?'You':'Ask Praise AI'));
    const body=el('div','pk-coach-body');formatText(m.content,body);bubble.append(body);
    if(m.role==='assistant'&&Array.isArray(m.resources)){
-    const refs=m.resources.filter(validResource).slice(0,4);if(refs.length){const links=el('div','pk-coach-links');links.append(el('strong',null,'Related resources on this site'));for(const r of refs){const a=el('a',null,r.title);a.href=r.url;a.target='_blank';a.rel='noopener';links.append(a)}bubble.append(links)}
+    const refs=m.resources.filter(validResource).slice(0,4);if(refs.length){const links=el('div','pk-coach-links');links.append(el('strong',null,'Related resources on this site'),el('span','pk-coach-link-note','Optional learning links, selected separately from the AI answer.'));for(const r of refs){const a=el('a',null,resourceTitles[r.url]);a.href=r.url;a.target='_blank';a.rel='noopener';links.append(a)}bubble.append(links)}
    }
    if(m.role==='assistant'){const copy=createButton('pk-coach-copy','Copy answer');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.content);copy.textContent='Copied';}catch{copy.textContent='Copy unavailable';}});bubble.append(copy)}
    log.append(bubble);
@@ -96,7 +124,7 @@
     const r=await fetch(api+'/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:sent}),signal:controller.signal,credentials:'omit',cache:'no-store'});
     let b;try{b=await r.json()}catch{throw Error('unavailable')}
     if(!r.ok||typeof b.answer!=='string'||!b.answer.trim())throw Error(b.error||'unavailable');
-    messages.push({role:'assistant',content:b.answer.slice(0,6500),resources:Array.isArray(b.resources)?b.resources.filter(validResource).slice(0,4):[]});messages=messages.slice(-12);save();status.textContent='';lastRequest=null;
+    messages.push({role:'assistant',content:b.answer.slice(0,6500),resources:siteResources(q,b.resources)});messages=messages.slice(-12);save();status.textContent='';lastRequest=null;
    }catch(e){
     messages.pop();input.value=lastRequest||q;error(errors[e.message]||'Unable to connect to the AI service. Check your connection and try again.');
    }finally{clearTimeout(timeout);busy=false;render();update();if(!panel.hidden)input.focus();}
@@ -106,7 +134,7 @@
   // Fullscreen/expanded simulator controls have priority. Do not insert into main content flow.
   function fullscreen(){
    if(standalone)return;
-   const active=document.fullscreenElement||document.webkitFullscreenElement||/(?:^#\/)(?:sim|exam|assessment|quiz)(?:\/|$)/i.test(location.hash);
+   const active=/^\/lean-games\/[^/]+(?:\/|$)/.test(path)||/^\/reliabilityworks(?:\/|$)/.test(path)||document.fullscreenElement||document.webkitFullscreenElement||/(?:^#\/)(?:sim|exam|assessment|quiz)(?:\/|$)/i.test(location.hash);
    wrap.hidden=!!active;
    if(active&&!panel.hidden){panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');}
   }

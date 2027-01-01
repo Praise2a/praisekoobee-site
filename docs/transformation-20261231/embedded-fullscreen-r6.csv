@@ -1,0 +1,13 @@
+course,theme,width,height,controls,result
+theory-of-constraints,dark,390,850,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+theory-of-constraints,dark,844,390,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+theory-of-constraints,dark,1440,900,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+theory-of-constraints,light,390,850,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+theory-of-constraints,light,844,390,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+theory-of-constraints,light,1440,900,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,dark,390,850,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,dark,844,390,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,dark,1440,900,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,light,390,850,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,light,844,390,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS
+total-productive-maintenance,light,1440,900,"actual WebGL canvas, camera left/zoom/overview, fullscreen enter & return",PASS

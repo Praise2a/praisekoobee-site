@@ -77,3 +77,7 @@ header a.help-link{display:inline-block;background:#f1eeea;color:#322d27;border:
 :is(#report,#out) h3{break-after:avoid}
 .spc svg{display:block;width:100%;min-width:720px;max-width:980px;margin:auto;font:12px Arial}
 @media print{.spc svg{min-width:0}.plot{overflow:visible!important}}
+/* R6: keep the native full-view return button above the sticky public navigation. */
+.stage.full{z-index:1100;overscroll-behavior:contain}
+#tools .fields>label{min-width:0;max-width:100%}
+#tools .fields>label select{min-width:0;max-width:100%;width:100%}

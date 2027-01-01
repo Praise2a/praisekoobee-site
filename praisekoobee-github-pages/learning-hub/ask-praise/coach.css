@@ -72,3 +72,24 @@ html[data-theme="light"] .pk-coach{
 body:has(.pcx-expanded,.facility-expanded,dialog[open],.ls3d-expanded) .pk-coach:not(.pk-coach-standalone){display:none!important}
 
 @media(min-width:760px){.pk-coach-standalone .pk-coach-chips{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}.pk-coach-standalone .pk-coach-intro{padding:24px 0}.pk-coach-standalone .pk-coach-msg{max-width:82%}}
+
+/* R6: use verified editorial palette on standalone and floating chat; compact links remain accessible. */
+.pk-coach-link-note{display:block;color:var(--cc-muted);font-size:12px;line-height:1.45}
+.pk-coach-links a{display:flex;align-items:center;min-height:44px;padding:5px 0}
+.pk-coach:not(.pk-coach-standalone) .pk-coach-launch{min-height:44px}
+html[data-theme="light"] .pk-coach{
+ --cc-bg:var(--pk-editorial-surface,#fffcf7);--cc-pane:var(--pk-editorial-soft,#eee6da);--cc-soft:#e9e1d6;
+ --cc-fg:var(--pk-editorial-text,#29241f);--cc-muted:var(--pk-editorial-muted,#51483d);--cc-line:var(--pk-editorial-line,#c9bba7);
+ --cc-header:var(--pk-editorial-bg,#f5f1ea);--cc-control:var(--pk-editorial-surface,#fffcf7);
+ --cc-accent:var(--pk-editorial-teal,#096d64);--cc-action:var(--pk-editorial-teal-fill,#096d64)
+}
+@media(max-width:520px){.pk-coach:not(.pk-coach-standalone){right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}}
+
+/* A compact accessible launcher minimizes overlap while browsing on a phone.
+   The full-text name remains accessible and in the Learning Hub menu. */
+.pk-coach-launch{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.pk-coach-launch-icon{font-size:21px;line-height:1}
+@media(max-width:520px){
+ .pk-coach:not(.pk-coach-standalone) .pk-coach-launch{width:44px;height:44px;min-height:44px;padding:0;gap:0}
+ .pk-coach-launch-label{display:none}
+}

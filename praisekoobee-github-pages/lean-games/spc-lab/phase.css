@@ -78,3 +78,5 @@ header a.help-link{display:inline-block;padding:8px 12px;margin-right:15px;borde
 .labGuide p{margin:6px 0}.labGuide h3{margin:0 0 8px}.labGuide .scroll{overflow:auto}.labGuide table{font-size:13px;font-variant-numeric:tabular-nums}
 #refEditor input{max-width:130px;padding:7px}#refEditor button{margin:6px 4px}
 #controls label[hidden],#challenge[hidden]{display:none!important}
+/* R6: the full-workspace exit remains above sticky public navigation. */
+#stage.full{z-index:1100;overscroll-behavior:contain}

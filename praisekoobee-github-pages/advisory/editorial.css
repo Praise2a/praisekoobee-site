@@ -125,3 +125,33 @@
 @media(min-width:701px) and (max-width:960px){
  .adv-r2 #engagement .method-engagement-grid li:nth-child(2)::after{content:'↙';right:auto;left:0;top:auto;bottom:-18px}
 }
+
+/* Phase 13: compact narrow editorial rhythm, without changing disclosures or form fields. */
+@media(max-width:700px){
+ .adv.adv-r2 .as{padding-block:18px}
+ .adv-r2 .adv-head{margin-bottom:10px!important}
+ .adv-r2 .adv-head p{margin-top:6px}
+ .adv-r2 .num{margin-bottom:5px}
+ .adv-r2 #intro .grid{gap:12px}
+ .adv-r2 #intro .adv-for{gap:6px;padding-top:9px!important}
+ .adv-r2 #intro .cta{gap:5px}
+ .adv-r2 .adv-route-grid{gap:6px}
+ .adv-r2 .adv-route summary{min-height:50px;padding:8px 10px;gap:7px;grid-template-columns:24px minmax(0,1fr) 18px}
+ .adv-r2 .adv-route summary small{margin-top:1px}
+ .adv-r2 #where-to-start .adv-more{padding:8px 10px;margin-top:8px}
+ .adv-r2 #services .adv-cols{gap:8px}
+ .adv-r2 #services .adv-col{padding:10px}
+ .adv-r2 #services .adv-col h3{margin:4px 0}
+ .adv-r2 #services .adv-outcome{margin-top:5px}
+ .adv-r2 #services .method-advisory-actions{margin-top:5px}
+ .adv-r2 #services .method-resource-links{margin:2px 0 4px}
+ .adv-r2 #evidence .cs-grid{gap:8px}
+ .adv-r2 #evidence .cs-card{padding:11px}
+ .adv-r2 #engagement .method-engagement-grid{gap:8px;margin-block:8px}
+ .adv-r2 #how-i-work .adv-facts{padding:8px 11px;margin-top:8px}
+}
+@media(max-width:700px){
+ .adv.adv-r2 .as{padding-block:14px}
+ .adv-r2 #services .adv-cols{gap:6px}
+ .adv-r2 #evidence .cs-grid{gap:6px}
+}
