@@ -173,7 +173,7 @@ export function training(lessons,done,select,download,operations,control,topics)
  $('search').oninput=list
  badge=learning({topics,lessons,fieldwork,done,finished,openTask:switchTo,openLab:i=>{showLab();select(i)},download})
  dashboard()
- badge.desktopTasks=fieldwork.flatMap(([family,title],i)=>['DOE','Optimization'].includes(family)?[{group:family==='DOE'?family:'DOE → Optimization',title,task:()=>switchTo(i),use:fieldUse(lessons,family,title)}]:[])
+ badge.desktopTasks=fieldwork.flatMap(([family,title],i)=>['DOE','Optimization'].includes(family)?[{field:i,group:family==='DOE'?family:'DOE → Optimization',title,task:()=>switchTo(i),use:fieldUse(lessons,family,title)}]:[])
  return badge
 }
 function evidenceGuide(i,project){

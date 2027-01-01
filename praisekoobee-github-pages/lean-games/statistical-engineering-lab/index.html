@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applied Statistics &amp; Analytics Lab — From Fundamentals to Master Black Belt | Engineering Lab</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="math/katex.min.css"><link rel="stylesheet" href="style.css?v=gold1">
-<link rel="stylesheet" href="training.css?v=grey1">
+<link rel="stylesheet" href="training.css?v=cases1">
 
 <meta name="description" content="Analyze real-world mill scenarios, explore statistical methods and interpret results. Use example worksheets or bring your own data.">
 <link rel="canonical" href="https://praisekoobee.com/lean-games/statistical-engineering-lab/">
@@ -69,7 +69,7 @@
 <button id="projectOpen" aria-pressed="false">Applied projects <span id="portfolioCount"></span></button></div>
 <dialog id="mtDialog" aria-labelledby="mtHeading">
 <header><button id="mtBack" hidden>← Procedures</button><h2 id="mtHeading">Minitab Training</h2><button id="mtClose">Close</button></header>
-<div id="mtFilters"><p id="mtProgress"></p><p>Choose a Stat menu. Grey commands unlock after you fit the model in their training worksheet. Select both responses for an overlay. Browser lab opens a guided study in your workbook. Practice sheets use separate simulated data. For desktop assignments, open Minitab practice.</p>
+<div id="mtFilters"><p id="mtProgress"></p><p>Choose a Stat menu. Open Worked example for a separate guided case. The ↗ links open a fresh lab tab. Grey commands unlock after you fit the model in their training worksheet. Select both responses for an overlay. Browser lab opens a guided study in your workbook. Practice sheets use separate simulated data. For desktop assignments, open Minitab practice.</p>
 <div class="mt-grid"><label>Stat menu<select id="mtGroup"><option value="">All menus</option></select></label><label>Find a procedure<input type="search" id="mtSearch" placeholder="Try ARIMA or power"></label></div></div>
 <div id="mtBody"></div><p class="mt-note">Independent training with selected models and options. Confirm production decisions in validated software. <a href="https://support.minitab.com/en-us/minitab/help-and-how-to/" target="_blank" rel="noopener">Minitab documentation ↗</a></p></dialog>
 <details id="assessments" inert><summary>Belt assessments &amp; certificates</summary><div id="examBody"></div></details>
@@ -78,7 +78,7 @@
 <noscript><p role="status">Enable JavaScript to load the interactive worksheet and analysis. The example study brief and Helper Guide remain available.</p></noscript>
 <div id="analysisArea" aria-busy="true" inert>
 <div class="bar tools"><div><b id="filename">Pipe mill · Wall thickness</b> <small id="size">15 rows × 5</small></div><div><button id="restore">Load example</button> <button id="importBtn">Import CSV / Excel / MWX</button><input type="file" hidden id="file" accept=".csv,.xlsx,.mwx"> <button id="download">Export CSV</button> <button onclick="print()">Print report</button></div></div>
-<section id="study">
+<section id="study"><div class="worked" id="caseGuide" hidden></div>
 <div class="bar"><span class="tag" id="badge">Preparing example worksheets…</span><select id="mode" aria-label="Learning mode"><option>Guided Training</option><option>Assisted Practice</option><option>Master Black Belt Challenge</option></select></div>
 <div role="navigation" id="steps" aria-label="Study sections"><button disabled aria-pressed="false">Overview</button><button disabled aria-pressed="true">Problem Statement</button><button disabled aria-pressed="false">Theory</button><button disabled aria-pressed="false">Data Collection</button><button disabled aria-pressed="false">Minitab Procedure</button><button disabled aria-pressed="false">Analysis</button><button disabled aria-pressed="false">Graphs</button><button disabled aria-pressed="false">Interpretation</button><button disabled aria-pressed="false">Recommendations</button><button disabled aria-pressed="false">Assessment</button></div>
 <div id="brief"><h2>Which shift needs a setup review?</h2><p><b>Problem statement</b> <span>The mill makes 5.00 mm nominal pipe. Inspectors suspect that Shift B runs heavier than the other crews. A blanket roll adjustment could push another shift below its target.</span></p><p><b>Business impact</b> <span>If monthly scrap spending rose from $15,000 to $42,000, the annual increase would be $324,000. Those are scenario assumptions. The worksheet cannot attribute any spending to a shift.</span></p><p><b>Study objective</b> <span>Compare the three population means at 5% significance. Identify pairs worth investigating against a 0.05 mm engineering review threshold.</span></p><small>Synthetic ERW pipe mill case · Measurements in mm</small></div>
@@ -156,4 +156,4 @@
 <!-- pk-footer:end -->
 </main>
 <dialog id="catalogDialog" aria-labelledby="catalog-dialog-title"><div class="bar"><h2 id="catalog-dialog-title">Curriculum</h2><button onclick="this.closest('dialog').close()">Close ×</button></div><p id="progress"></p><input id="search" type="search" placeholder="Search methods, exercises and projects" aria-label="Search curriculum"><div id="list"></div></dialog>
-<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=grey1"></script></html>
+<script src="math/katex.min.js"></script><script src="vendor.js"></script><script type="module" src="app.js?v=cases1"></script></html>

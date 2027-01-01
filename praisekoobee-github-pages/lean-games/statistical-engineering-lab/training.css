@@ -261,3 +261,70 @@
 #mtDialog input:invalid {
   border-color: #a32319;
 }
+.mt-choice {
+  margin: 10px 0;
+  border: 1px solid #c5b69c;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #f5f0e6;
+}
+#mtDialog .mt-choice .mt-entry {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+#mtDialog .mt-choice .caseLink {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  color: #075c57;
+  border: 0;
+  border-top: 1px solid #d8cdbd;
+  font: 600 14px/1.4 system-ui;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#mtDialog .mt-choice .caseLink:hover {
+  background: #e2efed;
+}
+#mtDialog .mt-choice :focus-visible {
+  outline-offset: -3px;
+}
+.worked {
+  scroll-margin-top: 94px;
+  padding: 16px;
+  margin: 12px 0;
+  border-left: 4px solid #14685f;
+  background: #f2f7f5;
+  color: #272822;
+  overflow-wrap: anywhere;
+}
+.worked p,
+.worked li {
+  line-height: 1.55;
+  margin: 8px 0;
+}
+.worked ol {
+  padding-left: 1.4em;
+}
+#mtDialog .worked button {
+  margin: 8px 4px 0 0;
+}
+#mtDialog .worked svg {
+  max-height: 200px;
+}
+#mtDialog .worked form {
+  margin: 8px 0;
+}
+@media (max-width: 480px) {
+  .worked {
+    padding: 10px;
+  }
+  .worked h3 {
+    font-size: 17px;
+  }
+}

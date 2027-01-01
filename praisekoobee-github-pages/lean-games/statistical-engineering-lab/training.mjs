@@ -1,5 +1,11 @@
+import { sheetBrief } from "./companion.mjs";
 import { when } from "./when.mjs";
-import { workflows, workspace, ready, prerequisite } from "./follow.mjs";
+import {
+  workflows,
+  workspace,
+  ready,
+  prerequisite,
+} from "./follow.mjs?v=cases1";
 import { extra, useSheet, runExtra, example } from "./additions.mjs";
 import { calculate } from "./training-model.mjs";
 const groups = {
@@ -782,7 +788,7 @@ export function install(existing, openStudy, download, tasks) {
 
           return (
             heading +
-            "<button " +
+            '<div class="mt-choice"><button ' +
             (locked ? "disabled " : "") +
             'class="mt-entry" data-index="' +
             entries.indexOf(e) +
@@ -794,12 +800,37 @@ export function install(existing, openStudy, download, tasks) {
             (locked ? "" : " →") +
             "</small><span class='mt-when'>When to use · " +
             esc(use) +
-            "</span></button>"
+            "</span></button>" +
+            (e.native || e.task
+              ? '<a class="caseLink" target="_blank" rel="noopener" href="?' +
+                (e.native ? "study=" + e.id : "design=" + e.field) +
+                '" aria-label="Worked example for ' +
+                esc(e.title) +
+                ' in a new tab">Worked example ↗</a>'
+              : '<button type="button" class="caseLink" data-example="' +
+                entries.indexOf(e) +
+                '" aria-label="Worked example for ' +
+                esc(e.title) +
+                '">Worked example →</button>') +
+            "</div>"
           );
         })
         .join("") ||
       "<p>No match. Clear your search or choose another menu.</p>";
-    body.querySelectorAll("button").forEach(
+    body.querySelectorAll("button.caseLink").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          const entry = entries[btn.dataset.example];
+          if (!entry.type) {
+            study(entry, true);
+            return;
+          }
+          $("#mtFilters").hidden = true;
+          $("#mtBack").hidden = false;
+          workspace(entry, body, download, true);
+        }),
+    );
+    body.querySelectorAll(".mt-entry").forEach(
       (btn) =>
         (btn.onclick = () => {
           const e = entries[btn.dataset.index];
@@ -828,7 +859,7 @@ export function install(existing, openStudy, download, tasks) {
     $("#mtBack").hidden = true;
     dlg.scrollTop = 0;
   }
-  function study({ id: k, group }) {
+  function study({ id: k, group }, worked = false) {
     const [
       name,
       names,
@@ -856,9 +887,9 @@ export function install(existing, openStudy, download, tasks) {
       "<b>When to use</b> · " +
       esc(useSheet[k]) +
       (extra[k] ? "" : "</p><p>" + problem) +
-      '</p><p class="mt-note">' +
-      caution +
-      "</p><details><summary>Repeat in Minitab</summary><p>" +
+      "</p>" +
+      sheetBrief(k, caution, fields, names) +
+      "<details><summary>Repeat in Minitab</summary><p>" +
       (extra[k]
         ? "Download the worksheet and match the named columns in the displayed order. " +
           extra[k][4]
@@ -1042,6 +1073,14 @@ export function install(existing, openStudy, download, tasks) {
         error.textContent = e.message;
       }
     };
+    if (worked) {
+      form.requestSubmit();
+      const banner = document.createElement("p");
+      banner.className = "mt-note";
+      banner.textContent =
+        "Worked example · Review the prefilled inputs and calculated output, then change one setting or measurement and rerun.";
+      body.prepend(banner);
+    }
     $("#mtBody h3").focus();
     dlg.scrollTop = 0;
   }

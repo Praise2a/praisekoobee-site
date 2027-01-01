@@ -1,3 +1,4 @@
+import { trial, guide, settings, caseInfo, lessonCheck } from "./cases.mjs";
 const post = [
   "Predict",
   "Factorial Plots",
@@ -245,24 +246,28 @@ export function prerequisite(e) {
     ? "Fit both responses"
     : defs[e.type][1] + " first";
 }
-export function workspace(e, body, download) {
+export function workspace(e, body, download, worked = false) {
   const t = e.type,
     [group, title, use, actions] = defs[t],
     time = t === "stability",
     mixed = t === "mixed",
     glm = t === "glm",
     surface = !time && !mixed;
-  if (!state.has(t))
-    state.set(t, {
-      data: example(t)
-        .map((r) => r.join(","))
-        .join("\n"),
-      dual: false,
+  const source = worked ? trial(e, actions) : example(t);
+  const store = worked ? new Map() : state;
+  if (!store.has(t))
+    store.set(t, {
+      data: source.map((r) => r.join(",")).join("\n"),
+      dual: worked && e.action === post[4],
     });
-  const s = state.get(t),
+  const s = store.get(t),
     $ = (q) => body.querySelector(q),
     csv = (head, data) =>
-      download(t + ".csv", Papa.unparse([head, ...data]), "text/csv");
+      download(
+        (worked ? t + "-" + e.action.replaceAll(" ", "-") : t) + ".csv",
+        Papa.unparse([head, ...data]),
+        "text/csv",
+      );
   body.innerHTML =
     '<div class="mt-path">Stat → ' +
     group +
@@ -297,6 +302,7 @@ export function workspace(e, body, download) {
     '<button class="mt-run" id="mfFit">' +
     title +
     '</button><p role="status"></p><div id="mfActions" class="mt-grid"></div><div id="mfOut"></div>';
+  if (worked) body.insertAdjacentHTML("afterbegin", guide(e, actions, title));
   const area = $("textarea"),
     out = $("#mfOut"),
     status = $("[role=status]"),
@@ -306,6 +312,39 @@ export function workspace(e, body, download) {
   $("#mfData").open = !s.model && e.action !== "plan";
   if (time) {
     $("#plan").open = e.action === "plan";
+    if (worked && e.action === "plan") {
+      const plan = $("#plan"),
+        dates = [...plan.querySelectorAll("input")];
+      function preview() {
+        plan.querySelector(".answer")?.remove();
+        if (!dates.every((v) => v.validity.valid && v.value)) return;
+        const visits = range(+dates[0].value).map((i) => i * dates[1].value);
+        lessonCheck(
+          plan,
+          e,
+          visits.at(-1),
+          "Which month ends the schedule?",
+          visits.length +
+            " visits start at zero, so the last date is month " +
+            visits.at(-1) +
+            ".",
+          "Reserve samples at every date, including the baseline.",
+          visits,
+        );
+      }
+      dates.forEach((el) => (el.oninput = preview));
+      preview();
+      for (const q of [
+        "#mfData",
+        "#mfFit",
+        "#mfActions",
+        "#mfOut",
+        "[role=status]",
+      ])
+        $(q).hidden = true;
+      body.closest("dialog").scrollTop = 0;
+      return;
+    }
     $("#plan button").onclick = () => {
       let inputs = [...body.querySelectorAll("#plan input")];
       if (inputs.every((v) => v.reportValidity() && v.value))
@@ -345,17 +384,19 @@ export function workspace(e, body, download) {
         (mixed ? " · Batch variance " + f(s.model.random) : "")
       : "Fit the model to unlock the grey commands.";
     $("#mfActions").replaceChildren();
-    actions.forEach((action) => {
-      const btn = document.createElement("button");
-      btn.disabled = !ready({ type: t, action });
-      btn.textContent =
-        action +
-        (btn.disabled
-          ? " · " + (action === post[4] ? "Fit both responses" : "Fit first")
-          : "");
-      btn.onclick = () => render(action);
-      $("#mfActions").append(btn);
-    });
+    actions
+      .filter((action) => !worked || e.action === action)
+      .forEach((action) => {
+        const btn = document.createElement("button");
+        btn.disabled = !ready({ type: t, action });
+        btn.textContent =
+          action +
+          (btn.disabled
+            ? " · " + (action === post[4] ? "Fit both responses" : "Fit first")
+            : "");
+        btn.onclick = () => render(action);
+        $("#mfActions").append(btn);
+      });
   }
   function invalidate() {
     s.data = area.value;
@@ -366,9 +407,7 @@ export function workspace(e, body, download) {
   area.oninput = invalidate;
   if (dual) dual.onchange = invalidate;
   $("#mfReset").onclick = () => {
-    area.value = example(t)
-      .map((r) => r.join(","))
-      .join("\n");
+    area.value = source.map((r) => r.join(",")).join("\n");
     invalidate();
   };
   $("#mfFit").onclick = () => {
@@ -385,9 +424,51 @@ export function workspace(e, body, download) {
         Math.min(...rows.map((r) => r[j])),
         Math.max(...rows.map((r) => r[j])),
       ]);
+      if (worked && e.action === post[4] && !m.second)
+        throw Error(
+          "Select Energy to fit both responses before overlaying the contours.",
+        );
       s.model = m;
       $("#mfData").open = false;
       update();
+      if (worked) {
+        if (e.action === "fit") {
+          const v = m.b[1],
+            unit =
+              t === "binary"
+                ? "log odds"
+                : t === "poisson"
+                  ? "log mean count"
+                  : time
+                    ? "MPa/month"
+                    : "mm";
+          lessonCheck(
+            out,
+            e,
+            v,
+            mixed
+              ? "What is the estimated B minus A difference?"
+              : time
+                ? "What is the monthly strength slope?"
+                : "What is the speed coefficient at heat zero?",
+            (mixed ? "B minus A" : time ? "The time slope" : "The speed term") +
+              " = " +
+              f(v) +
+              " " +
+              unit +
+              ". " +
+              (t === "binary" || t === "poisson"
+                ? "Exponentiating gives a multiplier of " +
+                  f(Math.exp(v)) +
+                  " for " +
+                  (t === "binary" ? "odds" : "expected counts") +
+                  " at heat zero."
+                : "Check units before comparing this change with a tolerance."),
+            "Review residual patterns and confirm the direction on an independent batch.",
+            rows.map((r) => r.at(surface ? -2 : -1)),
+          );
+        } else render(e.action);
+      }
     } catch (err) {
       status.textContent = err.message;
     }
@@ -427,7 +508,16 @@ export function workspace(e, body, download) {
       '</div><button>Update result</button></form><div class="mfResult" role="status"></div>';
     const form = $("#mfOut form"),
       result = $(".mfResult");
+    if (worked) {
+      const args = settings(t, action);
+      form.querySelectorAll("input").forEach((i, j) => (i.value = args[j]));
+      if (form.querySelector("select"))
+        form.querySelector("select").value = "1";
+    }
     function draw() {
+      out.querySelector(".answer")?.remove();
+      let checkResult;
+
       const [a, b] = [...form.querySelectorAll("input")].map(
           (i) => i.valueAsNumber,
         ),
@@ -435,6 +525,36 @@ export function workspace(e, body, download) {
       const predict = (x, y) => m.predict(x, y, g);
       if (pred) {
         const val = mixed ? m.predict(g) : predict(a, b);
+        if (Number.isFinite(val)) {
+          const threshold = {
+            binary: 0.3,
+            poisson: 3,
+            reg: 5.1,
+            stability: 96,
+          }[t];
+          const comparison = glm
+            ? "Grade 1 minus grade 0 = " + f(m.delta) + " mm."
+            : mixed
+              ? "This is a population average. An unseen batch has its own random offset."
+              : "The fitted value is " +
+                (val > threshold
+                  ? "above"
+                  : val === threshold
+                    ? "at"
+                    : "below") +
+                " the review threshold of " +
+                threshold +
+                ".";
+          checkResult = [
+            val,
+            "What is the fitted mean on the response scale?",
+            comparison,
+            "Check a fresh observation and quantify prediction uncertainty before release.",
+            mixed
+              ? [m.predict(0), m.predict(1)]
+              : range(11).map((i) => predict(lo + ((hi - lo) * i) / 10, b)),
+          ];
+        }
         result.textContent = Number.isFinite(val)
           ? "Fitted mean · " +
             f(val) +
@@ -444,6 +564,20 @@ export function workspace(e, body, download) {
           : "Choose settings closer to the data.";
       } else if (action === "Comparisons") {
         const w = m.se * jStat.studentt.inv(0.975, m.df);
+        checkResult = [
+          m.delta - w,
+          "Find the lower 95% endpoint.",
+          "Subtract " +
+            f(w) +
+            " from the contrast of " +
+            f(m.delta) +
+            " mm. " +
+            (Math.abs(m.delta) > w
+              ? "The interval excludes zero."
+              : "The interval includes zero."),
+          "Assess the engineering allowance separately from statistical significance.",
+          [m.delta - w, m.delta, m.delta + w],
+        ];
         result.textContent =
           (glm ? "Grade 1 − 0" : "B − A") +
           " · " +
@@ -458,6 +592,19 @@ export function workspace(e, body, download) {
         const lines = mixed
           ? [[m.predict(0), m.predict(1)]]
           : [low, high].map((v) => [predict(lo, v), predict(hi, v)]);
+        const effects = lines.map((row) => row[1] - row[0]);
+        checkResult = [
+          effects[0],
+          mixed
+            ? "What is B minus A?"
+            : "What is the high minus low speed effect at low heat?",
+          "Endpoint changes on the fitted response scale are " +
+            effects.map(f).join(" and ") +
+            ".",
+          mixed
+            ? "Verify consistency on additional batches."
+            : "Test the proposed setting at both heat extremes.",
+        ];
         let min = Math.min(...lines.flat()),
           max = Math.max(...lines.flat()),
           Y = (v) => 145 - (120 * (v - min)) / (max - min || 1);
@@ -521,6 +668,15 @@ export function workspace(e, body, download) {
             " · fitted response " +
             f(best.v) +
             ". Confirm with a trial.";
+          checkResult = [
+            Math.abs(best.v - a),
+            "What is the absolute error at the selected point?",
+            "Subtract the target from the full precision fitted value and take its magnitude. The difference is " +
+              f(Math.abs(best.v - a)) +
+              ".",
+            "Compare nearby settings before a confirmation run.",
+            grid.filter((r) => r.k === best.k).map((r) => r.v),
+          ];
         } else {
           let count = 0;
           const surfacePlot = action === post[3];
@@ -578,10 +734,30 @@ export function workspace(e, body, download) {
                 f(max) +
                 " (dark).") +
             "</p>";
+          checkResult = overlay
+            ? [
+                count,
+                "How many tested combinations meet both limits?",
+                f((100 * count) / 961) +
+                  "% of grid points satisfy both inequalities.",
+                "Check lower limits and test an interior point with room for variation.",
+              ]
+            : [
+                max - min,
+                "What is the fitted range, maximum minus minimum?",
+                "The fitted span is " +
+                  f(max - min) +
+                  " across the grid. The extremes occur among the tested points.",
+                "Compare the fitted boundary with the trial threshold and confirm with fresh observations.",
+              ];
         }
       }
+      if (worked && checkResult) lessonCheck(out, e, ...checkResult);
     }
-    form.oninput = () => result.replaceChildren();
+    form.oninput = () => {
+      result.replaceChildren();
+      out.querySelector(".answer")?.remove();
+    };
     form.onsubmit = (ev) => {
       ev.preventDefault();
       draw();
@@ -591,7 +767,12 @@ export function workspace(e, body, download) {
     $("#mfOut h3").scrollIntoView({ block: "start" });
   }
   update();
-  if (ready(e) && actions.includes(e.action)) render(e.action);
+  if (worked) {
+    $("#mfFit").click();
+    $("#mfData").open = true;
+    body.querySelector("h3").focus();
+    body.closest("dialog").scrollTop = 0;
+  } else if (ready(e) && actions.includes(e.action)) render(e.action);
   else {
     body.querySelector("h3").focus();
     body.closest("dialog").scrollTop = 0;

@@ -1,9 +1,10 @@
+import {companion} from './companion.mjs'
 import {when} from './when.mjs'
 import {studyFor} from './teaching.js?v=life52'
 import {reportFile,decorate} from './workbookReport.js?v=analyticsname1'
 import {academy} from './exams.js?v=checks56'
 import {minitab} from './worksheet.js?v=graph29'
-import {training} from './curriculum.js?v=grey1'
+import {training} from './curriculum.js?v=cases1'
 import {lessonsPlus,setup,guidePlus,workshop,figure} from './workshop.js?v=checks56'
 const extra=i=>lessonsPlus[i-49]
 import {countCap,countPlot} from './countCap.js?v=steps23'
@@ -241,6 +242,7 @@ $('planning').oninput=()=>{setupPlan(false);invalidate()}
 $('planning').onchange=()=>{if(guided())run()}
 $('resetPlan').onclick=()=>{setupPlan(true);invalidate();if(guided())run()}
 function method(unlocked=false){
+ $('caseGuide').hidden=true
  const previous=k
  $('method').disabled=challenge()
  for(const cell of document.querySelectorAll("#sheet input"))cell.readOnly=challenge()
@@ -467,7 +469,7 @@ $('file').onchange=async e=>{
  }catch(err){$('msg').textContent='Import failed. '+err.message}
  e.target.value=''
 }
-import {install as installTraining} from './training.mjs?v=grey1'
+import {install as installTraining} from './training.mjs?v=cases1'
 function selectLesson(i){
  $('mode').selectedIndex=0;$('method').value=i;$('teach').click();method();$('method').focus()
 }
@@ -493,6 +495,31 @@ try{
  document.querySelector('.tracks').inert=false
  $('assessments').inert=false
  installTraining(lessons,selectLesson,download,refreshPath.desktopTasks)
+ const params=new URLSearchParams(location.search)
+ const selected=params.get('study'),design=params.get('design')
+ if(selected!==null&&/^\d+$/.test(selected)&&+selected<lessons.length){
+   const i=+selected
+   selectLesson(i)
+   const plan=$('planning')
+   const config=Array.from(plan.querySelectorAll('input,select')).filter(el=>el.getClientRects().length).map(el=>[el.id,el.value])
+   const exportExample=countStudy(i)?[['Sample','Events','Trials'],...inputs().slice(0,i===13?1:2).map((v,j)=>[j+1,...v])]:i>=18&&i<=26?[['Parameter','Value'],...config]:exampleFor(i)
+   companion(i,studies[i],lessons[i],step=>$('steps').children[step].click(),()=>download('study-'+(i+1)+'.csv',Papa.unparse(exportExample),'text/csv'))
+   $('caseGuide').scrollIntoView({block:'start'})
+ }else if(design!==null){
+   const entry=refreshPath.desktopTasks.find(e=>String(e.field)===design)
+   if(entry){
+    entry.task()
+    if($('designer')){
+     $('seedValue').value=700+entry.field
+     $('generate').click()
+     const note=document.createElement('div')
+     note.className='worked'
+     note.innerHTML='<h3>Worked example · '+entry.title+'</h3><p>Start with the randomized run sheet. Download it before changing the simulated responses. Read the fitted output below the table, then try the decision check.</p><p><b>When to avoid and common mistakes</b> · Do not treat repeated readings on the same experimental unit as independent runs. Respect the design restrictions and check for aliasing before assigning effects.</p><p><b>Independent practice</b> · Generate a second run order, compare the response estimates and propose a confirmation run. Explain which effects you would act on.</p>'
+     $('designer').prepend(note)
+    }
+    $('fieldwork').scrollIntoView({block:'start'})
+   }
+ }
 }catch(e){
  const workspaceReady=$('analysisArea').getAttribute('aria-busy')==='false'
  $('msg').textContent=e.message
