@@ -116,7 +116,7 @@ def nav_html():
 <a class="skip-link" href="#main">Skip to main content</a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="TELD – Home"><span class="mono" aria-hidden="true">T</span><span class="bname" aria-hidden="true">TELD</span></a>
+    <a class="brand" href="/" aria-label="Praise Koobee – Home"><span class="mono" aria-hidden="true">PK</span><span class="bname" aria-hidden="true">Praise<small>Koobee</small></span></a>
     <ul>
       <li><a class="link" data-sec="about" href="/about/">About</a></li>
       <li class="has-drop"><a class="link" data-sec="method" href="/frameworks/">The Koobee Method</a><button class="caret" type="button" aria-expanded="false" aria-controls="dd-method" aria-label="Show The Koobee Method menu">{CARET}</button>
@@ -205,13 +205,13 @@ def footer_html():
   <div class="wrap">
     <div class="ft">
       <div class="ft-brand">
-        <a class="brand" href="/"><span class="mono">T</span><span class="bname">TELD</span></a>
+        <a class="brand" href="/"><span class="mono">PK</span><span class="bname">Praise<small>Koobee</small></span></a>
         <p>Strategy planning, deployment and execution for organizations that run on complex operations. Based in Regina, Saskatchewan.</p>
       </div>
       {cols}
     </div>
     <div class="fbot">
-      <span>&copy; 2027 TELD</span>
+      <span>&copy; 2027 Praise Koobee</span>
       <span><a href="mailto:brief@praisekoobee.com">brief@praisekoobee.com</a></span>
     </div>
   </div>

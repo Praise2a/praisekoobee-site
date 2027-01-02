@@ -11,7 +11,7 @@ SITE = 'https://praisekoobee.com'
 OG = SITE + '/img/og-share.png'
 
 TITLES = {  # path: (title, description)
- '/': ('TELD | Operational Excellence and Strategy Execution',
+ '/': ('Praise Koobee | Operational Excellence and Strategy Execution',
        'Praise Koobee helps organizations turn strategy into measurable operational results, prioritize improvement initiatives and sustain performance. Regina, Saskatchewan.'),
  '/advisory/': ('Operational Excellence Advisory and Strategy Execution | Praise Koobee',
        'Advisory on strategy planning, strategy deployment and execution for organizations with complex operations: improvement portfolios, KPIs, downtime and capital project governance.'),
